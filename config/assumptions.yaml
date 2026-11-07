@@ -1,0 +1,174 @@
+# Maaru-Mitra: every number the system uses that is NOT read from a dataset.
+#
+# RULES (enforced by tests and the data-auditor subagent):
+#  - Every entry has a status and one of: value | values | bands | low/high.
+#  - Entries with status sourced or sourced_stale MUST have a source (URL or field/<file>.csv) and a year.
+#  - field_pending / to_verify entries have value: null and a note saying what to collect or check.
+#  - status is one of:
+#      sourced        : from a cited, current-enough source
+#      sourced_stale  : from a cited source that is old; replace with field data when available
+#      field_pending  : unknown; value is null; must be filled from field/*.csv
+#      to_verify      : a lead exists but is not yet confirmed; value is null
+#      design         : a product/modelling choice we made (not a fact about the world)
+#      definition     : a unit definition
+#  - Code must NEVER replace a null with a default. Missing values are handled by the backtest
+#    sensitivity grid (see `sensitivity:` blocks) or by refusing to compute and saying why.
+#  - When field data arrives, update the value, set status to sourced, set source to field/<file>.csv
+#    and add n (sample size) and collected (date range).
+
+units:
+  kg_per_quintal:
+    value: 100
+    unit: kg
+    status: definition
+  tomato_crate_kg:
+    value: 15
+    unit: kg per crate/box
+    status: sourced_stale
+    source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
+    year: "2015-16 data, published 2019"
+    note: "Kolar crates are reported as 15 kg (Table 4). Confirm box weight in field interviews."
+
+transport:
+  per_crate_bands_inr:
+    status: sourced_stale
+    source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
+    year: "2015-16 data, published 2019 (Kolar APMC, Table 4)"
+    unit: INR per crate, farm gate to mandi, commission-agent-arranged transport
+    bands:
+      - {max_km: 10,   low: 5,  high: 10}
+      - {max_km: 25,   low: 10, high: 15}
+      - {max_km: 50,   low: 15, high: 30}
+      - {max_km: null, low: 25, high: 50}   # > 50 km
+    use: "Central estimate = midpoint of band. Low/high used in sensitivity."
+    note: "Rates are from 2015-16; diesel and wages have risen since. Replace with field/transport_quotes.csv."
+  multiplier_sensitivity:
+    status: design
+    values: [1.0, 1.5, 2.0]
+    note: "Backtest must report results at each multiplier until field quotes replace the stale bands."
+  onion_per_quintal_inr:
+    value: null
+    status: field_pending
+    note: "Onion moves in bags, not crates. Collect per-bag/per-quintal quotes by distance."
+
+handling:
+  crate_hire_inr_per_crate:
+    value: 2
+    unit: INR per crate
+    status: sourced_stale
+    source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
+    year: "2015-16"
+  hamali_inr_per_crate:
+    value: null
+    status: field_pending
+    note: "Loading/unloading charges were not reported in the UAS study."
+
+mandi_charges:
+  commission_agent_pct_of_gross:
+    value: null
+    status: field_pending
+    source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
+    note: "UAS study: 100% of sampled farmers reported paying commission, but no rate is given. Collect in field."
+    sensitivity: [0, 5, 10]
+  market_user_fee_pct:
+    value: 1.0
+    unit: percent of transaction value
+    paid_by: buyer
+    status: sourced_stale
+    source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
+    note: "Charged on buyers for fruits & vegetables in Karnataka (2015-16). Do NOT deduct from farmer net unless field data shows pass-through."
+
+trader_credit:
+  share_of_farmers_taking_ca_credit:
+    value: 0.432
+    status: sourced_stale
+    source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
+    year: "2015-16, n=80 farmers, Kolar"
+  implied_monthly_cost_of_ca_credit:
+    value: 0.08
+    unit: fraction per month (lower bound)
+    status: sourced_stale
+    source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
+    note: "Paper describes the return as 'over 8% per month'. Treat 0.08 as a lower bound."
+  payment_delay_days:
+    value: 5
+    status: sourced_stale
+    source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
+
+storage:
+  cwc_tariff_reference_inr_per_sqft_month:
+    status: sourced
+    source: https://cewacor.nic.in/Docs/Warehouse_wise_tariff2425.pdf
+    year: "2024-25, effective 01.04.2024, Region Bangalore, DWT gross, GST extra"
+    values:
+      tumkur: 16.94
+      chitradurga: 16.94
+      davangere: 16.94
+      hubli: 19.43
+      bangalore_I: 25.75
+  farmer_rebate_pct:
+    value: 30
+    status: sourced
+    source: https://cewacor.nic.in/Docs/Warehouse_wise_tariff2425.pdf
+    note: "Rebate for bona fide agriculturists storing their own produce."
+  onion_storage_inr_per_quintal_month:
+    value: null
+    status: field_pending
+    note: "Needs a per-bag quote from a warehouse or a documented sq-ft→quintal conversion with a cited stacking norm."
+  onion_storage_loss_pct_per_month:
+    value: null
+    status: field_pending
+    sensitivity: [2, 5, 10]
+    note: "Weight loss + rot in ambient/warehouse storage. Find a cited ICAR/NHRDF figure or collect in field."
+
+pledge_loan:
+  cgs_npf_guarantee_cover_small_marginal_pct:
+    value: 85
+    status: sourced
+    source: https://visionias.in/current-affairs/news-today/2024-12-17/schemes-in-news/credit-guarantee-scheme-for-e-nwr-based-pledge-financing-cgs-npf-launched
+    note: "For loans up to INR 3 lakh to small/marginal farmers, women, SC/ST/PwD."
+  cgs_npf_max_loan_agri_inr:
+    value: 7500000
+    status: sourced
+    source: https://visionias.in/current-affairs/news-today/2024-12-17/schemes-in-news/credit-guarantee-scheme-for-e-nwr-based-pledge-financing-cgs-npf-launched
+  interest_rate_annual_pct:
+    value: null
+    status: to_verify
+    note: "Check whether post-harvest loans against e-NWR get the Kisan Credit Card interest subvention for small/marginal farmers, and the current bank rate. Cite the RBI/NABARD circular."
+
+decision_policy:
+  max_km_to_consider:
+    value: 80
+    status: design
+  min_reporting_rate:
+    value: 0.80
+    status: design
+    note: "Mandi must have traded on >=80% of the same weekday in the last 8 weeks to be offered."
+  risk_tolerance_inr_per_quintal:
+    value: 0
+    status: design
+    sensitivity: [0, 50, 100]
+    note: "Recommend only if net P10 >= net P50 of 'sell at home today' minus this tolerance."
+  tomato_sell_day_offsets:
+    values: [0, 1]
+    status: design
+    note: "Tomato treated as non-storable at farm level: sell on harvest day or the next day."
+  onion_sell_day_offsets:
+    values: [0, 7, 14, 30]
+    status: design
+
+glut_warning:
+  drop_threshold_pct:
+    value: 30
+    status: design
+  horizon_days:
+    value: 7
+    status: design
+
+business_model_reference:
+  bank_dsa_payout_pct_of_disbursed:
+    low: 0.5
+    high: 2.0
+    status: sourced
+    source: https://www.mymudra.com/blog/dsa-commission-in-india
+    note: "Reference for a lender referral fee on pledge loans; not used in farmer net-price math."

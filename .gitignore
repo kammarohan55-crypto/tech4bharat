@@ -1,0 +1,24 @@
+# secrets
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+# node
+node_modules/
+dist/
+# data (raw and processed stay local; manifest + demo snapshot are committed)
+data/raw/
+data/interim/
+data/processed/
+data/*.duckdb
+!data/manifest.json
+!data/snapshots/demo/
+# field audio (consented recordings stay off git)
+field/audio/
+# os/editor
+.DS_Store
+Thumbs.db
+.vscode/
