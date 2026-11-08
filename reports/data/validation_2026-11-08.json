@@ -87,7 +87,7 @@
   "market_crop_pairs": 582,
   "eligible_pairs": 26,
   "provenance": {
-    "git_commit": "82847efd78543f0874d0eee53172dc2f0e4c2b53",
+    "git_commit": "05b1fc684d2d253e64f1ebef9ae670fc057b4b54",
     "git_dirty": false,
     "assumptions_sha256": "b0b272a798543f7bd179cd505d21c7eca9cf53fed52d390b02ba275641502123",
     "manifest_sha256": "05c9bec35a8aadd3483a5ab561489c726ddf94dd6934f296a5fde5c9f2edc771",
