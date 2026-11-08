@@ -97,8 +97,8 @@ export function CaseConsole({ t, lang }: { t: T; lang: Lang }) {
                 ))}
               </select>
             </label>
-            <label className="flex items-center gap-2">
-              <input type="checkbox" checked={form.owes_trader} onChange={(e) => setForm({ ...form, owes_trader: e.target.checked })} />
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 py-1">
+              <input type="checkbox" className="h-6 w-6 shrink-0 accent-current" checked={form.owes_trader} onChange={(e) => setForm({ ...form, owes_trader: e.target.checked })} />
               {t("owesTrader")}
             </label>
             <button

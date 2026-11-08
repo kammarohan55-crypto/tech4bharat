@@ -3,8 +3,9 @@
 consent (GATE: personal data) -> locate (village; asks if ambiguous) -> decide (live options) ->
 choose (GATE: farmer decides) -> act (GATE: money, per booking; MOCK integrations) -> END.
 Nothing is stored before consent; nothing is booked without an approval record; every node writes a PII-free
-audit entry. Case memory uses LangGraph's in-memory checkpointer for the prototype (SQLite checkpointer is a P9
-item); the audit log is persisted to SQLite.
+audit entry. Case memory is persisted with LangGraph's SQLite checkpointer
+(data/interim/cases.sqlite, git-ignored) so a case survives a server restart; the audit log is a separate SQLite table.
+Nothing personal is in a case before the consent gate (village and debt answer arrive with the consent answer).
 """
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ import sqlite3
 from datetime import UTC, datetime
 from typing import Any, TypedDict
 
-from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
@@ -117,7 +118,14 @@ def act_node(s: Case) -> Case:
     return {"approvals": approvals, "actions": s.get("actions", []) + [booking], "status": "booked (MOCK)"}
 
 
-def build_graph():
+CASES_DB = REPO_ROOT / "data" / "interim" / "cases.sqlite"
+
+
+def build_graph(checkpointer=None):
+    """`checkpointer=None` -> persistent SQLite case memory; pass InMemorySaver() in tests."""
+    if checkpointer is None:
+        CASES_DB.parent.mkdir(parents=True, exist_ok=True)
+        checkpointer = SqliteSaver(sqlite3.connect(CASES_DB, check_same_thread=False))
     g = StateGraph(Case)
     for name, fn in (("consent", consent_node), ("locate", locate_node), ("decide", decide_node),
                      ("choose", choose_node), ("act", act_node)):  # fmt: skip
@@ -128,7 +136,7 @@ def build_graph():
     g.add_edge("decide", "choose")
     g.add_conditional_edges("choose", lambda s: "act" if s.get("choice") else END)
     g.add_edge("act", END)
-    return g.compile(checkpointer=InMemorySaver())
+    return g.compile(checkpointer=checkpointer)
 
 
 GRAPH = build_graph()

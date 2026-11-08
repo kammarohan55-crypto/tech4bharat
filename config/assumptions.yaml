@@ -53,6 +53,11 @@ transport:
     status: design
     values: [1.0, 1.5, 2.0]
     note: "Backtest must report results at each multiplier until field quotes replace the stale bands."
+  field_quotes_min_per_band:
+    value: 3
+    status: design
+    source: docs/DECISIONS.md D61
+    note: "A distance band uses current field quotes (field/transport_quotes.csv, median ₹/crate) only with at least this many quotes; otherwise the labelled 2015-16 bands stay."
   solo_trip_charge_inr:
     value: null
     status: field_pending

@@ -47,6 +47,20 @@ def transport_band(road_km: float) -> dict:
     raise ValueError("no transport band covers this distance")  # pragma: no cover (last band is open)
 
 
+def field_transport(road_km: float, crop: str) -> dict | None:
+    """Current ₹/crate from field quotes in this distance band (D61), or None (keep the 2015-16 band)."""
+    from maaru.costs.field_quotes import band_quotes
+
+    bands = get_assumption("transport.per_crate_bands_inr").value
+    lo = 0.0
+    for b in bands:
+        hi = float("inf") if b["max_km"] is None else float(b["max_km"])
+        if road_km <= hi:
+            return band_quotes(hi, lo, crop)
+        lo = hi
+    return None
+
+
 def _entry(path: str):
     return assumptions().entries[path]
 
@@ -70,7 +84,6 @@ def net_per_quintal(
     if scenario.transport_multiplier not in grid:
         raise ValueError(f"transport_multiplier must be one of {grid} (declared grid)")
     bands_year = _entry("transport.per_crate_bands_inr").year
-    labels.append(f"transport × {scenario.transport_multiplier:g} on band rates ({bands_year})")
 
     comm_path = "mandi_charges.commission_agent_pct_of_gross"
     comm_grid = _entry(comm_path).sensitivity
@@ -108,10 +121,14 @@ def net_per_quintal(
     crates_per_q, crate_label = crates_per_quintal(crop)
     if crate_label and crate_label not in labels:
         labels.append(crate_label)
-    note(get_assumption("transport.per_crate_bands_inr"))
-    per_crate_transport = (
-        (band["low"] + band["high"]) / 2 * scenario.transport_multiplier
-    )  # midpoint = central
+    fq = field_transport(road_km, crop)
+    if fq:  # current real quotes win; the multiplier grid only scales the stale bands
+        per_crate_transport = fq["median"]
+        labels.append(fq["label"])
+    else:
+        labels.append(f"transport × {scenario.transport_multiplier:g} on band rates ({bands_year})")
+        note(get_assumption("transport.per_crate_bands_inr"))
+        per_crate_transport = (band["low"] + band["high"]) / 2 * scenario.transport_multiplier  # midpoint
     crate_hire = float(note(get_assumption("handling.crate_hire_inr_per_crate")).value)
     if _entry("handling.hamali_inr_per_crate").is_null:
         get_assumption(
@@ -129,4 +146,18 @@ def net_per_quintal(
         "crate_hire": round(crates_per_q * crate_hire, 2),
         "hamali": round(crates_per_q * hamali, 2),
     }
-    return NetResult(crop, gross, round(gross - sum(components.values()), 2), components, labels)
+    return NetResult(
+        crop, gross, round(gross - sum(components.values()), 2), components, _merge_stale(labels)
+    )
+
+
+def _merge_stale(labels: list[str]) -> list[str]:
+    """Several assumptions share one old source; show one 'stale source' label listing each source once."""
+    stale = [lbl[len("stale source (") : -1] for lbl in labels if lbl.startswith("stale source (")]
+    if len(stale) < 2:
+        return labels
+    keep = [
+        s for s in stale if not any(s != o and s in o for o in stale)
+    ]  # drop ones contained in a longer one
+    rest = [lbl for lbl in labels if not lbl.startswith("stale source (")]
+    return rest + [f"stale source ({'; '.join(dict.fromkeys(keep))})"]

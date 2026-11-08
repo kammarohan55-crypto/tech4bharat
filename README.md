@@ -67,7 +67,7 @@ python -m maaru.cli backtest baselines       # P3: status quo vs price board vs 
 python -m maaru.cli forecast run             # P4: walk-forward forecaster + shuffle test
 python -m maaru.cli forecast glut            # P4: calibrated glut warning
 python -m maaru.cli backtest mm              # P5: Maaru-Mitra headline
-python -m pytest -q backend/tests            # 100 tests
+python -m pytest -q backend/tests            # 102 tests
 python -m maaru.cli api serve  &&  npm --prefix frontend run dev
 ```
 

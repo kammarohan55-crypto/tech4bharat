@@ -22,7 +22,7 @@ from maaru.costs.net import Scenario, net_per_quintal
 from maaru.costs.units import inr_per_crate
 from maaru.data import live
 from maaru.geo.distances import osrm_table
-from maaru.geo.osm import load_villages
+from maaru.geo.osm import load_places
 
 VILLAGES_RAW = REPO_ROOT / "data" / "raw" / "osm" / "2026-11-07" / "villages_overpass.json"
 
@@ -34,15 +34,16 @@ def _key(name: str) -> str:
 
 
 def match_village(name: str) -> dict:
-    vs = load_villages(VILLAGES_RAW)
-    exact = [
-        v for v in vs if v["name"].lower() == name.strip().lower() or (v["name_kn"] or "") == name.strip()
-    ]
+    vs, q = load_places(VILLAGES_RAW), name.strip()
+    exact = [v for v in vs if v["name"].lower() == q.lower() or (v["name_kn"] or "") == q]
     if len(exact) == 1:
         return {"match": exact[0], "candidates": []}
-    names = [v["name"] for v in vs]
-    close = difflib.get_close_matches(name.strip(), names, n=3, cutoff=0.75)
-    cands = [v for v in vs if v["name"] in close][:3] if not exact else exact[:3]
+    if exact:  # same name in several places: towns first, then let the farmer pick
+        return {"match": None, "candidates": sorted(exact, key=lambda v: v["kind"] not in ("town", "city"))[:3]}
+    starts = [v for v in vs if v["name"].lower().startswith(q.lower())]
+    close = difflib.get_close_matches(q, [v["name"] for v in vs], n=3, cutoff=0.75)
+    cands = sorted(starts, key=lambda v: (v["kind"] not in ("town", "city"), len(v["name"])))[:3]
+    cands += [v for v in vs if v["name"] in close and v not in cands][: 3 - len(cands)]
     return {"match": None, "candidates": cands}
 
 
@@ -109,7 +110,7 @@ def options_for(
                      "price_date": r["date"], "price_days_old": r["days_old"], "modal_price": r["modal_price"],
                      "net_per_quintal": res.net_per_quintal, "net_per_crate": round(per_crate[0], 2) if per_crate else None,
                      "components": res.components, "labels": res.labels, "source": r["source"]})  # fmt: skip
-    opts.sort(key=lambda o: o["net_per_quintal"], reverse=True)
+    opts.sort(key=lambda o: (-o["net_per_quintal"], o["road_km"]))  # tie -> nearer mandi first
     home = min(opts, key=lambda o: o["road_km"]) if opts else None
     out = {"crop": crop, "village": village["name"], "fetched_at": ref.fetched_at, "options": opts[:3], "home": home,
            "compared": {"variety": variety, "grade": grade}, "commission_assumed_pct": commission_pct,
@@ -150,9 +151,9 @@ def _explain(o: dict, lang: str = "en") -> str:
                 f"per quintal in hand (price of {home['price_date']}). You decide.")  # fmt: skip
     if lang == "kn":
         return (f"{best['mandi']} ಮಂಡಿಯಲ್ಲಿ ಕ್ವಿಂಟಾಲ್‌ಗೆ ₹{best['net_per_quintal']} ಕೈಗೆ ಸಿಗಬಹುದು ({best['price_date']} ದರ). "
-                f"{home['mandi']} ಗಿಂತ ₹{diff} ವ್ಯತ್ಯಾಸ. ಅಂತಿಮ ನಿರ್ಧಾರ ನಿಮ್ಮದು.")  # fmt: skip
+                f"{home['mandi']} ಗಿಂತ ₹{diff} ಹೆಚ್ಚು. ಅಂತಿಮ ನಿರ್ಧಾರ ನಿಮ್ಮದು.")  # fmt: skip
     return (f"{best['mandi']} may give ₹{best['net_per_quintal']} per quintal in hand (price of {best['price_date']}), "
-            f"₹{diff} vs {home['mandi']}. You decide.")  # fmt: skip
+            f"₹{diff} more than {home['mandi']}. You decide.")  # fmt: skip
 
 
 def dumps(o: dict) -> str:

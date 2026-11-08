@@ -11913,6 +11913,39 @@
       "bytes": 11674,
       "rows": 34,
       "notes": "overpass query: [out:json][timeout:120];area[\"name\"=\"Karnataka\"][\"admin_level\"=\"4\"]->.ka;area[\"name\"~\"^Kolar$|^Chikkaballapur$|^Bangalore$|^Bengaluru$|^Bengaluru Rural$|^Bengaluru South$|^Tumkur$|^Tumakuru$\"][\"admin_level\"=\"5\"](area.ka)->.d;nwr[\"amenity\"=\"bus_station\"](area.d);out center;"
+    },
+    {
+      "path": "data/raw/osrm/2026-11-08/table_villages_mandis.json",
+      "source_id": "S7",
+      "url_or_page": "https://router.project-osrm.org/table/v1/driving/<coords>",
+      "downloaded_at": "2026-11-08T03:44:38+00:00",
+      "downloaded_by": "code",
+      "sha256": "ccaae9a2036a40a4979f5f778b922dff594341f0b8ea527688cd3fc4aaa15d08",
+      "bytes": 2729,
+      "rows": 12,
+      "notes": "1 villages x 12 mandis"
+    },
+    {
+      "path": "data/raw/osm/2026-11-07/towns_overpass.json",
+      "source_id": "S7",
+      "url_or_page": "https://overpass-api.de/api/interpreter",
+      "downloaded_at": "2026-11-08T03:52:35+00:00",
+      "downloaded_by": "code",
+      "sha256": "2c8b152f68707ff41e5cd2b294b4f2f1b640832a1e484d596b43eba19aa32e1b",
+      "bytes": 7389,
+      "rows": 13,
+      "notes": "overpass query: [out:json][timeout:180];area[\"name\"=\"Karnataka\"][\"admin_level\"=\"4\"]->.ka;area[\"name\"~\"^Kolar$|^Chikkaballapura$|^Chikkaballapur$\"][\"admin_level\"=\"5\"](area.ka)->.d;node[\"place\"~\"^(town|city)$\"](area.d);out body;"
+    },
+    {
+      "path": "data/raw/osrm/2026-11-08/table_villages_mandis_v2.json",
+      "source_id": "S7",
+      "url_or_page": "https://router.project-osrm.org/table/v1/driving/<coords>",
+      "downloaded_at": "2026-11-08T03:59:06+00:00",
+      "downloaded_by": "code",
+      "sha256": "d4811a4fe127758cfb4f9ada9405e86926bd393f31b4ee7c8af7d3782c4767aa",
+      "bytes": 2725,
+      "rows": 12,
+      "notes": "1 villages x 12 mandis"
     }
   ]
 }

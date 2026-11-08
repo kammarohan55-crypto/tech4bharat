@@ -264,6 +264,10 @@ def geo_build(districts: list[str] = typer.Option(["Kolar", "Chikkaballapura", "
     from maaru.geo import distances, mandis, osm
 
     raw = osm.fetch_villages(list(districts))
+    towns = osm.fetch_villages(list(districts), place="town|city")
+    console.print(
+        f"towns: {len(osm.load_villages(towns, kind='town')):,} from {towns.name} (place lookup only)"
+    )
     console.print(f"villages: {len(osm.load_villages(raw)):,} from {raw.name}")
     found = mandis.build(log=console.print)
     console.print(

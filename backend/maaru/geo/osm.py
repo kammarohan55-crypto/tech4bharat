@@ -45,19 +45,24 @@ def _save(
     return p
 
 
-def fetch_villages(districts: list[str], run: str | None = None, client: PoliteClient | None = None) -> Path:
-    """All place=village nodes inside the named Karnataka districts (admin_level 5), one Overpass query."""
+def fetch_villages(
+    districts: list[str], run: str | None = None, client: PoliteClient | None = None, place: str = "village"
+) -> Path:
+    """All place=<place> nodes inside the named Karnataka districts (admin_level 5), one Overpass query.
+
+    place="village" feeds the backtest sample; place="town|city" adds towns for the place lookup only."""
     names = "|".join(f"^{d}$" for d in districts)
     q = (
         '[out:json][timeout:180];area["name"="Karnataka"]["admin_level"="4"]->.ka;'
         f'area["name"~"{names}"]["admin_level"="5"](area.ka)->.d;'
-        'node["place"="village"](area.d);out body;'
+        f'node["place"~"^({place})$"](area.d);out body;'
     )
     client = client or PoliteClient(min_interval=2.0, timeout=240)  # disk-cached: a rerun won't re-query
     r = client.get(OVERPASS, {"data": q})
     n = len(r.json().get("elements", []))
     raw = REPO_ROOT / "data" / "raw" / "osm" / (run or date.today().isoformat())
-    return _save(raw, "villages_overpass.json", r.body, OVERPASS, Manifest(), n, f"overpass query: {q}")
+    fname = "villages_overpass.json" if place == "village" else "towns_overpass.json"
+    return _save(raw, fname, r.body, OVERPASS, Manifest(), n, f"overpass query: {q}")
 
 
 def geocode(
@@ -76,7 +81,13 @@ def geocode(
     return p, res
 
 
-def load_villages(path: Path) -> list[dict]:
+def load_places(villages_path: Path) -> list[dict]:
+    """Villages plus towns (if fetched) for the farmer's place lookup; the backtest uses villages only."""
+    towns = sorted(villages_path.parent.parent.glob("*/towns_overpass*.json"))
+    return load_villages(villages_path) + (load_villages(towns[-1], kind="town") if towns else [])
+
+
+def load_villages(path: Path, kind: str = "village") -> list[dict]:
     out = []
     for e in json.loads(path.read_text(encoding="utf-8")).get("elements", []):
         tags = e.get("tags", {})
@@ -89,6 +100,7 @@ def load_villages(path: Path) -> list[dict]:
                     "lat": e["lat"],
                     "lon": e["lon"],
                     "source": "OSM",
+                    "kind": tags.get("place", kind),
                 }  # fmt: skip
             )
     return out

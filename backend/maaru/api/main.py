@@ -207,12 +207,12 @@ def map_mandis() -> dict:
 
 @app.get("/map/villages")
 def map_villages(q: str = Query(..., min_length=2)) -> dict:
-    from maaru.geo.osm import load_villages
+    from maaru.geo.osm import load_places
     from maaru.geo.route import VILLAGES_RAW
 
     ql = q.strip().lower()
     hits = [
-        v for v in load_villages(VILLAGES_RAW) if ql in v["name"].lower() or q.strip() in (v["name_kn"] or "")
+        v for v in load_places(VILLAGES_RAW) if ql in v["name"].lower() or q.strip() in (v["name_kn"] or "")
     ]
     return {"villages": hits[:10]}
 

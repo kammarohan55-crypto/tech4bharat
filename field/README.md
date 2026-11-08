@@ -37,6 +37,9 @@ Field data replaces the stale and `field_pending` values in `config/assumptions.
 
 - `farmer_interviews_template.csv`: copy to `farmer_interviews.csv`; one row per farmer per sale.
 - `transport_quotes_template.csv`: copy to `transport_quotes.csv`; one row per quote (from a driver or a farmer). Always fill `capacity_value`, `charge_basis` and `one_way_or_round_trip`.
+  The app reads this file directly (D61): `charge_basis` = `per_trip` | `per_crate` | `per_quintal`; for `per_trip` give
+  `capacity_value` with `capacity_unit` = `crates` | `kg` | `quintal` | `tonne`; `road_km_reported` decides the distance band;
+  `amount_inr` = what the farmer pays. A band switches from the 2015-16 rates to your quotes at 3 quotes.
 
 ## The six official PS 6.1 field questions (ask all six)
 

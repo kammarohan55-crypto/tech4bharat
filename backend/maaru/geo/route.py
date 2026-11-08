@@ -18,7 +18,7 @@ from maaru.config import REPO_ROOT, get_assumption, settings
 from maaru.costs.net import transport_band
 from maaru.costs.units import crates_per_quintal
 from maaru.data.manifest import Manifest
-from maaru.geo.osm import OVERPASS, _save, load_villages
+from maaru.geo.osm import OVERPASS, _save, load_places
 from maaru.http import PoliteClient
 
 VILLAGES_RAW = REPO_ROOT / "data" / "raw" / "osm" / "2026-11-07" / "villages_overpass.json"
@@ -59,7 +59,7 @@ def bus_stands(districts: list[str], run: str | None = None) -> list[dict]:
 
 
 def village_by_id(vid: str) -> dict | None:
-    return next((v for v in load_villages(VILLAGES_RAW) if v["village_id"] == vid), None)
+    return next((v for v in load_places(VILLAGES_RAW) if v["village_id"] == vid), None)
 
 
 def osrm_route(a: dict, b: dict) -> dict:
@@ -81,17 +81,21 @@ def osrm_route(a: dict, b: dict) -> dict:
 
 
 def transport_estimate(road_km: float, crates: int, crop: str = "Tomato") -> dict:
-    """Per-crate and per-trip goods-transport cost range from the stale band rates x declared multipliers."""
+    """Per-crate and per-trip goods-transport cost range: field quotes if this band has enough (D61), else the
+    stale band rates x declared multipliers (labelled)."""
+    from maaru.costs.net import field_transport
+
     band = transport_band(road_km)
     mults = get_assumption("transport.multiplier_sensitivity").value
-    lo = band["low"] * min(mults)
-    hi = band["high"] * max(mults)
+    fq = field_transport(road_km, crop)
+    lo, hi = (fq["low"], fq["high"]) if fq else (band["low"] * min(mults), band["high"] * max(mults))
     cpq = crates_per_quintal(crop)
     return {"band_km": band["max_km"], "per_crate_low": lo, "per_crate_high": hi,
             "per_trip_low": round(lo * crates), "per_trip_high": round(hi * crates),
             "per_quintal_low": round(lo * cpq[0], 1) if cpq else None, "per_quintal_high": round(hi * cpq[0], 1) if cpq else None,
-            "label": f"estimate from {get_assumption('transport.per_crate_bands_inr').label} band rates × {min(mults):g}–{max(mults):g}; "
-                     "field transport quotes will replace this"}  # fmt: skip
+            "current": bool(fq),
+            "label": fq["label"] if fq else (f"estimate from {get_assumption('transport.per_crate_bands_inr').label} band rates × "
+                     f"{min(mults):g}–{max(mults):g}; no current field quotes for this distance yet")}  # fmt: skip
 
 
 def route_view(village_id: str, mandi: str, crates: int, stands: list[dict]) -> dict:

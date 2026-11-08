@@ -37,7 +37,15 @@ def offline(monkeypatch, tmp_path):
     monkeypatch.setattr(G, "options_for", lambda *a, **k: OPTS)
     monkeypatch.setattr(G, "AUDIT_DB", tmp_path / "audit.sqlite")
     monkeypatch.setattr(G, "audit", lambda *a, **k: None)
-    G.GRAPH = G.build_graph()
+    G.GRAPH = G.build_graph(_saver(tmp_path))
+
+
+def _saver(tmp_path):
+    import sqlite3
+
+    from langgraph.checkpoint.sqlite import SqliteSaver
+
+    return SqliteSaver(sqlite3.connect(tmp_path / "cases.sqlite", check_same_thread=False))
 
 
 def start():
@@ -161,3 +169,14 @@ def test_intake_refuses_without_consent():
 
     r = TestClient(app).post("/intake/text", json={"text": "fixture", "lang": "en"})
     assert r.status_code == 403 and "consent" in r.json()["detail"]
+
+
+def test_case_survives_restart(tmp_path):
+    cfg = start()
+    G.GRAPH.invoke(Command(resume={"consent": True, "village_name": "FixtureHalli"}), cfg)
+    G.GRAPH = G.build_graph(_saver(tmp_path))  # new process: fresh graph, same SQLite file
+    snap = G.GRAPH.get_state(cfg)
+    assert snap.values["consent"] is True and snap.next  # still waiting at the farmer's decision
+    G.GRAPH.invoke(Command(resume={"mandi": "FixtureA"}), cfg)
+    assert G.GRAPH.get_state(cfg).next  # moved on to the money gate
+

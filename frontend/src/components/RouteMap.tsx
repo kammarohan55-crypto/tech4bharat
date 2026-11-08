@@ -11,7 +11,7 @@ type Village = { village_id: string; name: string; name_kn: string | null; lat: 
 type Mandi = { market: string; lat: number; lon: number; eligible_tomato: boolean };
 type Route = {
   route: { geometry: { coordinates: [number, number][] }; road_km: number; minutes: number };
-  transport: { per_crate_low: number; per_crate_high: number; per_trip_low: number; per_trip_high: number; label: string };
+  transport: { per_crate_low: number; per_crate_high: number; per_trip_low: number; per_trip_high: number; label: string; current?: boolean };
   nearest_bus_stand: { name: string; lat: number; lon: number; straight_km: number } | null;
   bus_fare: string;
   bus_stand_note: string;
@@ -145,7 +145,12 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
             {t("transportCost")}: <b>{inr(rt.transport.per_crate_low)}–{inr(rt.transport.per_crate_high)}</b>
             {t("perCrate")} · <b>{inr(rt.transport.per_trip_low)}–{inr(rt.transport.per_trip_high)}</b> {t("perTrip")}
           </p>
-          <p className="text-[11px] text-stone-500">{rt.transport.label}</p>
+          <p className="text-[11px] text-stone-500">
+            <span className={`mr-1 rounded px-1.5 py-0.5 font-semibold ${rt.transport.current ? "bg-leaf-100 text-leaf-900" : "bg-amber-100 text-amber-900"}`}>
+              {t(rt.transport.current ? "rateCurrent" : "rateOld")}
+            </span>
+            {rt.transport.label}
+          </p>
           {rt.nearest_bus_stand && (
             <p className="text-xs text-stone-600">
               {t("nearestBus")}: {rt.nearest_bus_stand.name} ({rt.nearest_bus_stand.straight_km} {t("km")}) ·{" "}
