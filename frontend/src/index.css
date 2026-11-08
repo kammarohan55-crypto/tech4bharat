@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Kannada", "Nirmala UI", "Tunga", "Noto Sans", system-ui, sans-serif;
+
+  --color-leaf-950: #0b2219;
+  --color-leaf-900: #12372a;
+  --color-leaf-800: #184a37;
+  --color-leaf-700: #1f5f45;
+  --color-leaf-500: #2f8f62;
+  --color-leaf-200: #bfe1cc;
+  --color-leaf-100: #e3f1e8;
+  --color-leaf-50: #f2f8f4;
+
+  --color-tomato-600: #c8432f;
+  --color-tomato-500: #e2553f;
+  --color-tomato-100: #fde4df;
+
+  --color-turmeric-400: #f2b632;
+  --color-turmeric-100: #fdf1d6;
+
+  --color-cream: #fbf7ef;
+  --color-ink: #1d2a24;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Kannada script needs extra line height to keep matras clear of the next line. */
+:lang(kn) {
+  line-height: 1.65;
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.mic-ring::before,
+.mic-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--color-leaf-200);
+  animation: ring 2.4s ease-out infinite;
+}
+
+.mic-ring::after {
+  animation-delay: 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-ring::before,
+  .mic-ring::after {
+    animation: none;
+  }
+}

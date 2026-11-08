@@ -1,0 +1,31 @@
+# Crops Maaru-Mitra gives selling advice for (forecasts, decisions, backtest).
+# The live price board shows EVERY commodity the API reports; this list is only the advisory set.
+#
+# Selection (D38, 7 Nov 2026), from real data: reports/data/crop_scan_2026-11-07.md
+#  - Tomato, Onion, Potato: the "TOP" crops; the RBI study in SPEC §1 measures the farmer's share of the
+#    consumer rupee for exactly these three, and they span perishable -> storable.
+#  - Beans: rule = among the PERISHABLE VEGETABLES listed below, the one reported by the most
+#    Kolar–Bangalore cluster mandis, ties broken by statewide mandis. Beans, Carrot and Brinjal tie on
+#    cluster mandis; Beans has the most statewide mandis (Coconut also ties but is a tree crop, not a
+#    perishable vegetable). Limitation: the scan covers 14 dates in one season (late Sep–early Nov 2026).
+# `name` is the commodity name exactly as data.gov.in spells it. Kannada names need native review.
+
+advisory_crops:
+  - name: Tomato
+    kn: ಟೊಮೆಟೊ
+    storable: false
+  - name: Onion
+    kn: ಈರುಳ್ಳಿ
+    storable: true
+  - name: Potato
+    kn: ಆಲೂಗಡ್ಡೆ
+    storable: true
+  - name: Beans
+    kn: ಹುರುಳಿಕಾಯಿ
+    storable: false
+
+# The perishable vegetables considered for the fourth slot (design list; tomato already chosen).
+perishable_vegetables_considered: [Beans, Brinjal, Carrot, Green Chilli, Ridgeguard(Tori), Raddish, Cucumbar(Kheera), Ladies Finger, Beetroot, Knool Khol, Cabbage, Cauliflower]
+
+# Districts of the tomato/vegetable cluster, as the data spells them (old and new names; D6/rename list).
+cluster_districts: [Kolar, Chikkaballapur, Bangalore, Bengaluru, Bengaluru Rural, Bengaluru South, Tumkur, Tumakuru]

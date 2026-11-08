@@ -1,0 +1,6 @@
+{
+  "d_minus_1_lookups_asserted": 889,
+  "lookups_violating": 0,
+  "or_uses_realised_prices": "by design (upper bound only)",
+  "passed": true
+}

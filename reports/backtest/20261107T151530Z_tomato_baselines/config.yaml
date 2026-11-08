@@ -1,0 +1,37 @@
+run:
+  crop: Tomato
+  variety: Tomato
+  grade: FAQ
+  start: '2023-01-01'
+  end: '2025-10-31'
+  bootstrap: 1000
+  seed: 20261107
+scenarios:
+- transport_multiplier: 1.0
+  commission_pct: 0.0
+  transit_loss_pct: null
+- transport_multiplier: 1.0
+  commission_pct: 5.0
+  transit_loss_pct: null
+- transport_multiplier: 1.0
+  commission_pct: 10.0
+  transit_loss_pct: null
+- transport_multiplier: 1.5
+  commission_pct: 0.0
+  transit_loss_pct: null
+- transport_multiplier: 1.5
+  commission_pct: 5.0
+  transit_loss_pct: null
+- transport_multiplier: 1.5
+  commission_pct: 10.0
+  transit_loss_pct: null
+- transport_multiplier: 2.0
+  commission_pct: 0.0
+  transit_loss_pct: null
+- transport_multiplier: 2.0
+  commission_pct: 5.0
+  transit_loss_pct: null
+- transport_multiplier: 2.0
+  commission_pct: 10.0
+  transit_loss_pct: null
+assumptions_sha256: d21c8d3ca10b14110ee30dbf77e4d02179b7374fb8fa0f1c85e75274d63475c1

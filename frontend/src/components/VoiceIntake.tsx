@@ -1,0 +1,143 @@
+import { useRef, useState } from "react";
+import type { Lang } from "../i18n/strings";
+import type { T } from "../i18n/useLang";
+import { MicIcon } from "./Icons";
+
+// Voice intake (F8): record -> WAV -> POST /intake/audio (Sarvam STT -> Gemini slots -> template read-back)
+// -> play the read-back with Sarvam TTS. Typing works as a fallback (POST /intake/text).
+
+type Slots = { crop: string | null; quantity: number | null; unit: string | null; village: string | null; owes_trader: boolean | null; need_cash_within_days: number | null; confidence: string };
+type Out = { transcript?: string; text: string; slots: Slots; readback: string };
+
+async function toWav(blob: Blob): Promise<Blob> {
+  // Decode whatever the browser recorded and re-encode as 16 kHz mono 16-bit PCM WAV (a format Sarvam accepts).
+  const ctx = new AudioContext();
+  const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
+  const rate = 16000;
+  const off = new OfflineAudioContext(1, Math.ceil(buf.duration * rate), rate);
+  const src = off.createBufferSource();
+  src.buffer = buf;
+  src.connect(off.destination);
+  src.start();
+  const pcm = (await off.startRendering()).getChannelData(0);
+  const view = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+  const w = (o: number, s: string) => [...s].forEach((c, i) => view.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); view.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  w(36, "data"); view.setUint32(40, pcm.length * 2, true);
+  pcm.forEach((v, i) => view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 0x7fff, true));
+  await ctx.close();
+  return new Blob([view], { type: "audio/wav" });
+}
+
+export function VoiceIntake({ t, lang }: { t: T; lang: Lang }) {
+  const [state, setState] = useState<"idle" | "recording" | "working">("idle");
+  const [out, setOut] = useState<Out | null>(null);
+  const [err, setErr] = useState("");
+  const [typed, setTyped] = useState("");
+  const [consent, setConsent] = useState(false);
+  const rec = useRef<MediaRecorder | null>(null);
+
+  const speak = (text: string) =>
+    fetch("/api/speech/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang }) })
+      .then((r) => r.json())
+      .then((d) => d.audio_wav_b64 && new Audio("data:audio/wav;base64," + d.audio_wav_b64).play())
+      .catch(() => undefined);
+
+  const handle = (p: Promise<Response>) => {
+    setState("working");
+    setErr("");
+    p.then(async (r) => (r.ok ? r.json() : Promise.reject((await r.json()).detail ?? r.status)))
+      .then((d: Out) => {
+        setOut(d);
+        speak(d.readback);
+      })
+      .catch((e) => setErr(String(e)))
+      .finally(() => setState("idle"));
+  };
+
+  const toggle = async () => {
+    if (state === "recording") return rec.current?.stop();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const chunks: Blob[] = [];
+      const mr = new MediaRecorder(stream);
+      mr.ondataavailable = (e) => chunks.push(e.data);
+      mr.onstop = async () => {
+        stream.getTracks().forEach((tr) => tr.stop());
+        const wav = await toWav(new Blob(chunks, { type: mr.mimeType }));
+        const fd = new FormData();
+        fd.append("file", wav, "speech.wav");
+        fd.append("lang", lang);
+        fd.append("consent", "true");
+        handle(fetch("/api/intake/audio", { method: "POST", body: fd }));
+      };
+      rec.current = mr;
+      mr.start();
+      setState("recording");
+      setTimeout(() => mr.state === "recording" && mr.stop(), 25000); // Sarvam REST limit is 30 s
+    } catch {
+      setErr(t("micDenied"));
+    }
+  };
+
+  if (!consent)
+    return (
+      <section className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-leaf-100">
+        <p className="text-sm text-stone-700">{t("voiceConsent")}</p>
+        <button onClick={() => setConsent(true)} className="mt-3 w-full rounded-xl bg-leaf-900 px-3.5 py-2 text-sm font-semibold text-white">
+          {t("iAgree")}
+        </button>
+      </section>
+    );
+
+  return (
+    <section className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-leaf-100">
+      <div className={`relative mx-auto grid h-24 w-24 place-items-center rounded-full ${state === "recording" ? "mic-ring" : ""}`}>
+        <button
+          onClick={toggle}
+          disabled={state === "working"}
+          aria-label={t("micLabel")}
+          className={`relative grid h-24 w-24 place-items-center rounded-full text-white shadow-lg transition active:scale-95 disabled:opacity-60 ${
+            state === "recording" ? "bg-leaf-700 shadow-leaf-700/30" : "bg-gradient-to-br from-tomato-500 to-tomato-600 shadow-tomato-500/30"
+          }`}
+        >
+          <MicIcon className="h-10 w-10" />
+        </button>
+      </div>
+      <p className="mt-4 text-lg font-semibold text-leaf-900">
+        {state === "recording" ? t("tapToStop") : state === "working" ? t("listening") : t("micLabel")}
+      </p>
+      <p className="mt-1 text-sm text-stone-500">{t("askExample")}</p>
+      <div className="mt-3 flex gap-2">
+        <input
+          value={typed}
+          onChange={(e) => setTyped(e.target.value)}
+          placeholder={t("orType")}
+          className="min-w-0 flex-1 rounded-xl border border-stone-200 bg-cream px-3 py-2 text-sm"
+        />
+        <button
+          disabled={!typed.trim() || state !== "idle"}
+          onClick={() => handle(fetch("/api/intake/text", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: typed, lang, consent: true }) }))}
+          className="rounded-xl bg-leaf-900 px-3 text-sm font-semibold text-white disabled:opacity-50"
+        >
+          {t("send")}
+        </button>
+      </div>
+      {err && <p className="mt-3 rounded-xl bg-tomato-100 px-3 py-2 text-sm text-tomato-600">{err}</p>}
+      {out && (
+        <div className="mt-4 space-y-2 rounded-2xl bg-leaf-50 p-3 text-left text-sm">
+          {out.transcript && <p className="text-stone-600">“{out.transcript}”</p>}
+          <p className="font-semibold text-leaf-900">{out.readback}</p>
+          <p className="text-xs text-stone-500">
+            {[out.slots.crop, out.slots.quantity && `${out.slots.quantity} ${out.slots.unit ?? ""}`, out.slots.village].filter(Boolean).join(" · ")}
+          </p>
+          <button onClick={() => speak(out.readback)} className="text-xs font-semibold text-leaf-700 underline">
+            {t("playAgain")}
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}

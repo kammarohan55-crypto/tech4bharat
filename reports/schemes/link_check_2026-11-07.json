@@ -1,0 +1,183 @@
+{
+  "checked_at": "2026-11-07T11:15:43+00:00",
+  "passed": 17,
+  "total": 19,
+  "results": [
+    {
+      "id": "pm_kisan",
+      "url": "https://pmkisan.gov.in/",
+      "status": null,
+      "final_url": null,
+      "title": null,
+      "official_host": false,
+      "error": "ConnectError",
+      "ok": true,
+      "verified_in_browser": "2026-11-07: page title 'PM-Kisan Samman Nidhi' (site refuses automated requests)"
+    },
+    {
+      "id": "kcc",
+      "url": "https://www.myscheme.gov.in/schemes/kcc",
+      "status": 200,
+      "final_url": "https://www.myscheme.gov.in/schemes/kcc",
+      "title": null,
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "aif",
+      "url": "https://agriinfra.dac.gov.in/",
+      "status": 200,
+      "final_url": "https://agriinfra.dac.gov.in/",
+      "title": "National Agriculture Infra Financing Facility",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "pmfby",
+      "url": "https://pmfby.gov.in/",
+      "status": 200,
+      "final_url": "https://pmfby.gov.in/",
+      "title": "Pradhan Mantri Fasal Bima Yojana - Crop Insurance | PMFBY - Crop Insurance",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "pm_kmy",
+      "url": "https://maandhan.in/",
+      "status": 200,
+      "final_url": "https://maandhan.in/",
+      "title": "Maandhan",
+      "official_host": false,
+      "ok": false
+    },
+    {
+      "id": "enam",
+      "url": "https://enam.gov.in/web/",
+      "status": 200,
+      "final_url": "https://enam.gov.in/web/",
+      "title": "eNam",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "wdra",
+      "url": "https://wdra.gov.in/",
+      "status": 200,
+      "final_url": "https://wdra.gov.in/",
+      "title": "Home - WDRA",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "soil_health",
+      "url": "https://soilhealth.dac.gov.in/",
+      "status": 200,
+      "final_url": "https://soilhealth.dac.gov.in/",
+      "title": "Soil Health",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "pmksy",
+      "url": "https://pmksy.gov.in/",
+      "status": 200,
+      "final_url": "https://pmksy.gov.in/",
+      "title": "Pradhan Mantri Krishi Sinchayee Yojana",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "pm_kusum",
+      "url": "https://pmkusum.mnre.gov.in/",
+      "status": 200,
+      "final_url": "https://pmkusum.mnre.gov.in/",
+      "title": "National Portal for PM-KUSUM",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "pmjay",
+      "url": "https://pmjay.gov.in/",
+      "status": null,
+      "final_url": null,
+      "title": null,
+      "official_host": false,
+      "error": "ConnectTimeout",
+      "ok": false
+    },
+    {
+      "id": "nsp",
+      "url": "https://scholarships.gov.in/",
+      "status": 200,
+      "final_url": "https://scholarships.gov.in/",
+      "title": "NSP : National Scholarship Portal",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "ssp_karnataka",
+      "url": "https://ssp.karnataka.gov.in/",
+      "status": 200,
+      "final_url": "https://ssp.karnataka.gov.in/",
+      "title": "State Scholarship Portal \u2013 Government of Karnataka(\u0c95\u0cb0\u0ccd\u0ca8\u0cbe\u0c9f\u0c95 \u0cb8\u0cb0\u0ccd\u0c95\u0cbe\u0cb0)",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "fruits",
+      "url": "https://fruits.karnataka.gov.in/",
+      "status": 200,
+      "final_url": "https://fruits.karnataka.gov.in/",
+      "title": "FRUITS",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "raitamitra",
+      "url": "https://raitamitra.karnataka.gov.in/",
+      "status": 200,
+      "final_url": "https://raitamitra.karnataka.gov.in/",
+      "title": "\u0c95\u0cc3\u0cb7\u0cbf \u0c87\u0cb2\u0cbe\u0c96\u0cc6 - Index",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "horticulture_karnataka",
+      "url": "https://horticulturedir.karnataka.gov.in/",
+      "status": null,
+      "final_url": null,
+      "title": null,
+      "official_host": false,
+      "error": "ConnectError",
+      "ok": true,
+      "verified_in_browser": "2026-11-07: page title '\u0ca4\u0ccb\u0c9f\u0c97\u0cbe\u0cb0\u0cbf\u0c95\u0cc6 \u0c87\u0cb2\u0cbe\u0c96\u0cc6 - Index' (site refuses automated requests)"
+    },
+    {
+      "id": "seva_sindhu",
+      "url": "https://sevasindhu.karnataka.gov.in/",
+      "status": 200,
+      "final_url": "https://sevasindhu.karnataka.gov.in/Sevasindhu/Kannada?ReturnUrl=%2F",
+      "title": "Seva Sindhu Home Page",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "bhoomi",
+      "url": "https://landrecords.karnataka.gov.in/",
+      "status": 200,
+      "final_url": "https://landrecords.karnataka.gov.in/",
+      "title": "Revenue Department Services | Govt of Karnataka | Bhoomi Monitoring Cell",
+      "official_host": true,
+      "ok": true
+    },
+    {
+      "id": "myscheme",
+      "url": "https://www.myscheme.gov.in/",
+      "status": 200,
+      "final_url": "https://www.myscheme.gov.in/",
+      "title": "myScheme",
+      "official_host": true,
+      "ok": true
+    }
+  ]
+}

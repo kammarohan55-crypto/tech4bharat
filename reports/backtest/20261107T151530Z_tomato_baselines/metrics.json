@@ -1,0 +1,388 @@
+{
+  "run_id": "20261107T151530Z_tomato_baselines",
+  "price_series": {
+    "rows_crop_markets": 62830,
+    "rows_standard_series": 54448,
+    "excluded_other_variety_grade": 8382
+  },
+  "scenarios": [
+    {
+      "transport_multiplier": 1.0,
+      "commission_pct": 0.0,
+      "decisions": 40411,
+      "villages": 60,
+      "days": 879,
+      "b1_failed_trips": 8556,
+      "b1_moved_share": 0.6787,
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 159.15,
+        "p10": -500.0,
+        "p90": 900.0,
+        "share_ge_0": 0.7171,
+        "share_worse_than_downside": 0.2629,
+        "mean_ci95": [
+          113.43489199344657,
+          207.27690825114124
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "OR_vs_B0": {
+        "median": 60.0,
+        "mean": 353.18,
+        "p10": 0.0,
+        "p90": 1033.33,
+        "share_ge_0": 1.0,
+        "share_worse_than_downside": 0.0,
+        "mean_ci95": [
+          299.7136812431232,
+          412.3531233328407
+        ],
+        "median_ci95": [
+          33.32999999999993,
+          73.32999999999993
+        ]
+      },
+      "B1_break_even_transit_loss_pct": null
+    },
+    {
+      "transport_multiplier": 1.0,
+      "commission_pct": 5.0,
+      "decisions": 40411,
+      "villages": 60,
+      "days": 879,
+      "b1_failed_trips": 8399,
+      "b1_moved_share": 0.6634,
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 146.55,
+        "p10": -500.0,
+        "p90": 854.83,
+        "share_ge_0": 0.7187,
+        "share_worse_than_downside": 0.2564,
+        "mean_ci95": [
+          103.72954671563801,
+          192.45243849122986
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "OR_vs_B0": {
+        "median": 51.83,
+        "mean": 332.62,
+        "p10": 0.0,
+        "p90": 973.33,
+        "share_ge_0": 1.0,
+        "share_worse_than_downside": 0.0,
+        "mean_ci95": [
+          281.980716217055,
+          388.77489844332354
+        ],
+        "median_ci95": [
+          23.5,
+          66.00824999999999
+        ]
+      },
+      "B1_break_even_transit_loss_pct": null
+    },
+    {
+      "transport_multiplier": 1.0,
+      "commission_pct": 10.0,
+      "decisions": 40411,
+      "villages": 60,
+      "days": 879,
+      "b1_failed_trips": 8382,
+      "b1_moved_share": 0.6621,
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 131.47,
+        "p10": -500.0,
+        "p90": 806.33,
+        "share_ge_0": 0.7179,
+        "share_worse_than_downside": 0.2571,
+        "mean_ci95": [
+          90.71299679659992,
+          174.4916623887884
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "OR_vs_B0": {
+        "median": 40.33,
+        "mean": 312.11,
+        "p10": 0.0,
+        "p90": 913.33,
+        "share_ge_0": 1.0,
+        "share_worse_than_downside": 0.0,
+        "mean_ci95": [
+          264.2380518464095,
+          365.16073015380005
+        ],
+        "median_ci95": [
+          17.0,
+          58.32999999999993
+        ]
+      },
+      "B1_break_even_transit_loss_pct": null
+    },
+    {
+      "transport_multiplier": 1.5,
+      "commission_pct": 0.0,
+      "decisions": 40411,
+      "villages": 60,
+      "days": 879,
+      "b1_failed_trips": 7865,
+      "b1_moved_share": 0.6216,
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 102.58,
+        "p10": -740.0,
+        "p90": 850.0,
+        "share_ge_0": 0.7328,
+        "share_worse_than_downside": 0.2469,
+        "mean_ci95": [
+          58.019204840186575,
+          149.6810944299394
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "OR_vs_B0": {
+        "median": 0.0,
+        "mean": 325.83,
+        "p10": 0.0,
+        "p90": 984.0,
+        "share_ge_0": 1.0,
+        "share_worse_than_downside": 0.0,
+        "mean_ci95": [
+          272.91745700742445,
+          383.5950634903522
+        ],
+        "median_ci95": [
+          0.0,
+          30.0
+        ]
+      },
+      "B1_break_even_transit_loss_pct": null
+    },
+    {
+      "transport_multiplier": 1.5,
+      "commission_pct": 5.0,
+      "decisions": 40411,
+      "villages": 60,
+      "days": 879,
+      "b1_failed_trips": 7837,
+      "b1_moved_share": 0.6177,
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 88.4,
+        "p10": -718.65,
+        "p90": 795.0,
+        "share_ge_0": 0.7329,
+        "share_worse_than_downside": 0.2496,
+        "mean_ci95": [
+          46.40143293591165,
+          133.14531126123043
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "OR_vs_B0": {
+        "median": 0.0,
+        "mean": 305.71,
+        "p10": 0.0,
+        "p90": 926.35,
+        "share_ge_0": 1.0,
+        "share_worse_than_downside": 0.0,
+        "mean_ci95": [
+          255.4428172422943,
+          360.32188822565894
+        ],
+        "median_ci95": [
+          0.0,
+          23.5
+        ]
+      },
+      "B1_break_even_transit_loss_pct": null
+    },
+    {
+      "transport_multiplier": 1.5,
+      "commission_pct": 10.0,
+      "decisions": 40411,
+      "villages": 60,
+      "days": 879,
+      "b1_failed_trips": 7779,
+      "b1_moved_share": 0.6094,
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 74.55,
+        "p10": -705.0,
+        "p90": 747.0,
+        "share_ge_0": 0.7351,
+        "share_worse_than_downside": 0.2464,
+        "mean_ci95": [
+          35.141616566538424,
+          116.9705106706928
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "OR_vs_B0": {
+        "median": 0.0,
+        "mean": 285.68,
+        "p10": 0.0,
+        "p90": 873.0,
+        "share_ge_0": 1.0,
+        "share_worse_than_downside": 0.0,
+        "mean_ci95": [
+          238.20730511829402,
+          337.2356103666069
+        ],
+        "median_ci95": [
+          0.0,
+          17.0
+        ]
+      },
+      "B1_break_even_transit_loss_pct": null
+    },
+    {
+      "transport_multiplier": 2.0,
+      "commission_pct": 0.0,
+      "decisions": 40411,
+      "villages": 60,
+      "days": 879,
+      "b1_failed_trips": 7461,
+      "b1_moved_share": 0.5803,
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 48.77,
+        "p10": -930.0,
+        "p90": 800.0,
+        "share_ge_0": 0.7445,
+        "share_worse_than_downside": 0.2429,
+        "mean_ci95": [
+          5.36182999539671,
+          95.43707545512866
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "OR_vs_B0": {
+        "median": 0.0,
+        "mean": 301.29,
+        "p10": 0.0,
+        "p90": 936.67,
+        "share_ge_0": 1.0,
+        "share_worse_than_downside": 0.0,
+        "mean_ci95": [
+          249.22807671499797,
+          357.85703103814086
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_break_even_transit_loss_pct": null
+    },
+    {
+      "transport_multiplier": 2.0,
+      "commission_pct": 5.0,
+      "decisions": 40411,
+      "villages": 60,
+      "days": 879,
+      "b1_failed_trips": 7205,
+      "b1_moved_share": 0.5558,
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 41.26,
+        "p10": -933.5,
+        "p90": 749.67,
+        "share_ge_0": 0.7527,
+        "share_worse_than_downside": 0.2273,
+        "mean_ci95": [
+          0.19716820117850847,
+          85.24864866558366
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "OR_vs_B0": {
+        "median": 0.0,
+        "mean": 281.87,
+        "p10": 0.0,
+        "p90": 883.0,
+        "share_ge_0": 1.0,
+        "share_worse_than_downside": 0.0,
+        "mean_ci95": [
+          232.59537964572885,
+          335.3795352422465
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_break_even_transit_loss_pct": null
+    },
+    {
+      "transport_multiplier": 2.0,
+      "commission_pct": 10.0,
+      "decisions": 40411,
+      "villages": 60,
+      "days": 879,
+      "b1_failed_trips": 7108,
+      "b1_moved_share": 0.5498,
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 29.43,
+        "p10": -937.0,
+        "p90": 693.0,
+        "share_ge_0": 0.7538,
+        "share_worse_than_downside": 0.2255,
+        "mean_ci95": [
+          -9.470596041470468,
+          71.5225892063297
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "OR_vs_B0": {
+        "median": 0.0,
+        "mean": 262.55,
+        "p10": 0.0,
+        "p90": 826.0,
+        "share_ge_0": 1.0,
+        "share_worse_than_downside": 0.0,
+        "mean_ci95": [
+          216.0730626446536,
+          312.99090700912495
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_break_even_transit_loss_pct": null
+    }
+  ]
+}

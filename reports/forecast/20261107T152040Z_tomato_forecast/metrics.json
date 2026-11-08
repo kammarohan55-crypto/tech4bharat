@@ -1,0 +1,105 @@
+{
+  "run_id": "20261107T152040Z_tomato_forecast",
+  "config": {
+    "train_start": "2019-01-01",
+    "test_start": "2023-01-01",
+    "test_end": "2025-10-31",
+    "horizons": [
+      1,
+      2,
+      3
+    ],
+    "seed": 20261107,
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "num_leaves": 31
+  },
+  "markets": [
+    "Binny Mill (F&V), Bangalore",
+    "Channapatana",
+    "Chickkaballapura",
+    "Chikkamagalore",
+    "Chintamani",
+    "Davangere",
+    "Doddaballa Pur",
+    "Kolar",
+    "Mulabagilu",
+    "Mysore (Bandipalya)",
+    "Ramanagara",
+    "Santhesargur",
+    "Siddapur"
+  ],
+  "rows": 59155,
+  "metrics": {
+    "1": {
+      "n": 6459,
+      "mae_p50": 208.1,
+      "mae_persistence": 202.8,
+      "mae_seasonal_naive": 1550.5,
+      "smape_p50": 10.83,
+      "smape_persistence": 10.58,
+      "picp_p10_p90": 0.7963,
+      "mean_interval_width": 670.0
+    },
+    "2": {
+      "n": 6409,
+      "mae_p50": 268.8,
+      "mae_persistence": 272.1,
+      "mae_seasonal_naive": 1554.4,
+      "smape_p50": 13.88,
+      "smape_persistence": 14.05,
+      "picp_p10_p90": 0.76,
+      "mean_interval_width": 800.4
+    },
+    "3": {
+      "n": 6390,
+      "mae_p50": 313.3,
+      "mae_persistence": 320.6,
+      "mae_seasonal_naive": 1547.7,
+      "smape_p50": 15.88,
+      "smape_persistence": 16.31,
+      "picp_p10_p90": 0.7457,
+      "mean_interval_width": 876.1
+    }
+  },
+  "shuffle_test": {
+    "metrics": {
+      "1": {
+        "n": 6459,
+        "mae_p50": 204.7,
+        "mae_persistence": 202.8,
+        "mae_seasonal_naive": 1550.5,
+        "smape_p50": 10.65,
+        "smape_persistence": 10.58,
+        "picp_p10_p90": 0.8761,
+        "mean_interval_width": 858.5
+      },
+      "2": {
+        "n": 6409,
+        "mae_p50": 274.1,
+        "mae_persistence": 272.1,
+        "mae_seasonal_naive": 1554.4,
+        "smape_p50": 14.12,
+        "smape_persistence": 14.05,
+        "picp_p10_p90": 0.7919,
+        "mean_interval_width": 862.5
+      },
+      "3": {
+        "n": 6390,
+        "mae_p50": 322.3,
+        "mae_persistence": 320.6,
+        "mae_seasonal_naive": 1547.7,
+        "smape_p50": 16.37,
+        "smape_persistence": 16.31,
+        "picp_p10_p90": 0.7374,
+        "mean_interval_width": 864.0
+      }
+    },
+    "collapses_to_baseline": true
+  },
+  "leakage_checks": {
+    "target_after_as_of": true,
+    "train_targets_before_cutoff": true,
+    "shuffle_collapses": true
+  }
+}

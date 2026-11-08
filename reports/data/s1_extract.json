@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "file": "APMC_Arrivals_And_Prices__Old_Data_download.zip",
+      "csv": "apmc-arrivals-and-prices-old-data.csv",
+      "rows_scanned": 22642741,
+      "rows_kept": 78355,
+      "unknown_arrival_units": 0,
+      "arrival_units_seen": {
+        "Tonnes": 78355
+      },
+      "date_min": "2021-01-01",
+      "date_max": "2025-10-26"
+    },
+    {
+      "file": "APMC_Arrivals_And_Prices__New_Source_download.zip",
+      "csv": "apmc-arrivals-and-prices-new-source.csv",
+      "rows_scanned": 3861467,
+      "rows_kept": 10639,
+      "unknown_arrival_units": 0,
+      "arrival_units_seen": {
+        "Metric Tonnes": 10639
+      },
+      "date_min": "2025-10-27",
+      "date_max": "2026-05-31"
+    }
+  ],
+  "rows": 88994,
+  "by_commodity": {
+    "Beans": 22115,
+    "Onion": 18213,
+    "Potato": 15558,
+    "Tomato": 33108
+  },
+  "markets": 118
+}

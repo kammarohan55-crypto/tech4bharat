@@ -1,0 +1,615 @@
+{
+  "run_id": "20261107T153224Z_tomato_mm",
+  "forecast_run": "20261107T152612Z_tomato_forecast",
+  "period": [
+    "2023-01-01",
+    "2025-11-30"
+  ],
+  "scenarios": [
+    {
+      "transport_multiplier": 1.0,
+      "commission_pct": 0,
+      "risk_tolerance": 0,
+      "decisions": 40411,
+      "mm_failed_trips": 0,
+      "b1_failed_trips": 8471,
+      "mm_moved_share": 0.2257,
+      "mm_wait_share": 0.0534,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 176.61,
+        "p10": 0.0,
+        "share_ge_0": 0.9862,
+        "share_worse_than_downside": 0.0109,
+        "mean_ci95": [
+          138.5954932165402,
+          219.48498360765169
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 13.83,
+        "p10": -393.33,
+        "share_ge_0": 0.7655,
+        "share_worse_than_downside": 0.2099,
+        "mean_ci95": [
+          -9.15557191111951,
+          36.611303533330656
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 162.78,
+        "p10": -500.0,
+        "share_ge_0": 0.7197,
+        "share_worse_than_downside": 0.2604,
+        "mean_ci95": [
+          116.39528544413831,
+          213.69077348568132
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.0,
+      "commission_pct": 5,
+      "risk_tolerance": 0,
+      "decisions": 40411,
+      "mm_failed_trips": 0,
+      "b1_failed_trips": 8365,
+      "mm_moved_share": 0.2235,
+      "mm_wait_share": 0.0528,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 166.04,
+        "p10": 0.0,
+        "share_ge_0": 0.9849,
+        "share_worse_than_downside": 0.0109,
+        "mean_ci95": [
+          130.0612614631632,
+          206.82853098161542
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 18.23,
+        "p10": -351.5,
+        "share_ge_0": 0.7769,
+        "share_worse_than_downside": 0.2058,
+        "mean_ci95": [
+          -3.337271638506187,
+          39.50656137383672
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 147.81,
+        "p10": -500.0,
+        "share_ge_0": 0.7194,
+        "share_worse_than_downside": 0.2556,
+        "mean_ci95": [
+          103.9602358399986,
+          196.00661884842165
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.0,
+      "commission_pct": 5,
+      "risk_tolerance": 50,
+      "decisions": 40411,
+      "mm_failed_trips": 0,
+      "b1_failed_trips": 8365,
+      "mm_moved_share": 0.2561,
+      "mm_wait_share": 0.0709,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 171.42,
+        "p10": 0.0,
+        "share_ge_0": 0.9751,
+        "share_worse_than_downside": 0.0174,
+        "mean_ci95": [
+          135.35250733615092,
+          212.92954153947423
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 23.61,
+        "p10": -336.5,
+        "share_ge_0": 0.7898,
+        "share_worse_than_downside": 0.1937,
+        "mean_ci95": [
+          2.4295791286488893,
+          44.597880963518264
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 147.81,
+        "p10": -500.0,
+        "share_ge_0": 0.7194,
+        "share_worse_than_downside": 0.2556,
+        "mean_ci95": [
+          103.9602358399986,
+          196.00661884842165
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.0,
+      "commission_pct": 5,
+      "risk_tolerance": 100,
+      "decisions": 40411,
+      "mm_failed_trips": 0,
+      "b1_failed_trips": 8365,
+      "mm_moved_share": 0.3004,
+      "mm_wait_share": 0.1346,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 175.64,
+        "p10": 0.0,
+        "share_ge_0": 0.9464,
+        "share_worse_than_downside": 0.036,
+        "mean_ci95": [
+          138.9124537591362,
+          218.3725456662528
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 27.83,
+        "p10": -313.33,
+        "share_ge_0": 0.7946,
+        "share_worse_than_downside": 0.1878,
+        "mean_ci95": [
+          6.323551582869013,
+          49.031871599321626
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 147.81,
+        "p10": -500.0,
+        "share_ge_0": 0.7194,
+        "share_worse_than_downside": 0.2556,
+        "mean_ci95": [
+          103.9602358399986,
+          196.00661884842165
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.0,
+      "commission_pct": 10,
+      "risk_tolerance": 0,
+      "decisions": 40411,
+      "mm_failed_trips": 0,
+      "b1_failed_trips": 8350,
+      "mm_moved_share": 0.2211,
+      "mm_wait_share": 0.0516,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 156.18,
+        "p10": 0.0,
+        "share_ge_0": 0.9857,
+        "share_worse_than_downside": 0.0102,
+        "mean_ci95": [
+          122.23494027976405,
+          194.62829572219377
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 23.54,
+        "p10": -323.0,
+        "share_ge_0": 0.7783,
+        "share_worse_than_downside": 0.2031,
+        "mean_ci95": [
+          3.182780834905135,
+          43.62865801544269
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 132.65,
+        "p10": -500.0,
+        "share_ge_0": 0.7186,
+        "share_worse_than_downside": 0.2564,
+        "mean_ci95": [
+          91.04083290472721,
+          178.33466477310262
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.5,
+      "commission_pct": 5,
+      "risk_tolerance": 0,
+      "decisions": 40411,
+      "mm_failed_trips": 0,
+      "b1_failed_trips": 7802,
+      "mm_moved_share": 0.1991,
+      "mm_wait_share": 0.0436,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 150.48,
+        "p10": 0.0,
+        "share_ge_0": 0.9859,
+        "share_worse_than_downside": 0.011,
+        "mean_ci95": [
+          116.47259505429209,
+          190.00359181032772
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 60.72,
+        "p10": -320.0,
+        "share_ge_0": 0.7932,
+        "share_worse_than_downside": 0.1857,
+        "mean_ci95": [
+          37.74571529181239,
+          84.04969009912998
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 89.77,
+        "p10": -712.0,
+        "share_ge_0": 0.7337,
+        "share_worse_than_downside": 0.2488,
+        "mean_ci95": [
+          46.13582680016618,
+          136.20110386604085
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.5,
+      "commission_pct": 5,
+      "risk_tolerance": 50,
+      "decisions": 40411,
+      "mm_failed_trips": 0,
+      "b1_failed_trips": 7802,
+      "mm_moved_share": 0.2245,
+      "mm_wait_share": 0.0612,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 155.01,
+        "p10": 0.0,
+        "share_ge_0": 0.9785,
+        "share_worse_than_downside": 0.0159,
+        "mean_ci95": [
+          120.39142447454776,
+          194.4190061031655
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 65.24,
+        "p10": -291.5,
+        "share_ge_0": 0.8037,
+        "share_worse_than_downside": 0.1759,
+        "mean_ci95": [
+          42.77708488827733,
+          88.30777022240389
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 89.77,
+        "p10": -712.0,
+        "share_ge_0": 0.7337,
+        "share_worse_than_downside": 0.2488,
+        "mean_ci95": [
+          46.13582680016618,
+          136.20110386604085
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.5,
+      "commission_pct": 5,
+      "risk_tolerance": 100,
+      "decisions": 40411,
+      "mm_failed_trips": 0,
+      "b1_failed_trips": 7802,
+      "mm_moved_share": 0.2567,
+      "mm_wait_share": 0.1228,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 158.71,
+        "p10": 0.0,
+        "share_ge_0": 0.9546,
+        "share_worse_than_downside": 0.0338,
+        "mean_ci95": [
+          123.11314839680085,
+          199.2385193893179
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 68.94,
+        "p10": -280.0,
+        "share_ge_0": 0.8063,
+        "share_worse_than_downside": 0.1726,
+        "mean_ci95": [
+          46.64876503135914,
+          91.77514269606436
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 89.77,
+        "p10": -712.0,
+        "share_ge_0": 0.7337,
+        "share_worse_than_downside": 0.2488,
+        "mean_ci95": [
+          46.13582680016618,
+          136.20110386604085
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 2.0,
+      "commission_pct": 5,
+      "risk_tolerance": 0,
+      "decisions": 40411,
+      "mm_failed_trips": 0,
+      "b1_failed_trips": 7177,
+      "mm_moved_share": 0.1743,
+      "mm_wait_share": 0.0367,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 136.07,
+        "p10": 0.0,
+        "share_ge_0": 0.987,
+        "share_worse_than_downside": 0.0097,
+        "mean_ci95": [
+          104.12451882141343,
+          173.1355891385363
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 93.6,
+        "p10": -275.0,
+        "share_ge_0": 0.82,
+        "share_worse_than_downside": 0.1663,
+        "mean_ci95": [
+          69.547291990406,
+          118.67624282876154
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 42.47,
+        "p10": -933.5,
+        "share_ge_0": 0.7532,
+        "share_worse_than_downside": 0.2265,
+        "mean_ci95": [
+          0.47378438682593293,
+          86.94162025578879
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 2.0,
+      "commission_pct": 5,
+      "risk_tolerance": 50,
+      "decisions": 40411,
+      "mm_failed_trips": 0,
+      "b1_failed_trips": 7177,
+      "mm_moved_share": 0.1985,
+      "mm_wait_share": 0.0537,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 140.54,
+        "p10": 0.0,
+        "share_ge_0": 0.9788,
+        "share_worse_than_downside": 0.0151,
+        "mean_ci95": [
+          108.17035287941239,
+          178.79547725761893
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 98.07,
+        "p10": -246.67,
+        "share_ge_0": 0.8288,
+        "share_worse_than_downside": 0.1579,
+        "mean_ci95": [
+          74.03510308232947,
+          122.69693327085126
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 42.47,
+        "p10": -933.5,
+        "share_ge_0": 0.7532,
+        "share_worse_than_downside": 0.2265,
+        "mean_ci95": [
+          0.47378438682593293,
+          86.94162025578879
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 2.0,
+      "commission_pct": 5,
+      "risk_tolerance": 100,
+      "decisions": 40411,
+      "mm_failed_trips": 0,
+      "b1_failed_trips": 7177,
+      "mm_moved_share": 0.2269,
+      "mm_wait_share": 0.1158,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 144.77,
+        "p10": 0.0,
+        "share_ge_0": 0.9542,
+        "share_worse_than_downside": 0.0338,
+        "mean_ci95": [
+          111.27332908439256,
+          183.58064290821162
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 102.3,
+        "p10": -236.67,
+        "share_ge_0": 0.83,
+        "share_worse_than_downside": 0.1554,
+        "mean_ci95": [
+          78.95729865290586,
+          126.9290266031732
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 42.47,
+        "p10": -933.5,
+        "share_ge_0": 0.7532,
+        "share_worse_than_downside": 0.2265,
+        "mean_ci95": [
+          0.47378438682593293,
+          86.94162025578879
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

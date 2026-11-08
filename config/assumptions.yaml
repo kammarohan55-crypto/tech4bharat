@@ -12,11 +12,18 @@
 #      design         : a product/modelling choice we made (not a fact about the world)
 #      definition     : a unit definition
 #  - Code must NEVER replace a null with a default. Missing values are handled by the backtest
-#    sensitivity grid (see `sensitivity:` blocks) or by refusing to compute and saying why.
+#    sensitivity grid (`sensitivity:`), a break-even analysis (`backtest_treatment: break_even`),
+#    an explicit labelled exclusion (`backtest_treatment: excluded_cancels_in_comparison`),
+#    or by refusing to compute and saying why.
 #  - When field data arrives, update the value, set status to sourced, set source to field/<file>.csv
 #    and add n (sample size) and collected (date range).
+#  - Decision ids (Dnn) refer to docs/DECISIONS.md.
 
 units:
+  kg_per_tonne:
+    value: 1000
+    unit: kg
+    status: definition
   kg_per_quintal:
     value: 100
     unit: kg
@@ -34,22 +41,39 @@ transport:
     status: sourced_stale
     source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
     year: "2015-16 data, published 2019 (Kolar APMC, Table 4)"
-    unit: INR per crate, farm gate to mandi, commission-agent-arranged transport
+    unit: INR per crate, one way, farm gate to mandi, commission-agent-arranged (pooled) transport
     bands:
       - {max_km: 10,   low: 5,  high: 10}
       - {max_km: 25,   low: 10, high: 15}
       - {max_km: 50,   low: 15, high: 30}
       - {max_km: null, low: 25, high: 50}   # > 50 km
-    use: "Central estimate = midpoint of band. Low/high used in sensitivity."
+    use: "Pooled scenario (D16). Central estimate = midpoint of band. Low/high used in sensitivity."
     note: "Rates are from 2015-16; diesel and wages have risen since. Replace with field/transport_quotes.csv."
   multiplier_sensitivity:
     status: design
     values: [1.0, 1.5, 2.0]
     note: "Backtest must report results at each multiplier until field quotes replace the stale bands."
+  solo_trip_charge_inr:
+    value: null
+    status: field_pending
+    source: field/transport_quotes.csv
+    note: "Solo scenario (D16): per-trip charge by vehicle type and distance, divided by crates carried. Collect charge_basis=per_trip quotes with capacity."
   onion_per_quintal_inr:
     value: null
     status: field_pending
-    note: "Onion moves in bags, not crates. Collect per-bag/per-quintal quotes by distance."
+    note: "Onion moves in bags, not crates. Collect per-bag/per-quintal quotes by distance. Without this (or a cited source by 19 Nov), onion ships as forecast-quality evidence only."
+
+transit_loss:
+  tomato_pct_of_gross_by_band:
+    value: null
+    status: field_pending
+    backtest_treatment: break_even
+    note: "Damage/rejection on the way to market, by the same distance bands as transport (D21). Look for a cited figure (S13) and ask in the field (transit_damage_*). Until then the backtest reports the break-even value."
+  onion_pct_of_gross_by_band:
+    value: null
+    status: field_pending
+    backtest_treatment: break_even
+    note: "As above, for onion bags."
 
 handling:
   crate_hire_inr_per_crate:
@@ -61,7 +85,8 @@ handling:
   hamali_inr_per_crate:
     value: null
     status: field_pending
-    note: "Loading/unloading charges were not reported in the UAS study."
+    backtest_treatment: excluded_cancels_in_comparison
+    note: "Loading/unloading charges were not reported in the UAS study. A uniform per-crate charge cancels in policy differences (D15); absolute nets are labelled 'before hamali'. If field data shows it varies by mandi, model it per mandi."
 
 mandi_charges:
   commission_agent_pct_of_gross:
@@ -76,11 +101,20 @@ mandi_charges:
     paid_by: buyer
     status: sourced_stale
     source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
+    year: "2015-16 data, published 2019"
     note: "Charged on buyers for fruits & vegetables in Karnataka (2015-16). Do NOT deduct from farmer net unless field data shows pass-through."
+
+payment:
+  delay_days_by_mandi:
+    value: null
+    status: field_pending
+    source: field/farmer_interviews.csv
+    note: "Days from sale to cash in hand, per mandi and buyer type (D23). The UAS figure below is the stale Kolar reference. Until filled, option cards say 'payment timing not yet known'."
 
 trader_credit:
   share_of_farmers_taking_ca_credit:
     value: 0.432
+    unit: fraction of sampled farmers
     status: sourced_stale
     source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
     year: "2015-16, n=80 farmers, Kolar"
@@ -89,15 +123,25 @@ trader_credit:
     unit: fraction per month (lower bound)
     status: sourced_stale
     source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
+    year: "2015-16 data, published 2019"
     note: "Paper describes the return as 'over 8% per month'. Treat 0.08 as a lower bound."
   payment_delay_days:
     value: 5
+    unit: days
     status: sourced_stale
     source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf
+    year: "2015-16 data, published 2019"
+    note: "Kolar commission agents, 2015-16. Reference only; payment.delay_days_by_mandi replaces it."
+
+credit:
+  kcc_interest_annual_pct:
+    value: null
+    status: to_verify
+    note: "Effective KCC rate for small/marginal farmers after interest subvention and prompt-repayment incentive (D25). Cite the current RBI KCC master circular and the Modified Interest Subvention Scheme notice (S14)."
 
 storage:
   cwc_tariff_reference_inr_per_sqft_month:
-    status: sourced
+    status: sourced_stale
     source: https://cewacor.nic.in/Docs/Warehouse_wise_tariff2425.pdf
     year: "2024-25, effective 01.04.2024, Region Bangalore, DWT gross, GST extra"
     values:
@@ -106,35 +150,54 @@ storage:
       davangere: 16.94
       hubli: 19.43
       bangalore_I: 25.75
+    note: "2024-25 schedule. Check for the current (2025-26 / 2026-27) CWC tariff before using it in a farmer-facing number."
   farmer_rebate_pct:
     value: 30
-    status: sourced
+    status: sourced_stale
     source: https://cewacor.nic.in/Docs/Warehouse_wise_tariff2425.pdf
+    year: "2024-25"
     note: "Rebate for bona fide agriculturists storing their own produce."
   onion_storage_inr_per_quintal_month:
     value: null
     status: field_pending
-    note: "Needs a per-bag quote from a warehouse or a documented sq-ft→quintal conversion with a cited stacking norm."
+    note: "Needs a per-bag quote from a warehouse (21 Nov Tumakuru trip) or a documented sq-ft→quintal conversion with a cited stacking norm (S16)."
   onion_storage_loss_pct_per_month:
     value: null
     status: field_pending
     sensitivity: [2, 5, 10]
-    note: "Weight loss + rot in ambient/warehouse storage. Find a cited ICAR/NHRDF figure or collect in field."
+    note: "Weight loss + rot in ambient/warehouse storage. Find a cited ICAR-DOGR/NHRDF figure (S16) or collect in field."
 
 pledge_loan:
   cgs_npf_guarantee_cover_small_marginal_pct:
     value: 85
     status: sourced
-    source: https://visionias.in/current-affairs/news-today/2024-12-17/schemes-in-news/credit-guarantee-scheme-for-e-nwr-based-pledge-financing-cgs-npf-launched
-    note: "For loans up to INR 3 lakh to small/marginal farmers, women, SC/ST/PwD."
+    source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2085018
+    year: "2024 (PIB release 16 Dec 2024)"
+    note: "PIB: '85% for loans up to Rs. 3L' (80% for 3-75 lakh) for small and marginal farmers/women/SC/ST/PwD. Verified on the primary release 7 Nov 2026."
   cgs_npf_max_loan_agri_inr:
     value: 7500000
     status: sourced
-    source: https://visionias.in/current-affairs/news-today/2024-12-17/schemes-in-news/credit-guarantee-scheme-for-e-nwr-based-pledge-financing-cgs-npf-launched
+    source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2085018
+    year: "2024 (PIB release 16 Dec 2024)"
+    note: "PIB: 'Loans up to Rs. 75 lakhs for agricultural purpose'. Verified on the primary release 7 Nov 2026."
+  cgs_npf_guarantee_fee_farmers_pct_pa:
+    value: 0.4
+    unit: percent per annum
+    status: sourced
+    source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2085018
+    year: "2024 (PIB release 16 Dec 2024)"
+    note: "PIB: '0.4% p.a. for farmers'. Part of the pledge-loan cost shown in the F6 credit comparison."
   interest_rate_annual_pct:
     value: null
     status: to_verify
-    note: "Check whether post-harvest loans against e-NWR get the Kisan Credit Card interest subvention for small/marginal farmers, and the current bank rate. Cite the RBI/NABARD circular."
+    note: "Check whether post-harvest loans against e-NWR get the Kisan Credit Card interest subvention for small/marginal farmers, and the current bank rate. Cite the RBI/NABARD circular (S14)."
+
+picking:
+  tomato_flex_days:
+    value: null
+    status: field_pending
+    source: field/farmer_interviews.csv
+    note: "How many days earlier/later a farmer can pick without quality loss (D22). Until filled, picking advice is shown as advice only and is not backtested."
 
 decision_policy:
   max_km_to_consider:
@@ -143,7 +206,12 @@ decision_policy:
   min_reporting_rate:
     value: 0.80
     status: design
-    note: "Mandi must have traded on >=80% of the same weekday in the last 8 weeks to be offered."
+    note: "Mandi must have traded on >= this share of the same weekday in the last reporting_lookback_weeks to be offered (dynamic, per decision)."
+  reporting_lookback_weeks:
+    value: 8
+    unit: weeks
+    status: design
+    note: "Window for min_reporting_rate."
   risk_tolerance_inr_per_quintal:
     value: 0
     status: design
@@ -157,6 +225,48 @@ decision_policy:
     values: [0, 7, 14, 30]
     status: design
 
+data_quality:
+  min_trading_day_coverage:
+    value: 0.60
+    status: design
+    note: "Static filter: mandis reporting on fewer than this share of trading days are excluded from the study and listed in the coverage report."
+  min_pre_test_trading_days:
+    value: 250
+    unit: trading days before backtest_periods.test_start
+    status: design
+    note: "Roughly one year of trading. Without it, a mandi that traded on 1 day pre-test has a 100% reporting rate and looks reliable (found 7 Nov: Gubbi, Tiptur)."
+  outlier_mad_threshold:
+    value: 5
+    unit: rolling MADs from the market's rolling median
+    status: design
+  outlier_window_days:
+    value: 30
+    unit: days
+    status: design
+  outlier_min_periods:
+    value: 5
+    unit: previous observations
+    status: design
+    note: "No outlier flag until a series has this many earlier observations inside the window."
+
+backtest_periods:
+  train_start:
+    value: "2019-01-01"
+    status: design
+    note: "First training date for the forecaster (S3b prices; S1 arrivals start 2021)."
+  test_start:
+    value: "2023-01-01"
+    status: design
+    note: "D8."
+  test_end:
+    value: "2026-05-31"
+    status: design
+    note: "Frozen 7 Nov 2026 from S1: arrivals run to 2026-05-31 (D8, D51). Lockbox = Dec 2025 – May 2026 (D50); development evaluation 2023-01 → 2025-11."
+  lockbox_months:
+    value: 6
+    status: design
+    note: "Final months of the test period, evaluated once after all tuning."
+
 glut_warning:
   drop_threshold_pct:
     value: 30
@@ -164,11 +274,58 @@ glut_warning:
   horizon_days:
     value: 7
     status: design
+  glut_month_arrivals_quantile:
+    value: 0.6667
+    unit: quantile of monthly cluster arrivals in the training window
+    status: design
+    note: "A month is a 'glut month' if cluster arrivals are in the top third (D19)."
+
+adoption_sensitivity:
+  shares:
+    values: [0.01, 0.05, 0.10, 0.25]
+    status: design
+    note: "Share of cluster arrivals following MM in the model-based simulation (D18)."
 
 business_model_reference:
   bank_dsa_payout_pct_of_disbursed:
     low: 0.5
-    high: 2.0
+    high: 1.5
     status: sourced
     source: https://www.mymudra.com/blog/dsa-commission-in-india
-    note: "Reference for a lender referral fee on pledge loans; not used in farmer net-price math."
+    year: "2026 (page updated 5 Oct 2026)"
+    note: "Gold-loan row (closest analogue: a loan secured against goods). The page has no agri or e-NWR row. Replace with a lender quote. Not used in farmer net-price math (D31)."
+
+live_prices:
+  lookback_days:
+    value: 7
+    unit: days
+    status: design
+    note: "The live board shows each mandi's most recent report within this many days (S3b, queried date by date). Older reports are not shown as current."
+  min_refresh_minutes:
+    value: 30
+    unit: minutes
+    status: design
+    note: "A refresh from data.gov.in runs at most this often, to respect the API (golden rule 9)."
+  max_price_age_days_for_advice:
+    value: 1
+    unit: days
+    status: design
+    note: "Live options use only prices reported today or yesterday; older prices are shown on the board but never drive a recommendation (P3 showed stale prices cause ~1 in 5 failed trips)."
+
+backtest_sampling:
+  village_seed:
+    value: 20261107
+    status: design
+    note: "Fixed seed for sampling backtest villages (BACKTEST_PROTOCOL §2)."
+  villages_per_crop:
+    value: 60
+    unit: villages
+    status: design
+    note: "Protocol target is 30–60 per crop; 60 fits one OSRM table request with the cluster mandis."
+
+backtest_metrics:
+  downside_threshold_inr_per_quintal:
+    value: 50
+    unit: INR per quintal
+    status: design
+    note: "BACKTEST_PROTOCOL §6: share of decisions where a policy is worse than B0 by more than this."

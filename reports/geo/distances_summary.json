@@ -1,0 +1,17 @@
+{
+  "built_at": "2026-11-07T15:02:04+00:00",
+  "villages": 60,
+  "mandis": 12,
+  "pairs": 720,
+  "missing_routes": 0,
+  "status": "INTERIM: mandi points are OSM town points (human_checked false); replace with S1 lat/lon",
+  "provenance": {
+    "git_commit": "0b0bf1ca1a7d94bec20ef552a62f5d6bb59d5c5e",
+    "git_dirty": true,
+    "assumptions_sha256": "a4df44c2af08918c642989e6168b29f3cd39bc748d7cf9e79a74f88f64b348c5",
+    "manifest_sha256": "5395750f0a274b143e5b12f5eeb4f528bc1de642d1f3dcc4ecf69c291d63e114",
+    "inputs_sha256": "1cadceb7822d13ec531d9c6bc3a1c938e8671294802f0e2cc5f405f8abd6be29",
+    "inputs_count": 2,
+    "run_summaries_sha256": {}
+  }
+}

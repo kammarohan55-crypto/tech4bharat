@@ -1,0 +1,123 @@
+import { useEffect, useState } from "react";
+import type { T } from "../i18n/useLang";
+
+// Reads GET /evidence/summary (which reads only reports/). Every number is printed as the API returns it.
+
+type Gain = { median: number; mean: number; mean_ci95: [number, number]; share_worse_than_downside: number };
+type Sc = {
+  transport_multiplier: number;
+  MM_vs_B0: Gain;
+  MM_vs_B1: Gain;
+  B1_vs_B0: Gain;
+  mm_failed_trips: number;
+  b1_failed_trips: number;
+};
+type Ev = {
+  status: string;
+  headline: { period: [string, string] | null; scenarios: Sc[] };
+  forecast: { metrics: Record<string, { mae_p50: number; mae_persistence: number; picp_p10_p90: number }> | null };
+  glut: { auc: number; brier: number; brier_climatology: number } | null;
+  data: { clean_price_rows: number; date_range: [string, string] };
+  lockbox: string;
+  limitations: string[];
+};
+
+const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+const pct = (x: number) => (x * 100).toFixed(1) + "%";
+const box = "rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100";
+
+export function EvidenceView({ t }: { t: T }) {
+  const [ev, setEv] = useState<Ev | null>(null);
+  const [err, setErr] = useState(false);
+  useEffect(() => {
+    fetch("/api/evidence/summary")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(setEv)
+      .catch(() => setErr(true));
+  }, []);
+  if (err) return <p className="rounded-2xl bg-turmeric-100 px-4 py-3 font-mono text-xs">{t("statusOfflineHint")}</p>;
+  if (!ev) return <p className="px-2 text-sm text-stone-500">{t("loading")}</p>;
+  return (
+    <div className="space-y-4">
+      <section className={box}>
+        <span className="rounded-full bg-turmeric-100 px-2 py-0.5 text-[11px] font-medium">{ev.status}</span>
+        <h2 className="mt-2 text-xl font-bold text-leaf-900">{t("evidenceHeadline")}</h2>
+        <p className="text-xs text-stone-500">
+          {ev.headline.period?.join(" → ")} · {ev.lockbox}
+        </p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[320px] text-left text-xs">
+            <thead className="text-stone-500">
+              <tr>
+                <th className="py-1">Transport ×</th>
+                <th>MM − home (mean, 95% CI)</th>
+                <th>Bad outcomes: price board / MM</th>
+                <th>MM − price board</th>
+                <th>Failed trips MM / board</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ev.headline.scenarios.map((s) => (
+                <tr key={s.transport_multiplier} className="border-t border-stone-100">
+                  <td className="py-1.5">{s.transport_multiplier}</td>
+                  <td>
+                    {inr(s.MM_vs_B0.mean)} [{inr(s.MM_vs_B0.mean_ci95[0])}, {inr(s.MM_vs_B0.mean_ci95[1])}]
+                  </td>
+                  <td>
+                    {pct(s.B1_vs_B0.share_worse_than_downside)} / {pct(s.MM_vs_B0.share_worse_than_downside)}
+                  </td>
+                  <td>
+                    {inr(s.MM_vs_B1.mean)} [{inr(s.MM_vs_B1.mean_ci95[0])}, {inr(s.MM_vs_B1.mean_ci95[1])}]
+                  </td>
+                  <td>
+                    {s.mm_failed_trips} / {s.b1_failed_trips}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-[11px] text-stone-500">{t("evidenceCompare")}</p>
+      </section>
+
+      <section className={box}>
+        <table className="w-full text-left text-xs">
+          <thead className="text-stone-500">
+            <tr>
+              <th className="py-1">Days ahead</th>
+              <th>Forecast error</th>
+              <th>"Tomorrow = today"</th>
+              <th>Range coverage</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(ev.forecast.metrics ?? {}).map(([h, m]) => (
+              <tr key={h} className="border-t border-stone-100">
+                <td className="py-1.5">{h}</td>
+                <td>{m.mae_p50}</td>
+                <td>{m.mae_persistence}</td>
+                <td>{pct(m.picp_p10_p90)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {ev.glut && (
+          <p className="mt-2 text-xs">
+            Glut warning AUC {ev.glut.auc} · Brier {ev.glut.brier} (base-rate {ev.glut.brier_climatology})
+          </p>
+        )}
+        <p className="mt-2 text-xs text-stone-500">
+          {ev.data.clean_price_rows?.toLocaleString("en-IN")} · {ev.data.date_range.join(" → ")}
+        </p>
+      </section>
+
+      <section className={box}>
+        <ul className="list-disc space-y-1 pl-4 text-xs text-stone-600">
+          {ev.limitations.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}

@@ -1,7 +1,7 @@
 # Maaru-Mitra: project rules for Claude Code
 
 > Read this whole file at the start of every session, then read `docs/PROGRESS.md` to see where we are.
-> Full spec: `docs/SPEC.md` · Data: `docs/DATA_SOURCES.md` · Proof method: `docs/BACKTEST_PROTOCOL.md` · Phases: `docs/BUILD_PLAN.md`
+> Full spec: `docs/SPEC.md` · Data: `docs/DATA_SOURCES.md` · Proof method: `docs/BACKTEST_PROTOCOL.md` · Phases: `docs/BUILD_PLAN.md` · Why things are the way they are: `docs/DECISIONS.md` (never contradict a decision silently; add a superseding row)
 
 ## What we are building
 
@@ -19,7 +19,7 @@
    - `config/assumptions.yaml`, with a source URL and a status;
    - an output file our code produced (`reports/`, model artefacts).
 
-   If a value is unknown, set it to `null` with `status: field_pending`. Never fill in a "reasonable default".
+   If a value is unknown, set it to `null` with `status: field_pending`. Never fill in a "reasonable default". In the backtest, an unknown cost is handled by a sensitivity grid, a computed break-even, or an explicit labelled exclusion (see `docs/BACKTEST_PROTOCOL.md` §7).
 2. **If you can't get real data, STOP and ask.** If a download fails (403, login wall, captcha, changed URL, rate limit), do **not** generate synthetic, sample or placeholder data to keep going. Tell the human exactly what to download, from which page, and where to put it (`data/raw/manual/<source>/`).
 3. **Label anything synthetic or mocked, everywhere.**
    - Mock integrations live in `backend/maaru/integrations/mocks/`, return `"mock": true`, and show a visible **MOCK** badge in the UI.
@@ -45,7 +45,7 @@
 
 | Layer | Choice |
 |---|---|
-| Language/runtime | Python 3.11+, managed with `uv` (fallback: venv + pip) |
+| Language/runtime | **Python 3.11** (`py -3.11 -m venv backend/.venv` + pip; `uv` optional). The machine default is 3.14; don't use it for the backend |
 | API | FastAPI, Pydantic v2 |
 | Data | DuckDB + Parquet; pandas or polars for transforms |
 | ML | LightGBM quantile regression; scikit-learn for metrics and calibration |
@@ -94,12 +94,17 @@ maaru-mitra/
 
 Keep this list current as you add commands.
 
-- Install backend: `uv sync` (inside `backend/`), or `pip install -e "backend[dev]"`
-- Tests: `pytest -q backend/tests`
-- Data: `python -m maaru.cli data fetch-historical`, `python -m maaru.cli data fetch-live`, `python -m maaru.cli data validate`
-- Backtest: `python -m maaru.cli backtest run --config config/backtest/<name>.yaml`
-- API: `uvicorn maaru.api.main:app --reload`
-- Frontend: `npm --prefix frontend run dev`
+Below, `python` means the backend venv's interpreter (`backend\.venv\Scripts\python.exe` on Windows, or activate the venv first).
+
+- Install backend: `py -3.11 -m venv backend/.venv`, then `backend\.venv\Scripts\python -m pip install -e "backend[dev]"`
+- Tests: `python -m pytest -q backend/tests` · lint: `python -m ruff check backend`
+- Config: `python -m maaru.cli config validate` (fails loudly on a broken assumptions file), `python -m maaru.cli config show <dotted.path>`
+- Manifest: `python -m maaru.cli data manifest-list`, `data manifest-verify`, `data manifest-add <file> --source S1 --url <page> --by human`
+- Data: `python -m maaru.cli data fetch-historical` (verified S3b history for config/crops.yaml), `data build` (clean + validate + coverage reports), `data fetch-live` (live price board refresh; `--force` ignores the rate limit)
+- Schemes: `python -m maaru.cli schemes check-links` (re-check every official link; the app shows only passing links)
+- Backtest (P3, not built yet): `python -m maaru.cli backtest run --config config/backtest/<name>.yaml`
+- API: `python -m maaru.cli api serve --reload` (http://127.0.0.1:8000/health)
+- Frontend: `npm --prefix frontend install` once, then `npm --prefix frontend run dev` (http://localhost:5173, proxies `/api` to the backend) · tests: `npm --prefix frontend test` · build: `npm --prefix frontend run build`
 
 ## How to work in this repo
 

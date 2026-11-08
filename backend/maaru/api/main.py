@@ -1,0 +1,336 @@
+"""FastAPI app. P0 ships only `/health`; the rest of SPEC §7 arrives in P6."""
+
+from __future__ import annotations
+
+from collections import Counter
+from functools import lru_cache
+
+import yaml
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+
+from maaru import __version__
+from maaru.config import REPO_ROOT, AssumptionsError, load_assumptions, load_settings
+from maaru.data import live
+from maaru.data.manifest import Manifest
+from maaru.data.ogd import OgdError
+
+app = FastAPI(title="Maaru-Mitra API", version=__version__)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
+
+# Mock integrations register themselves here in P6 so /health and the UI can badge them.
+MOCK_INTEGRATIONS: list[str] = []
+
+
+@app.get("/health")
+def health() -> dict:
+    """System status for the UI. Never returns secret values, only whether they're set."""
+    try:
+        store = load_assumptions()
+        assumptions = {
+            "valid": True,
+            "entries": len(store.entries),
+            "open": len(store.open_entries()),
+            "by_status": store.counts_by_status(),
+        }
+    except AssumptionsError as exc:
+        assumptions = {"valid": False, "problems": exc.problems}
+
+    files = Manifest().files()
+    return {
+        "status": "ok" if assumptions["valid"] else "degraded",
+        "version": __version__,
+        "assumptions": assumptions,
+        "data": {
+            "raw_files": len(files),
+            "by_source": dict(Counter(f["source_id"] for f in files)),
+            "latest_live_refresh": (r.fetched_at if (r := live.last_refresh()) else None),
+        },
+        "secrets_present": load_settings().secret_presence(),
+        "mock_integrations": MOCK_INTEGRATIONS,
+    }
+
+
+# -- live mandi prices (F12) -------------------------------------------------------------
+
+
+@lru_cache(maxsize=2)
+def _live_frame(fetched_at: str):
+    """Rows of one refresh (cached per refresh timestamp)."""
+    return live.load_refresh(live.last_refresh())
+
+
+def _current():
+    ref = live.last_refresh()
+    if ref is None:
+        raise HTTPException(404, "No live prices fetched yet. POST /prices/refresh or run `data fetch-live`.")
+    df, stats = _live_frame(ref.fetched_at)
+    return ref, df, stats
+
+
+@app.get("/crops")
+def crops() -> dict:
+    """Advisory crops (config/crops.yaml) with Kannada names."""
+    return yaml.safe_load((REPO_ROOT / "config" / "crops.yaml").read_text(encoding="utf-8"))
+
+
+@app.get("/prices/commodities")
+def price_commodities() -> dict:
+    ref, df, _ = _current()
+    return {"fetched_at": ref.fetched_at, "commodities": live.commodities(df)}
+
+
+@app.get("/prices/live")
+def prices_live(commodity: str = Query(...), district: str | None = None) -> dict:
+    ref, df, stats = _current()
+    out = live.board(df, commodity, district=district)
+    out["fetched_at"] = ref.fetched_at
+    out["refresh_complete"] = ref.complete
+    out["rows_dropped_as_invalid"] = stats["dropped"]
+    out["sources"] = sorted({p["source"] for p in ref.pages})
+    out["districts"] = sorted(
+        df[df["commodity"].str.lower() == commodity.lower()]["district"].dropna().unique()
+    )
+    return out
+
+
+@app.post("/prices/refresh")
+def prices_refresh() -> dict:
+    try:
+        ref = live.refresh(log=lambda m: None)
+    except live.RefreshTooSoon as exc:
+        return {"refreshed": False, "reason": str(exc), "fetched_at": live.last_refresh().fetched_at}
+    except OgdError as exc:
+        raise HTTPException(503, str(exc)) from None
+    _live_frame.cache_clear()
+    return {"refreshed": True, "fetched_at": ref.fetched_at, "pages": len(ref.pages)}
+
+
+# -- government schemes directory (F13) ----------------------------------------------------
+
+
+@app.get("/schemes")
+def schemes_directory() -> dict:
+    """Official scheme links whose latest link check passed (config/schemes.yaml, reports/schemes/)."""
+    from maaru.schemes import directory
+
+    return directory()
+
+
+# -- agent cases (F7) ------------------------------------------------------------------------
+
+from pydantic import BaseModel  # noqa: E402
+
+from maaru.integrations.mocks import MOCKS  # noqa: E402
+
+MOCK_INTEGRATIONS.extend(m for m in MOCKS if m not in MOCK_INTEGRATIONS)
+
+
+class CaseIn(BaseModel):
+    crop: str
+    crates: int
+    commission_pct: float  # explicit sensitivity value (commission is field_pending); must be on its grid
+    transport_multiplier: float  # must be on the declared grid
+    lang: str = "en"
+    # village_name and owes_trader are personal: they arrive only with the consent answer (resume payload)
+
+
+def _graph_out(cfg) -> dict:
+    from maaru.agent.graph import GRAPH
+
+    snap = GRAPH.get_state(cfg)
+    pending = [i.value for t in snap.tasks for i in t.interrupts]
+    return {"case_id": cfg["configurable"]["thread_id"], "waiting_for": pending[0] if pending else None,
+            "state": {k: v for k, v in snap.values.items() if k != "village"}}  # fmt: skip
+
+
+@app.post("/cases")
+def start_case(body: CaseIn) -> dict:
+    import uuid
+
+    from maaru.agent.graph import GRAPH
+    from maaru.config import assumptions
+
+    comm_grid = assumptions().entries["mandi_charges.commission_agent_pct_of_gross"].sensitivity
+    if body.commission_pct not in comm_grid:
+        raise HTTPException(
+            422, f"commission_pct must be one of {comm_grid} (not observed yet; a sensitivity value)"
+        )
+    cfg = {"configurable": {"thread_id": f"case-{uuid.uuid4().hex[:10]}"}}
+    GRAPH.invoke({**body.model_dump(), "case_id": cfg["configurable"]["thread_id"]}, cfg)
+    return _graph_out(cfg)
+
+
+@app.post("/cases/{case_id}/resume")
+def resume_case(case_id: str, answer: dict) -> dict:
+    from langgraph.types import Command
+
+    from maaru.agent.graph import GRAPH
+
+    cfg = {"configurable": {"thread_id": case_id}}
+    if not GRAPH.get_state(cfg).values:
+        raise HTTPException(404, "unknown case")
+    GRAPH.invoke(Command(resume=answer), cfg)
+    return _graph_out(cfg)
+
+
+# -- map: mandis, villages, route + transport cost (F14) ----------------------------------------
+
+_BUS: list[dict] | None = None
+
+
+def _bus_stands() -> list[dict]:
+    global _BUS
+    if _BUS is None:
+        from maaru.data.crops import load_crops
+        from maaru.geo.route import bus_stands
+
+        _BUS = bus_stands(load_crops()["cluster_districts"])
+    return _BUS
+
+
+@app.get("/map/mandis")
+def map_mandis() -> dict:
+    import pandas as pd
+
+    mandis = yaml.safe_load((REPO_ROOT / "config" / "mandis.yaml").read_text(encoding="utf-8"))["mandis"]
+    cov = pd.read_csv(sorted((REPO_ROOT / "reports" / "data").glob("coverage_*.csv"))[-1])
+    ok = set(cov[(cov["commodity"] == "Tomato") & cov["eligible"]]["market"])
+    return {"mandis": [{"market": m["market"], "lat": m["lat"], "lon": m["lon"], "eligible_tomato": m["market"] in ok,
+                        "cross_check": m.get("cross_check")} for m in mandis if m["lat"]]}  # fmt: skip
+
+
+@app.get("/map/villages")
+def map_villages(q: str = Query(..., min_length=2)) -> dict:
+    from maaru.geo.osm import load_villages
+    from maaru.geo.route import VILLAGES_RAW
+
+    ql = q.strip().lower()
+    hits = [
+        v for v in load_villages(VILLAGES_RAW) if ql in v["name"].lower() or q.strip() in (v["name_kn"] or "")
+    ]
+    return {"villages": hits[:10]}
+
+
+@app.get("/map/route")
+def map_route(village_id: str, mandi: str, crates: int = Query(50, ge=1, le=2000)) -> dict:
+    from maaru.geo.route import route_view
+
+    try:
+        return route_view(village_id, mandi, crates, _bus_stands())
+    except KeyError as exc:
+        raise HTTPException(404, str(exc)) from None
+
+
+# -- evidence page (F9): reads ONLY from reports/ ----------------------------------------------
+
+
+@app.get("/evidence/summary")
+def evidence_summary() -> dict:
+    import json as _json
+    from pathlib import Path
+
+    rep = REPO_ROOT / "reports"
+
+    def latest(pointer: Path) -> Path | None:
+        return pointer.parent / pointer.read_text().strip() if pointer.exists() else None
+
+    def load(p: Path | None) -> dict | None:
+        return _json.loads(p.read_text(encoding="utf-8")) if p and p.exists() else None
+
+    mm_dir, fc_dir = latest(rep / "backtest" / "LATEST_MM"), latest(rep / "forecast" / "LATEST")
+    mm = load(mm_dir / "metrics.json") if mm_dir else None
+    fc = load(fc_dir / "metrics.json") if fc_dir else None
+    glut_runs = sorted((rep / "forecast").glob("*_tomato_glut"))
+    glut = load(glut_runs[-1] / "metrics.json") if glut_runs else None
+    val = sorted((rep / "data").glob("validation_*.json"))
+    v = load(val[-1]) if val else {}
+    head = [
+        s for s in (mm or {}).get("scenarios", []) if s["commission_pct"] == 5 and s["risk_tolerance"] == 0
+    ]
+    return {
+        "status": "DRAFT (built from uncommitted code)" if v.get("provenance", {}).get("git_dirty") else "citable",
+        "headline": {"run": (mm or {}).get("run_id"), "period": (mm or {}).get("period"), "scenarios": head},
+        "forecast": {"run": (fc or {}).get("run_id"), "metrics": (fc or {}).get("metrics"),
+                     "shuffle_collapses": ((fc or {}).get("shuffle_test") or {}).get("collapses_to_baseline")},
+        "glut": glut,
+        "data": {"clean_price_rows": v.get("clean_rows"), "date_range": [v.get("date_min"), v.get("date_max")]},
+        "lockbox": "Dec 2025 – May 2026, not opened",
+        "limitations": ["modal prices, not prices received", "before hamali and transit loss",
+                        "2015-16 transport rates x multiplier", "commission assumed equal at all mandis",
+                        "tomato only for rupee results", "1-day forecast is not better than persistence",
+                        "glut warning calibrated but no sharper than the base rate (levels only, not shown to farmers yet)"],
+    }  # fmt: skip
+
+
+# -- voice intake (F8): Sarvam STT -> Gemini slots -> template read-back -> Sarvam TTS ------------
+
+from fastapi import File, Form, UploadFile  # noqa: E402
+
+
+class TextIn(BaseModel):
+    text: str
+    lang: str = "kn"
+    consent: bool = False  # must be true: text goes to the LLM provider
+
+
+def _intake(text: str, lang: str) -> dict:
+    from maaru.llm.slots import SlotError, extract, readback
+
+    try:
+        s = extract(text)
+    except SlotError as exc:
+        raise HTTPException(503, str(exc)) from None
+    return {"text": text, "slots": s.model_dump(), "readback": readback(s, lang)}
+
+
+def _require_consent(given: bool, channel: str) -> None:
+    """Golden rule 7: nothing personal leaves the device before consent; the consent itself is audited (no PII)."""
+    from maaru.agent.graph import audit
+
+    if not given:
+        raise HTTPException(
+            403, "consent required before your voice/text is sent to the speech and language services"
+        )
+    audit("intake", "intake", f"{channel}_consent")
+
+
+@app.post("/intake/text")
+def intake_text(body: TextIn) -> dict:
+    _require_consent(body.consent, "text")
+    return _intake(body.text, body.lang)
+
+
+@app.post("/intake/audio")
+async def intake_audio(
+    file: UploadFile = File(...), lang: str = Form("kn"), consent: bool = Form(False)
+) -> dict:
+    from maaru.speech.sarvam import SpeechError, stt
+
+    _require_consent(consent, "voice")
+    audio = await file.read()
+    if len(audio) > 5_000_000:
+        raise HTTPException(413, "audio too large (keep it under 30 seconds)")
+    try:
+        heard = stt(audio, file.filename or "audio.wav", file.content_type or "audio/wav")
+    except SpeechError as exc:
+        raise HTTPException(503, str(exc)) from None
+    return {"transcript": heard["transcript"], **_intake(heard["transcript"], lang)}
+
+
+@app.post("/speech/tts")
+def speech_tts(body: TextIn) -> dict:
+    import base64
+
+    from maaru.speech.sarvam import SpeechError, tts
+
+    try:
+        wav = tts(body.text[:500], "kn-IN" if body.lang == "kn" else "en-IN")
+    except SpeechError as exc:
+        raise HTTPException(503, str(exc)) from None
+    return {"audio_wav_b64": base64.b64encode(wav).decode()}

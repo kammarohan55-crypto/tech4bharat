@@ -1,0 +1,18 @@
+# Which mandis to locate, and the place name to search in OpenStreetMap (design, needs human check).
+# `market` is spelled exactly as in S3b data. Coordinates are written by `python -m maaru.cli geo mandis`
+# into config/mandis.yaml as INTERIM (OSM town/area point); S1's own lat/lon replaces them (D46).
+# Searches are bounded to this box (lon_min, lat_max, lon_max, lat_min) so a same-named place elsewhere can't match.
+viewbox: [76.9, 13.95, 78.65, 12.45]
+cluster_mandis:
+  - {market: Kolar, district: Kolar, query: "Kolar, Kolar district, Karnataka"}
+  - {market: Chintamani, district: Kolar, query: ["Chintamani", "Chinthamani"]}
+  - {market: Mulabagilu, district: Kolar, query: "Mulbagal, Kolar district, Karnataka"}
+  - {market: Chickkaballapura, district: Kolar, query: "Chikkaballapura, Karnataka"}
+  - {market: Srinivasapur, district: Kolar, query: "Srinivaspur, Kolar district, Karnataka"}
+  - {market: Bangarpet, district: Kolar, query: ["Bangarapete", "Bangarapet", "Bangarpet"]}
+  - {market: Malur, district: Kolar, query: "Malur, Kolar district, Karnataka"}
+  - {market: Gowribidanoor, district: Kolar, query: ["Gauribidanur", "Gowribidanur"]}
+  - {market: Doddaballa Pur, district: Bangalore, query: "Doddaballapura, Karnataka"}
+  - {market: "Binny Mill (F&V), Bangalore", district: Bangalore, query: "Binnypete, Bengaluru, Karnataka"}
+  - {market: Channapatana, district: Bangalore, query: ["Channapatna", "Channapattana"]}
+  - {market: Ramanagara, district: Bangalore, query: "Ramanagara, Ramanagara taluk, Karnataka"}

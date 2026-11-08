@@ -1,0 +1,104 @@
+{
+  "source": "S3b",
+  "run_dir": "data/interim/runs/s3b/2026-11-07_sorted",
+  "pages": 720,
+  "fetch_verification": [
+    {
+      "commodity": "Tomato",
+      "method": "sorted paging (sort[Arrival_Date]=asc) + boundary-date re-fetch + spot checks",
+      "total_reported": 122301,
+      "assembled_rows": 122301,
+      "assembled_distinct_rows": 122301,
+      "boundary_dates_refetched": 111,
+      "spot_checks_matched": "12/12"
+    },
+    {
+      "commodity": "Onion",
+      "method": "sorted paging (sort[Arrival_Date]=asc) + boundary-date re-fetch + spot checks",
+      "total_reported": 103337,
+      "assembled_rows": 103337,
+      "assembled_distinct_rows": 103337,
+      "boundary_dates_refetched": 98,
+      "spot_checks_matched": "12/12"
+    },
+    {
+      "commodity": "Potato",
+      "method": "sorted paging (sort[Arrival_Date]=asc) + boundary-date re-fetch + spot checks",
+      "total_reported": 76537,
+      "assembled_rows": 76537,
+      "assembled_distinct_rows": 76537,
+      "boundary_dates_refetched": 68,
+      "spot_checks_matched": "12/12"
+    },
+    {
+      "commodity": "Beans",
+      "method": "sorted paging (sort[Arrival_Date]=asc) + boundary-date re-fetch + spot checks",
+      "total_reported": 72925,
+      "assembled_rows": 72925,
+      "assembled_distinct_rows": 72925,
+      "boundary_dates_refetched": 66,
+      "spot_checks_matched": "12/12"
+    }
+  ],
+  "raw_rows": 375100,
+  "counts": {
+    "unparseable_date": 0,
+    "unparseable_price": 0,
+    "non_positive_price": 154,
+    "min_modal_max_order": 46,
+    "exact_duplicate": 1110,
+    "disagreeing_duplicate_groups": 21,
+    "outlier_flagged_kept": 23340
+  },
+  "clean_rows": 373769,
+  "date_min": "2001-01-10",
+  "date_max": "2026-11-06",
+  "by_commodity": {
+    "Beans": {
+      "rows": 72599,
+      "markets": 105,
+      "date_min": "2002-02-07",
+      "date_max": "2026-11-06"
+    },
+    "Onion": {
+      "rows": 103079,
+      "markets": 164,
+      "date_min": "2001-01-10",
+      "date_max": "2026-11-06"
+    },
+    "Potato": {
+      "rows": 76293,
+      "markets": 135,
+      "date_min": "2001-01-10",
+      "date_max": "2026-11-06"
+    },
+    "Tomato": {
+      "rows": 121798,
+      "markets": 133,
+      "date_min": "2001-11-21",
+      "date_max": "2026-11-06"
+    }
+  },
+  "price_unit": "INR/quintal",
+  "min_trading_day_coverage": 0.6,
+  "min_pre_test_trading_days": 250,
+  "market_rename_candidates_for_review": 201,
+  "eligibility_window": "dates before 2023-01-01 only (D32)",
+  "market_crop_pairs": 582,
+  "eligible_pairs": 26,
+  "provenance": {
+    "git_commit": "0b0bf1ca1a7d94bec20ef552a62f5d6bb59d5c5e",
+    "git_dirty": true,
+    "assumptions_sha256": "d3525dccde740da14b46b7cced2584da74eee77358de923646628f0eb1a2465e",
+    "manifest_sha256": "ab05b615a8adc553ad71e21eab35863d46ec3053c1cf4a31996caa739669f67d",
+    "inputs_sha256": "57c5721f0ababbde67aac440ec70a533015a8528a9e44d83c4720463c3f79af7",
+    "inputs_count": 720,
+    "run_summaries_sha256": {
+      "data/interim/runs/s3b/2026-11-07_sorted/run_summary_tomato.json": "6b9c16e0c8e153f0f4f624f25c9af3fa6d2dd7fb7b71b14859896b4ab1d99a60",
+      "data/interim/runs/s3b/2026-11-07_sorted/run_summary_onion.json": "628cec0d13ca7a5cef84b9c562b858a9b77cc1368c5a6af94e6533c5b7b240e7",
+      "data/interim/runs/s3b/2026-11-07_sorted/run_summary_potato.json": "6c38703540e087d1cfecfa4a82dde8b2992cad911cab0432d9598f6b7bcb83f3",
+      "data/interim/runs/s3b/2026-11-07_sorted/run_summary_beans.json": "64c6f84ac019acc8b4abc6c0669555797d7d50c93f8597c0dad7846d3b675094"
+    }
+  },
+  "status": "DRAFT: built from uncommitted code; commit, then rerun `data build` before citing"
+}

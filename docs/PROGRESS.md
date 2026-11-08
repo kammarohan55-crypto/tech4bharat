@@ -3,41 +3,118 @@
 > Claude Code updates this file at the end of every task. Humans read it to see the state of the build.
 > Only record numbers that our code produced from real data, and link the report file each one came from.
 
-**Current phase:** P0 (not started)
-**Last updated:** 7 Nov 2026 (project created)
+**Current phase:** P0–P7 built (first cuts); P8 field data + P9 hardening next
+**Last updated:** 7 Nov 2026 (P0 done; P1: verified history for 4 crops + live mandi price board)
 
 ## Phase checklist
 
-- [ ] P0 Scaffold and guardrails
-- [ ] P1 Real data ingestion and validation
-- [ ] P2 Geography, distances, cost model
-- [ ] P3 Baselines + walk-forward harness (first real numbers)
-- [ ] P4 Quantile forecaster + glut warning
-- [ ] P5 Decision engine + headline backtest + sensitivity
-- [ ] P6 Agent, gates, memory, mocks, API
-- [ ] P7 Voice, farmer PWA, café console, evidence page
-- [ ] P8 Field data import and calibration
+- [x] P0 Scaffold, guardrails, doc fixes
+- [ ] P1 Real data ingestion and validation (in progress: S3b done; S1 arrivals pending)
+- [ ] P2 Geography, distances, cost model (in progress: built with interim OSM mandi points; human map check pending)
+- [ ] P3 Baselines + walk-forward harness (first real numbers) — **baseline run done** (provisional period; DRAFT until commit)
+- [ ] P4 Quantile forecaster + glut warning (built; beats persistence at 2–3 days; glut needs calibration — D52)
+- [ ] P5 Decision engine + headline backtest + sensitivity (headline run done on development period — D56; lockbox not opened)
+- [ ] P6 Agent, gates, memory, mocks, API (first cut built — D53; LLM slots wait for Gemini key)
+- [ ] P7 Voice, farmer PWA, café console, evidence page (voice loop, café console, evidence, map built; real-phone test + PWA install pending)
+- [ ] P8 Field data, calibration, real gap, pitch numbers
 - [ ] Submission package frozen (30 Nov)
-- [ ] P9 Hardening, demo, stretch (code freeze 21 Dec)
+- [ ] P9 T2 features, hardening, demo, finale (code freeze 21 Dec)
+
+## P0 acceptance (7 Nov 2026)
+
+- [x] MUST `pytest -q` passes: `python -m pytest -q backend/tests` → **36 passed**. `ruff check backend` → all checks passed.
+- [x] MUST validation fails loudly on a broken file and passes on the real one:
+  - real file: `config validate` → `PASS … 41 entries` (definition 1, design 15, field_pending 10, sourced 5, sourced_stale 7, to_verify 3; 13 open entries, each listed with how it's handled);
+  - broken fixture: `FAIL … 2 problem(s): mandi_charges.commission: null value is only allowed for field_pending / to_verify, not design; mandi_charges.rate: status sourced needs both a source and a year`, exit code 1;
+  - plus 9 parametrised broken-file tests in `backend/tests/test_config.py`.
+- [x] MUST `python -m maaru.cli --help` lists the groups: config, data, geo (P2), backtest (P3), forecast (P4), api.
+- [x] MUST `npm --prefix frontend run dev` serves the skeleton at http://localhost:5173 (Kannada-first, English toggle, 360 px layout). `npm --prefix frontend run build` OK; `npm --prefix frontend test` → 4 passed (string parity, Kannada script present, no numeric facts in UI copy).
+- [x] End to end: `GET /health` → `status ok`, assumptions valid (41 entries, 13 open), raw files 0, `data_gov_in_api_key: true` (boolean only), mock integrations []. The UI status card shows the same, read through the `/api` dev proxy.
+- [ ] SHOULD S11 (CGS-NPF primary) and S14 (RBI KCC circular) sources: still open, moved to P1 research.
+
+## P1 acceptance (in progress, 7 Nov 2026)
+
+- [x] MUST every raw file in `data/manifest.json` with sha256, no API key in any stored URL: `data manifest-verify` → **687/687 files ok**; the auditor's scan found the key in 0 of 692 data files.
+- [~] MUST real row counts and date ranges per source:
+  - **S3b (price history), verified run `data/interim/runs/s3b/2026-11-07_sorted`:** Tomato **122,301** rows = API total (111 page-boundary dates re-fetched by date, spot checks 12/12); Onion **103,337** = API total (98 boundary dates, 12/12). Assembled rows are all distinct. Clean `prices_daily_s3b`: **224,877 rows, 2001-01-10 → 2026-11-06** (`reports/data/validation_2026-11-07.json`).
+  - S1 (arrivals): **pending human download**. S3 (live): fetcher built, no evening snapshot yet.
+- [x] MUST coverage report: `reports/data/coverage_2026-11-07.md|csv`. Eligibility uses only data before 2023-01-01 (D32): reporting rate ≥ 60% and ≥ 250 pre-test trading days. **17 of 321** market × crop pairs eligible:
+  - Tomato, Kolar–Bangalore cluster (8): Kolar, Chintamani, Mulabagilu, Channapatana, Binny Mill (F&V) Bangalore, Ramanagara, Chickkaballapura, Doddaballa Pur. Srinivasapur misses at 58.4%.
+  - Onion (4): Bangalore, Hubli (Amaragol), Belgaum, Davangere.
+- [x] MUST validation tests pass; dropped/flagged counts reported: non-positive price 109, min/modal/max order 22, exact duplicates 618, disagreeing duplicate groups 12 (first kept, all logged), outliers flagged and kept 15,090. Every dropped row is in `data/processed/price_issues_s3b.parquet` with a reason.
+- [ ] MUST S1 vs S3b match share: needs S1.
+- [ ] MUST `backtest_periods.test_end` frozen: needs S1 (or S5) arrivals coverage.
+- [ ] MUST auditor PASS: rows 3/4/6 fixed; final re-audit of rows 1/6 running.
+- [ ] SHOULD S5 arrivals answer; an evening S3 snapshot with Karnataka tomato rows.
+
+**Findings worth knowing:**
+- **Plain offset paging over S3b silently loses data** (D37). The first download matched the API total but held 24,389 duplicates and missed as many real rows (18-date sample: 44 missing). Sorted paging, boundary re-fetch and spot checks fixed it: **23,784 real rows recovered**. The flawed run `data/raw/s3b/2026-11-07/` is kept as evidence and not used.
+- **Market names changed from 2025-11-01** (e.g. 'Kolar' → 'Kolar APMC'; districts split, e.g. 'Bengaluru South'). 109 old→new candidates are listed for **human review** in `reports/data/market_rename_candidates_2026-11-07.csv`; nothing is merged automatically (D6).
+
+## Added 7 Nov (team request): four crops + live mandi price board
+
+- **Crops (D38):** Tomato, Onion, Potato, Beans, chosen from a real scan of 10,555 mandi reports over 14 dates (`reports/data/crop_scan_2026-11-07.md`). Verified history: Potato **76,537** = API total (68 boundary dates, 12/12 checks), Beans **72,925** = API total (66, 12/12).
+- **All four crops cleaned:** **373,769 rows** (2001-01-10 → 2026-11-06). Eligible pairs (pre-2023 only): Tomato 13, Onion 4, Potato 3, Beans 6 (`reports/data/coverage_2026-11-07.csv`; DRAFT until committed and rebuilt).
+- **Live price board (F12, D39):** first refresh 2026-11-07T10:52:55Z → **4,630 valid rows, 118 commodities, 150 mandis** (S3 today 233 rows + S3b 31 Oct–6 Nov). Same-day tomato comparison on 7 Nov (7 mandis so far): **Gundlupet APMC ₹2,000/quintal vs Chintamani APMC ₹1,000**; within Kolar district, **Bangarpet APMC ₹1,500 vs Kolar APMC ₹1,000**. Modal prices before transport, commission and losses.
+- App: **Prices tab** (Kannada/English), crop chips, every-commodity picker, district filter, same-date summary, one card per mandi with date and source. Checked at 375 px: no horizontal overflow.
+- Manifest writes now take a cross-process lock (D40). `manifest-verify` → 1021/1021 ok. 60 backend tests, 4 frontend tests pass.
 
 ## Real numbers produced so far
 
 | Metric | Value | Crop | Report file | Date |
 |---|---|---|---|---|
-| (none yet) | | | | |
+| Clean price rows (S3b, verified) | 224,877 (2001-01-10 → 2026-11-06) | Tomato + Onion | reports/data/validation_2026-11-07.json | 7 Nov 2026 |
+| Eligible mandis (pre-2023 data only) | Tomato 13 (8 in the Kolar–Bangalore cluster), Onion 4, Potato 3, Beans 6 | 4 crops | reports/data/coverage_2026-11-07.csv | 7 Nov 2026 |
+| Clean price rows, 4 crops (S3b, verified) | 373,769 (2001-01-10 → 2026-11-06) | 4 crops | reports/data/validation_2026-11-07.json | 7 Nov 2026 |
+| Live board, same-day tomato spread (7 Nov, 7 mandis, partial day) | Gundlupet APMC ₹2,000 vs Chintamani APMC ₹1,000 per quintal (modal, before costs) | Tomato | GET /prices/live (raw: data/raw/s3/live_2026-11-07T105255Z) | 7 Nov 2026 |
 
 ## Data sources verified
 
 | Source | Verified on | Access method | Notes |
 |---|---|---|---|
-| (none yet) | | | |
+| S1 India Data Portal (APMC arrivals and prices) | 7 Nov 2026 | Manual download (dev mirror has no file; production needs sign-in) | 2019 → 29 Oct 2025; arrivals, market codes, lat/lon; licence not specified → never committed |
+| S3 data.gov.in current daily price (`9ef84268-…`) | 7 Nov 2026 | REST API, key required (sample key ≤10 rows) | Same-day snapshot, no arrivals; filter `filters[state.keyword]`; GODL-India |
+| S3b data.gov.in variety-wise daily prices (`35985678-…`) | 7 Nov 2026 | REST API, same key | 82,958,795 rows from 2009, updated 6 Nov 2026; filters State/District/Commodity/Arrival_Date; no arrivals; GODL-India |
+| S4 AIKosh variety-wise prices | 7 Nov 2026 | Download needs login | Backup only |
+| S17 MyMudra DSA blog | 7 Nov 2026 | Public page | Updated 5 Oct 2026; corrected reference to the gold-loan row 0.5–1.5% |
 
 ## Open issues / blockers
 
-- data.gov.in API key needed (human)
-- Confirm the S1 (India Data Portal) download method and licence
-- Field trips: Kolar APMC and Tumakuru APMC (see field/README.md)
+- **Human:** S1 manual download (indiadataportal.com → "APMC arrivals and prices (Agmarknet)") into `data/raw/manual/idp/`. This blocks arrivals, the S1-vs-S3b check, `test_end` and P4.
+- **Human:** review `reports/data/market_rename_candidates_2026-11-07.csv` and fill `human_confirmed` (yes/no) for the cluster mandis first.
+- **Human:** email India Data Portal about S1's licence.
+- **Human:** commit when ready, then regenerate reports (`python -m maaru.cli data build`) so their provenance stamp cites a clean commit.
+- Start evening S3 pulls (`python -m maaru.cli data fetch-live`, Windows Task Scheduler).
+- Does S5 (Agmarknet 2.0) give arrivals after Oct 2025? (P1)
+- Onion ₹ headline needs onion transport + storage costs: cited source or field value by **19 Nov**, else onion ships as forecast-only.
+- Primary sources still to find: RBI KCC circular (S14), Karnataka holidays (S15), onion storage (S16), post-harvest loss (S13). CGS-NPF (S11) is done.
 
 ## Session log
 
 - 7 Nov 2026: project docs created (CLAUDE.md, SPEC, DATA_SOURCES, BACKTEST_PROTOCOL, BUILD_PLAN, assumptions.yaml).
+- 7 Nov 2026: setup done (`.claude/` activated, `.env` from template, git init, commit `0b0bf1c`).
+- 7 Nov 2026: live source checks (S1, S3, S3b, S4, S17). Plan v1.1: 31 decisions in `docs/DECISIONS.md`. SPEC, DATA_SOURCES, BACKTEST_PROTOCOL, BUILD_PLAN, assumptions.yaml and the field kit updated. `assumptions.yaml` passes its schema rules (41 entries, 13 open nulls, all `field_pending`/`to_verify`).
+- 7 Nov 2026: **P0 built.** Backend package (`maaru.config` validator + `get_assumption` that never defaults, `maaru.data.manifest`, `maaru.redact`, `maaru.http` polite cached client, Typer CLI, FastAPI `/health`), frontend shell (Vite 8 + React + TS + Tailwind 4), `.gitattributes`. Early P1 code written but **not yet run on real data**: `maaru.data.ogd` (S3/S3b fetchers, CLI `data fetch-historical` / `data fetch-live`) and `maaru.data.clean`.
+  - Install note: PyPI downloads over this machine's default (IPv6) route ran at ~8 KB/s; over IPv4 at ~2.6 MB/s. Workaround used: `pip install --dry-run --report` to resolve, download the 73 wheels with `curl -4` from files.pythonhosted.org (all sha256 verified against PyPI), then `pip install --no-index --find-links <wheelhouse>`. Wheelhouse kept outside the repo at `..\.wheelhouse`.
+- 7 Nov 2026: data.gov.in API key generated (account owner signed in; key moved clipboard → `.env`, never printed). Test: S3 Karnataka 52 rows that day; S3b Karnataka Tomato 122,301 rows, Onion 103,337 rows.
+- 7 Nov 2026: **Audit round 1 FAIL → fixed.** Coverage look-ahead (D32), CGS-NPF primary source + stale CWC tariff + explicit design values (D33–D35), provenance stamps and secret hardening (D36). **Paging data loss found and fixed** (D37): S3b re-downloaded with verification; 23,784 rows recovered. Audit round 2: rows 3/4/10b PASS; rows 1/6 fixed (per-crop run selection, distinct-rows gate, computed rename sentence, untracked = dirty, summary hashes). 53 backend tests, 4 frontend tests pass.
+- 7 Nov 2026: **Team request: more crops + live prices.** Crop scan → 4 advisory crops (D38); verified Potato/Beans history; live mandi price board (backend `maaru.data.live`, API, app Prices tab) (D39); manifest cross-process lock (D40); crop-by-crop headline rule (D41). SPEC v1.2, BUILD_PLAN v1.2.
+- 7 Nov 2026: **Audit FAIL on the new features → fixed (D42).** Verified split fetch for busy days (live + crop scan); board summary like-for-like (same variety/grade/date, ≥ 2 mandis, ties listed, partial flagged); dropped-row counts; units tested directly (₹/crate keeps its stale label); crop rationale wording fixed (Beans/Carrot/Brinjal tie; perishable set listed). Re-run: crop scan 14/14 dates complete (ranking unchanged); live refresh 2026-11-07T11:03:43Z complete, 4,705 rows, 0 dropped, 118 commodities, 150 mandis; manifest 1051/1051 ok; 65 backend + 4 frontend tests pass.
+- 7 Nov 2026: **Government schemes directory (F13, D44)**: 19 official central + Karnataka links; link check 17/19 passed (PM-KISAN, KCC page and horticulture confirmed in a browser; PM-JAY and PM Kisan Maan-Dhan hidden until re-verified); `GET /schemes`; app Schemes tab (Kannada/English, safety notice). **S1 located (D45):** Old Data 2021–2025 (1006.3 MiB) + New Source 2025–2026 (765.5 MiB); awaiting the team's go-ahead to download. 70 backend + 4 frontend tests pass.
+- 7 Nov 2026: **S1 needs a login**: "Download Data" opens the India Data Portal (ISB) sign-in page (email or Google). The team must sign in in Chrome; then the two files (≈1.77 GB) can be downloaded.
+- 7 Nov 2026: **P2 built (interim, D46).** Villages: 2,012 (OSM, `data/raw/osm/2026-11-07/villages_overpass.json`). Mandis: 12 cluster mandis located (`config/mandis.yaml`, INTERIM, human check pending; map `reports/geo/mandis_map.svg`). Distances: 60 sampled villages × 12 mandis = 720 OSRM routes, 0 missing (`data/interim/distances.parquet`, `reports/geo/villages_sample.csv`); e.g. median km to Kolar 47.2, Chintamani 47.7, Binny Mill 91.6. Cost model F2 (`maaru/costs/net.py`) for tomato with labelled exclusions (before hamali, before transit loss) and declared transport grid; other crops refuse until costs are sourced. 78 backend tests pass; manifest 1074/1074 ok.
+  - **P2 acceptance still open:** human spot-check of 5 mandi points on a map (set `human_checked: true`), then replace interim points with S1 coordinates once downloaded.
+- 7 Nov 2026: **S1 requested** (both files) via the team's signed-in Chrome session; India Data Portal emails a download link when the zip is ready (D48). Next: drop files into `data/raw/manual/idp/`.
+- 7 Nov 2026: **P2 audit fixes**: commission restricted to its grid; real hamali/transit values deducted once filled; crate conversion in `maaru.costs.units`; Nominatim one shared rate-limited client; endpoints in `config/sources.yaml`; changed raw responses kept as new versions; geo summary stamped INTERIM + provenance. 84 tests.
+- 7 Nov 2026: **P3 first real numbers** (`reports/backtest/LATEST`, tomato, 60 villages, 2023-01-01 → 2025-10-31 provisional, 40,411 decisions per scenario). **B1 (price board) vs B0 (home mandi): median ₹0/q in every scenario; mean +₹159/q [95% CI 113–207] at transport ×1.0, +₹103 [58–150] at ×1.5, +₹49 [5–95] at ×2.0 (commission 0); ~25% of decisions worse by > ₹50/q; ~18–21% failed trips. OR (hindsight, never achievable) vs B0: median ₹60/q at ×1.0, ₹0 at ×1.5–2.0.** Honest reading: price information alone does not help the typical farmer and often backfires (stale prices, mandis that don't report); gains are concentrated on specific days. MM must win through forecasts, reliability, real costs and the risk rule (P4–P5). Before hamali/transit loss; modal prices; interim mandi points.
+- 7 Nov 2026: **S1 loaded** (88,994 Karnataka rows, 4 crops, 2021-01-01 → 2026-05-31, arrivals all in tonnes; `reports/data/s1_extract.json`). S1 coordinates unreliable across codes; OSM points cross-checked within 0.1–1.2 km (D51). `test_end` frozen 2026-05-31; lockbox Dec 2025 – May 2026 (D50).
+- 7 Nov 2026: **P4** forecaster v1 → v3 and glut warning (D49, D52). **P6** agent first cut with gates + mocks + case API (D53). 93 backend tests pass. **P5** MM headline backtest running.
+- 7 Nov 2026: **End-to-end case on real data** (village Devara Guttahalli, OSRM distances, live prices): consent → options → choice → MOCK transport booking `MOCK-76F23F9A`. First run picked a non-eligible mandi on a 5-day-old price → fixed (D54). App: café **case console** (Café tab) drives the full flow with MOCK badges.
+- 7 Nov 2026: **P5 headline (D55 leakage fixed first, D56):** MM vs status quo mean +₹150/q [115–189], downside 2.9% (price board ~25%), failed trips 784 vs 8,365; MM vs price board +₹2 [−18, 22] at transport ×1.0, +₹43 [23, 64] at ×1.5, +₹77 [55, 99] at ×2.0. Before hamali/transit loss; modal prices; development period only.
+- 7 Nov 2026: **Route + transport map (F14, D57)** in the Prices tab (Leaflet + OSM tiles, OSRM route, cost range, nearest OSM bus station; no bus fares). **Evidence tab (F9)** shows the real headline, forecast and glut metrics from `reports/` with DRAFT status. 96 backend + 4 frontend tests pass.
+- 7 Nov 2026: **Kannada voice loop live (D58):** keys verified (never printed); Sarvam TTS→STT round trip exact; Gemini `gemini-3.1-flash-lite` slot extraction (Kannada: Tomato 50 crates, village ದೇವರಗುಟ್ಟಹಳ್ಳಿ, owes trader; English: Onion 20 quintals, cash in 3 days; small talk → all null). API: `/intake/text`, `/intake/audio`, `/speech/tts`; app mic records → WAV → transcript + read-back spoken in Kannada. python-multipart added (sha256-verified wheel). 97 backend tests pass.
+- 7 Nov 2026: **Pending work finished (D59):** glut calibration (Brier 0.134 ≈ base rate; levels only), credit options for farmers who owe a trader, CLI `forecast run|glut`, `backtest mm`, judges' `README.md`. 98 backend tests pass. Final audit running.
+- **Still open (team):** commit; mandi map spot-check; 109 rename reviews; field trips (commission, hamali, transport quotes, transit damage, onion storage, payment delay); native Kannada review; real-phone voice test; onion/potato/beans costs → their ₹ results.
+- 7 Nov 2026: **Final audit FAIL → fixed (D60)** and headline rerun `20261107T162227Z_tomato_mm`: actual period 2023-01-01 → 2025-07-01; MM vs home +150/q [115, 189], bad outcomes 25.6% (price board) → 2.9% (MM), failed trips 783 vs 8365; MM vs price board +2 [-18, 22] at ×1.0, +43 at ×1.5, +77 at ×2.0. Consent before voice/LLM; like-for-like live options; labelled explanations; provenance in every run. 100 backend tests.
+
+- 8 Nov 2026: **Data-auditor re-audit of D60: PASS on all 6 items** (home_ref never uses the realised price; real period; provenance in each run; consent before voice/LLM; like-for-like options with labelled caveat; README matches metrics). Removed a pandas deprecation warning. 100 backend tests, ruff clean, 4 frontend tests, build OK. Next: commit, then rerun `data build`, `forecast run`, `forecast glut`, `backtest mm` so the runs carry a clean git hash (currently DRAFT/DIRTY).

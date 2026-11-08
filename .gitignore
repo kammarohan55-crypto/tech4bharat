@@ -22,3 +22,11 @@ field/audio/
 .DS_Store
 Thumbs.db
 .vscode/
+*.egg-info/
+build/
+# half-written manifest copies from an interrupted save
+data/.manifest.*.tmp
+data/.manifest.lock
+# large per-decision outputs (reproducible from code + data; metrics/summary are committed)
+reports/**/decisions.csv
+reports/**/predictions.csv

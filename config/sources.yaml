@@ -1,0 +1,11 @@
+# External service endpoints (golden rule 8: not hardcoded in code). Verified dates in DATA_SOURCES.md.
+osm:
+  overpass_url: https://overpass-api.de/api/interpreter        # verified 2026-11-07
+  nominatim_url: https://nominatim.openstreetmap.org/search    # verified 2026-11-07
+  nominatim_min_interval_s: 1.1                                 # usage policy: max 1 request/second
+sarvam:
+  stt_url: https://api.sarvam.ai/speech-to-text     # verified 2026-11-07 (docs.sarvam.ai); multipart file, <30 s audio
+  tts_url: https://api.sarvam.ai/text-to-speech     # verified 2026-11-07; JSON, returns base64 WAV in `audios`
+  language_code: kn-IN
+gemini:
+  base_url: https://generativelanguage.googleapis.com/v1beta   # verified 2026-11-07 (models list via the API)

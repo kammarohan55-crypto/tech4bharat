@@ -1,0 +1,27 @@
+{
+  "n": 6459,
+  "glut_rate": 0.1585,
+  "auc": 0.6809,
+  "brier": 0.15,
+  "brier_climatology": 0.1334,
+  "precision_at_recall_70": 0.2351,
+  "period": [
+    "2023-01-01",
+    "2025-11-30"
+  ],
+  "markets": [
+    "Binny Mill (F&V), Bangalore",
+    "Channapatana",
+    "Chickkaballapura",
+    "Chikkamagalore",
+    "Chintamani",
+    "Davangere",
+    "Doddaballa Pur",
+    "Kolar",
+    "Mulabagilu",
+    "Mysore (Bandipalya)",
+    "Ramanagara",
+    "Santhesargur",
+    "Siddapur"
+  ]
+}

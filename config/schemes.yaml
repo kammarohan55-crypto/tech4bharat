@@ -1,0 +1,196 @@
+# Government schemes and services for farmers and their families (F13, D44).
+#
+# RULES
+#  - Official government sites only (gov.in / nic.in / the scheme's own official domain).
+#  - No amounts, percentages or eligibility numbers here: they change, and the official page is the
+#    source of truth. Summaries say what the scheme is for and point to the official page.
+#  - Every link is checked by `python -m maaru.cli schemes check-links` (report in reports/schemes/).
+#    The app shows a link only if its latest check passed.
+#  - Kannada text was drafted by the dev team and needs native-speaker review.
+#  - Maaru-Mitra never applies on the farmer's behalf and never asks for fees.
+
+categories:
+  - {id: money, en: "Money, loans and credit", kn: "ಹಣ, ಸಾಲ ಮತ್ತು ಕ್ರೆಡಿಟ್"}
+  - {id: insurance, en: "Crop insurance and pension", kn: "ಬೆಳೆ ವಿಮೆ ಮತ್ತು ಪಿಂಚಣಿ"}
+  - {id: selling, en: "Selling and storage", kn: "ಮಾರಾಟ ಮತ್ತು ಸಂಗ್ರಹಣೆ"}
+  - {id: farm, en: "Soil, water and energy", kn: "ಮಣ್ಣು, ನೀರು ಮತ್ತು ವಿದ್ಯುತ್"}
+  - {id: family, en: "Health and children's education", kn: "ಆರೋಗ್ಯ ಮತ್ತು ಮಕ್ಕಳ ಶಿಕ್ಷಣ"}
+  - {id: karnataka, en: "Karnataka services", kn: "ಕರ್ನಾಟಕ ಸೇವೆಗಳು"}
+  - {id: find, en: "Find more schemes", kn: "ಇನ್ನಷ್ಟು ಯೋಜನೆಗಳು"}
+
+schemes:
+  - id: pm_kisan
+    category: money
+    level: central
+    name_en: PM-KISAN
+    name_kn: ಪಿಎಂ-ಕಿಸಾನ್
+    summary_en: Direct income support from the Government of India to landholding farmer families. Check your status and eKYC on the official site.
+    summary_kn: ಭೂಮಿ ಹೊಂದಿರುವ ರೈತ ಕುಟುಂಬಗಳಿಗೆ ಕೇಂದ್ರ ಸರ್ಕಾರದ ನೇರ ಆದಾಯ ನೆರವು. ನಿಮ್ಮ ಸ್ಥಿತಿ ಮತ್ತು ಇ-ಕೆವೈಸಿ ಅಧಿಕೃತ ತಾಣದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.
+    url: https://pmkisan.gov.in/
+    verified_in_browser: "2026-11-07: page title 'PM-Kisan Samman Nidhi' (site refuses automated requests)"
+
+  - id: kcc
+    category: money
+    level: central
+    name_en: Kisan Credit Card (KCC)
+    name_kn: ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ (ಕೆಸಿಸಿ)
+    summary_en: Low-interest crop loans from banks for farming needs; often cheaper than borrowing from a trader. Apply at your bank; scheme details on myScheme.
+    summary_kn: ಕೃಷಿ ಅಗತ್ಯಗಳಿಗೆ ಬ್ಯಾಂಕ್‌ಗಳಿಂದ ಕಡಿಮೆ ಬಡ್ಡಿಯ ಬೆಳೆ ಸಾಲ; ವ್ಯಾಪಾರಿಯಿಂದ ಸಾಲ ಪಡೆಯುವುದಕ್ಕಿಂತ ಹೆಚ್ಚಾಗಿ ಅಗ್ಗ. ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ; ವಿವರಗಳು myScheme ನಲ್ಲಿ.
+    url: https://www.myscheme.gov.in/schemes/kcc
+    verified_in_browser: "2026-11-07: page heading 'Kisan Credit Card', Ministry of Agriculture and Farmers Welfare"
+
+  - id: aif
+    category: money
+    level: central
+    name_en: Agriculture Infrastructure Fund
+    name_kn: ಕೃಷಿ ಮೂಲಸೌಕರ್ಯ ನಿಧಿ
+    summary_en: Financing support for post-harvest infrastructure such as storage and pack-houses, for farmers, FPOs and others.
+    summary_kn: ಸಂಗ್ರಹಣಾ ಗೋದಾಮು, ಪ್ಯಾಕ್-ಹೌಸ್‌ನಂತಹ ಕೊಯ್ಲಿನ ನಂತರದ ಮೂಲಸೌಕರ್ಯಕ್ಕೆ ರೈತರು, ಎಫ್‌ಪಿಒಗಳು ಮತ್ತು ಇತರರಿಗೆ ಹಣಕಾಸು ನೆರವು.
+    url: https://agriinfra.dac.gov.in/
+
+  - id: pmfby
+    category: insurance
+    level: central
+    name_en: Pradhan Mantri Fasal Bima Yojana (crop insurance)
+    name_kn: ಪ್ರಧಾನ ಮಂತ್ರಿ ಫಸಲ್ ಬಿಮಾ ಯೋಜನೆ (ಬೆಳೆ ವಿಮೆ)
+    summary_en: Crop insurance against losses from natural calamities, pests and diseases. Enrol before the season's cut-off date.
+    summary_kn: ನೈಸರ್ಗಿಕ ವಿಪತ್ತು, ಕೀಟ ಮತ್ತು ರೋಗಗಳಿಂದಾಗುವ ನಷ್ಟಕ್ಕೆ ಬೆಳೆ ವಿಮೆ. ಹಂಗಾಮಿನ ಕೊನೆಯ ದಿನಾಂಕದೊಳಗೆ ನೋಂದಾಯಿಸಿ.
+    url: https://pmfby.gov.in/
+
+  - id: pm_kmy
+    category: insurance
+    level: central
+    name_en: PM Kisan Maan-Dhan Yojana (pension)
+    name_kn: ಪಿಎಂ ಕಿಸಾನ್ ಮಾನ್-ಧನ್ ಯೋಜನೆ (ಪಿಂಚಣಿ)
+    summary_en: A voluntary pension scheme for small and marginal farmers for old age.
+    summary_kn: ಸಣ್ಣ ಮತ್ತು ಅತಿ ಸಣ್ಣ ರೈತರಿಗೆ ವೃದ್ಧಾಪ್ಯಕ್ಕಾಗಿ ಸ್ವಯಂಪ್ರೇರಿತ ಪಿಂಚಣಿ ಯೋಜನೆ.
+    url: https://maandhan.in/
+    unverified_note: "2026-11-07: maandhan.in is a Government of India (Ministry of Labour) site but its home page no longer mentions the Kisan pension; myscheme /schemes/pm-kmy is a 404. Hidden until a human confirms the scheme is open."
+
+  - id: enam
+    category: selling
+    level: central
+    name_en: e-NAM (National Agriculture Market)
+    name_kn: ಇ-ನಾಮ್ (ರಾಷ್ಟ್ರೀಯ ಕೃಷಿ ಮಾರುಕಟ್ಟೆ)
+    summary_en: Online trading platform linking APMC mandis, so buyers from other markets can bid on your produce.
+    summary_kn: ಎಪಿಎಂಸಿ ಮಂಡಿಗಳನ್ನು ಜೋಡಿಸುವ ಆನ್‌ಲೈನ್ ವ್ಯಾಪಾರ ವೇದಿಕೆ; ಬೇರೆ ಮಾರುಕಟ್ಟೆಗಳ ಖರೀದಿದಾರರೂ ನಿಮ್ಮ ಉತ್ಪನ್ನಕ್ಕೆ ಬಿಡ್ ಮಾಡಬಹುದು.
+    url: https://enam.gov.in/web/
+
+  - id: wdra
+    category: selling
+    level: central
+    name_en: Warehouse receipts and pledge loans (WDRA, e-NWR)
+    name_kn: ಗೋದಾಮು ರಸೀದಿ ಮತ್ತು ಅಡಮಾನ ಸಾಲ (ಡಬ್ಲ್ಯೂಡಿಆರ್‌ಎ, ಇ-ಎನ್‌ಡಬ್ಲ್ಯೂಆರ್)
+    summary_en: Store produce in a registered warehouse, get an electronic receipt and borrow against it instead of selling in a hurry.
+    summary_kn: ನೋಂದಾಯಿತ ಗೋದಾಮಿನಲ್ಲಿ ಉತ್ಪನ್ನ ಇಟ್ಟು ಎಲೆಕ್ಟ್ರಾನಿಕ್ ರಸೀದಿ ಪಡೆದು, ತರಾತುರಿಯಲ್ಲಿ ಮಾರುವ ಬದಲು ಅದರ ಮೇಲೆ ಸಾಲ ಪಡೆಯಿರಿ.
+    url: https://wdra.gov.in/
+
+  - id: soil_health
+    category: farm
+    level: central
+    name_en: Soil Health Card
+    name_kn: ಮಣ್ಣು ಆರೋಗ್ಯ ಕಾರ್ಡ್
+    summary_en: Soil testing with crop-wise nutrient and fertiliser advice for your field.
+    summary_kn: ನಿಮ್ಮ ಹೊಲದ ಮಣ್ಣು ಪರೀಕ್ಷೆ ಮತ್ತು ಬೆಳೆವಾರು ಪೋಷಕಾಂಶ, ಗೊಬ್ಬರ ಸಲಹೆ.
+    url: https://soilhealth.dac.gov.in/
+
+  - id: pmksy
+    category: farm
+    level: central
+    name_en: PM Krishi Sinchayee Yojana (micro-irrigation)
+    name_kn: ಪಿಎಂ ಕೃಷಿ ಸಿಂಚಾಯಿ ಯೋಜನೆ (ಸೂಕ್ಷ್ಮ ನೀರಾವರಿ)
+    summary_en: Support for drip and sprinkler irrigation ("More crop per drop").
+    summary_kn: ಹನಿ ಮತ್ತು ತುಂತುರು ನೀರಾವರಿಗೆ ನೆರವು ("ಪ್ರತಿ ಹನಿಗೆ ಹೆಚ್ಚು ಬೆಳೆ").
+    url: https://pmksy.gov.in/
+
+  - id: pm_kusum
+    category: farm
+    level: central
+    name_en: PM-KUSUM (solar pumps)
+    name_kn: ಪಿಎಂ-ಕುಸುಮ್ (ಸೌರ ಪಂಪ್‌ಸೆಟ್)
+    summary_en: Support for solar irrigation pumps and solarising farm pumps.
+    summary_kn: ಸೌರ ನೀರಾವರಿ ಪಂಪ್‌ಗಳು ಮತ್ತು ಕೃಷಿ ಪಂಪ್‌ಗಳನ್ನು ಸೌರೀಕರಿಸಲು ನೆರವು.
+    url: https://pmkusum.mnre.gov.in/
+
+  - id: pmjay
+    category: family
+    level: central
+    name_en: Ayushman Bharat PM-JAY (health cover)
+    name_kn: ಆಯುಷ್ಮಾನ್ ಭಾರತ್ ಪಿಎಂ-ಜೆಎವೈ (ಆರೋಗ್ಯ ರಕ್ಷೆ)
+    summary_en: Government health cover for hospital treatment for eligible families. Check eligibility on the official site.
+    summary_kn: ಅರ್ಹ ಕುಟುಂಬಗಳಿಗೆ ಆಸ್ಪತ್ರೆ ಚಿಕಿತ್ಸೆಗೆ ಸರ್ಕಾರದ ಆರೋಗ್ಯ ರಕ್ಷೆ. ಅರ್ಹತೆಯನ್ನು ಅಧಿಕೃತ ತಾಣದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ.
+    url: https://pmjay.gov.in/
+    unverified_note: "2026-11-07: pmjay.gov.in did not load (script or browser); nha.gov.in/PM-JAY rendered blank. Hidden until re-checked."
+
+  - id: nsp
+    category: family
+    level: central
+    name_en: National Scholarship Portal
+    name_kn: ರಾಷ್ಟ್ರೀಯ ವಿದ್ಯಾರ್ಥಿವೇತನ ಪೋರ್ಟಲ್
+    summary_en: One place to apply for central and state scholarships for school and college students.
+    summary_kn: ಶಾಲಾ ಮತ್ತು ಕಾಲೇಜು ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳಿಗೆ ಒಂದೇ ಕಡೆ ಅರ್ಜಿ.
+    url: https://scholarships.gov.in/
+
+  - id: ssp_karnataka
+    category: family
+    level: karnataka
+    name_en: Karnataka State Scholarship Portal (SSP)
+    name_kn: ಕರ್ನಾಟಕ ರಾಜ್ಯ ವಿದ್ಯಾರ್ಥಿವೇತನ ಪೋರ್ಟಲ್ (ಎಸ್‌ಎಸ್‌ಪಿ)
+    summary_en: Karnataka's portal for state scholarships, including scholarships for farmers' children announced by the state.
+    summary_kn: ರೈತರ ಮಕ್ಕಳ ವಿದ್ಯಾರ್ಥಿವೇತನ ಸೇರಿದಂತೆ ಕರ್ನಾಟಕ ರಾಜ್ಯ ವಿದ್ಯಾರ್ಥಿವೇತನಗಳ ಪೋರ್ಟಲ್.
+    url: https://ssp.karnataka.gov.in/
+
+  - id: fruits
+    category: karnataka
+    level: karnataka
+    name_en: FRUITS farmer registration (Karnataka)
+    name_kn: ಫ್ರೂಟ್ಸ್ ರೈತ ನೋಂದಣಿ (ಕರ್ನಾಟಕ)
+    summary_en: Karnataka's farmer ID system. Register once; many state agriculture benefits use your FRUITS ID.
+    summary_kn: ಕರ್ನಾಟಕದ ರೈತ ಗುರುತಿನ ವ್ಯವಸ್ಥೆ. ಒಮ್ಮೆ ನೋಂದಾಯಿಸಿ; ಹಲವು ರಾಜ್ಯ ಕೃಷಿ ಸೌಲಭ್ಯಗಳು ನಿಮ್ಮ ಫ್ರೂಟ್ಸ್ ಐಡಿ ಬಳಸುತ್ತವೆ.
+    url: https://fruits.karnataka.gov.in/
+
+  - id: raitamitra
+    category: karnataka
+    level: karnataka
+    name_en: Department of Agriculture, Karnataka (Raitha Mitra)
+    name_kn: ಕೃಷಿ ಇಲಾಖೆ, ಕರ್ನಾಟಕ (ರೈತ ಮಿತ್ರ)
+    summary_en: The state agriculture department's site, with current state schemes and how to apply through Raitha Samparka Kendras.
+    summary_kn: ರಾಜ್ಯ ಕೃಷಿ ಇಲಾಖೆಯ ತಾಣ; ಪ್ರಸ್ತುತ ರಾಜ್ಯ ಯೋಜನೆಗಳು ಮತ್ತು ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರಗಳ ಮೂಲಕ ಅರ್ಜಿ ಸಲ್ಲಿಸುವ ವಿಧಾನ.
+    url: https://raitamitra.karnataka.gov.in/
+
+  - id: horticulture_karnataka
+    category: karnataka
+    level: karnataka
+    name_en: Department of Horticulture, Karnataka
+    name_kn: ತೋಟಗಾರಿಕೆ ಇಲಾಖೆ, ಕರ್ನಾಟಕ
+    summary_en: State horticulture schemes for fruit and vegetable growers (including tomato, onion, potato and beans).
+    summary_kn: ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿ ಬೆಳೆಗಾರರಿಗೆ (ಟೊಮೆಟೊ, ಈರುಳ್ಳಿ, ಆಲೂಗಡ್ಡೆ, ಹುರುಳಿಕಾಯಿ ಸೇರಿ) ರಾಜ್ಯ ತೋಟಗಾರಿಕೆ ಯೋಜನೆಗಳು.
+    url: https://horticulturedir.karnataka.gov.in/
+    verified_in_browser: "2026-11-07: page title 'ತೋಟಗಾರಿಕೆ ಇಲಾಖೆ - Index' (site refuses automated requests)"
+
+  - id: seva_sindhu
+    category: karnataka
+    level: karnataka
+    name_en: Seva Sindhu (Karnataka online services)
+    name_kn: ಸೇವಾ ಸಿಂಧು (ಕರ್ನಾಟಕ ಆನ್‌ಲೈನ್ ಸೇವೆಗಳು)
+    summary_en: Apply online for many Karnataka government services and certificates.
+    summary_kn: ಹಲವು ಕರ್ನಾಟಕ ಸರ್ಕಾರಿ ಸೇವೆಗಳು ಮತ್ತು ಪ್ರಮಾಣಪತ್ರಗಳಿಗೆ ಆನ್‌ಲೈನ್ ಅರ್ಜಿ.
+    url: https://sevasindhu.karnataka.gov.in/
+
+  - id: bhoomi
+    category: karnataka
+    level: karnataka
+    name_en: Bhoomi land records (RTC / Pahani)
+    name_kn: ಭೂಮಿ ಭೂ ದಾಖಲೆಗಳು (ಆರ್‌ಟಿಸಿ / ಪಹಣಿ)
+    summary_en: View your land record (RTC); most farm schemes and loans ask for it.
+    summary_kn: ನಿಮ್ಮ ಭೂ ದಾಖಲೆ (ಆರ್‌ಟಿಸಿ) ನೋಡಿ; ಹೆಚ್ಚಿನ ಕೃಷಿ ಯೋಜನೆಗಳು ಮತ್ತು ಸಾಲಗಳಿಗೆ ಇದು ಬೇಕು.
+    url: https://landrecords.karnataka.gov.in/
+
+  - id: myscheme
+    category: find
+    level: central
+    name_en: myScheme (find every scheme you qualify for)
+    name_kn: ಮೈಸ್ಕೀಮ್ (ನಿಮಗೆ ಅರ್ಹವಾದ ಎಲ್ಲ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕಿ)
+    summary_en: The Government of India's official search for central and state schemes, with an eligibility checker.
+    summary_kn: ಕೇಂದ್ರ ಮತ್ತು ರಾಜ್ಯ ಯೋಜನೆಗಳ ಭಾರತ ಸರ್ಕಾರದ ಅಧಿಕೃತ ಹುಡುಕಾಟ, ಅರ್ಹತೆ ಪರಿಶೀಲನೆಯೊಂದಿಗೆ.
+    url: https://www.myscheme.gov.in/
