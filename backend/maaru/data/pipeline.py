@@ -82,8 +82,8 @@ def provenance_stamp(input_shas: list[str], run_summaries: list[Path] | None = N
             ["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
         ).stdout.strip()
         dirty = bool(
-            subprocess.run(
-                ["git", "-C", str(REPO_ROOT), "status", "--porcelain"],  # untracked code counts as dirty
+            subprocess.run(  # code/config only; reports are outputs
+                ["git", "-C", str(REPO_ROOT), "status", "--porcelain", "--", ".", ":!reports"],
                 capture_output=True,
                 text=True,
                 check=True,

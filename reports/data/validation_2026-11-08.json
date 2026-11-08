@@ -87,10 +87,10 @@
   "market_crop_pairs": 582,
   "eligible_pairs": 26,
   "provenance": {
-    "git_commit": "0da0fb003beb30e96773de7b3dd733d315d42bc3",
-    "git_dirty": true,
-    "assumptions_sha256": "d077ba851b0957b7ead8ce841227eec170c615c8f345c6b57c7ecea9372ed216",
-    "manifest_sha256": "5b367e765b9c265e885242565885db702b047477e7e10e9097afc0cfc8122923",
+    "git_commit": "82847efd78543f0874d0eee53172dc2f0e4c2b53",
+    "git_dirty": false,
+    "assumptions_sha256": "b0b272a798543f7bd179cd505d21c7eca9cf53fed52d390b02ba275641502123",
+    "manifest_sha256": "05c9bec35a8aadd3483a5ab561489c726ddf94dd6934f296a5fde5c9f2edc771",
     "inputs_sha256": "57c5721f0ababbde67aac440ec70a533015a8528a9e44d83c4720463c3f79af7",
     "inputs_count": 720,
     "run_summaries_sha256": {
@@ -100,5 +100,5 @@
       "data/interim/runs/s3b/2026-11-07_sorted/run_summary_beans.json": "64c6f84ac019acc8b4abc6c0669555797d7d50c93f8597c0dad7846d3b675094"
     }
   },
-  "status": "DRAFT: built from uncommitted code; commit, then rerun `data build` before citing"
+  "status": "citable"
 }

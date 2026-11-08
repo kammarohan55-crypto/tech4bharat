@@ -29,7 +29,7 @@ def write_provenance(out: Path, config: dict, inputs: list[Path]) -> None:
     ).stdout.strip()
     dirty = bool(
         subprocess.run(
-            ["git", "-C", str(REPO_ROOT), "status", "--porcelain"], capture_output=True, text=True
+            ["git", "-C", str(REPO_ROOT), "status", "--porcelain", "--", ".", ":!reports"], capture_output=True, text=True
         ).stdout.strip()
     )
     (out / "git_commit.txt").write_text(
