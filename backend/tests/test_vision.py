@@ -26,7 +26,11 @@ def _form(**kw):
         ({"photo_ok": False}, "retake"),
         ({"is_produce": False, "produce": None}, "retake"),
         ({"defects": ["rot"]}, "sort_and_sell_now"),
-        ({"share_affected": "over_20_percent", "defects": ["bruising"]}, "sort_and_sell_now"),
+        ({"share_affected": "over_20_percent", "defects": ["bruising"]}, "sort_and_sell_soon"),
+        (
+            {"produce": "potato", "defects": ["greening"], "share_affected": "over_20_percent"},
+            "sell_soon_do_not_store",
+        ),
         ({"produce": "potato", "defects": ["greening"]}, "sell_soon_do_not_store"),
         ({"produce": "onion", "defects": ["sprouting"]}, "sell_soon_do_not_store"),
         ({"produce": "beans", "defects": ["sprouting"]}, "good"),  # sprouting rule is for stored crops only

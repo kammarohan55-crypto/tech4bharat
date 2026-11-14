@@ -1,0 +1,22 @@
+{
+  "run_id": "20261114T041642Z_vision",
+  "model": "Gemini (LLM_MODEL in .env), temperature 0, strict JSON schema",
+  "tomato_vs_hand_labels": {
+    "sample": "20 per class, big tomatoes >=120 px, Laboro TEST",
+    "gemini": {
+      "answered": 55,
+      "of": 60,
+      "accuracy_when_answered": 0.8727
+    },
+    "mobilenet_f15": {
+      "answered": 59,
+      "of": 60,
+      "accuracy_when_answered": 0.7966
+    }
+  },
+  "commons_spot_check": {
+    "n": 15,
+    "advice_ok": 11,
+    "produce_ok": 13
+  }
+}

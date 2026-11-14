@@ -1,0 +1,1200 @@
+{
+ "tomato": [
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "capsicum",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": null,
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": false,
+    "is_produce": false,
+    "produce": null,
+    "ripeness": "not_applicable",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": null,
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": false,
+    "is_produce": true,
+    "produce": "other",
+    "ripeness": "not_applicable",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "low"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "other",
+    "ripeness": "unripe",
+    "defects": [
+     "bruising"
+    ],
+    "share_affected": "under_5_percent",
+    "confidence": "medium"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": null,
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": null,
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "other",
+    "ripeness": "not_applicable",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "green",
+   "gemini_band": "green",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "unripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "half_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "partly_ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "half_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "partly_ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "half_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "partly_ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "medium"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": null,
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "error": "vision HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spike"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "half_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "partly_ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "half_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "partly_ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "half_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "partly_ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "fully_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "half_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "partly_ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "half_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "partly_ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "half_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "partly_ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "half_ripened",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "partly_ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": null,
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "beans",
+    "ripeness": "not_applicable",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "medium"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "half_ripened",
+   "gemini_band": "half_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "partly_ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "fully_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "green",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "fully_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "fully_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "fully_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "fully_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "fully_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "fully_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "fully_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "fully_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "fully_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  },
+  {
+   "set": "tomato",
+   "true": "fully_ripened",
+   "gemini_band": "fully_ripened",
+   "mobilenet_band": "half_ripened",
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   }
+  }
+ ],
+ "commons": [
+  {
+   "file": "potato_sprouting_0.jpg",
+   "want_produce": "potato",
+   "want_advice": [
+    "sell_soon_do_not_store"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "potato",
+    "ripeness": "not_applicable",
+    "defects": [
+     "sprouting"
+    ],
+    "share_affected": "under_5_percent",
+    "confidence": "high"
+   },
+   "advice": "sell_soon_do_not_store",
+   "advice_ok": true,
+   "produce_ok": true
+  },
+  {
+   "file": "potato_sprouting_1.jpg",
+   "want_produce": "other",
+   "want_advice": [
+    "good",
+    "sell_soon_do_not_store",
+    "sort_and_sell_soon"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "potato",
+    "ripeness": "not_applicable",
+    "defects": [
+     "sprouting"
+    ],
+    "share_affected": "under_5_percent",
+    "confidence": "high"
+   },
+   "advice": "sell_soon_do_not_store",
+   "advice_ok": true,
+   "produce_ok": false
+  },
+  {
+   "file": "potato_green_0.jpg",
+   "want_produce": "potato",
+   "want_advice": [
+    "sell_soon_do_not_store"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "potato",
+    "ripeness": "not_applicable",
+    "defects": [
+     "greening"
+    ],
+    "share_affected": "5_to_20_percent",
+    "confidence": "high"
+   },
+   "advice": "sell_soon_do_not_store",
+   "advice_ok": true,
+   "produce_ok": true
+  },
+  {
+   "file": "potato_green_1.jpg",
+   "want_produce": "potato",
+   "want_advice": [
+    "sell_soon_do_not_store"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "potato",
+    "ripeness": "not_applicable",
+    "defects": [
+     "greening"
+    ],
+    "share_affected": "over_20_percent",
+    "confidence": "high"
+   },
+   "advice": "sort_and_sell_now",
+   "advice_ok": false,
+   "produce_ok": true
+  },
+  {
+   "file": "potato_good_0.jpg",
+   "want_produce": null,
+   "want_advice": [
+    "retake"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "potato",
+    "ripeness": "not_applicable",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   },
+   "advice": "good_can_store",
+   "advice_ok": false,
+   "produce_ok": true
+  },
+  {
+   "file": "potato_good_1.jpg",
+   "want_produce": null,
+   "want_advice": [
+    "retake"
+   ],
+   "gemini": {
+    "photo_ok": false,
+    "is_produce": false,
+    "produce": null,
+    "ripeness": "not_applicable",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   },
+   "advice": "retake",
+   "advice_ok": true,
+   "produce_ok": true
+  },
+  {
+   "file": "onion_rot_0.jpg",
+   "want_produce": "onion",
+   "want_advice": [
+    "sort_and_sell_now"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "onion",
+    "ripeness": "not_applicable",
+    "defects": [
+     "rot",
+     "discolouration"
+    ],
+    "share_affected": "over_20_percent",
+    "confidence": "high"
+   },
+   "advice": "sort_and_sell_now",
+   "advice_ok": true,
+   "produce_ok": true
+  },
+  {
+   "file": "onion_rot_1.jpg",
+   "want_produce": null,
+   "want_advice": [
+    "retake"
+   ],
+   "gemini": {
+    "photo_ok": false,
+    "is_produce": false,
+    "produce": null,
+    "ripeness": "not_applicable",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   },
+   "advice": "retake",
+   "advice_ok": true,
+   "produce_ok": true
+  },
+  {
+   "file": "onion_good_0.jpg",
+   "want_produce": "onion",
+   "want_advice": [
+    "good_can_store"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "onion",
+    "ripeness": "not_applicable",
+    "defects": [
+     "cracks"
+    ],
+    "share_affected": "under_5_percent",
+    "confidence": "high"
+   },
+   "advice": "sort_and_sell_soon",
+   "advice_ok": false,
+   "produce_ok": true
+  },
+  {
+   "file": "onion_good_1.jpg",
+   "want_produce": "onion",
+   "want_advice": [
+    "good_can_store"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "onion",
+    "ripeness": "not_applicable",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   },
+   "advice": "good_can_store",
+   "advice_ok": true,
+   "produce_ok": true
+  },
+  {
+   "file": "beans_good_0.jpg",
+   "want_produce": "beans",
+   "want_advice": [
+    "good"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "beans",
+    "ripeness": "not_applicable",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   },
+   "advice": "good",
+   "advice_ok": true,
+   "produce_ok": true
+  },
+  {
+   "file": "beans_good_1.jpg",
+   "want_produce": "beans",
+   "want_advice": [
+    "good",
+    "retake"
+   ],
+   "gemini": {
+    "error": "vision request failed: ConnectError"
+   },
+   "advice": "error",
+   "advice_ok": false,
+   "produce_ok": false
+  },
+  {
+   "file": "tomato_rot_0.jpg",
+   "want_produce": null,
+   "want_advice": [
+    "retake"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": false,
+    "produce": null,
+    "ripeness": "not_applicable",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   },
+   "advice": "retake",
+   "advice_ok": true,
+   "produce_ok": true
+  },
+  {
+   "file": "brinjal_good_0.jpg",
+   "want_produce": null,
+   "want_advice": [
+    "good",
+    "retake"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "tomato",
+    "ripeness": "ripe",
+    "defects": [],
+    "share_affected": "none",
+    "confidence": "high"
+   },
+   "advice": "good",
+   "advice_ok": true,
+   "produce_ok": true
+  },
+  {
+   "file": "brinjal_good_1.jpg",
+   "want_produce": "brinjal",
+   "want_advice": [
+    "good"
+   ],
+   "gemini": {
+    "photo_ok": true,
+    "is_produce": true,
+    "produce": "brinjal",
+    "ripeness": "not_applicable",
+    "defects": [
+     "discolouration"
+    ],
+    "share_affected": "under_5_percent",
+    "confidence": "high"
+   },
+   "advice": "good",
+   "advice_ok": true,
+   "produce_ok": true
+  }
+ ]
+}

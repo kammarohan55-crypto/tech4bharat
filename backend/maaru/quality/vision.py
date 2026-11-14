@@ -163,7 +163,7 @@ def advice(i: Inspection) -> dict:
     if not i.photo_ok or not i.is_produce:
         return {"code": "retake", "why": "produce not clearly visible"}
     d = set(i.defects)
-    if d & SEVERE or i.share_affected == "over_20_percent":
+    if d & SEVERE:  # severity comes from the kind of defect, not from how much of the photo shows it (D67)
         return {
             "code": "sort_and_sell_now",
             "why": "rot, mould or pests seen: remove damaged pieces today, they spread",
@@ -173,7 +173,7 @@ def advice(i: Inspection) -> dict:
     if (
         i.ripeness == "overripe"
         or d & {"soft_spots", "bruising", "cracks"}
-        or i.share_affected == "5_to_20_percent"
+        or i.share_affected in ("5_to_20_percent", "over_20_percent")
     ):
         return {
             "code": "sort_and_sell_soon",

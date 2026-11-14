@@ -47,11 +47,28 @@ Days to full red come from measured ripening times at 12–30 °C (Sun et al. 20
 range shown) and the Open-Meteo 3-day forecast. **Limits:** greenhouse Japanese data, one tomato per photo,
 time to red is not time to spoilage, Kolar hybrids may differ. The photo is never stored. Run `20261114T041156Z_ripeness`.
 
+### Any-produce photo check (onion, potato, beans, brinjal and more): prebuilt model, no training
+
+A ready-made vision model (Gemini) only fills a strict form of what is *visible* (produce, ripeness, rot, mould,
+sprouting, greening, bruises, share affected); fixed rules in code turn that into advice (sort and sell now /
+sell soon, don't store / good, can store). Consent first; the photo is re-encoded (no location data) and never
+stored. Measured before use (run `20261114T041642Z_vision`):
+
+| Check | Result |
+|---|---|
+| Tomato ripeness vs hand labels (20 per class) | Gemini **87%** on 55/60 answered · our MobileNet 80% on the same photos |
+| Public photos (potato, onion, beans, brinjal, plus a painting, a logo and a microscope slide) | right advice **11/15**, right produce 13/15 |
+
+Misses we report: a Van Gogh potato painting accepted as potatoes, dry onion skin read as cracks, one
+"high demand" error from the provider, and one green-potato photo where our own rule (not the model) escalated
+a large share of greening to "rot" — fixed after the run (D67), so the 11/15 is the pre-fix
+score. 15 photos is a spot check, not a validation.
+
 ## What it does (app tabs)
 
 | Tab | What |
 |---|---|
-| ರೈತರು / Farmer | **Tomato photo check** (ripeness, days to full red, listen/share) · Consent first → speak in Kannada → Sarvam STT → Gemini fills a strict JSON form → template read-back spoken by Sarvam TTS |
+| ರೈತರು / Farmer | **Tomato photo check** (ripeness, days to full red, listen/share) · **any-produce photo check** · Consent first → speak in Kannada → Sarvam STT → Gemini fills a strict JSON form → template read-back spoken by Sarvam TTS |
 | ಬೆಲೆಗಳು / Prices | Live prices (auto-refreshed hourly from data.gov.in) at 150 Karnataka mandis for 118 crops (data.gov.in), same-day same-variety comparison; road route + transport-cost range + nearest bus stand on a map |
 | ಯೋಜನೆಗಳು / Schemes | 17 verified official links (PM-KISAN, KCC, crop insurance, e-NAM, warehouse loans, scholarships, Karnataka services) |
 | ಕೆಫೆ / Café | Café advisor runs a case: consent → options (live price × road distance × cost model) → farmer decides → MOCK booking |

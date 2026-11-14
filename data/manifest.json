@@ -12221,6 +12221,17 @@
       "bytes": 41507,
       "rows": null,
       "notes": ""
+    },
+    {
+      "path": "data/raw/osm/2026-11-14/bus_stations_overpass.json",
+      "source_id": "S7",
+      "url_or_page": "https://overpass-api.de/api/interpreter",
+      "downloaded_at": "2026-11-14T04:21:50+00:00",
+      "downloaded_by": "code",
+      "sha256": "3c5ee14159c2c200d83781b7cbf8d463c44b660670db9df9fa47ab30c817d6fe",
+      "bytes": 11674,
+      "rows": 34,
+      "notes": "overpass query: [out:json][timeout:120];area[\"name\"=\"Karnataka\"][\"admin_level\"=\"4\"]->.ka;area[\"name\"~\"^Kolar$|^Chikkaballapur$|^Bangalore$|^Bengaluru$|^Bengaluru Rural$|^Bengaluru South$|^Tumkur$|^Tumakuru$\"][\"admin_level\"=\"5\"](area.ka)->.d;nwr[\"amenity\"=\"bus_station\"](area.d);out center;"
     }
   ]
 }
