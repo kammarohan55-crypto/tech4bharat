@@ -68,7 +68,7 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
         body: JSON.stringify({ text: sentence, lang }),
       });
       if (!r.ok) throw new Error((await r.json()).detail ?? r.statusText);
-      new Audio(`data:audio/wav;base64,${(await r.json()).audio_wav_b64}`).play();
+      await new Audio(`data:audio/wav;base64,${(await r.json()).audio_wav_b64}`).play();
     } catch (e) {
       setErr(String((e as Error).message));
     }

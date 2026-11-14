@@ -77,6 +77,8 @@ def run(commons_dir: Path, per_class: int = 20, pause_s: float = 4.5) -> Path:
     rows = []
     for cls, a, fname in _tomato_sample(per_class):
         im = cv2.imread(str(LABORO / "test" / fname))
+        if im is None:
+            continue
         x, y, w, h = map(int, a["bbox"])
         crop = im[y : y + h, x : x + w]
         try:

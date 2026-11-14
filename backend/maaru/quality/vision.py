@@ -152,13 +152,10 @@ def _call(jpeg: bytes) -> str:
 
 def inspect(bgr: np.ndarray, call=_call) -> Inspection:
     jpeg = prepare(bgr)
-    last = None
-    for _ in range(2):
-        try:
-            return Inspection.model_validate(json.loads(call(jpeg)))
-        except (ValueError, KeyError, IndexError) as exc:
-            last = exc
-    raise VisionError(f"vision output invalid: {type(last).__name__}")
+    try:  # temperature 0: a retry would return the same answer, so refuse instead
+        return Inspection.model_validate(json.loads(call(jpeg)))
+    except (ValueError, KeyError, IndexError) as exc:
+        raise VisionError(f"vision output invalid: {type(exc).__name__}") from None
 
 
 def advice(i: Inspection) -> dict:

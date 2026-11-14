@@ -131,12 +131,16 @@ _MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 _STD = np.array([0.229, 0.224, 0.225], np.float32)
 
 
+import threading  # noqa: E402
+
+
 class MobileNet:
     """MobileNetV2 (ImageNet, ONNX model zoo) run with OpenCV DNN (same outputs as ONNX Runtime within 1e-5,
     checked 14 Nov 2026; avoids a native-DLL clash on Windows)."""
 
     def __init__(self, onnx_path):
         self.net = cv2.dnn.readNetFromONNX(str(onnx_path))
+        self._lock = threading.Lock()  # setInput/forward share state
 
     def features(self, crops_bgr: list[np.ndarray]) -> np.ndarray:
         x = np.stack(
@@ -154,8 +158,9 @@ class MobileNet:
                 for c in crops_bgr
             ]
         )
-        self.net.setInput(x)
-        return self.net.forward()
+        with self._lock:
+            self.net.setInput(x)
+            return self.net.forward()
 
 
 BANDS = {

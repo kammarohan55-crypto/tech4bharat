@@ -53,6 +53,9 @@ async def guard(request: Request, call_next):
         q, now = _hits[key], time.monotonic()
         while q and now - q[0] > 60:
             q.popleft()
+        if not q:
+            _hits.pop(key, None)
+            q = _hits[key]
         if len(q) >= limit:
             return JSONResponse({"detail": "too many requests, please wait a minute"}, status_code=429)
         q.append(now)

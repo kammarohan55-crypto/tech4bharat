@@ -48,7 +48,7 @@ def test_invalid_model_output_is_rejected_not_guessed():
 
     with pytest.raises(vision.VisionError):
         vision.inspect(np.zeros((50, 50, 3), np.uint8), call=bad)
-    assert len(calls) == 2  # one retry, then refuse
+    assert len(calls) == 1  # temperature 0: no pointless retry, refuse
 
 
 def test_prepare_strips_exif_and_downsizes():

@@ -310,6 +310,7 @@ def evidence_summary() -> dict:
 # -- voice intake (F8): Sarvam STT -> Gemini slots -> template read-back -> Sarvam TTS ------------
 
 from fastapi import File, Form, UploadFile  # noqa: E402
+from starlette.concurrency import run_in_threadpool  # noqa: E402
 
 
 class TextIn(BaseModel):
@@ -334,7 +335,7 @@ def _require_consent(given: bool, channel: str) -> None:
 
     if not given:
         raise HTTPException(
-            403, "consent required before your voice/text is sent to the speech and language services"
+            403, "consent required before your voice, text or photo is sent to an outside AI service"
         )
     audit("intake", "intake", f"{channel}_consent")
 
@@ -391,7 +392,7 @@ async def quality_photo(file: UploadFile = File(...), village_id: str | None = F
         bgr = ripeness.decode(body)
     except ValueError as exc:
         raise HTTPException(400, "not an image") from exc
-    out = {"crop": "Tomato", **ripeness.assess(bgr)}
+    out = {"crop": "Tomato", **(await run_in_threadpool(ripeness.assess, bgr))}
     if out.get("stage") is None:
         return out
     if not village_id:
@@ -404,7 +405,7 @@ async def quality_photo(file: UploadFile = File(...), village_id: str | None = F
     if not v:
         raise HTTPException(404, "unknown village")
     try:
-        temp = shelf.forecast_mean_temp(v["lat"], v["lon"])
+        temp = await run_in_threadpool(shelf.forecast_mean_temp, v["lat"], v["lon"])
     except Exception as exc:  # weather service down: say so, never guess a temperature
         out["days_to_red"] = None
         out["days_note"] = f"temperature forecast unavailable ({type(exc).__name__})"
@@ -455,7 +456,7 @@ async def quality_inspect(file: UploadFile = File(...), consent: bool = Form(Fal
     except ValueError as exc:
         raise HTTPException(400, "not an image") from exc
     try:
-        ins = vision.inspect(bgr)
+        ins = await run_in_threadpool(vision.inspect, bgr)
     except vision.VisionError as exc:
         raise HTTPException(503, str(exc)) from None
     return {

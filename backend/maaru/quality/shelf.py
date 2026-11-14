@@ -13,6 +13,7 @@ depends on handling, and we have no sourced number for that at ambient temperatu
 
 from __future__ import annotations
 
+import time
 from functools import lru_cache
 
 import numpy as np
@@ -21,6 +22,8 @@ import yaml
 from maaru.config import REPO_ROOT
 from maaru.http import PoliteClient
 
+FORECAST_REUSE_S = 3600  # reuse a village's forecast for an hour
+_FORECASTS: dict = {}
 TABLE = REPO_ROOT / "config" / "ripening_days.yaml"
 
 
@@ -68,7 +71,11 @@ def _base_labels() -> list[str]:
 def forecast_mean_temp(lat: float, lon: float, days: int = 3, client: PoliteClient | None = None) -> dict:
     """Mean of the next `days` daily (max+min)/2 temperatures at the village (Open-Meteo forecast API)."""
     src = yaml.safe_load((REPO_ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))["open_meteo"]
-    client = client or PoliteClient(min_interval=1.0, timeout=30)
+    key = (round(lat, 3), round(lon, 3), days)
+    hit = _FORECASTS.get(key)
+    if hit and time.monotonic() - hit[0] < FORECAST_REUSE_S:
+        return hit[1]
+    client = client or PoliteClient(min_interval=1.0, timeout=30, cache_dir=None)  # forecasts must be fresh
     r = client.get(
         src["forecast_url"],
         {
@@ -81,9 +88,11 @@ def forecast_mean_temp(lat: float, lon: float, days: int = 3, client: PoliteClie
     )
     d = r.json()["daily"]
     means = [(a + b) / 2 for a, b in zip(d["temperature_2m_max"], d["temperature_2m_min"], strict=True)]
-    return {
+    out = {
         "mean_c": round(sum(means) / len(means), 1),
         "dates": d["time"],
         "daily_mean_c": means,
         "source": "Open-Meteo forecast",
     }
+    _FORECASTS[key] = (time.monotonic(), out)
+    return out

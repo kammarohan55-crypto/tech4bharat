@@ -29,7 +29,17 @@ const ADVICE_KEY: Record<string, StringKey> = {
   good: "advGood",
 };
 
-export function ProduceCheck({ t }: { t: T; lang: Lang }) {
+const KN: Record<string, string> = {
+  tomato: "ಟೊಮೆಟೊ", onion: "ಈರುಳ್ಳಿ", potato: "ಆಲೂಗಡ್ಡೆ", beans: "ಬೀನ್ಸ್", chilli: "ಮೆಣಸಿನಕಾಯಿ", brinjal: "ಬದನೆಕಾಯಿ",
+  cabbage: "ಎಲೆಕೋಸು", cauliflower: "ಹೂಕೋಸು", carrot: "ಗಜ್ಜರಿ", okra: "ಬೆಂಡೆಕಾಯಿ", capsicum: "ದಪ್ಪ ಮೆಣಸಿನಕಾಯಿ",
+  cucumber: "ಸೌತೆಕಾಯಿ", banana: "ಬಾಳೆಹಣ್ಣು", mango: "ಮಾವು", other: "ಇತರ",
+  rot: "ಕೊಳೆತ", mould: "ಬೂಸ್ಟ್", sprouting: "ಮೊಳಕೆ", greening: "ಹಸಿರು ಕಲೆ", bruising: "ಗಾಯ", cracks: "ಬಿರುಕು",
+  shrivelling: "ಸುಕ್ಕು", insect_damage: "ಕೀಟ ಹಾನಿ", soft_spots: "ಮೆತ್ತಗಾದ ಭಾಗ", discolouration: "ಬಣ್ಣ ಬದಲಾವಣೆ",
+  under_5_percent: "ಸ್ವಲ್ಪ", "5_to_20_percent": "ಕೆಲವು", over_20_percent: "ಹೆಚ್ಚು",
+};
+
+export function ProduceCheck({ t, lang }: { t: T; lang: Lang }) {
+  const name = (s: string) => (lang === "kn" ? (KN[s] ?? s) : s.replace(/_/g, " "));
   const [consent, setConsent] = useState(false);
   const [out, setOut] = useState<Out | null>(null);
   const [busy, setBusy] = useState(false);
@@ -92,14 +102,14 @@ export function ProduceCheck({ t }: { t: T; lang: Lang }) {
           </p>
           {out.inspection.is_produce && (
             <p className="text-sm text-stone-700">
-              {t("inspectSeen")}: <b>{out.inspection.produce}</b>
-              {out.inspection.defects.length > 0 && <> · {out.inspection.defects.join(", ").replace(/_/g, " ")}</>}
-              {out.inspection.share_affected !== "none" && <> · {out.inspection.share_affected.replace(/_/g, " ")}</>}
+              {t("inspectSeen")}: <b>{name(out.inspection.produce ?? "other")}</b>
+              {out.inspection.defects.length > 0 && <> · {out.inspection.defects.map(name).join(", ")}</>}
+              {out.inspection.share_affected !== "none" && <> · {name(out.inspection.share_affected)}</>}
             </p>
           )}
           {rel && (
             <p className="text-[11px] text-stone-600">
-              {t("inspectReliability")}: tomato {rel.tomato.accuracy_when_answered != null ? Math.round(rel.tomato.accuracy_when_answered * 100) : "–"}% ({rel.tomato.answered}/{rel.tomato.of}) · spot check {rel.spot_check.advice_ok}/{rel.spot_check.n}
+              {t("inspectReliability")}: {t("relTomato")} {rel.tomato.accuracy_when_answered != null ? Math.round(rel.tomato.accuracy_when_answered * 100) : "–"}% ({rel.tomato.answered}/{rel.tomato.of}) · {t("relSpot")} {rel.spot_check.advice_ok}/{rel.spot_check.n}
             </p>
           )}
         </div>
