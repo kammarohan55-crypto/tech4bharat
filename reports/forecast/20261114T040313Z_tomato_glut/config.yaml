@@ -1,0 +1,5 @@
+glut: isotonic on the latest 20% of each training window (before the cutoff)
+period:
+- '2023-01-01'
+- '2025-11-30'
+assumptions_sha256: eac843a4ae8260c081d78a12b865c24a5a89e2e1006b2b73cb68369fab20dcae

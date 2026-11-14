@@ -1,0 +1,510 @@
+{
+  "run_id": "20261114T040531Z_tomato_mm",
+  "forecast_run": "20261114T040253Z_tomato_forecast",
+  "requested_period": [
+    "2023-01-01",
+    "2025-11-30"
+  ],
+  "period": [
+    "2023-01-01",
+    "2025-07-01"
+  ],
+  "period_note": "decision days = days the home mandi reported (B0 needs that price); the standard Tomato/FAQ series under the pre-rename market names ends here in S3b",
+  "scenarios": [
+    {
+      "transport_multiplier": 1.0,
+      "commission_pct": "5",
+      "risk_tolerance": 0.0,
+      "decisions": 40411,
+      "mm_failed_trips": 681,
+      "b1_failed_trips": 8365,
+      "mm_moved_share": 0.2289,
+      "mm_wait_share": 0.0538,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 151.85,
+        "p10": 0.0,
+        "share_ge_0": 0.9694,
+        "share_worse_than_downside": 0.0265,
+        "mean_ci95": [
+          117.6143677260052,
+          191.55575515461516
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 4.04,
+        "p10": -379.83,
+        "share_ge_0": 0.7709,
+        "share_worse_than_downside": 0.2119,
+        "mean_ci95": [
+          -16.29382803040751,
+          24.269282071453276
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 147.81,
+        "p10": -500.0,
+        "share_ge_0": 0.7194,
+        "share_worse_than_downside": 0.2556,
+        "mean_ci95": [
+          103.9602358399986,
+          196.00661884842165
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.0,
+      "commission_pct": "5",
+      "risk_tolerance": 50.0,
+      "decisions": 40411,
+      "mm_failed_trips": 856,
+      "b1_failed_trips": 8365,
+      "mm_moved_share": 0.2617,
+      "mm_wait_share": 0.0731,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 155.26,
+        "p10": 0.0,
+        "share_ge_0": 0.9567,
+        "share_worse_than_downside": 0.036,
+        "mean_ci95": [
+          120.88010019306469,
+          196.53600107414564
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 7.45,
+        "p10": -370.33,
+        "share_ge_0": 0.7824,
+        "share_worse_than_downside": 0.2008,
+        "mean_ci95": [
+          -12.494318484113405,
+          27.608718051490783
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 147.81,
+        "p10": -500.0,
+        "share_ge_0": 0.7194,
+        "share_worse_than_downside": 0.2556,
+        "mean_ci95": [
+          103.9602358399986,
+          196.00661884842165
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.0,
+      "commission_pct": "5",
+      "risk_tolerance": 100.0,
+      "decisions": 40411,
+      "mm_failed_trips": 1130,
+      "b1_failed_trips": 8365,
+      "mm_moved_share": 0.3071,
+      "mm_wait_share": 0.1421,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 158.79,
+        "p10": 0.0,
+        "share_ge_0": 0.9258,
+        "share_worse_than_downside": 0.0579,
+        "mean_ci95": [
+          124.00597681878455,
+          199.86164472901064
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 10.98,
+        "p10": -346.33,
+        "share_ge_0": 0.7862,
+        "share_worse_than_downside": 0.1962,
+        "mean_ci95": [
+          -8.516859970798324,
+          31.389958997873986
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 147.81,
+        "p10": -500.0,
+        "share_ge_0": 0.7194,
+        "share_worse_than_downside": 0.2556,
+        "mean_ci95": [
+          103.9602358399986,
+          196.00661884842165
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.5,
+      "commission_pct": "5",
+      "risk_tolerance": 0.0,
+      "decisions": 40411,
+      "mm_failed_trips": 568,
+      "b1_failed_trips": 7802,
+      "mm_moved_share": 0.2023,
+      "mm_wait_share": 0.0443,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 135.29,
+        "p10": 0.0,
+        "share_ge_0": 0.9729,
+        "share_worse_than_downside": 0.024,
+        "mean_ci95": [
+          102.89147775017962,
+          173.87846413989337
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 45.53,
+        "p10": -337.0,
+        "share_ge_0": 0.7877,
+        "share_worse_than_downside": 0.1914,
+        "mean_ci95": [
+          24.11582226019795,
+          66.52227563313673
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 89.77,
+        "p10": -712.0,
+        "share_ge_0": 0.7337,
+        "share_worse_than_downside": 0.2488,
+        "mean_ci95": [
+          46.13582680016618,
+          136.20110386604085
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.5,
+      "commission_pct": "5",
+      "risk_tolerance": 50.0,
+      "decisions": 40411,
+      "mm_failed_trips": 703,
+      "b1_failed_trips": 7802,
+      "mm_moved_share": 0.2298,
+      "mm_wait_share": 0.0621,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 138.11,
+        "p10": 0.0,
+        "share_ge_0": 0.9623,
+        "share_worse_than_downside": 0.0322,
+        "mean_ci95": [
+          105.03022198516423,
+          176.73301756148646
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 48.35,
+        "p10": -320.0,
+        "share_ge_0": 0.7979,
+        "share_worse_than_downside": 0.1816,
+        "mean_ci95": [
+          28.038914554448205,
+          69.59830531269974
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 89.77,
+        "p10": -712.0,
+        "share_ge_0": 0.7337,
+        "share_worse_than_downside": 0.2488,
+        "mean_ci95": [
+          46.13582680016618,
+          136.20110386604085
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 1.5,
+      "commission_pct": "5",
+      "risk_tolerance": 100.0,
+      "decisions": 40411,
+      "mm_failed_trips": 983,
+      "b1_failed_trips": 7802,
+      "mm_moved_share": 0.2637,
+      "mm_wait_share": 0.1278,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 139.81,
+        "p10": 0.0,
+        "share_ge_0": 0.9349,
+        "share_worse_than_downside": 0.053,
+        "mean_ci95": [
+          106.16330680061475,
+          179.34858682871754
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 50.05,
+        "p10": -300.0,
+        "share_ge_0": 0.8,
+        "share_worse_than_downside": 0.1793,
+        "mean_ci95": [
+          30.075110604858803,
+          70.87217208962
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 89.77,
+        "p10": -712.0,
+        "share_ge_0": 0.7337,
+        "share_worse_than_downside": 0.2488,
+        "mean_ci95": [
+          46.13582680016618,
+          136.20110386604085
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 2.0,
+      "commission_pct": "5",
+      "risk_tolerance": 0.0,
+      "decisions": 40411,
+      "mm_failed_trips": 461,
+      "b1_failed_trips": 7177,
+      "mm_moved_share": 0.1779,
+      "mm_wait_share": 0.0379,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 121.24,
+        "p10": 0.0,
+        "share_ge_0": 0.9766,
+        "share_worse_than_downside": 0.0206,
+        "mean_ci95": [
+          90.63784925958576,
+          157.12102128361445
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 78.77,
+        "p10": -303.0,
+        "share_ge_0": 0.8164,
+        "share_worse_than_downside": 0.1699,
+        "mean_ci95": [
+          56.25268524613403,
+          101.71148530113396
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 42.47,
+        "p10": -933.5,
+        "share_ge_0": 0.7532,
+        "share_worse_than_downside": 0.2265,
+        "mean_ci95": [
+          0.47378438682593293,
+          86.94162025578879
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 2.0,
+      "commission_pct": "5",
+      "risk_tolerance": 50.0,
+      "decisions": 40411,
+      "mm_failed_trips": 612,
+      "b1_failed_trips": 7177,
+      "mm_moved_share": 0.2041,
+      "mm_wait_share": 0.0551,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 123.05,
+        "p10": 0.0,
+        "share_ge_0": 0.9648,
+        "share_worse_than_downside": 0.0294,
+        "mean_ci95": [
+          91.4312012970703,
+          160.9917791384759
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 80.58,
+        "p10": -275.0,
+        "share_ge_0": 0.8235,
+        "share_worse_than_downside": 0.1629,
+        "mean_ci95": [
+          59.24220110513297,
+          102.64642291870864
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 42.47,
+        "p10": -933.5,
+        "share_ge_0": 0.7532,
+        "share_worse_than_downside": 0.2265,
+        "mean_ci95": [
+          0.47378438682593293,
+          86.94162025578879
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "transport_multiplier": 2.0,
+      "commission_pct": "5",
+      "risk_tolerance": 100.0,
+      "decisions": 40411,
+      "mm_failed_trips": 841,
+      "b1_failed_trips": 7177,
+      "mm_moved_share": 0.2322,
+      "mm_wait_share": 0.1196,
+      "MM_vs_B0": {
+        "median": 0.0,
+        "mean": 124.87,
+        "p10": 0.0,
+        "share_ge_0": 0.9382,
+        "share_worse_than_downside": 0.0495,
+        "mean_ci95": [
+          92.90365689477166,
+          162.97570079816316
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "MM_vs_B1": {
+        "median": 0.0,
+        "mean": 82.4,
+        "p10": -265.67,
+        "share_ge_0": 0.8233,
+        "share_worse_than_downside": 0.162,
+        "mean_ci95": [
+          61.40351520687267,
+          104.67792451136299
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "B1_vs_B0": {
+        "median": 0.0,
+        "mean": 42.47,
+        "p10": -933.5,
+        "share_ge_0": 0.7532,
+        "share_worse_than_downside": 0.2265,
+        "mean_ci95": [
+          0.47378438682593293,
+          86.94162025578879
+        ],
+        "median_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

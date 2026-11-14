@@ -1,0 +1,5 @@
+{
+  "data\\processed\\prices_daily_s3b.parquet": "cf9c156abd1c6f8f04bbc7fdba7066832e17e62753db5b134a56c00cd3b783c3",
+  "data\\interim\\distances.parquet": "69d64d30024f7d5891d8d2ddc5a0346e6d0ab0278b6c60e871f79440cde14470",
+  "reports\\forecast\\20261114T040253Z_tomato_forecast\\predictions.csv": "e3125327131694fb5f61e61f8dac0e2ed8dcb26bcbaa0a450556d87ddc807490"
+}

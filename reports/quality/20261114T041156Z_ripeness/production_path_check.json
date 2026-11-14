@@ -1,0 +1,34 @@
+{
+  "what": "ripeness.assess() on full-resolution box crops of every TEST tomato",
+  "n": 1996,
+  "answered_share": 0.9795,
+  "band_accuracy_when_answered": 0.8977,
+  "macro_f1_when_answered": 0.8361,
+  "confusion_rows_true_cols_pred": [
+    [
+      1225,
+      47,
+      5
+    ],
+    [
+      25,
+      294,
+      19
+    ],
+    [
+      2,
+      102,
+      236
+    ]
+  ],
+  "refused_by_true_class": [
+    39,
+    1,
+    1
+  ],
+  "classes": [
+    "green",
+    "half_ripened",
+    "fully_ripened"
+  ]
+}
