@@ -21,6 +21,10 @@ from maaru.data.ogd import OgdError
 
 log = logging.getLogger("maaru.api")
 
+from maaru.observability import init_sentry  # noqa: E402
+
+init_sentry("api")  # no-op unless SENTRY_DSN is set
+
 
 def _auto_refresh(stop: threading.Event) -> None:
     """Keep the live price board current: refresh from data.gov.in every `live_prices.auto_refresh_minutes`.

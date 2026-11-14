@@ -56,6 +56,9 @@ class Settings(BaseModel):
     osrm_base_url: str | None = None
     google_maps_api_key: SecretStr | None = None
     http_user_agent: str | None = None
+    sentry_dsn: SecretStr | None = None
+    sentry_environment: str | None = None
+    sentry_traces_sample_rate: float | None = None
 
     def secret_presence(self) -> dict[str, bool]:
         """Which secrets are set (booleans only; never the values)."""

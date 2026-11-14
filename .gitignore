@@ -30,3 +30,5 @@ data/.manifest.lock
 # large per-decision outputs (reproducible from code + data; metrics/summary are committed)
 reports/**/decisions.csv
 reports/**/predictions.csv
+# local env overrides (frontend/.env.local holds the Sentry DSN)
+*.local

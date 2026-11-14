@@ -37,7 +37,7 @@ CSP = (
     "default-src 'self'; "
     "img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; "
     "media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; "
-    "connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"
+    "connect-src 'self' https://*.ingest.de.sentry.io; frame-ancestors 'none'; base-uri 'self'"
 )
 
 # mounted sub-apps do not run their own lifespan, so the live-price auto-refresh is attached here
