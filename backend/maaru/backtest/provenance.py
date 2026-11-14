@@ -5,7 +5,6 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-import pandas as pd
 import yaml
 
 from maaru.config import ASSUMPTIONS_PATH, REPO_ROOT, get_assumption
@@ -16,6 +15,8 @@ def dev_period() -> tuple[str, str, str]:
     """(train_start, test_start, development end = test_end minus the lockbox months), all from assumptions."""
     train_start = str(get_assumption("backtest_periods.train_start").value)
     test_start = str(get_assumption("backtest_periods.test_start").value)
+    import pandas as pd  # local: provenance writing must work without pandas
+
     test_end = pd.Timestamp(get_assumption("backtest_periods.test_end").value)
     months = int(get_assumption("backtest_periods.lockbox_months").value)
     lockbox_start = (test_end - pd.DateOffset(months=months)) + pd.Timedelta(days=1)
@@ -29,7 +30,9 @@ def write_provenance(out: Path, config: dict, inputs: list[Path]) -> None:
     ).stdout.strip()
     dirty = bool(
         subprocess.run(
-            ["git", "-C", str(REPO_ROOT), "status", "--porcelain", "--", ".", ":!reports"], capture_output=True, text=True
+            ["git", "-C", str(REPO_ROOT), "status", "--porcelain", "--", ".", ":!reports"],
+            capture_output=True,
+            text=True,
         ).stdout.strip()
     )
     (out / "git_commit.txt").write_text(

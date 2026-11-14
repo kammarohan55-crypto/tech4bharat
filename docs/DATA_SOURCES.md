@@ -93,3 +93,13 @@ Plain `offset` paging over a large S3b query is **not reliable**. A full Karnata
 - [ ] Top 8 Karnataka onion markets by arrivals, and their reporting rates.
 - [ ] Do S1 and S3b agree on overlapping dates for the target markets? Report the share of rows that match.
 - [ ] Which S3b market names fail to map to S1 market codes?
+
+## Photo ripeness and ripening clock (F15, verified 14 Nov 2026)
+
+| ID | Source | What we use | How verified |
+|---|---|---|---|
+| S9 | **Laboro Tomato** (Laboro.AI, CC BY-NC-SA 4.0), `laboro_tomato.zip` 1.65 GB from `assets.laboro.ai` (official link in github.com/laboroai/LaboroTomato) | 804 greenhouse photos, 9,777 hand-labelled tomatoes with masks; classes fully ripened (≥90% red), half (30–89%), green (<30%); 643/161 train/test images | sha256 in manifest; class counts match the README; used for validation only (non-commercial) |
+| S10 | **MobileNetV2** ImageNet weights, ONNX model zoo `mobilenetv2-12.onnx` (13.9 MB) | Frozen feature extractor (1000 outputs) run with OpenCV DNN | sha256 in manifest; OpenCV DNN output equals ONNX Runtime within 1e-5 |
+| S11 | Sun et al. (2022) *Sci Rep* 12:7891, Table 2 | Days from mature-green to each USDA stage at 12/15/20/25/30 °C for 3 cultivars → `config/ripening_days.yaml` | Copied from the open-access table page; cultivar caveat shown with every estimate |
+| S12 | **Open-Meteo** forecast API (free, no key) | Village daily max/min temperature, next 3 days | Live call verified for Kolar 14 Nov 2026; cached by PoliteClient |
+| — | USDA 7 CFR §51.1860 (tomato colour classification) | Stage thresholds: Breakers ≤10%, Turning 10–30%, Pink 30–60%, Light red 60–90%, Red >90% | eCFR text |

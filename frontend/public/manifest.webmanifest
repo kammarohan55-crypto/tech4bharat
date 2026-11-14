@@ -1,0 +1,11 @@
+{
+  "name": "ಮಾರು ಮಿತ್ರ · Maaru-Mitra",
+  "short_name": "ಮಾರು ಮಿತ್ರ",
+  "description": "Where and when to sell: real mandi prices, costs and ripeness, in Kannada.",
+  "lang": "kn",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#12372a",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

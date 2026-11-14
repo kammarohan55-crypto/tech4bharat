@@ -311,6 +311,11 @@ live_prices:
     unit: minutes
     status: design
     note: "A refresh from data.gov.in runs at most this often, to respect the API (golden rule 9)."
+  auto_refresh_minutes:
+    value: 60
+    unit: minutes
+    status: design
+    note: "The API refreshes the live board in the background this often (D63); Agmarknet publishes daily, so hourly keeps the board current without load. Set MAARU_AUTO_REFRESH=0 to disable (tests)."
   max_price_age_days_for_advice:
     value: 1
     unit: days
@@ -334,3 +339,14 @@ backtest_metrics:
     unit: INR per quintal
     status: design
     note: "BACKTEST_PROTOCOL §6: share of decisions where a policy is worse than B0 by more than this."
+quality:
+  min_tomato_pixels:
+    value: 400
+    unit: pixels (at the 96 x 96 analysis size, same as validation)
+    status: design
+    note: "Below this many tomato-coloured pixels inside the centre ellipse the photo check refuses (asks for a closer daylight photo) instead of guessing."
+  breaker_min_share:
+    value: 0.02
+    unit: share of tomato surface
+    status: design
+    note: "USDA Breakers starts at any definite colour break; below 2% changed surface we call it Green to ignore camera noise. Same value used in the Laboro validation (reports/quality/LATEST)."

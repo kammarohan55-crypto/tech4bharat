@@ -124,6 +124,19 @@ const kn = {
   samePriceAll: "ಹೋಲಿಸಿದ ಎಲ್ಲ ಮಂಡಿಗಳಲ್ಲೂ ಒಂದೇ ಬೆಲೆ",
   partialWarning: "ಇಂದಿನ ದತ್ತಾಂಶ ಇನ್ನೂ ಬರುತ್ತಿದೆ — ಬದಲಾಗಬಹುದು.",
   refreshIncomplete: "ಕೆಲವು ದತ್ತಾಂಶ ಪೂರ್ಣವಾಗಿ ಬಂದಿಲ್ಲ; ಮತ್ತೆ ನವೀಕರಿಸಿ.",
+  photoTitle: "ಟೊಮೆಟೊ ಫೋಟೋ ಪರೀಕ್ಷೆ",
+  photoSub: "ಒಂದು ಟೊಮೆಟೊವನ್ನು ಹತ್ತಿರದಿಂದ, ಹಗಲು ಬೆಳಕಿನಲ್ಲಿ ಫೋಟೋ ತೆಗೆಯಿರಿ. ಎಷ್ಟು ಹಣ್ಣಾಗಿದೆ, ಎಷ್ಟು ದಿನ ಕಾಯಬಹುದು ಎಂದು ಹೇಳುತ್ತೇವೆ.",
+  photoVillage: "ನಿಮ್ಮ ಗ್ರಾಮ (ತಾಪಮಾನಕ್ಕಾಗಿ)",
+  photoTake: "ಫೋಟೋ ತೆಗೆಯಿರಿ",
+  photoPrivacy: "ಫೋಟೋವನ್ನು ಉಳಿಸುವುದಿಲ್ಲ.",
+  photoRetake: "ಟೊಮೆಟೊ ಕಾಣಿಸಲಿಲ್ಲ. ಹತ್ತಿರದಿಂದ, ಬೆಳಕಿನಲ್ಲಿ ಮತ್ತೆ ತೆಗೆಯಿರಿ.",
+  photoStage: "ಹಣ್ಣಾಗುವ ಹಂತ",
+  photoDays: "ಪೂರ್ಣ ಕೆಂಪಾಗಲು ಸುಮಾರು",
+  photoDaysUnit: "ದಿನಗಳು",
+  photoTemp: "ಮುಂದಿನ ದಿನಗಳ ಸರಾಸರಿ ತಾಪಮಾನ",
+  photoSellToday: "ಇಂದೇ ಮಾರಾಟ ಮಾಡಿ: ಕಾಯುವುದು ಅಪಾಯ",
+  photoCanWait: "ಸ್ವಲ್ಪ ಕಾಯಬಹುದು: ಉತ್ತಮ ಬೆಲೆಯ ದಿನ ನೋಡಿ",
+  photoValidated: "ಕೈಯಿಂದ ಗುರುತಿಸಿದ ಫೋಟೋಗಳಲ್ಲಿ ಅಳೆದ ನಿಖರತೆ",
 };
 
 const en: typeof kn = {
@@ -244,6 +257,19 @@ const en: typeof kn = {
   samePriceAll: "Same price at every mandi compared",
   partialWarning: "Today's data is still coming in — it may change.",
   refreshIncomplete: "Some data did not download completely; refresh again.",
+  photoTitle: "Tomato photo check",
+  photoSub: "Take a close daylight photo of one tomato. We tell you how ripe it is and how long you can wait.",
+  photoVillage: "Your village (for temperature)",
+  photoTake: "Take photo",
+  photoPrivacy: "The photo is not stored.",
+  photoRetake: "No tomato found. Take a closer photo in good light.",
+  photoStage: "Ripeness stage",
+  photoDays: "Days until fully red",
+  photoDaysUnit: "days",
+  photoTemp: "Average temperature, next days",
+  photoSellToday: "Sell today: waiting is risky",
+  photoCanWait: "You can wait a little: look for a better price day",
+  photoValidated: "Accuracy measured on hand-labelled photos",
 };
 
 export type StringKey = keyof typeof kn;

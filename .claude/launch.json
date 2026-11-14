@@ -4,14 +4,40 @@
     {
       "name": "frontend",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "frontend", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "frontend",
+        "run",
+        "dev"
+      ],
       "port": 5173
     },
     {
       "name": "api",
       "runtimeExecutable": "backend/.venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "maaru.cli", "api", "serve", "--port", "8000"],
+      "runtimeArgs": [
+        "-m",
+        "maaru.cli",
+        "api",
+        "serve",
+        "--port",
+        "8000"
+      ],
       "port": 8000
+    },
+    {
+      "name": "prod",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "maaru.cli",
+        "api",
+        "serve",
+        "--prod",
+        "--port",
+        "8080"
+      ],
+      "port": 8080
     }
   ]
 }

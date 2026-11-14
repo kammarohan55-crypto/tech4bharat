@@ -45,6 +45,8 @@ app.add_typer(data_app, name="data")
 geo_app = typer.Typer(help="Mandis, villages and road distances (OSM + OSRM).", no_args_is_help=True)
 app.add_typer(geo_app, name="geo")
 backtest_app = typer.Typer(help="Walk-forward backtest and reports.", no_args_is_help=True)
+quality_app = typer.Typer(help="Produce photo checks: ripeness and days-to-ripe (F15).", no_args_is_help=True)
+app.add_typer(quality_app, name="quality")
 app.add_typer(backtest_app, name="backtest")
 forecast_app = typer.Typer(help="Quantile forecaster and glut warning (walk-forward).", no_args_is_help=True)
 app.add_typer(forecast_app, name="forecast")
@@ -326,11 +328,23 @@ def api_serve(
     host: str = typer.Option("127.0.0.1"),
     port: int = typer.Option(8000),
     reload: bool = typer.Option(False, help="Auto-reload on code changes (development)."),
+    prod: bool = typer.Option(False, help="Serve the built PWA at / and the API at /api (maaru.api.prod)."),
 ) -> None:
-    """Start the API (uvicorn maaru.api.main:app)."""
+    """Start the API (uvicorn maaru.api.main:app), or the production app with --prod."""
     import uvicorn
 
-    uvicorn.run("maaru.api.main:app", host=host, port=port, reload=reload)
+    target = "maaru.api.prod:app" if prod else "maaru.api.main:app"
+    uvicorn.run(target, host=host, port=port, reload=reload and not prod, proxy_headers=prod)
+
+
+@quality_app.command("evaluate")
+def quality_evaluate() -> None:
+    """Tune the colour method on Laboro Tomato TRAIN, score colour + MobileNetV2 head on TEST, write
+    reports/quality."""
+    from maaru.quality.evaluate import run
+
+    out = run()
+    console.print(f"wrote {out}")
 
 
 if __name__ == "__main__":

@@ -259,3 +259,9 @@ Every node logs inputs and outputs (without PII) to an audit table. Integration 
 - **JanAI Café sell advisor**: a paid local job (assisted intake, approvals with consent, trip pooling, disputes). Jobs per cluster are estimated from case volume in field visits (labelled estimate).
 - **Referral income**: lender referral on KCC and pledge loans (`business_model_reference.*`), warehouse booking referral.
 - **Unit economics** live in `reports/business/`: backtest ₹/quintal gain × field quantities × a stated adoption scenario. Every input is cited or labelled.
+
+### F15 Tomato photo check (ripeness + days to full red)
+Farmer takes a close daylight photo of one tomato and picks the village. `POST /quality/photo` returns the
+validated ripeness band (MobileNetV2 head, Laboro TEST accuracy shown), the USDA colour stage, the 3-day mean
+forecast temperature (Open-Meteo), days until fully red (measured table, cultivar range) and `sell_today` /
+`can_wait`. The photo is processed in memory and not stored; no EXIF is read. Tomato only.

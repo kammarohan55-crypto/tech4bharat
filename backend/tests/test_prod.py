@@ -1,0 +1,23 @@
+"""Production app: API under /api, security headers, rate limit on costly endpoints."""
+
+from fastapi.testclient import TestClient
+
+from maaru.api import prod
+
+
+def test_api_mounted_with_security_headers():
+    r = TestClient(prod.app).get("/api/health")
+    assert r.status_code == 200 and r.json()["status"] == "ok"
+    assert (
+        r.headers["X-Frame-Options"] == "DENY"
+        and "frame-ancestors 'none'" in r.headers["Content-Security-Policy"]
+    )
+
+
+def test_rate_limit_on_costly_endpoint(monkeypatch):
+    monkeypatch.setitem(prod.LIMITS, "/quality/photo", 2)
+    prod._hits.clear()
+    c = TestClient(prod.app)
+    bad = {"file": ("x.jpg", b"not an image", "image/jpeg")}
+    codes = [c.post("/api/quality/photo", files=bad).status_code for _ in range(3)]
+    assert codes == [400, 400, 429]

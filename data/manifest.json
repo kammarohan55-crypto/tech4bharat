@@ -11946,6 +11946,116 @@
       "bytes": 2725,
       "rows": 12,
       "notes": "1 villages x 12 mandis"
+    },
+    {
+      "path": "data/raw/s3/live_2026-11-14T035055Z/karnataka_sorted_commodity_keyword_offset_0000000.json",
+      "source_id": "S3",
+      "url_or_page": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=1000&filters%5Bstate.keyword%5D=Karnataka&sort%5Bcommodity.keyword%5D=asc&offset=0",
+      "downloaded_at": "2026-11-14T03:50:58+00:00",
+      "downloaded_by": "code",
+      "sha256": "b9fc09b344558f42e6e0d97e7b3c709613bb38e2f7b6a5ebd855fae9d9b5fea9",
+      "bytes": 226535,
+      "rows": 588,
+      "notes": "filters={'state.keyword': 'Karnataka'} sort={'commodity.keyword': 'asc'} offset=0 total_reported=588"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-14T035055Z/karnataka_13_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=13%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-14T03:50:58+00:00",
+      "downloaded_by": "code",
+      "sha256": "3637928f56f1cd37966d1e8f19f3100a0f9738338e3efbab2dd5255cec3d5697",
+      "bytes": 3317,
+      "rows": 0,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '13/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=0"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-14T035055Z/karnataka_12_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=12%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-14T03:50:59+00:00",
+      "downloaded_by": "code",
+      "sha256": "c72d07ee54acf5552a34dc224504d404157d5befc07e91616ca4dec3b1a320c6",
+      "bytes": 211905,
+      "rows": 505,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '12/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=505"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-14T035055Z/karnataka_11_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=11%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-14T03:51:00+00:00",
+      "downloaded_by": "code",
+      "sha256": "bc581307fdd070affa019d6480b3cfe41ef682dd346d97a890c1c65bffdd7a22",
+      "bytes": 311298,
+      "rows": 746,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '11/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=746"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-14T035055Z/karnataka_10_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=10%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-14T03:51:01+00:00",
+      "downloaded_by": "code",
+      "sha256": "85becc693d14d9d186547d2fc2b1085cd4fff0298e92f9b74017afaf61034852",
+      "bytes": 99610,
+      "rows": 234,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '10/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=234"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-14T035055Z/karnataka_09_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=09%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-14T03:51:03+00:00",
+      "downloaded_by": "code",
+      "sha256": "8bffe3bb68219cb5c28438e136271c5493dc8f0c84d89e29900e3789d5814cd1",
+      "bytes": 254650,
+      "rows": 609,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '09/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=609"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-14T035055Z/karnataka_08_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=08%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-14T03:51:03+00:00",
+      "downloaded_by": "code",
+      "sha256": "b7de2e4e623215783f642c0ea4c177cfdaf67b7c860a8809efe56a48695c94f0",
+      "bytes": 82262,
+      "rows": 192,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '08/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=192"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-14T035055Z/karnataka_07_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=07%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-14T03:51:04+00:00",
+      "downloaded_by": "code",
+      "sha256": "ee72b6a41dfd4e5d83626398e0dcab7b552f2eacb708a3c6a0afacecca9a2ead",
+      "bytes": 305181,
+      "rows": 731,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '07/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=731"
+    },
+    {
+      "path": "data/raw/laboro/laboro_tomato.zip",
+      "source_id": "S9",
+      "url_or_page": "http://assets.laboro.ai.s3.amazonaws.com/laborotomato/laboro_tomato.zip",
+      "downloaded_at": "2026-11-14T03:55:04+00:00",
+      "downloaded_by": "code",
+      "sha256": "0645b37864ac4610050f88b8e9163b5d8ed1c64159b357f0c93ba8e26e66b6a7",
+      "bytes": 1645418377,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/models/mobilenetv2-12.onnx",
+      "source_id": "S10",
+      "url_or_page": "https://github.com/onnx/models/raw/main/validated/vision/classification/mobilenet/model/mobilenetv2-12.onnx",
+      "downloaded_at": "2026-11-14T03:55:05+00:00",
+      "downloaded_by": "code",
+      "sha256": "c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5",
+      "bytes": 13964571,
+      "rows": null,
+      "notes": ""
     }
   ]
 }

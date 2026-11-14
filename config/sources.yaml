@@ -9,3 +9,5 @@ sarvam:
   language_code: kn-IN
 gemini:
   base_url: https://generativelanguage.googleapis.com/v1beta   # verified 2026-11-07 (models list via the API)
+open_meteo:
+  forecast_url: https://api.open-meteo.com/v1/forecast   # verified 2026-11-14; free, no key; daily temperature_2m_max/min

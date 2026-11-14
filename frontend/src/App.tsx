@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChartIcon, HandIcon, MicIcon, PriceTagIcon, ScaleIcon, ShieldIcon, SproutIcon, UsersIcon } from "./components/Icons";
 import { CaseConsole } from "./components/CaseConsole";
 import { EvidenceView } from "./components/EvidenceView";
+import { PhotoCheck } from "./components/PhotoCheck";
 import { PricesView } from "./components/PricesView";
 import { RouteMap } from "./components/RouteMap";
 import { VoiceIntake } from "./components/VoiceIntake";
@@ -63,6 +64,7 @@ function FarmerView({ t, lang }: { t: T; lang: Lang }) {
   return (
     <div className="space-y-4">
       <VoiceIntake t={t} lang={lang} />
+      <PhotoCheck t={t} lang={lang} />
 
       <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
         <ol className="space-y-4">

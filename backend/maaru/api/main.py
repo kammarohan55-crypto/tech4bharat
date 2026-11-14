@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import logging
+import os
+import threading
 from collections import Counter
+from contextlib import asynccontextmanager
 from functools import lru_cache
 
 import yaml
@@ -15,7 +19,38 @@ from maaru.data import live
 from maaru.data.manifest import Manifest
 from maaru.data.ogd import OgdError
 
-app = FastAPI(title="Maaru-Mitra API", version=__version__)
+log = logging.getLogger("maaru.api")
+
+
+def _auto_refresh(stop: threading.Event) -> None:
+    """Keep the live price board current: refresh from data.gov.in every `live_prices.auto_refresh_minutes`.
+
+    Runs in a daemon thread; the refresh itself enforces the source's minimum gap and verifies completeness.
+    A failed refresh keeps the previous verified board (its date is always shown) and is retried next cycle."""
+    from maaru.config import get_assumption
+
+    every = 60 * float(get_assumption("live_prices.auto_refresh_minutes").value)
+    while not stop.is_set():
+        try:
+            ref = live.refresh(log=lambda m: None)
+            log.info("live prices refreshed: %s", ref.fetched_at)
+        except live.RefreshTooSoon:
+            pass
+        except Exception as exc:  # network/API trouble must not kill the server; the old board stays dated
+            log.warning("live price refresh failed: %s", str(exc)[:200])
+        stop.wait(every)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    stop = threading.Event()
+    if os.environ.get("MAARU_AUTO_REFRESH", "1") != "0":
+        threading.Thread(target=_auto_refresh, args=(stop,), daemon=True, name="live-refresh").start()
+    yield
+    stop.set()
+
+
+app = FastAPI(title="Maaru-Mitra API", version=__version__, lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -334,3 +369,44 @@ def speech_tts(body: TextIn) -> dict:
     except SpeechError as exc:
         raise HTTPException(503, str(exc)) from None
     return {"audio_wav_b64": base64.b64encode(wav).decode()}
+
+
+MAX_PHOTO_BYTES = 8 * 1024 * 1024
+
+
+@app.post("/quality/photo")
+async def quality_photo(file: UploadFile = File(...), village_id: str | None = Form(None)) -> dict:
+    """F15: ripeness (validated MobileNetV2 band + USDA colour stage) and days until fully red at the village's
+    forecast temperature. The photo is decoded in memory and discarded; no EXIF (location) is read or stored."""
+    from maaru.quality import ripeness, shelf
+
+    body = await file.read(MAX_PHOTO_BYTES + 1)
+    if len(body) > MAX_PHOTO_BYTES:
+        raise HTTPException(413, "photo larger than 8 MB")
+    try:
+        bgr = ripeness.decode(body)
+    except ValueError as exc:
+        raise HTTPException(400, "not an image") from exc
+    out = {"crop": "Tomato", **ripeness.assess(bgr)}
+    if out.get("stage") is None:
+        return out
+    if not village_id:
+        out["days_to_red"] = None
+        out["days_note"] = "choose your village to use its temperature forecast"
+        return out
+    from maaru.geo.route import village_by_id
+
+    v = village_by_id(village_id)
+    if not v:
+        raise HTTPException(404, "unknown village")
+    try:
+        temp = shelf.forecast_mean_temp(v["lat"], v["lon"])
+    except Exception as exc:  # weather service down: say so, never guess a temperature
+        out["days_to_red"] = None
+        out["days_note"] = f"temperature forecast unavailable ({type(exc).__name__})"
+        return out
+    out["temperature"] = temp
+    out["days_to_red"] = shelf.days_to_red(out["stage"], temp["mean_c"])
+    # sell_today when the fastest measured cultivar is fully red within a day (conservative; tomato held max a day)
+    out["hold"] = "sell_today" if out["days_to_red"]["low"] < 1 else "can_wait"
+    return out

@@ -1,0 +1,8 @@
+{
+  "what": "maaru.quality.ripeness.assess() (the code the app runs) on full-resolution bounding-box crops of every Laboro TEST tomato >= 16 px",
+  "n": 1996,
+  "band_accuracy": 0.8798,
+  "confusion_rows_true_cols_pred": [[1226, 47, 43], [26, 294, 19], [3, 102, 236]],
+  "classes": ["green", "half_ripened", "fully_ripened"],
+  "date": "2026-11-14"
+}

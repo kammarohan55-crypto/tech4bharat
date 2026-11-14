@@ -1,0 +1,27 @@
+forecaster:
+  train_start: '2019-01-01'
+  test_start: '2023-01-01'
+  test_end: '2025-11-30'
+  horizons:
+  - 1
+  - 2
+  - 3
+  seed: 20261107
+  n_estimators: 300
+  learning_rate: 0.05
+  num_leaves: 31
+markets:
+- Binny Mill (F&V), Bangalore
+- Channapatana
+- Chickkaballapura
+- Chikkamagalore
+- Chintamani
+- Davangere
+- Doddaballa Pur
+- Kolar
+- Mulabagilu
+- Mysore (Bandipalya)
+- Ramanagara
+- Santhesargur
+- Siddapur
+assumptions_sha256: eac843a4ae8260c081d78a12b865c24a5a89e2e1006b2b73cb68369fab20dcae

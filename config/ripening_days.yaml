@@ -1,0 +1,28 @@
+# Days from mature-green to each USDA colour stage, by storage temperature (measured, three cultivars).
+# Source: Sun et al. (2022), "Modeling the metachronous ripening pattern of mature green tomato as affected by
+# cultivar and storage temperature", Scientific Reports 12, 7891, Table 2.
+# https://www.nature.com/articles/s41598-022-12219-z/tables/2  (open access; values copied 14 Nov 2026)
+# Caveat shown with every estimate: Japanese cultivars (Miracle, Rei-getsu, Momotaro York), not Kolar hybrids.
+source: https://www.nature.com/articles/s41598-022-12219-z
+verified: "2026-11-14"
+stages: [breakers, turning, pink, light_red, red]
+temperatures_c: [12, 15, 20, 25, 30]
+cultivars:
+  Miracle:
+    12: [25, 27, 31, 34, 39]
+    15: [13, 14, 16, 18, 21]
+    20: [6, 7, 9, 10, 12]
+    25: [4, 5, 7, 8, 10]
+    30: [4, 5, 6, 6, 7]
+  Rei-getsu:
+    12: [24, 26, 31, 35, 39]
+    15: [13, 15, 18, 19, 22]
+    20: [6, 7, 9, 11, 12]
+    25: [4, 5, 7, 8, 11]
+    30: [4, 5, 6, 7, 9]
+  Momotaro York:
+    12: [28, 29, 32, 34, 37]
+    15: [14, 15, 17, 18, 21]
+    20: [12, 13, 15, 16, 18]
+    25: [8, 9, 10, 11, 15]
+    30: [10, 11, 14, 17, 24]

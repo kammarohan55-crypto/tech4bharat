@@ -11,15 +11,17 @@ dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
   "pydantic>=2.7",
-  "duckdb>=1.0",
-  "pandas>=2.2",
-  "pyarrow>=16",
+  # Pinned to widely used releases: Windows Smart App Control blocks newer, low-reputation DLLs (D63)
+  "duckdb==1.1.3",
+  "pandas==2.2.3",
+  "pyarrow==18.1.0",
   "lightgbm>=4.3",
-  "scikit-learn>=1.5",
+  "scikit-learn==1.5.2",
   "httpx>=0.27",
   "pyyaml>=6",
   "langgraph>=0.2",
   "langgraph-checkpoint-sqlite>=3.1",
+  "opencv-python-headless>=4.10",
   "python-dotenv>=1.0",
   "typer>=0.12",
   "rich>=13",
@@ -68,3 +70,7 @@ extend-immutable-calls = ["typer.Option", "typer.Argument", "fastapi.File", "fas
 "maaru/geo/route.py" = ["E501"]
 "maaru/api/main.py" = ["E501"]
 "maaru/backtest/provenance.py" = ["E501"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
