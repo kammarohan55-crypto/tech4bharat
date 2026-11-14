@@ -76,7 +76,7 @@ if (DIST / "assets").exists():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
 
-@app.get("/{path:path}", include_in_schema=False)
+@app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
 def spa(path: str):
     """Static files from the build; anything else is the single-page app."""
     if not (DIST / "index.html").exists():

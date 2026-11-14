@@ -21,3 +21,7 @@ def test_rate_limit_on_costly_endpoint(monkeypatch):
     bad = {"file": ("x.jpg", b"not an image", "image/jpeg")}
     codes = [c.post("/api/quality/photo", files=bad).status_code for _ in range(3)]
     assert codes == [400, 400, 429]
+
+
+def test_head_on_root_for_uptime_checks():
+    assert TestClient(prod.app).head("/").status_code in (200, 503)  # 503 only when the PWA is not built
