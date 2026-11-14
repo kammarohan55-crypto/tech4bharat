@@ -148,24 +148,24 @@ export function CaseConsole({ t, lang }: { t: T; lang: Lang }) {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-semibold text-leaf-900">{o.mandi}</p>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-stone-600">
                     {o.road_km} {t("km")} · {t("priceOf")} {o.price_date}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="text-lg font-bold">
                     {inr(o.net_per_quintal)}
-                    <span className="text-xs font-normal text-stone-500">{t("perQuintal")}</span>
+                    <span className="text-xs font-normal text-stone-600">{t("perQuintal")}</span>
                   </p>
                   {o.net_per_crate !== null && (
-                    <p className="text-xs text-stone-500">
+                    <p className="text-xs text-stone-600">
                       {inr(o.net_per_crate)}
                       {t("perCrate")} {t("inHand")}
                     </p>
                   )}
                 </div>
               </div>
-              <p className="mt-2 text-[11px] text-stone-500">{o.labels.join(" · ")}</p>
+              <p className="mt-2 text-[11px] text-stone-600">{o.labels.join(" · ")}</p>
               <button disabled={busy} onClick={() => resume({ mandi: o.mandi })} className={`${btn} mt-2 w-full bg-leaf-900 text-white`}>
                 {t("choose")}
               </button>

@@ -16,6 +16,7 @@ type Out = {
   days_to_red?: Days | null;
   days_note?: string;
   hold?: string;
+  say?: { kn: string; en: string };
 };
 type Village = { village_id: string; name: string; name_kn: string | null; kind?: string };
 
@@ -57,6 +58,29 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
   };
 
   const d = out?.days_to_red;
+  const sentence = out?.say ? out.say[lang] : "";
+
+  const listen = async () => {
+    try {
+      const r = await fetch("/api/speech/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: sentence, lang }),
+      });
+      if (!r.ok) throw new Error((await r.json()).detail ?? r.statusText);
+      new Audio(`data:audio/wav;base64,${(await r.json()).audio_wav_b64}`).play();
+    } catch (e) {
+      setErr(String((e as Error).message));
+    }
+  };
+
+  const share = async () => {
+    if (navigator.share) {
+      await navigator.share({ text: sentence }).catch(() => undefined);
+    } else {
+      window.open(`https://wa.me/?text=${encodeURIComponent(sentence)}`, "_blank", "noopener");
+    }
+  };
   const stageName = out?.stage ? (lang === "kn" ? out.stage_kn : out.stage.replace("_", " ")) : "";
 
   return (
@@ -111,7 +135,7 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
       >
         {busy ? "…" : t("photoTake")}
       </button>
-      <p className="mt-2 text-[11px] text-stone-500">{t("photoPrivacy")}</p>
+      <p className="mt-2 text-[11px] text-stone-600">{t("photoPrivacy")}</p>
 
       {err && <p className="mt-3 rounded-xl bg-red-50 p-3 text-sm text-red-800">{err}</p>}
       {out && out.stage === null && (
@@ -142,7 +166,7 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
               >
                 {t(out.hold === "sell_today" ? "photoSellToday" : "photoCanWait")}
               </p>
-              <ul className="mt-2 list-disc pl-4 text-[11px] text-stone-500">
+              <ul className="mt-2 list-disc pl-4 text-[11px] text-stone-600">
                 {d.labels.map((l) => (
                   <li key={l}>{l}</li>
                 ))}
@@ -151,8 +175,18 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
           ) : (
             out.days_note && <p className="text-sm text-stone-600">{out.days_note}</p>
           )}
+          {sentence && (
+            <div className="grid grid-cols-2 gap-2">
+              <button onClick={listen} className="min-h-11 rounded-xl bg-leaf-100 font-semibold text-leaf-900">
+                {t("photoListen")}
+              </button>
+              <button onClick={share} className="min-h-11 rounded-xl ring-1 ring-stone-300 font-semibold text-stone-800">
+                {t("photoShare")}
+              </button>
+            </div>
+          )}
           {out.validated && (
-            <p className="text-[11px] text-stone-500">
+            <p className="text-[11px] text-stone-600">
               {t("photoValidated")}: {Math.round(out.validated.test_accuracy * 100)}% · {out.validated.dataset} ·{" "}
               {out.validated.note}
             </p>

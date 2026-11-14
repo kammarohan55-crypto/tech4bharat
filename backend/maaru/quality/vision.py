@@ -1,0 +1,187 @@
+"""Produce photo inspection for any crop (F16) with a prebuilt vision model (Gemini), no training.
+
+Gemini's only job is golden-rule-5 style extraction: it fills a strict JSON form with what is *visible*
+(produce, ripeness, defects, share affected, photo usable). It never gives prices, weights, shelf life or
+advice. Deterministic code below maps the form to advice. The photo is resized and re-encoded (which drops
+EXIF/location) before it leaves the server, sent only after the farmer consents, and never stored.
+Measured reliability: reports/quality/<run>_vision/ (tomato vs hand labels; spot check on public photos).
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+from typing import Literal
+
+import cv2
+import httpx
+import numpy as np
+import yaml
+from pydantic import BaseModel
+
+from maaru.config import REPO_ROOT, settings
+from maaru.redact import redact
+
+_BASE = yaml.safe_load((REPO_ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))["gemini"][
+    "base_url"
+]
+
+PRODUCE = [
+    "tomato",
+    "onion",
+    "potato",
+    "beans",
+    "chilli",
+    "brinjal",
+    "cabbage",
+    "cauliflower",
+    "carrot",
+    "okra",
+    "capsicum",
+    "cucumber",
+    "banana",
+    "mango",
+    "other",
+]
+DEFECTS = [
+    "rot",
+    "mould",
+    "sprouting",
+    "greening",
+    "bruising",
+    "cracks",
+    "shrivelling",
+    "insect_damage",
+    "soft_spots",
+    "discolouration",
+]
+STORABLE = {"onion", "potato"}
+SEVERE = {"rot", "mould", "insect_damage"}
+
+
+class Inspection(BaseModel):
+    photo_ok: bool
+    is_produce: bool
+    produce: Literal[tuple(PRODUCE)] | None = None  # type: ignore[valid-type]
+    ripeness: Literal["unripe", "partly_ripe", "ripe", "overripe", "not_applicable"] = "not_applicable"
+    defects: list[Literal[tuple(DEFECTS)]] = []  # type: ignore[valid-type]
+    share_affected: Literal["none", "under_5_percent", "5_to_20_percent", "over_20_percent"] = "none"
+    confidence: Literal["high", "medium", "low"] = "low"
+
+
+SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "photo_ok": {"type": "BOOLEAN"},
+        "is_produce": {"type": "BOOLEAN"},
+        "produce": {"type": "STRING", "enum": PRODUCE, "nullable": True},
+        "ripeness": {
+            "type": "STRING",
+            "enum": ["unripe", "partly_ripe", "ripe", "overripe", "not_applicable"],
+        },
+        "defects": {"type": "ARRAY", "items": {"type": "STRING", "enum": DEFECTS}},
+        "share_affected": {
+            "type": "STRING",
+            "enum": ["none", "under_5_percent", "5_to_20_percent", "over_20_percent"],
+        },
+        "confidence": {"type": "STRING", "enum": ["high", "medium", "low"]},
+    },
+    "required": ["photo_ok", "is_produce", "ripeness", "defects", "share_affected", "confidence"],
+}
+
+PROMPT = (
+    "You inspect a photo of farm produce for a Karnataka farmer. Report ONLY what is visible, as the "
+    "JSON object.\n"
+    "photo_ok=false if the produce is not clearly visible (dark, blurred, too far). is_produce=false "
+    "if no fruit or vegetable is shown. ripeness: for fruits like tomato/mango/banana judge colour "
+    "(unripe=green, partly_ripe=colour turning, ripe=fully coloured, overripe=very "
+    "soft/wrinkled/leaking); for onion, potato, beans and other vegetables use not_applicable. "
+    "defects: list every visible defect, empty list if none. share_affected: rough share of the "
+    "visible produce that shows any defect. Do NOT give prices, weights, shelf life or advice."
+)
+
+
+class VisionError(RuntimeError):
+    pass
+
+
+def prepare(bgr: np.ndarray, max_side: int = 768) -> bytes:
+    """Resize and re-encode as JPEG: smaller upload, and no EXIF (location) leaves the server."""
+    s = max_side / max(bgr.shape[:2])
+    if s < 1:
+        bgr = cv2.resize(bgr, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    ok, buf = cv2.imencode(".jpg", bgr, [cv2.IMWRITE_JPEG_QUALITY, 85])
+    if not ok:
+        raise VisionError("could not encode photo")
+    return buf.tobytes()
+
+
+def _call(jpeg: bytes) -> str:
+    s = settings()
+    if not s.gemini_api_key or not s.llm_model:
+        raise VisionError("GEMINI_API_KEY / LLM_MODEL not set in .env")
+    body = {
+        "contents": [
+            {
+                "parts": [
+                    {"text": PROMPT},
+                    {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(jpeg).decode()}},
+                ]
+            }
+        ],
+        "generationConfig": {
+            "responseMimeType": "application/json",
+            "responseSchema": SCHEMA,
+            "temperature": 0,
+        },
+    }
+    key = s.gemini_api_key.get_secret_value()
+    try:
+        r = httpx.post(
+            f"{_BASE}/models/{s.llm_model}:generateContent",
+            json=body,
+            timeout=90,
+            headers={"x-goog-api-key": key, "User-Agent": s.http_user_agent or "maaru"},
+        )
+    except httpx.HTTPError as exc:
+        raise VisionError(f"vision request failed: {type(exc).__name__}") from None
+    if r.status_code >= 400:
+        raise VisionError(f"vision HTTP {r.status_code}: {redact(r.text, [key])[:200]}")
+    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+
+
+def inspect(bgr: np.ndarray, call=_call) -> Inspection:
+    jpeg = prepare(bgr)
+    last = None
+    for _ in range(2):
+        try:
+            return Inspection.model_validate(json.loads(call(jpeg)))
+        except (ValueError, KeyError, IndexError) as exc:
+            last = exc
+    raise VisionError(f"vision output invalid: {type(last).__name__}")
+
+
+def advice(i: Inspection) -> dict:
+    """Deterministic mapping from the visible-condition form to one advice code (no LLM text)."""
+    if not i.photo_ok or not i.is_produce:
+        return {"code": "retake", "why": "produce not clearly visible"}
+    d = set(i.defects)
+    if d & SEVERE or i.share_affected == "over_20_percent":
+        return {
+            "code": "sort_and_sell_now",
+            "why": "rot, mould or pests seen: remove damaged pieces today, they spread",
+        }
+    if i.produce in STORABLE and d & {"sprouting", "greening"}:
+        return {"code": "sell_soon_do_not_store", "why": "sprouting or greening seen: storage life is ending"}
+    if (
+        i.ripeness == "overripe"
+        or d & {"soft_spots", "bruising", "cracks"}
+        or i.share_affected == "5_to_20_percent"
+    ):
+        return {
+            "code": "sort_and_sell_soon",
+            "why": "soft, bruised or cracked pieces seen: sort them out, sell soon",
+        }
+    if i.produce in STORABLE:
+        return {"code": "good_can_store", "why": "no visible defects"}
+    return {"code": "good", "why": "no visible defects"}

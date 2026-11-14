@@ -48,7 +48,7 @@ export function SchemesView({ t, lang }: { t: T; lang: Lang }) {
         <p className="mt-1 text-sm text-stone-600">{t("schemesSub")}</p>
         <p className="mt-3 rounded-2xl bg-tomato-100 px-3 py-2.5 text-sm font-medium text-tomato-600">{t("schemesSafety")}</p>
         {checked && (
-          <p className="mt-2 text-xs text-stone-500">
+          <p className="mt-2 text-xs text-stone-600">
             {t("linksChecked")}: {checked}
           </p>
         )}
@@ -67,7 +67,7 @@ export function SchemesView({ t, lang }: { t: T; lang: Lang }) {
         </div>
       </section>
 
-      {state === "loading" && <p className="px-2 text-sm text-stone-500">{t("loading")}</p>}
+      {state === "loading" && <p className="px-2 text-sm text-stone-600">{t("loading")}</p>}
       {state === "offline" && (
         <p className="rounded-2xl bg-turmeric-100 px-4 py-3 font-mono text-xs text-stone-700">{t("statusOfflineHint")}</p>
       )}
@@ -99,7 +99,7 @@ export function SchemesView({ t, lang }: { t: T; lang: Lang }) {
           );
         })}
       </ul>
-      {state === "ok" && <p className="px-2 text-center text-xs text-stone-500">{t("schemesHelp")}</p>}
+      {state === "ok" && <p className="px-2 text-center text-xs text-stone-600">{t("schemesHelp")}</p>}
     </div>
   );
 }

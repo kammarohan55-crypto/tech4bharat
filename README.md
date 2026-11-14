@@ -15,28 +15,44 @@ dates in the development period; the lockbox Dec 2025 – May 2026 is untouched)
 
 | Transport cost (× 2015-16 rates) | Maaru-Mitra vs selling at home (mean ₹/quintal, 95% CI) | Bad outcomes (worse by > ₹50/q): price board → Maaru-Mitra | Maaru-Mitra vs price board | Failed trips: Maaru-Mitra / price board |
 |---|---|---|---|---|
-| ×1 | +150 [115, 189] | 25.6% → 2.9% | +2 [-18, 22] | 783 / 8,365 |
-| ×1.5 | +133 [100, 171] | 24.9% → 2.7% | +43 [23, 64] | 663 / 7,802 |
-| ×2 | +119 [88, 156] | 22.7% → 2.2% | +77 [55, 99] | 528 / 7,177 |
+| ×1 | +152 [118, 192] | 25.6% → 2.6% | +4 [-16, 24] | 681 / 8,365 |
+| ×1.5 | +135 [103, 174] | 24.9% → 2.4% | +46 [24, 67] | 568 / 7,802 |
+| ×2 | +121 [91, 157] | 22.7% → 2.1% | +79 [56, 102] | 461 / 7,177 |
 
 **Claim the data supports:** price information alone does not help the typical farmer (median gain ₹0, 1 in 4
 decisions lose money). Maaru-Mitra keeps the same upside with a fraction of the risk, and earns more than a
 price-board app when transport is costly. Median gain is ₹0 because on most days the home mandi *is* best — and
 Maaru-Mitra says so. **Limitations:** modal prices (not prices received), before hamali and transit loss, 2015-16
-transport rates, commission assumed equal, tomato only for ₹ results. Field data (`field/`) will calibrate these.
+transport rates, commission assumed equal, tomato only for ₹ results. Field data (`field/`) will calibrate these. Reproducibility: the pinned environment is the reference; moving pandas 3.1 → 2.2 changed the ×1 gain by +2 ₹/q (D63).
 
 Forecaster (P10/P50/P90, LightGBM, walk-forward, leakage tests incl. a shuffle test): beats "tomorrow = today" at
-2 and 3 days (MAE 264 vs 272, 307 vs 321) but **not at 1 day** (207 vs 203); the 80% interval covers 74–80% of outcomes.
+2 and 3 days (MAE 264 vs 272, 306 vs 321) but **not at 1 day** (207 vs 203); the 80% interval covers 74–80% of outcomes.
 The forecaster was improved (v1→v3) while looking at development-period results, so they are optimistic; the
 untouched lockbox is the clean test. Glut warning: AUC 0.67; after calibration its Brier score (0.134) equals the
 base rate, so it is **not shown to farmers yet**.
+
+## Tomato photo check (validated, new)
+
+A close photo of one tomato gives its ripeness and **how many days until it is fully red at the village's
+forecast temperature**, which tells the farmer whether waiting for a better price day is safe.
+
+| Method (Laboro Tomato test split, 1,996 hand-labelled tomatoes, scored once) | Accuracy | Macro-F1 |
+|---|---|---|
+| Always "green" (majority class) | 65.9% | — |
+| OpenCV colour vs USDA 7 CFR §51.1860 stages (tuned on train) | 82.7% | 0.68 |
+| Pretrained MobileNetV2 + trained head | 88.4% | 0.82 |
+| **The app's own code path** (network band + colour stage + disagreement guard) | **89.8%** on the 98% it answers | 0.84 |
+
+Days to full red come from measured ripening times at 12–30 °C (Sun et al. 2022, *Sci Rep*, 3 cultivars,
+range shown) and the Open-Meteo 3-day forecast. **Limits:** greenhouse Japanese data, one tomato per photo,
+time to red is not time to spoilage, Kolar hybrids may differ. The photo is never stored. Run `20261114T041156Z_ripeness`.
 
 ## What it does (app tabs)
 
 | Tab | What |
 |---|---|
-| ರೈತರು / Farmer | Consent first → speak in Kannada → Sarvam STT → Gemini fills a strict JSON form → template read-back spoken by Sarvam TTS |
-| ಬೆಲೆಗಳು / Prices | Live prices at 150 Karnataka mandis for 118 crops (data.gov.in), same-day same-variety comparison; road route + transport-cost range + nearest bus stand on a map |
+| ರೈತರು / Farmer | **Tomato photo check** (ripeness, days to full red, listen/share) · Consent first → speak in Kannada → Sarvam STT → Gemini fills a strict JSON form → template read-back spoken by Sarvam TTS |
+| ಬೆಲೆಗಳು / Prices | Live prices (auto-refreshed hourly from data.gov.in) at 150 Karnataka mandis for 118 crops (data.gov.in), same-day same-variety comparison; road route + transport-cost range + nearest bus stand on a map |
 | ಯೋಜನೆಗಳು / Schemes | 17 verified official links (PM-KISAN, KCC, crop insurance, e-NAM, warehouse loans, scholarships, Karnataka services) |
 | ಕೆಫೆ / Café | Café advisor runs a case: consent → options (live price × road distance × cost model) → farmer decides → MOCK booking |
 | ಪುರಾವೆ / Evidence | The numbers above, read only from `reports/` |
@@ -67,12 +83,24 @@ python -m maaru.cli backtest baselines       # P3: status quo vs price board vs 
 python -m maaru.cli forecast run             # P4: walk-forward forecaster + shuffle test
 python -m maaru.cli forecast glut            # P4: calibrated glut warning
 python -m maaru.cli backtest mm              # P5: Maaru-Mitra headline
-python -m pytest -q backend/tests            # 102 tests
+python -m maaru.cli quality evaluate         # F15: validate photo ripeness on Laboro Tomato
+python -m pytest -q backend/tests            # backend tests
 python -m maaru.cli api serve  &&  npm --prefix frontend run dev
 ```
 
 S1 (arrivals) is a login-gated download from India Data Portal; place the zips in `data/raw/manual/idp/<date>/` and
 register them with `python -m maaru.cli data manifest-add <file> --source S1 --url <page> --by human`.
+
+## Run it in production
+
+```bash
+npm --prefix frontend run build
+python -m maaru.cli api serve --prod --host 0.0.0.0 --port 8080   # PWA at /, API at /api
+```
+
+One server: security headers (CSP, no framing), per-client limits on speech/LLM/photo endpoints, hourly
+live-price refresh, add-to-home-screen manifest. **Windows note:** Smart App Control blocks newer, little-used
+native DLLs; `backend/pyproject.toml` pins widely used releases that load (D63).
 
 ## Data provenance
 

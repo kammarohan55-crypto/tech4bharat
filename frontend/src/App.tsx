@@ -4,6 +4,7 @@ import { CaseConsole } from "./components/CaseConsole";
 import { EvidenceView } from "./components/EvidenceView";
 import { PhotoCheck } from "./components/PhotoCheck";
 import { PricesView } from "./components/PricesView";
+import { ProduceCheck } from "./components/ProduceCheck";
 import { RouteMap } from "./components/RouteMap";
 import { VoiceIntake } from "./components/VoiceIntake";
 import { SchemesView } from "./components/SchemesView";
@@ -65,6 +66,7 @@ function FarmerView({ t, lang }: { t: T; lang: Lang }) {
     <div className="space-y-4">
       <VoiceIntake t={t} lang={lang} />
       <PhotoCheck t={t} lang={lang} />
+      <ProduceCheck t={t} lang={lang} />
 
       <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
         <ol className="space-y-4">
@@ -102,7 +104,7 @@ function BottomNav({ tab, setTab, t }: { tab: Tab; setTab: (t: Tab) => void; t: 
               onClick={() => setTab(it.id)}
               aria-current={active ? "page" : undefined}
               className={`flex flex-col items-center gap-0.5 py-2.5 text-xs font-medium transition ${
-                active ? "text-leaf-700" : "text-stone-400"
+                active ? "text-leaf-700" : "text-stone-600"
               }`}
             >
               <span className={`rounded-full px-2.5 py-1 transition ${active ? "bg-leaf-100" : ""}`}>{it.icon}</span>
@@ -129,7 +131,7 @@ export default function App() {
         {tab === "schemes" && <SchemesView t={t} lang={lang} />}
         {tab === "cafe" && <CaseConsole t={t} lang={lang} />}
         {tab === "evidence" && <EvidenceView t={t} />}
-        <p className="px-2 pt-2 text-center text-xs text-stone-500">{t("principle")}</p>
+        <p className="px-2 pt-2 text-center text-xs text-stone-600">{t("principle")}</p>
       </main>
       <BottomNav tab={tab} setTab={setTab} t={t} />
     </div>

@@ -135,7 +135,7 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
         </MapContainer>
       </div>
 
-      {busy && <p className="mt-2 text-xs text-stone-500">{t("loading")}</p>}
+      {busy && <p className="mt-2 text-xs text-stone-600">{t("loading")}</p>}
       {rt && !busy && (
         <div className="mt-3 space-y-2 text-sm">
           <p className="font-semibold text-leaf-900">
@@ -145,7 +145,7 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
             {t("transportCost")}: <b>{inr(rt.transport.per_crate_low)}–{inr(rt.transport.per_crate_high)}</b>
             {t("perCrate")} · <b>{inr(rt.transport.per_trip_low)}–{inr(rt.transport.per_trip_high)}</b> {t("perTrip")}
           </p>
-          <p className="text-[11px] text-stone-500">
+          <p className="text-[11px] text-stone-600">
             <span className={`mr-1 rounded px-1.5 py-0.5 font-semibold ${rt.transport.current ? "bg-leaf-100 text-leaf-900" : "bg-amber-100 text-amber-900"}`}>
               {t(rt.transport.current ? "rateCurrent" : "rateOld")}
             </span>
@@ -154,13 +154,13 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
           {rt.nearest_bus_stand && (
             <p className="text-xs text-stone-600">
               {t("nearestBus")}: {rt.nearest_bus_stand.name} ({rt.nearest_bus_stand.straight_km} {t("km")}) ·{" "}
-              <span className="text-stone-400">{rt.bus_stand_note}</span>
+              <span className="text-stone-600">{rt.bus_stand_note}</span>
             </p>
           )}
-          <p className="text-[11px] text-stone-500">{t("busFareNote")}</p>
+          <p className="text-[11px] text-stone-600">{t("busFareNote")}</p>
         </div>
       )}
-      <p className="mt-2 text-[11px] text-stone-400">{t("notReliableNote")}</p>
+      <p className="mt-2 text-[11px] text-stone-600">{t("notReliableNote")}</p>
     </section>
   );
 }

@@ -409,4 +409,70 @@ async def quality_photo(file: UploadFile = File(...), village_id: str | None = F
     out["days_to_red"] = shelf.days_to_red(out["stage"], temp["mean_c"])
     # sell_today when the fastest measured cultivar is fully red within a day (conservative; tomato held max a day)
     out["hold"] = "sell_today" if out["days_to_red"]["low"] < 1 else "can_wait"
+    out["say"] = _photo_sentences(out)
     return out
+
+
+def _num(x: float) -> str:
+    return str(int(x)) if float(x).is_integer() else f"{x:.1f}"
+
+
+def _photo_sentences(o: dict) -> dict:
+    """Template sentences for read-aloud (Sarvam TTS) and sharing; numbers copied from the result."""
+    d, stage = o["days_to_red"], o["stage"].replace("_", " ")
+    lo, hi, temp = _num(d["low"]), _num(d["high"]), _num(d["temp_c"])
+    kn = (
+        f"ನಿಮ್ಮ ಟೊಮೆಟೊ {o['stage_kn']} ಹಂತದಲ್ಲಿದೆ. ಸುಮಾರು {temp} ಡಿಗ್ರಿ ತಾಪಮಾನದಲ್ಲಿ {lo} ರಿಂದ {hi} "
+        "ದಿನಗಳಲ್ಲಿ ಪೂರ್ಣ ಕೆಂಪಾಗುತ್ತದೆ. "
+        + ("ಇಂದೇ ಮಾರಾಟ ಮಾಡಿ." if o["hold"] == "sell_today" else "ಸ್ವಲ್ಪ ಕಾಯಬಹುದು, ಉತ್ತಮ ಬೆಲೆಯ ದಿನ ನೋಡಿ.")
+    )
+    en = (
+        f"Your tomatoes are at the {stage} stage. At about {temp} degrees they turn fully red in {lo} to {hi} "
+        "days. "
+        + ("Sell today." if o["hold"] == "sell_today" else "You can wait a little for a better price.")
+    )
+    return {"kn": kn, "en": en}
+
+
+@app.post("/quality/inspect")
+async def quality_inspect(file: UploadFile = File(...), consent: bool = Form(False)) -> dict:
+    """F16: any produce. A prebuilt vision model (Gemini) fills a strict visible-condition form; code maps it
+    to advice. Needs consent (the photo goes to Google); resized + re-encoded (no EXIF) and never stored."""
+    from maaru.quality import vision
+
+    _require_consent(consent, "photo")
+    body = await file.read(MAX_PHOTO_BYTES + 1)
+    if len(body) > MAX_PHOTO_BYTES:
+        raise HTTPException(413, "photo larger than 8 MB")
+    from maaru.quality.ripeness import decode
+
+    try:
+        bgr = decode(body, max_side=1024)
+    except ValueError as exc:
+        raise HTTPException(400, "not an image") from exc
+    try:
+        ins = vision.inspect(bgr)
+    except vision.VisionError as exc:
+        raise HTTPException(503, str(exc)) from None
+    return {
+        "inspection": ins.model_dump(),
+        "advice": vision.advice(ins),
+        "reliability": _vision_reliability(),
+    }
+
+
+def _vision_reliability() -> dict | None:
+    q = REPO_ROOT / "reports" / "quality"
+    latest = q / "LATEST_VISION"
+    if not latest.exists():
+        return None
+    import json
+
+    m = json.loads(
+        (q / latest.read_text(encoding="utf-8").strip() / "metrics.json").read_text(encoding="utf-8")
+    )
+    return {
+        "run": m["run_id"],
+        "tomato": m["tomato_vs_hand_labels"]["gemini"],
+        "spot_check": m["commons_spot_check"],
+    }

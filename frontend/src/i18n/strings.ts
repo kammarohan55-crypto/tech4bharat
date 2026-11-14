@@ -125,6 +125,8 @@ const kn = {
   partialWarning: "ಇಂದಿನ ದತ್ತಾಂಶ ಇನ್ನೂ ಬರುತ್ತಿದೆ — ಬದಲಾಗಬಹುದು.",
   refreshIncomplete: "ಕೆಲವು ದತ್ತಾಂಶ ಪೂರ್ಣವಾಗಿ ಬಂದಿಲ್ಲ; ಮತ್ತೆ ನವೀಕರಿಸಿ.",
   photoTitle: "ಟೊಮೆಟೊ ಫೋಟೋ ಪರೀಕ್ಷೆ",
+  photoListen: "ಕೇಳಿ",
+  photoShare: "ಹಂಚಿಕೊಳ್ಳಿ",
   photoSub: "ಒಂದು ಟೊಮೆಟೊವನ್ನು ಹತ್ತಿರದಿಂದ, ಹಗಲು ಬೆಳಕಿನಲ್ಲಿ ಫೋಟೋ ತೆಗೆಯಿರಿ. ಎಷ್ಟು ಹಣ್ಣಾಗಿದೆ, ಎಷ್ಟು ದಿನ ಕಾಯಬಹುದು ಎಂದು ಹೇಳುತ್ತೇವೆ.",
   photoVillage: "ನಿಮ್ಮ ಗ್ರಾಮ (ತಾಪಮಾನಕ್ಕಾಗಿ)",
   photoTake: "ಫೋಟೋ ತೆಗೆಯಿರಿ",
@@ -137,6 +139,17 @@ const kn = {
   photoSellToday: "ಇಂದೇ ಮಾರಾಟ ಮಾಡಿ: ಕಾಯುವುದು ಅಪಾಯ",
   photoCanWait: "ಸ್ವಲ್ಪ ಕಾಯಬಹುದು: ಉತ್ತಮ ಬೆಲೆಯ ದಿನ ನೋಡಿ",
   photoValidated: "ಕೈಯಿಂದ ಗುರುತಿಸಿದ ಫೋಟೋಗಳಲ್ಲಿ ಅಳೆದ ನಿಖರತೆ",
+  inspectTitle: "ಈರುಳ್ಳಿ, ಆಲೂಗಡ್ಡೆ, ಬೀನ್ಸ್ ಮತ್ತು ಇತರ ಬೆಳೆ: ಫೋಟೋ ಪರೀಕ್ಷೆ",
+  inspectSub: "ಕೊಳೆತ, ಬೂಸ್ಟ್, ಮೊಳಕೆ, ಹಸಿರು ಕಲೆ, ಗಾಯ ಇದೆಯೇ ಎಂದು ನೋಡಿ, ಏನು ಮಾಡಬೇಕು ಎಂದು ಹೇಳುತ್ತೇವೆ.",
+  inspectConsent: "ಪರೀಕ್ಷೆಗಾಗಿ ಫೋಟೋವನ್ನು Google Gemini ಗೆ ಕಳುಹಿಸಲು ಒಪ್ಪುತ್ತೇನೆ. ಫೋಟೋ ಉಳಿಸುವುದಿಲ್ಲ.",
+  inspectSeen: "ಕಂಡದ್ದು",
+  inspectReliability: "ಅಳೆದ ವಿಶ್ವಾಸಾರ್ಹತೆ",
+  advRetake: "ಬೆಳೆ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣಿಸಲಿಲ್ಲ. ಹತ್ತಿರದಿಂದ, ಬೆಳಕಿನಲ್ಲಿ ಮತ್ತೆ ತೆಗೆಯಿರಿ.",
+  advSortSellNow: "ಕೊಳೆತ, ಬೂಸ್ಟ್ ಅಥವಾ ಕೀಟ ಕಂಡಿದೆ: ಕೆಟ್ಟವನ್ನು ಇಂದೇ ಬೇರ್ಪಡಿಸಿ, ಉಳಿದದ್ದನ್ನು ಬೇಗ ಮಾರಿ.",
+  advSellSoonNoStore: "ಮೊಳಕೆ ಅಥವಾ ಹಸಿರು ಕಂಡಿದೆ: ಸಂಗ್ರಹಿಸಬೇಡಿ, ಬೇಗ ಮಾರಿ.",
+  advSortSellSoon: "ಮೆತ್ತಗಾದ ಅಥವಾ ಗಾಯದ ಕಾಯಿ ಕಂಡಿದೆ: ಬೇರ್ಪಡಿಸಿ, ಬೇಗ ಮಾರಿ.",
+  advGoodStore: "ಯಾವ ದೋಷವೂ ಕಾಣಿಸಲಿಲ್ಲ: ಸಂಗ್ರಹಿಸಿ ಉತ್ತಮ ಬೆಲೆಗೆ ಕಾಯಬಹುದು.",
+  advGood: "ಯಾವ ದೋಷವೂ ಕಾಣಿಸಲಿಲ್ಲ.",
 };
 
 const en: typeof kn = {
@@ -258,6 +271,8 @@ const en: typeof kn = {
   partialWarning: "Today's data is still coming in — it may change.",
   refreshIncomplete: "Some data did not download completely; refresh again.",
   photoTitle: "Tomato photo check",
+  photoListen: "Listen",
+  photoShare: "Share",
   photoSub: "Take a close daylight photo of one tomato. We tell you how ripe it is and how long you can wait.",
   photoVillage: "Your village (for temperature)",
   photoTake: "Take photo",
@@ -270,6 +285,17 @@ const en: typeof kn = {
   photoSellToday: "Sell today: waiting is risky",
   photoCanWait: "You can wait a little: look for a better price day",
   photoValidated: "Accuracy measured on hand-labelled photos",
+  inspectTitle: "Onion, potato, beans and other produce: photo check",
+  inspectSub: "We look for rot, mould, sprouting, greening and bruises, and tell you what to do.",
+  inspectConsent: "I agree to send the photo to Google Gemini for the check. The photo is not stored.",
+  inspectSeen: "Seen",
+  inspectReliability: "Measured reliability",
+  advRetake: "Produce not clearly visible. Take a closer photo in good light.",
+  advSortSellNow: "Rot, mould or pests seen: remove the bad ones today and sell the rest soon.",
+  advSellSoonNoStore: "Sprouting or greening seen: do not store, sell soon.",
+  advSortSellSoon: "Soft or bruised pieces seen: sort them out and sell soon.",
+  advGoodStore: "No visible defects: you can store and wait for a better price.",
+  advGood: "No visible defects.",
 };
 
 export type StringKey = keyof typeof kn;

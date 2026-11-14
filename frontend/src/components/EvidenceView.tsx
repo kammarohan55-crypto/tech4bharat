@@ -36,18 +36,18 @@ export function EvidenceView({ t }: { t: T }) {
       .catch(() => setErr(true));
   }, []);
   if (err) return <p className="rounded-2xl bg-turmeric-100 px-4 py-3 font-mono text-xs">{t("statusOfflineHint")}</p>;
-  if (!ev) return <p className="px-2 text-sm text-stone-500">{t("loading")}</p>;
+  if (!ev) return <p className="px-2 text-sm text-stone-600">{t("loading")}</p>;
   return (
     <div className="space-y-4">
       <section className={box}>
         <span className="rounded-full bg-turmeric-100 px-2 py-0.5 text-[11px] font-medium">{ev.status}</span>
         <h2 className="mt-2 text-xl font-bold text-leaf-900">{t("evidenceHeadline")}</h2>
-        <p className="text-xs text-stone-500">
+        <p className="text-xs text-stone-600">
           {ev.headline.period?.join(" → ")} · {ev.lockbox}
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[320px] text-left text-xs">
-            <thead className="text-stone-500">
+            <thead className="text-stone-600">
               <tr>
                 <th className="py-1">Transport ×</th>
                 <th>MM − home (mean, 95% CI)</th>
@@ -77,12 +77,12 @@ export function EvidenceView({ t }: { t: T }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-[11px] text-stone-500">{t("evidenceCompare")}</p>
+        <p className="mt-2 text-[11px] text-stone-600">{t("evidenceCompare")}</p>
       </section>
 
       <section className={box}>
         <table className="w-full text-left text-xs">
-          <thead className="text-stone-500">
+          <thead className="text-stone-600">
             <tr>
               <th className="py-1">Days ahead</th>
               <th>Forecast error</th>
@@ -106,7 +106,7 @@ export function EvidenceView({ t }: { t: T }) {
             Glut warning AUC {ev.glut.auc} · Brier {ev.glut.brier} (base-rate {ev.glut.brier_climatology})
           </p>
         )}
-        <p className="mt-2 text-xs text-stone-500">
+        <p className="mt-2 text-xs text-stone-600">
           {ev.data.clean_price_rows?.toLocaleString("en-IN")} · {ev.data.date_range.join(" → ")}
         </p>
       </section>

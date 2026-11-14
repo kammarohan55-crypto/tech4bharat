@@ -12056,6 +12056,171 @@
       "bytes": 13964571,
       "rows": null,
       "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/beans_good_0.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:28+00:00",
+      "downloaded_by": "code",
+      "sha256": "bf29594652d2169a8e4fb70c30bb3d9ac4d5403b24e9791aacfca12d4b4ddd11",
+      "bytes": 116861,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/beans_good_1.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:29+00:00",
+      "downloaded_by": "code",
+      "sha256": "7c4e9deda1d46aa57671a98d7cf3d1c1f20ef4b617d18e0f5605eb787c298a9b",
+      "bytes": 577563,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/brinjal_good_0.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:29+00:00",
+      "downloaded_by": "code",
+      "sha256": "acc5be82f1b9719b850007145c145ffdbccbd3bc8e812709444b3479a92ca988",
+      "bytes": 171657,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/brinjal_good_1.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:30+00:00",
+      "downloaded_by": "code",
+      "sha256": "39c7745bce334e2edc01f32a17a9884155df5a5bb35de24db2ab00f1424db8b7",
+      "bytes": 158564,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/onion_good_0.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:31+00:00",
+      "downloaded_by": "code",
+      "sha256": "051be426c523b1b4944ec81f64c282be86179166fdcfdb587829948cb98ea182",
+      "bytes": 248830,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/onion_good_1.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:32+00:00",
+      "downloaded_by": "code",
+      "sha256": "1db421a69374d1f9046714ce78b7fa84ed03057cdc648bb6d89ad8b0f63e3456",
+      "bytes": 173496,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/onion_rot_0.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:32+00:00",
+      "downloaded_by": "code",
+      "sha256": "d5dd4fecfec04a268b19c20b6d11d479c13de7516dba60113f184aaa6e4c7ca2",
+      "bytes": 249763,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/onion_rot_1.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:33+00:00",
+      "downloaded_by": "code",
+      "sha256": "f2f18d624019440663fa6b85b05543c11fb9d85a307971c7d663a45579117693",
+      "bytes": 47851,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/potato_good_0.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:33+00:00",
+      "downloaded_by": "code",
+      "sha256": "817bbb58976c31df1419830fde0c42d72eea08ed7ae67baf7e7fc8891458daea",
+      "bytes": 208357,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/potato_good_1.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:34+00:00",
+      "downloaded_by": "code",
+      "sha256": "eeb7a932274318b8a90d222feca5b0aa1d095ddbbd2d7c33c3e514b27633a395",
+      "bytes": 256140,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/potato_green_0.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:35+00:00",
+      "downloaded_by": "code",
+      "sha256": "a4c1cfe059b1291f6b4a69439551d0c24642bac887c0fab2913153350c71a875",
+      "bytes": 161923,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/potato_green_1.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:35+00:00",
+      "downloaded_by": "code",
+      "sha256": "3f6912c8105032ab1851a05355ecef025c14fc898050f3cb52e4600f0102b358",
+      "bytes": 323240,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/potato_sprouting_0.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:36+00:00",
+      "downloaded_by": "code",
+      "sha256": "b26882b2dbb5535d2d3a6f9f61809131e1cf8df5364dcb186fe9a074102585a5",
+      "bytes": 75610,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/potato_sprouting_1.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:36+00:00",
+      "downloaded_by": "code",
+      "sha256": "df8e986870fa855c8983bbf288becfdf22fce97bf853f260adc77a4a88331f3f",
+      "bytes": 181758,
+      "rows": null,
+      "notes": ""
+    },
+    {
+      "path": "data/raw/commons_spotcheck/tomato_rot_0.jpg",
+      "source_id": "S13",
+      "url_or_page": "https://commons.wikimedia.org (see meta.json)",
+      "downloaded_at": "2026-11-14T04:13:37+00:00",
+      "downloaded_by": "code",
+      "sha256": "733a07bfaf0f1a157540bf148674d096256e743b0a4fce24bc9b30af0cac6bb2",
+      "bytes": 41507,
+      "rows": null,
+      "notes": ""
     }
   ]
 }

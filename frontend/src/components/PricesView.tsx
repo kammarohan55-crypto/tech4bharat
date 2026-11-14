@@ -111,7 +111,7 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold text-leaf-900">{t("pricesTitle")}</h2>
-            <p className="text-xs text-stone-500">{t("pricesSub")}</p>
+            <p className="text-xs text-stone-600">{t("pricesSub")}</p>
           </div>
           <button
             onClick={refresh}
@@ -173,14 +173,14 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
           </select>
         </div>
         {fetched && (
-          <p className="mt-3 text-xs text-stone-500">
+          <p className="mt-3 text-xs text-stone-600">
             {t("fetched")}: {fetched}
             {notice && <span className="ml-2 rounded-full bg-turmeric-100 px-2 py-0.5">{notice}</span>}
           </p>
         )}
       </section>
 
-      {state === "loading" && <p className="px-2 text-sm text-stone-500">{t("loading")}</p>}
+      {state === "loading" && <p className="px-2 text-sm text-stone-600">{t("loading")}</p>}
       {state === "ok" && board && !board.refresh_complete && (
         <p className="rounded-2xl bg-tomato-100 px-4 py-3 text-sm text-tomato-600">{t("refreshIncomplete")}</p>
       )}
@@ -237,16 +237,16 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="truncate font-semibold text-leaf-900">{r.market}</p>
-                  <p className="truncate text-xs text-stone-500">
+                  <p className="truncate text-xs text-stone-600">
                     {r.district} · {r.variety}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="text-lg font-bold leading-tight text-ink">
                     {inr(r.modal_price)}
-                    <span className="text-xs font-normal text-stone-500">{t("perQuintal")}</span>
+                    <span className="text-xs font-normal text-stone-600">{t("perQuintal")}</span>
                   </p>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-stone-600">
                     ₹{r.modal_per_kg.toLocaleString("en-IN")}
                     {t("perKg")}
                   </p>
@@ -262,7 +262,7 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
                   style={{ left: `${pos(r.modal_price)}%` }}
                 />
               </div>
-              <div className="mt-2 flex items-center justify-between text-[11px] text-stone-500">
+              <div className="mt-2 flex items-center justify-between text-[11px] text-stone-600">
                 <span>
                   {t("minMax")} {inr(r.min_price)}–{inr(r.max_price)}
                 </span>

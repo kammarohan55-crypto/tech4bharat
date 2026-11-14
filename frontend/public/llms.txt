@@ -1,0 +1,6 @@
+# Maaru-Mitra (ಮಾರು ಮಿತ್ರ)
+
+> Kannada, voice-first selling advisor for small Karnataka farmers: live mandi prices (data.gov.in), road distance and cost to each mandi, a validated tomato photo ripeness check, and an any-produce photo check. The farmer approves every action.
+
+- [README](https://github.com/kammarohan55-crypto/tech4bharat): what is measured and how
+- API: /api/health, /api/prices/live, /api/map/route, /api/quality/photo, /api/quality/inspect

@@ -109,7 +109,7 @@ export function VoiceIntake({ t, lang }: { t: T; lang: Lang }) {
       <p className="mt-4 text-lg font-semibold text-leaf-900">
         {state === "recording" ? t("tapToStop") : state === "working" ? t("listening") : t("micLabel")}
       </p>
-      <p className="mt-1 text-sm text-stone-500">{t("askExample")}</p>
+      <p className="mt-1 text-sm text-stone-600">{t("askExample")}</p>
       <div className="mt-3 flex gap-2">
         <input
           value={typed}
@@ -130,7 +130,7 @@ export function VoiceIntake({ t, lang }: { t: T; lang: Lang }) {
         <div className="mt-4 space-y-2 rounded-2xl bg-leaf-50 p-3 text-left text-sm">
           {out.transcript && <p className="text-stone-600">“{out.transcript}”</p>}
           <p className="font-semibold text-leaf-900">{out.readback}</p>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-stone-600">
             {[out.slots.crop, out.slots.quantity && `${out.slots.quantity} ${out.slots.unit ?? ""}`, out.slots.village].filter(Boolean).join(" · ")}
           </p>
           <button onClick={() => speak(out.readback)} className="text-xs font-semibold text-leaf-700 underline">

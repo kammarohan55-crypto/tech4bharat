@@ -13,6 +13,7 @@ from rich.console import Console
 from rich.table import Table
 
 from maaru import __version__
+from maaru.config import REPO_ROOT
 
 console = Console()
 app = typer.Typer(
@@ -344,6 +345,19 @@ def quality_evaluate() -> None:
     from maaru.quality.evaluate import run
 
     out = run()
+    console.print(f"wrote {out}")
+
+
+@quality_app.command("vision-check")
+def quality_vision_check(
+    commons_dir: Path = typer.Option(REPO_ROOT / "data" / "raw" / "commons_spotcheck"),
+    per_class: int = typer.Option(20),
+) -> None:
+    """Measure the prebuilt vision model: tomato vs hand labels + public-photo spot check (F16)."""
+    from maaru.quality.vision_check import run
+
+    out = run(commons_dir, per_class)
+    (out.parent / "LATEST_VISION").write_text(out.name, "utf-8")
     console.print(f"wrote {out}")
 
 
