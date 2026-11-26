@@ -11,7 +11,7 @@ type Outlook = {
   crop: string; kn: string; issued_at: string; base_week: string; base_price: number; windows: Window[];
   slices: Record<string, string>; history: { week: string; price: number }[]; msp?: { crop_year: string; price: number } | null;
   evidence?: {
-    drivers?: { family: string; text: string; source: string; direction: "up" | "down"; values?: Record<string, number | null> }[];
+    drivers?: { family: string; text: string; source: string; direction: "up" | "down"; values?: Record<string, number | null>; weights_source?: string | null }[];
     analogs?: { analogs: Analog[]; reason?: string | null };
     base_rates?: Record<string, { years: number; years_up: number; median_change_pct: number; first_year: number; last_year: number }>;
   };
@@ -26,6 +26,7 @@ type Advice = {
 
 const inr = (v: number) => `₹${Math.round(v).toLocaleString("en-IN")}`;
 const pct = (v: number, signed = true) => `${signed && v > 0 ? "+" : ""}${v.toFixed(0)}%`;
+const SRC: Record<string, StringKey> = { price: "srcPrice", season: "srcSeason", rain: "srcRain", water: "srcWater", msp: "srcMsp", arrivals: "srcArrivals" };
 const DRV: Record<string, [StringKey, string | null]> = {
   water: ["drvWater", "storage_pct"], rain: ["drvRain", "sw_dep_pct"], msp: ["drvMsp", "vs_msp_pct"],
   price: ["drvPrice", "vs_52w_pct"], arrivals: ["drvArrivals", "arrivals_4w_pct"], season: ["drvSeason", null],
@@ -42,7 +43,7 @@ function driverText(d: { family: string; direction: "up" | "down"; values?: Reco
   return parts.join(" · ");
 }
 
-function FanChart({ o }: { o: Outlook }) {
+function FanChart({ o, label }: { o: Outlook; label: string }) {
   const W = 340, H = 180, P = 28;
   const hist = o.history.slice(-104);
   const pts = [...hist.map((d) => ({ x: new Date(d.week).getTime(), lo: d.price, hi: d.price })),
@@ -60,7 +61,7 @@ function FanChart({ o }: { o: Outlook }) {
     return `M${start} L${top.join(" L")} L${bot.join(" L")} Z`;
   };
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="price history and forecast range">
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={label}>
       <path d={band("p10", "p90")} className="fill-leaf-100" />
       <path d={band("p25", "p75")} className="fill-leaf-200" />
       <path d={line} className="fill-none stroke-stone-700" strokeWidth={1.5} />
@@ -113,10 +114,10 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
     };
     setErr(null);
     const r = await fetch("/api/storage/advice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (r.ok) setAdv(await r.json()); else setErr((await r.json()).detail);
+    if (r.ok) setAdv(await r.json()); else { const d = (await r.json()).detail; setErr(t("storeInputError") + (lang === "en" && typeof d === "string" ? ` (${d})` : "")); }
   };
 
-  const stateKey = useMemo(() => ({ HOLD: "storeHold", SELL_NOW: "storeSellNow", UNCERTAIN: "storeUncertain", NEEDS_COSTS: "storeNeedsCosts" } as Record<string, StringKey>), []);
+  const stateKey = useMemo(() => ({ HOLD: "storeHold", SELL_NOW: "storeSellNow", UNCERTAIN: "storeUncertain", NEEDS_COSTS: "storeNeedsCosts", RESEARCH_ONLY: "storeResearchOnly", WITHHELD: "storeWithheld" } as Record<string, StringKey>), []);
   const field = (k: keyof typeof form, label: string) => (
     <label className="block text-xs text-stone-700">
       {label}
@@ -153,8 +154,8 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
       {o && (
         <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
           <p className="text-xs text-stone-600">{t("storeIndexNow")} · {o.base_week}</p>
-          <p className="text-2xl font-bold text-stone-900">{inr(o.base_price)}<span className="text-sm font-normal text-stone-600"> /q</span></p>
-          <FanChart o={o} />
+          <p className="text-2xl font-bold text-stone-900">{inr(o.base_price)}<span className="text-sm font-normal text-stone-600"> {t("perQuintalShort")}</span></p>
+          <FanChart o={o} label={t("chartLabel")} />
           <ul className="mt-2 divide-y divide-stone-100">
             {o.windows.map((w) => (
               <li key={w.h} className="flex items-center justify-between py-2 text-sm">
@@ -174,7 +175,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
         <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
           <h3 className="font-semibold text-leaf-900">{t("storeWhy")}</h3>
           <ul className="mt-2 space-y-2 text-sm">
-            {(o.evidence.drivers ?? []).map((d) => (<li key={d.family} className="rounded-xl bg-stone-50 p-3">{driverText(d, t)}<span className="block text-[11px] text-stone-600">{d.source}</span></li>))}
+            {(o.evidence.drivers ?? []).map((d) => (<li key={d.family} className="rounded-xl bg-stone-50 p-3">{driverText(d, t)}<span className="block text-[11px] text-stone-600">{t(SRC[d.family] ?? "srcPrice")}{d.weights_source ? ` · ${t("srcWeightsNote")}` : ""}</span></li>))}
           </ul>
           {o.evidence.base_rates && (
             <div className="mt-3">
@@ -231,9 +232,9 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
               <ul className="text-sm text-stone-700">
                 {adv.windows.map((w) => (
                   <li key={w.h} className="py-1">
-                    <b>{w.window_start} – {w.window_end}</b>: {w.gain_p10 == null || w.gain_p50 == null ? t("storeNoGain") : <>{t("storeGainBad")} {inr(w.gain_p10)} · {t("storeGainTypical")} {inr(w.gain_p50)} /q</>}
+                    <b>{w.window_start} – {w.window_end}</b>: {w.gain_p10 == null || w.gain_p50 == null ? t("storeNoGain") : <>{t("storeGainBad")} {inr(w.gain_p10)} · {t("storeGainTypical")} {inr(w.gain_p50)} {t("perQuintalShort")}</>}
                     {w.gain_p50_total != null && <> · {t("storeTotal")} {inr(w.gain_p10_total ?? 0)} … {inr(w.gain_p50_total)}</>}
-                    {w.break_even_rent_p10 != null && <span className="block text-[11px] text-stone-600">{t("storeBreakEven")} {inr(Math.max(0, w.break_even_rent_p10))} /q /{t("perMonthShort")}</span>}
+                    {w.break_even_rent_p10 != null && <span className="block text-[11px] text-stone-600">{w.break_even_rent_p10 <= 0 ? t("storeNeverPays") : <>{t("storeBreakEven")} {inr(w.break_even_rent_p10)} {t("perQuintalShort")} /{t("perMonthShort")}</>}</span>}
                     {w.blocked.includes("beyond_paid_storage") && <span className="block text-[11px] text-amber-800">{t("storeBeyondPaid")}</span>}
                   </li>
                 ))}

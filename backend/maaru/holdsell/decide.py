@@ -6,8 +6,13 @@ Per starting quintal, for a hold of k months with sale-price quantile Q_k:
                                                                   one-time charge paid in full for any hold)
   G_k     = net_k - net_now x (1 + i x k)                       (i = monthly cost of money for that scenario)
 G_k rises with Q_k, so price quantiles map exactly onto gain quantiles.
-States: HOLD (best window by P10 gain > 0, ties -> earlier; only on an enabled slice with no guard tripped),
-SELL_NOW (P50 gain < 0 at every horizon), UNCERTAIN otherwise. Break-even rent is always reported.
+States (only slices that passed the pre-registered gates count, protocol section 6-8):
+  WITHHELD      a guard tripped (out-of-range features, policy shock): no advice either way;
+  RESEARCH_ONLY no horizon of this crop passed the gates: price view only, no store or sell call;
+  HOLD          best enabled window by P10 gain > 0 (ties -> earlier), not blocked by cash need/paid storage;
+  SELL_NOW      P50 gain < 0 at every enabled horizon;
+  UNCERTAIN     otherwise.
+Break-even rent is always reported.
 Transport and hamali are equal now and later at the same mandi, so they are excluded (labelled).
 """
 
@@ -82,14 +87,20 @@ def decide(
                 "blocked": blocked,
             }
         )
-    eligible = [r for r in rows if not r["blocked"] and r["gain_p10"] > 0]
-    if eligible:
+    enabled = [r for r in rows if slice_enabled.get(r["h"], False)]
+    eligible = [r for r in enabled if not r["blocked"] and r["gain_p10"] > 0]
+    best = None
+    if guards:
+        state = "WITHHELD"
+    elif not enabled:
+        state = "RESEARCH_ONLY"
+    elif eligible:
         best = max(eligible, key=lambda r: (r["gain_p10"], -r["h"]))  # largest P10 gain; ties -> earlier
         state = "HOLD"
-    elif rows and all(r["gain_p50"] < 0 for r in rows):
-        best, state = None, "SELL_NOW"
+    elif all(r["gain_p50"] < 0 for r in enabled):
+        state = "SELL_NOW"
     else:
-        best, state = None, "UNCERTAIN"
+        state = "UNCERTAIN"
     return {
         "state": state,
         "net_now": net_now(ref, c),

@@ -32,11 +32,14 @@ def test_hold_picks_largest_p10_gain_and_ties_go_earlier():
 
 def test_guards_block_hold_and_sell_now_needs_every_median_negative():
     w = [{"h": 2, "days_to_window": 60, "p10": 2500, "p50": 2600, "p90": 2700}]
-    assert decide(2400, w, ZERO, slice_enabled={2: False})["state"] == "UNCERTAIN"
+    assert decide(2400, w, ZERO, slice_enabled={2: False})["state"] == "RESEARCH_ONLY"
     assert decide(2400, w, ZERO, slice_enabled={2: True}, cash_need_days=30)["state"] == "UNCERTAIN"
-    assert decide(2400, w, ZERO, slice_enabled={2: True}, guards=("policy_shock",))["state"] == "UNCERTAIN"
+    assert decide(2400, w, ZERO, slice_enabled={2: True}, guards=("policy_shock",))["state"] == "WITHHELD"
     low = [{"h": 2, "days_to_window": 60, "p10": 2000, "p50": 2300, "p90": 2500}]
     assert decide(2400, low, ZERO, slice_enabled={2: True})["state"] == "SELL_NOW"
+    # never a sell call from an uncertified slice or with a guard tripped
+    assert decide(2400, low, ZERO, slice_enabled={2: False})["state"] == "RESEARCH_ONLY"
+    assert decide(2400, low, ZERO, slice_enabled={2: True}, guards=("out_of_range",))["state"] == "WITHHELD"
 
 
 def test_break_even_rent_zeroes_the_gain():
@@ -142,7 +145,7 @@ def test_one_time_charge_is_paid_in_full_for_short_holds_and_blocks_longer_ones(
 def _fake_release(tmp_path, monkeypatch):
     import json
 
-    from maaru.api import main
+    from maaru.holdsell import advice
 
     rel = {
         "issued_at": "2026-11-26T00:00:00+00:00",
@@ -155,7 +158,7 @@ def _fake_release(tmp_path, monkeypatch):
             }
         },
     }
-    monkeypatch.setattr(main, "_storage_release", lambda: json.loads(json.dumps(rel)))
+    monkeypatch.setattr(advice, "release", lambda: json.loads(json.dumps(rel)))
 
 
 def test_advice_rejects_impossible_inputs(tmp_path, monkeypatch):
@@ -165,7 +168,8 @@ def test_advice_rejects_impossible_inputs(tmp_path, monkeypatch):
 
     _fake_release(tmp_path, monkeypatch)
     c = TestClient(app)
-    for bad in ({"rent": -50}, {"commission_pct": 120}, {"offer": -1}, {"rent_unit": "sack"}, {"quantity": 0}):
+    bads = ({"rent": -50}, {"commission_pct": 120}, {"offer": -1}, {"rent_unit": "sack"}, {"quantity": 0})
+    for bad in bads:
         assert c.post("/storage/advice", json={"crop": "paddy", **bad}).status_code == 422, bad
 
 
@@ -176,7 +180,8 @@ def test_advice_withholds_gains_when_a_cost_is_missing(tmp_path, monkeypatch):
 
     _fake_release(tmp_path, monkeypatch)
     c = TestClient(app)
-    full = {"crop": "paddy", "commission_pct": 0, "rent": 10, "loss_pct": 0, "interest_pct": 0, "quantity": 20}
+    full = {"crop": "paddy", "commission_pct": 0, "rent": 10, "loss_pct": 0, "interest_pct": 0}
+    full["quantity"] = 20
     ok = c.post("/storage/advice", json=full).json()
     assert ok["state"] == "HOLD" and ok["windows"][0]["gain_p10_total"] == pytest.approx(3800.0)
     part = c.post("/storage/advice", json={k: v for k, v in full.items() if k != "loss_pct"}).json()
@@ -184,3 +189,63 @@ def test_advice_withholds_gains_when_a_cost_is_missing(tmp_path, monkeypatch):
     assert part["windows"][0]["gain_p10"] is None and part["chosen"] is None
     no_rent = c.post("/storage/advice", json={k: v for k, v in full.items() if k != "rent"}).json()
     assert no_rent["windows"][0]["break_even_rent_p10"] == pytest.approx(200.0)  # rent alone unknown
+
+
+def test_offer_gets_the_forecast_change_not_index_rupees(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from maaru.api.main import app
+
+    _fake_release(None, monkeypatch)  # index 2400 -> P10 2600 (+8.33%)
+    c = TestClient(app)
+    full = {"crop": "paddy", "commission_pct": 0, "rent": 0, "loss_pct": 0, "interest_pct": 0}
+    r = c.post("/storage/advice", json={**full, "offer": 1200}).json()  # a mandi/grade at half the index
+    assert r["windows"][0]["p10"] == pytest.approx(1300.0)  # 1200 x 2600/2400, not the index's Rs 2600
+    assert r["windows"][0]["gain_p10"] == pytest.approx(100.0)
+
+
+def test_b1_leave_one_year_out_matches_brute_force_with_ties_and_nan():
+    import numpy as np
+    import pandas as pd
+
+    from maaru.holdsell.targets import b1_loo_median
+
+    rng = np.random.default_rng(7)
+    rows = []
+    for crop in ("a", "b"):
+        for y in range(2005, 2016):
+            for wk in (1, 2, 3):
+                for h in (1, 3):
+                    v = float(rng.integers(0, 4)) / 10  # few distinct values -> many ties
+                    y_val = np.nan if rng.random() < 0.15 else v
+                    rows.append({"crop": crop, "issue": pd.Timestamp.fromisocalendar(y, wk, 1), "h": h, "y": y_val})
+    df = pd.DataFrame(rows).sample(frac=1, random_state=1)
+    got = b1_loo_median(df)
+    iso = df["issue"].dt.isocalendar().week.astype(int)
+    for i, r in df.iterrows():
+        if np.isnan(r["y"]):
+            assert np.isnan(got[i])
+            continue
+        same = (df["crop"] == r["crop"]) & (iso == iso[i]) & (df["h"] == r["h"]) & (df.index != i)
+        others = df.loc[same, "y"].dropna()
+        exp = np.median(others) if len(others) else np.nan
+        assert (np.isnan(exp) and np.isnan(got[i])) or got[i] == pytest.approx(exp)
+
+
+def test_walk_forward_trains_only_on_labels_matured_before_each_fold():
+    import pandas as pd
+
+    from maaru.holdsell import evaluate as E
+    from maaru.holdsell.targets import make_targets
+
+    weeks = pd.date_range("2012-01-02", "2017-12-25", freq="W-MON")
+    idx = pd.DataFrame({"crop": "a", "week": weeks, "log_index": [0.001 * i for i in range(len(weeks))]})
+    rows = make_targets(idx, horizons=(1, 6))
+    seen = []
+
+    def spy(train, test):
+        seen.append((train["target_end"].max(), test["issue"].min()))
+        return test.assign(**{q: 0.0 for q in E.QCOLS})
+
+    E.walk_forward(rows, spy, end="2017-06-30")
+    assert seen and all(tmax < tmin for tmax, tmin in seen)

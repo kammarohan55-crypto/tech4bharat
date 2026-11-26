@@ -8,6 +8,7 @@ allows at most 6 (R1-R6) and the ledger refuses a 7th.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 from datetime import UTC, datetime
 
@@ -46,6 +47,16 @@ def target_rows() -> pd.DataFrame:
 
 
 FEATURES_CACHE = PANEL.parent / "features_storage.parquet"
+WEIGHTS_SHA256 = "8feeea31cab3cab8c2316afbf149491d78fa484c844aed1744e83cffc7fdc205"  # protocol v2.1
+
+
+def run_inputs() -> list:
+    """Every file a development run or release reads (hashed into data_snapshot.json)."""
+    proc = PANEL.parent
+    names = ("rain_district_daily", "reservoirs_ka", "msp", "climate_indices", "ceda_storage")
+    extra = [proc / f"{n}.parquet" for n in names]
+    files = [PRICES, INDEX, FEATURES_CACHE, REPORTS / "data" / "district_weights.csv", *extra]
+    return [f for f in files if f.exists()]
 
 
 def feature_rows(refresh: bool = False) -> pd.DataFrame:
@@ -58,14 +69,10 @@ def feature_rows(refresh: bool = False) -> pd.DataFrame:
     rows = add_price_features(target_rows(), pd.read_parquet(INDEX))
     issues = rows[["crop", "issue", "base_log"]].drop_duplicates(["crop", "issue"])
     frozen = REPORTS / "data" / "district_weights.csv"
-    if (
-        frozen.exists()
-    ):  # frozen for the v1 development cycle (protocol v1.2): every ledger run uses the same file
-        weights = pd.read_csv(frozen)
-    else:
-        weights = CF.district_weights()
-        frozen.parent.mkdir(parents=True, exist_ok=True)
-        weights.to_csv(frozen, index=False)
+    # frozen for the development cycle (protocol v1.2/v2.1): every ledger run uses exactly this file
+    if not frozen.exists() or hashlib.sha256(frozen.read_bytes()).hexdigest() != WEIGHTS_SHA256:
+        raise RuntimeError(f"{frozen} is missing or changed (expected sha256 {WEIGHTS_SHA256[:12]}...)")
+    weights = pd.read_csv(frozen)
     for part in (
         CF.rain_features(issues, weights),
         CF.water_features(issues, weights)[0],
@@ -110,7 +117,7 @@ def baselines(log=print):
         log(f"{name}: {len(pred):,} scored rows")
     sc = pd.concat(scores, ignore_index=True)
     sc.to_csv(out / "scores.csv", index=False)
-    write_provenance(out, {"kind": "baselines", "dev_end": DEV_END}, [PRICES, INDEX])
+    write_provenance(out, {"kind": "baselines", "dev_end": DEV_END}, run_inputs())
     (REPORTS / "LATEST_BASELINES").write_text(run_id, "utf-8")
     return out, sc
 
@@ -144,7 +151,7 @@ def model_run(label: str, rows: pd.DataFrame, features: list[str], monotone: dic
     write_provenance(
         out,
         {"kind": "model", "label": label, "features": features, "monotone": monotone, "note": note},
-        [PRICES, INDEX],
+        run_inputs(),
     )
     cal = sc[sc["model"] == label]
     pooled = float((cal["pinball"] * cal["n"]).sum() / cal["n"].sum())

@@ -173,9 +173,35 @@ from maaru.integrations.mocks import MOCKS  # noqa: E402
 MOCK_INTEGRATIONS.extend(m for m in MOCKS if m not in MOCK_INTEGRATIONS)
 
 
+UnitIn = Literal["quintal", "kg", "tonne", "bag"]
+
+
+class StorageCostsIn(BaseModel):
+    """Store-or-sell inputs (F17), in the farmer's own units. Bounded: no negative costs, commission < 100%."""
+
+    offer: float | None = PField(None, gt=0)  # today's offer; else the latest index price
+    offer_unit: UnitIn = "quintal"
+    quantity: float | None = PField(None, gt=0)
+    quantity_unit: UnitIn = "quintal"
+    bag_kg: float | None = PField(None, gt=0)  # needed when any unit is 'bag'
+    cash_need_days: int | None = PField(None, ge=0)
+    commission_pct: float | None = PField(None, ge=0, lt=100)
+    rent: float | None = PField(None, ge=0)
+    rent_unit: UnitIn = "quintal"
+    rent_period: Literal["month", "year", "one_time"] = "month"
+    rent_months: float | None = PField(None, gt=0)  # months the one-time charge covers
+    loss_pct: float | None = PField(None, ge=0, lt=100)
+    loss_basis: Literal["per_month", "total"] = "per_month"
+    loss_months: float | None = PField(None, gt=0)
+    interest_pct: float | None = PField(None, ge=0)
+    interest_basis: Literal["per_month", "per_year"] = "per_month"
+
+
 class CaseIn(BaseModel):
     crop: str
     crates: int
+    intent: Literal["sell", "store"] = "sell"  # "store" -> F17 store-or-sell branch for storable crops
+    storage: StorageCostsIn | None = None
     commission_pct: float  # explicit sensitivity value (commission is field_pending); must be on its grid
     transport_multiplier: float  # must be on the declared grid
     lang: str = "en"
@@ -520,15 +546,12 @@ def _vision_reliability() -> dict | None:
 
 
 def _storage_release() -> dict:
-    import json
+    from maaru.holdsell.advice import NoRelease, release
 
-    q = REPO_ROOT / "reports" / "storage"
-    latest = q / "LATEST_RELEASE"
-    if not latest.exists():
-        raise HTTPException(503, "no store-or-sell release published yet")
-    return json.loads(
-        (q / latest.read_text(encoding="utf-8").strip() / "release.json").read_text(encoding="utf-8")
-    )
+    try:
+        return release()
+    except NoRelease as exc:
+        raise HTTPException(503, str(exc)) from None
 
 
 @app.get("/storage/crops")
@@ -559,130 +582,27 @@ def storage_crops_list() -> dict:
 
 @app.get("/storage/outlook")
 def storage_outlook(crop: str = Query(..., min_length=2)) -> dict:
-    rel = _storage_release()
-    c = rel["crops"].get(crop)
-    if c is None:
-        raise HTTPException(404, f"no outlook for {crop!r} in the current release")
-    return {
-        "crop": crop,
-        "issued_at": rel["issued_at"],
-        "model_run": rel.get("model_run"),
-        "lockbox_opened": rel.get("lockbox_opened", False),
-        **c,
-    }
+    from maaru.holdsell.advice import NoRelease, outlook
+
+    _storage_release()  # 503 when nothing is published
+    try:
+        return outlook(crop)
+    except NoRelease as exc:
+        raise HTTPException(404, str(exc)) from None
 
 
-UnitIn = Literal["quintal", "kg", "tonne", "bag"]
-
-
-class StorageAdviceIn(BaseModel):
+class StorageAdviceIn(StorageCostsIn):
     """Farmer-entered values in the units they use (quintal / kg / tonne / bag) and periods they quote."""
 
     crop: str = PField(min_length=2, max_length=40)
-    offer: float | None = PField(None, gt=0)  # today's offer; else the latest index price
-    offer_unit: UnitIn = "quintal"
-    quantity: float | None = PField(None, gt=0)
-    quantity_unit: UnitIn = "quintal"
-    bag_kg: float | None = PField(None, gt=0)  # needed when any unit is 'bag'
-    cash_need_days: int | None = PField(None, ge=0)
-    commission_pct: float | None = PField(None, ge=0, lt=100)
-    rent: float | None = PField(None, ge=0)
-    rent_unit: UnitIn = "quintal"
-    rent_period: Literal["month", "year", "one_time"] = "month"
-    rent_months: float | None = PField(None, gt=0)  # months the one-time charge covers
-    loss_pct: float | None = PField(None, ge=0, lt=100)
-    loss_basis: Literal["per_month", "total"] = "per_month"
-    loss_months: float | None = PField(None, gt=0)
-    interest_pct: float | None = PField(None, ge=0)
-    interest_basis: Literal["per_month", "per_year"] = "per_month"
 
 
 @app.post("/storage/advice")
 def storage_advice(body: StorageAdviceIn) -> dict:
-    from maaru.holdsell import units as U
-    from maaru.holdsell.decide import Costs, decide
+    from maaru.holdsell.advice import advise
 
     out = storage_outlook(body.crop)
-    one_time = body.rent is not None and body.rent_period == "one_time"
     try:
-        ref = (
-            U.price_per_quintal(body.offer, body.offer_unit, body.bag_kg)
-            if body.offer is not None
-            else out["base_price"]
-        )
-        if one_time and not body.rent_months:
-            raise ValueError("months stored is needed for a one-time storage charge")
-        fixed = U.price_per_quintal(body.rent, body.rent_unit, body.bag_kg) if one_time else 0.0
-        rent = (
-            U.rent_per_quintal_month(
-                body.rent, body.rent_unit, body.rent_period, body.rent_months, body.bag_kg
-            )
-            if body.rent is not None and not one_time
-            else (0.0 if one_time else None)
-        )
-        loss = (
-            U.loss_per_month(body.loss_pct, body.loss_basis, body.loss_months)
-            if body.loss_pct is not None
-            else None
-        )
-        intr = (
-            U.interest_per_month(body.interest_pct, body.interest_basis)
-            if body.interest_pct is not None
-            else None
-        )
-        qty_q = (
-            U.to_quintals(body.quantity, body.quantity_unit, body.bag_kg)
-            if body.quantity is not None
-            else None
-        )
+        return advise(out, **body.model_dump(exclude={"crop"}))
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from None
-    given = {"commission": body.commission_pct, "rent": rent, "loss": loss, "interest": intr}
-    missing = [k for k, v in given.items() if v is None]
-    costs = Costs(
-        commission=(body.commission_pct or 0) / 100,
-        loss_per_month=loss or 0.0,
-        rent_per_month=rent or 0.0,
-        interest_per_month=intr or 0.0,
-        fixed_per_q=fixed,
-        paid_months=body.rent_months if one_time else None,
-        labels=tuple(f"{m} not given" for m in missing),
-    )
-    windows = [{k: w[k] for k in ("h", "days_to_window", "p10", "p50", "p90")} for w in out["windows"]]
-    enabled = {int(h): s == "enabled" for h, s in out.get("slices", {}).items()}
-    res = decide(
-        ref,
-        windows,
-        costs,
-        slice_enabled=enabled,
-        cash_need_days=body.cash_need_days,
-        guards=tuple(out.get("guards", [])),
-    )
-    if missing:
-        # Golden rule 1: an unknown cost is never filled in. Gains need every cost, so they are withheld and only
-        # break-even figures remain (they need rent unknown only). SELL_NOW stays: costs can only lower gains.
-        if res["state"] != "SELL_NOW":
-            res["state"] = "NEEDS_COSTS"
-        res["chosen"] = None
-        for w in res["windows"]:
-            for k in ("gain_p10", "gain_p50", "gain_p90"):
-                w[k] = None
-            if set(missing) - {"rent"}:
-                w["break_even_rent_p10"] = w["break_even_rent_p50"] = None
-    elif qty_q:
-        for w in res["windows"]:
-            for k in ("gain_p10", "gain_p50", "gain_p90"):
-                w[f"{k}_total"] = round(w[k] * qty_q, 0)
-    return {
-        "crop": body.crop,
-        "ref_price_per_q": round(ref, 2),
-        "ref_source": "your offer" if body.offer is not None else "latest Karnataka index price",
-        "quantity_q": qty_q,
-        "rent_per_q_month": rent,
-        "one_time_charge_per_q": fixed if one_time else None,
-        "loss_per_month": loss,
-        "interest_per_month": intr,
-        "missing_costs": missing,
-        **res,
-        "issued_at": out["issued_at"],
-    }

@@ -204,3 +204,46 @@ family had been seen. Baseline scores (B0/B1/B2) had been seen.
   - partial weeks are never used as the base;
   - a stale feature cache is rebuilt;
   - an empty release is refused.
+
+## Amendment v2.1 (26 Nov 2026, from the data audit, before any v2 model result)
+Committed before the v2 ledger starts. No v2 training run had finished.
+- **Availability dates made conservative (look-ahead fixes).**
+  - **Copra:** the CACP row for crop year Y is the MSP for season Y+1. It was approved between late November
+    of Y and early February of Y+1 (PIB releases cited in `assumptions.yaml`). It is now known from 31 March of
+    Y+1. The v1 rule (31 Dec of Y−1) was about a year early.
+  - **Rabi:** now known from 31 December of the crop year, not 31 October, because the 2015 and 2016 approvals
+    came in November.
+  - **Kharif:** stays 15 July; the latest approval seen was 4 July 2018.
+  - **ONI:** now follows §4 as written (season end + 1 month + 9 days). The code had counted from the first day
+    of the end month.
+- **Constants not named in v1, now pre-registered as written in the code:**
+  - **Rain:** trailing 20-year normal, needing ≥10 years, with a past season counted only if ≥90% of its days
+    are present.
+  - **Water:**
+    - a crop needs ≥20% of its district weight inside command areas;
+    - reservoir gaps are forward-filled ≤7 days;
+    - capacity is the largest live storage seen so far;
+    - the anomaly needs ≥5 past years;
+    - sowing-decision dates are 31 Aug and 15 Dec (design).
+  - **Calibration:** ≥30 matured predictions per horizon.
+  - **ENSO tags:** ONI ±0.5 (the NOAA CPC threshold).
+  - **Drivers:** at most 3 cards.
+  - **Price features:** min_periods 26 (`pos52`) and 8 (`vol13`).
+  - **MSP family:** `msp_gap` and `msp_yoy`. `msp_yoy` replaces §5's "next-year MSP announced" flag, which the
+    CACP table cannot date.
+- **Decision states.**
+  - **WITHHELD** when a guard trips: no advice either way, per §6 "advice is withheld".
+  - **RESEARCH_ONLY** when no horizon of the crop passed the gates.
+  - **SELL_NOW** only from enabled horizons.
+  - The farmer's offer gets the forecast **% change** of the state index. The v1 code compared their offer
+    with index rupees (D77).
+- **D1 episode unit.** It is crop × first-Monday issue month at state-index level, not crop × market × month,
+  because the model and the release are index-level (D78).
+- **Provenance and checks.**
+  - Every run hashes all its inputs: prices, index, features, frozen weights, rain, reservoirs, MSP, climate
+    and CEDA.
+  - The frozen weights file is pinned by sha256 `8feeea31…`.
+  - The purge check now asserts that every training label ends before the fold's first test issue.
+  - New tests: walk-forward purge, and the leave-one-year-out median against brute force (ties and NaN).
+- **Reservoir map status.** The file now records a *desk check delegated by the user* (`checked: true`) and
+  `human_checked: false` until a person signs it off.

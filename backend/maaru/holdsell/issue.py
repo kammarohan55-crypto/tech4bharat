@@ -103,24 +103,31 @@ def _family_text(fam: str, v: dict, up: bool) -> str:
     if fam == "water" and v:
         a = v.get("anomaly_pts")
         return (
-            f"Reservoirs feeding this crop's districts hold {v['storage_pct']:.0f}% of their largest storage seen "
+            f"Reservoirs feeding this crop's districts hold {v['storage_pct']:.0f}% of their largest storage "
+            "seen "
             "so far"
             + (f", {a:+.0f} points vs the 10-year median for this week" if a is not None else "")
             + f"; associated with prices: {sign}."
         )
     if fam == "rain" and v:
-        return f"Southwest monsoon in this crop's districts: {v['sw_dep_pct']:+.0f}% vs the previous 20 years; associated with prices: {sign}."
+        return (
+            f"Southwest monsoon in this crop's districts: {v['sw_dep_pct']:+.0f}% vs the previous 20 years; "
+            f"associated with prices: {sign}."
+        )
     if fam == "msp" and v:
         return f"Market index is {v['vs_msp_pct']:+.0f}% vs the latest MSP; {sign}."
     if fam == "price" and v:
         return f"Price is {v['vs_52w_pct']:+.0f}% vs its 52-week median; {sign}."
     if fam == "arrivals" and v:
-        return f"Karnataka arrivals over the last 4 weeks: {v['arrivals_4w_pct']:+.0f}% vs the previous 5 years; {sign}."
+        return (
+            f"Karnataka arrivals over the last 4 weeks: {v['arrivals_4w_pct']:+.0f}% vs the previous 5 years; "
+            f"{sign}."
+        )
     return f"The usual seasonal pattern for this time of year {sign}."
 
 
 def _fits(rows: pd.DataFrame, features: list[str], t: pd.Timestamp, cache: dict) -> tuple[list, pd.DataFrame]:
-    """The 5 quantile models trained on rows matured before t (cached: the pooled model is shared by crops)."""
+    """The 5 quantile models trained on rows matured before t (cached: one pooled model serves all crops)."""
     if t in cache:
         return cache[t]
     train = rows[(rows["target_end"] < t) & rows["y"].notna()]
@@ -153,7 +160,8 @@ def _family_contrib(model, X: pd.DataFrame, features: list[str]) -> dict[str, fl
 def _prior_agrees(
     fam: str, contrib: float, row: pd.Series, train: pd.DataFrame, features: list[str], monotone: dict
 ) -> bool:
-    """§9 / v1.1: for families with a §5 prior, the contribution's sign must match prior x (value - training median)
+    """§9 / v1.1: for families with a §5 prior, the contribution's sign must match
+    prior x (value - training median)
     for the family's driver(s). Families without a prior (price, season) pass."""
     signs = []
     for f in features:
@@ -194,6 +202,7 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
         else {}
     )
     reg = {c["key"]: c for c in storage_crops()}
+    wsrc = pd.read_csv(REPORTS / "data" / "district_weights.csv").groupby("crop")["weights_source"].first()
     cache: dict = {}
     crops = {}
     for crop, g in idx.groupby("crop"):
@@ -257,6 +266,7 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
                     "values": vals,
                     "text": _family_text(k, vals, v > 0),
                     "source": SOURCES.get(k, ""),
+                    "weights_source": wsrc.get(crop) if k in ("rain", "water") else None,
                 }
             )
         drivers = drivers[:3]
@@ -313,6 +323,6 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
         "crops": crops,
     }
     (out / "release.json").write_text(json.dumps(rel, indent=1, default=str), "utf-8")
-    write_provenance(out, {"kind": "release", "features": features, "model_run": model_run}, [PRICES, INDEX])
+    write_provenance(out, {"kind": "release", "features": features, "model_run": model_run}, R.run_inputs())
     (REPORTS / "LATEST_RELEASE").write_text(run_id, "utf-8")
     return run_id

@@ -35,11 +35,12 @@ def walk_forward(rows: pd.DataFrame, fit_predict: Callable, end: str = DEV_END) 
     for i, c in enumerate(cuts):
         nxt = cuts[i + 1] if i + 1 < len(cuts) else c + pd.DateOffset(months=1)
         train = rows[(rows["target_end"] < c) & rows["y"].notna()]
-        if (train["target_end"] >= c).any():
-            raise LeakageError("a training label ends on/after the cutoff")
         test = rows[(rows["issue"] >= c) & (rows["issue"] < nxt)]
         if train.empty or test.empty:
             continue
+        # purge: every training label must be fully observed before the first test issue of this fold
+        if train["target_end"].max() >= test["issue"].min():
+            raise LeakageError("a training label ends on/after a test issue")
         pred = fit_predict(train, test)
         pred = pred.assign(cutoff=c)
         out.append(pred)

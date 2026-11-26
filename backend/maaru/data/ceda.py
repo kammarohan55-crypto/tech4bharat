@@ -110,7 +110,7 @@ def karnataka_state_id(geos: list[dict]) -> int:
 
 
 def _norm(name: str) -> str:
-    """CEDA drops punctuation from some Agmarknet names ("Sesamum(SesameGingellyTil)"); compare letters only."""
+    """CEDA drops punctuation from some Agmarknet names ("Sesamum(SesameGingellyTil)"): compare letters."""
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
@@ -137,8 +137,8 @@ def backfill(
     indicators: tuple[str, ...] = ("quantities",),
     log: Callable[[str], None] = print,
 ) -> pd.DataFrame:
-    """Karnataka state-level daily series for every storable crop: ONE request per crop x indicator for the whole
-    period (the API rate-limits). Resumes from saved raw files. Writes `ceda_storage.parquet` (long format)."""
+    """Karnataka state-level daily series for every storable crop: ONE request per crop x indicator for the
+    whole period (the API rate-limits). Resumes from saved raw files. Writes `ceda_storage.parquet` (long)."""
     end_s = (end or date.today()).isoformat()
     c = Client()
     parts = []

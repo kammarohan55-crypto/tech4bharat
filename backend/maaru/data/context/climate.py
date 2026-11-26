@@ -57,7 +57,8 @@ def parse_oni(path: Path) -> pd.DataFrame:
                 "series": "oni",
                 "reference_month": ref,
                 "value": float(r["ANOM"]),
-                "available_at": ref + pd.DateOffset(months=1) + pd.Timedelta(days=9),
+                # protocol §4: season END (last day of the end month) + 1 month + 9 days
+                "available_at": ref + pd.offsets.MonthEnd(0) + pd.DateOffset(months=1) + pd.Timedelta(days=9),
                 "source": "S24 NOAA CPC",
             }
         )

@@ -85,15 +85,15 @@ def forecast_gates(model: pd.DataFrame, baselines: dict[str, pd.DataFrame]) -> d
 
 def decision_backtest(model: pd.DataFrame, b1: pd.DataFrame, costs: Costs) -> pd.DataFrame:
     """Episodes = first-Monday issues where every horizon's window has a realised index value."""
+    if "base_log" not in model or model["base_log"].isna().any():
+        raise ValueError("decision backtest needs base_log on every model row (rupee costs need a rupee price)")
     rows = []
     first_monday = model["issue"].dt.day <= 7
     mm = model[first_monday]
     for (crop, t), g in mm.groupby(["crop", "issue"]):
         if g["y"].isna().any():
             continue
-        ref = 1.0  # gains are computed on the index price relative to its issue level (x base price later)
-        base = float(np.exp(g["base_log"].iloc[0])) if "base_log" in g else None
-        price0 = base or ref
+        price0 = float(np.exp(g["base_log"].iloc[0]))  # index level at issue, Rs/q
 
         def best_hold(src: pd.DataFrame, g=g, price0=price0) -> tuple[int | None, float]:
             best = (None, 0.0)

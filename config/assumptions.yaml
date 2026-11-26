@@ -357,15 +357,15 @@ msp:
     status: design
     note: "F17 point-in-time rule. CACP's MSP JSON has no announcement dates. Kharif MSPs are approved by CCEA around June; we treat a kharif MSP as known only from 15 July of the crop year (conservative; replace with sourced PIB dates per year)."
   available_rabi_month_day:
-    value: "10-31"
+    value: "12-31"
     unit: month-day in the crop year
     status: design
-    note: "Rabi MSPs are approved around September-October; known from 31 October of the crop year (conservative; replace with sourced PIB dates)."
+    note: "Rabi MSPs are approved between September and mid-November (2015 and 2016 cycles approved in November: pmindia.gov.in/en/news_updates/msp-for-rabi-crops-of-2015-16-season/ and the 2016-17 release of 15 Nov 2016). Known from 31 December of the crop year: conservative, after every approval seen (changed 26 Nov 2026 from 10-31, protocol v2.1, before any v2 result)."
   available_commercial_month_day:
-    value: "12-31"
-    unit: month-day of the year before the crop year
+    value: "03-31"
+    unit: month-day of the year AFTER CACP crop year Y (the CACP row for crop year Y-(Y+1) is the copra MSP for season Y+1)
     status: design
-    note: "Copra MSP for season Y is approved around December of Y-1; known from 31 December of Y-1 (conservative; replace with sourced PIB dates)."
+    note: "Copra MSP for season S is approved between late November of S-1 and early February of S (PIB: 2018 season approved 7 Feb 2018, PRID 1519575; 2019 on 28 Dec 2018, PRID 1557585; 2021 on 27 Jan 2021; 2022 on 22 Dec 2021, PRID 1784257; 2025 on 20 Dec 2024, PRID 2086629; 2026 on 12 Dec 2025, PRID 2202999). Known from 31 March of S: conservative, after every approval seen. Fixes a one-year look-ahead in the v1 rule (12-31 of the year before the CACP crop year), protocol v2.1."
 storage_advisor:
   cost_grid:
     value:

@@ -11,8 +11,9 @@
 #             Bagalkot, Kalaburagi, Yadgir and Raichur.
 #   [SEC]     Secondary summary of Karnataka projects (edurev.in KPSC notes): Kabini -> Mysuru, Chamarajanagar;
 #             Hemavathy/Harangi -> Hassan, Mandya; Bhadra -> Chikkamagaluru, Chitradurga, Davanagere.
-human_checked: true
-checked_by: "Claude, at the user's request (26 Nov 2026), against the sources above"
+checked: true            # desk check against the sources above
+check_type: "desk check by Claude, delegated by the user on 26 Nov 2026 (no field sign-off yet)"
+human_checked: false      # becomes true only when a person (e.g. a WRD/CADA official) signs it off
 checked_on: "2026-11-26"
 # Sowing-decision dates (month-day): water in storage on these dates decides canal releases for the next crop.
 # Design values: kharif release decision ~ end of August; summer (rabi) paddy decision ~ mid-December.

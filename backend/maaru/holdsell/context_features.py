@@ -178,7 +178,7 @@ def water_features(issues: pd.DataFrame, weights: pd.DataFrame) -> tuple[pd.Data
                     "water_sowing": frac.asof(last_sow) if last_sow is not None else np.nan,
                 }
             )
-    return pd.DataFrame(out), bool(cfg.get("human_checked"))
+    return pd.DataFrame(out), bool(cfg.get("checked") or cfg.get("human_checked"))
 
 
 def msp_features(rows: pd.DataFrame) -> pd.DataFrame:
@@ -220,7 +220,8 @@ def _arr_anom(W: pd.Series, end: pd.Timestamp, weeks: int) -> float:
 
 
 def arrivals_features(issues: pd.DataFrame, path=None) -> pd.DataFrame:
-    """Karnataka state arrivals (S22 CEDA, Agmarknet quantities; trade date + 1 day). Weekly sums over ISO weeks
+    """Karnataka state arrivals (S22 CEDA, Agmarknet quantities; trade date + 1 day). Weekly sums over ISO
+    weeks
     Mon-Sun; at issue Monday t the last complete week ends Sunday t-1, whose last day is available on t."""
     path = path or PROC / "ceda_storage.parquet"
     if not path.exists():

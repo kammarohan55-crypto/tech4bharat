@@ -180,3 +180,75 @@ def test_case_survives_restart(tmp_path):
     G.GRAPH.invoke(Command(resume={"mandi": "FixtureA"}), cfg)
     assert G.GRAPH.get_state(cfg).next  # moved on to the money gate
 
+
+
+# ---- F17 store-or-sell branch (release below is a TEST FIXTURE) ----
+REL = {
+    "issued_at": "2026-11-26T00:00:00+00:00",
+    "crops": {
+        "paddy": {
+            "base_price": 2400.0,
+            "slices": {"1": "enabled", "3": "research"},
+            "guards": [],
+            "windows": [
+                {"h": 1, "days_to_window": 30, "window_start": "2026-12-28", "window_end": "2027-01-24",
+                 "p10": 2600.0, "p50": 2700.0, "p90": 2800.0},
+                {"h": 3, "days_to_window": 92, "window_start": "2027-03-01", "window_end": "2027-03-28",
+                 "p10": 2500.0, "p50": 2800.0, "p90": 3000.0},
+            ],
+        }
+    },
+}
+COSTS = {"commission_pct": 0, "rent": 10, "loss_pct": 0, "interest_pct": 0, "quantity": 20}
+
+
+def start_store(storage, monkeypatch):
+    import json
+
+    from maaru.holdsell import advice
+
+    monkeypatch.setattr(advice, "release", lambda: json.loads(json.dumps(REL)))
+    cfg = {"configurable": {"thread_id": f"s-{uuid.uuid4().hex[:6]}"}}
+    G.GRAPH.invoke(
+        {"case_id": cfg["configurable"]["thread_id"], "crop": "Paddy(Dhan)(Common)", "crates": 0,
+         "commission_pct": 5, "transport_multiplier": 1.0, "intent": "store", "storage": storage},
+        cfg,
+    )
+    G.GRAPH.invoke(Command(resume={"consent": True, "village_name": "FixtureHalli"}), cfg)
+    return cfg
+
+
+def test_store_branch_reserves_only_after_choice_and_money_gate(monkeypatch):
+    cfg = start_store(COSTS, monkeypatch)
+    w = waiting(cfg)[0]
+    assert w["gate"] == "farmer_decides_storage" and w["state"] == "HOLD"
+    assert "₹190" in w["explanation"]  # P10 gain 2600 - 2400 - 10 = 190, copied from the engine
+    assert not G.GRAPH.get_state(cfg).values.get("actions")
+    G.GRAPH.invoke(Command(resume={"action": "store", "h": 1}), cfg)
+    assert waiting(cfg)[0]["gate"] == "money"
+    assert not G.GRAPH.get_state(cfg).values.get("actions")  # nothing reserved before the money gate
+    G.GRAPH.invoke(Command(resume={"approve": True}), cfg)
+    s = G.GRAPH.get_state(cfg).values
+    assert s["status"] == "storage reserved (MOCK)" and s["actions"][0]["mock"] is True
+    assert [a["gate"] for a in s["approvals"]] == ["consent", "farmer_decides_storage", "money"]
+
+
+def test_store_branch_offers_pledge_draft_when_cash_is_needed_first(monkeypatch):
+    cfg = start_store({**COSTS, "cash_need_days": 10}, monkeypatch)
+    assert waiting(cfg)[0]["state"] == "UNCERTAIN"  # cash needed before every window: no HOLD call
+    G.GRAPH.invoke(Command(resume={"action": "store", "h": 1}), cfg)  # the farmer may still choose to store
+    G.GRAPH.invoke(Command(resume={"approve": True}), cfg)
+    assert "pledge loan" in waiting(cfg)[0]["ask"]
+    G.GRAPH.invoke(Command(resume={"approve": True}), cfg)
+    s = G.GRAPH.get_state(cfg).values
+    assert len(s["actions"]) == 2  # warehouse reservation + pledge-loan draft
+    assert all(a["mock"] for a in s["actions"])
+
+
+def test_store_branch_missing_costs_and_sell_now_end_without_actions(monkeypatch):
+    cfg = start_store({"quantity": 20}, monkeypatch)
+    w = waiting(cfg)[0]
+    assert w["state"] == "NEEDS_COSTS" and all(x["gain_p10"] is None for x in w["windows"])
+    G.GRAPH.invoke(Command(resume={"action": "sell_now"}), cfg)
+    s = G.GRAPH.get_state(cfg).values
+    assert s["status"].startswith("ended: sell now") and not s.get("actions")
