@@ -15,9 +15,11 @@ from __future__ import annotations
 import gzip
 import html
 import re
+import time
 from collections.abc import Callable
 from datetime import date
 
+import httpx
 import pandas as pd
 
 from maaru.data.context import RAW_ROOT, ipv4_client, sources
@@ -27,6 +29,7 @@ from maaru.data.manifest import Manifest
 RAW = RAW_ROOT / "kmv"
 OUT = RAW_ROOT.parent / "processed" / "kmv_storage.parquet"
 PREFIX = "_ctl0:MainContent:"
+RETRY_WAITS_S = (10, 30, 90)  # backoff between attempts on a transient failure
 
 
 class KmvError(RuntimeError):
@@ -73,13 +76,25 @@ class Session:
             PREFIX + "viewreport": "View Report",
         }
         host = re.sub(r"^https?://([^/]+).*$", r"\1", self.url)
-        self.client._wait_turn(host)  # same politeness clock as GETs
-        r = self.client._client.post(self.url, data=form)
-        if r.status_code != 200 or "Commodity Wise Daily Report" not in r.text:
-            raise KmvError(
-                f"KMV {commodity} {year}-{month:02d}: HTTP {r.status_code}, unexpected page (stop)"
-            )
-        return r.content
+        last = ""
+        for wait in (*RETRY_WAITS_S, None):  # transient disconnects/5xx: bounded backoff, then stop
+            self.client._wait_turn(host)  # same politeness clock as GETs
+            try:
+                r = self.client._client.post(self.url, data=form)
+            except httpx.HTTPError as exc:
+                last = type(exc).__name__
+            else:
+                if r.status_code == 200 and "Commodity Wise Daily Report" in r.text:
+                    return r.content
+                last = f"HTTP {r.status_code}"
+                if r.status_code < 500:  # a 4xx or an unexpected page is not transient: stop now
+                    break
+            if wait is None:
+                break
+            time.sleep(wait)
+        raise KmvError(
+            f"KMV {commodity} {year}-{month:02d}: {last}, unexpected page or repeated failure (stop)"
+        )
 
     def close(self) -> None:
         self.client.close()

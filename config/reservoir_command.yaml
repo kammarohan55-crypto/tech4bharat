@@ -1,0 +1,32 @@
+# F17 water family (protocol §5): which reservoirs irrigate which districts' crops.
+# STATUS: human_checked = false. The protocol requires a person to confirm each mapping before the water
+# features enter the model (R3). Check against: Cauvery Neeravari Nigama (CNNL), Krishna Bhagya Jala Nigama
+# (KBJNL), Visvesvaraya Jala Nigama (VJNL) and Command Area Development Authority (CADA) pages. Reservoir names
+# must match the NWDP file (S20) exactly. Short series (Narayanapur from Sep 2026, VV Sagar from 2021) are
+# listed but not used until they have 10 years.
+human_checked: false
+checked_by: null
+checked_on: null
+# Sowing-decision dates (month-day): water in storage on these dates decides canal releases for the next crop.
+# Design values to confirm with a KVK/irrigation official: kharif release decision ~ end of July/August;
+# summer (rabi) paddy decision ~ mid-December.
+sowing_decision_dates: ["08-31", "12-15"]
+commands:
+  cauvery:
+    reservoirs: ["K.R.Sagara Dam", "Kabini Dam", "Harangi Dam", "Hemavathy Dam"]
+    districts: ["Mandya", "Mysuru", "Chamarajanagar", "Hassan", "Kodagu", "Tumakuru", "Ramanagara"]
+  tungabhadra:
+    reservoirs: ["Tungabhadra Dam"]
+    districts: ["Raichur", "Koppal", "Ballari", "Vijayanagara"]
+  bhadra:
+    reservoirs: ["Bhadra Dam"]
+    districts: ["Davanagere", "Shivamogga", "Chitradurga", "Chikkamagaluru"]
+  upper_krishna:
+    reservoirs: ["Almatti Dam"]   # Narayanapur Dam joins once it has 10 years of data
+    districts: ["Vijayapura", "Bagalkote", "Yadgir", "Kalaburagi"]
+  ghataprabha:
+    reservoirs: ["Hidkal Dam"]
+    districts: ["Belagavi", "Bagalkote"]
+  malaprabha:
+    reservoirs: ["Malaprabha Dam"]
+    districts: ["Belagavi", "Dharwad", "Gadag"]
