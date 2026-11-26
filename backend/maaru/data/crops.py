@@ -20,6 +20,42 @@ def advisory_crop_names(path: Path = CROPS_PATH) -> tuple[str, ...]:
     return tuple(c["name"] for c in load_crops(path)["advisory_crops"])
 
 
+# ---- F17 storable-crop registry (config/storage_crops.yaml) ----
+STORAGE_CROPS_PATH = REPO_ROOT / "config" / "storage_crops.yaml"
+
+
+def storage_crops(path: Path = STORAGE_CROPS_PATH) -> list[dict]:
+    """The F17 crop registry. Validates that keys are unique and no spelling maps to two crops."""
+    crops = yaml.safe_load(path.read_text(encoding="utf-8"))["crops"]
+    keys = [c["key"] for c in crops]
+    if len(keys) != len(set(keys)):
+        raise ValueError("duplicate crop key in storage_crops.yaml")
+    seen: dict[str, str] = {}
+    for c in crops:
+        if not c.get("names"):
+            raise ValueError(f"{c['key']}: no data.gov.in names")
+        for n in c["names"]:
+            if n.lower() in seen:
+                raise ValueError(f"name {n!r} maps to both {seen[n.lower()]} and {c['key']}")
+            seen[n.lower()] = c["key"]
+    return crops
+
+
+def storage_crop_aliases(path: Path = STORAGE_CROPS_PATH) -> dict[str, str]:
+    """Every data.gov.in spelling (lower-cased) -> canonical crop key, across old and new names."""
+    return {n.lower(): c["key"] for c in storage_crops(path) for n in c["names"]}
+
+
+def canonical_crop(name: str, path: Path = STORAGE_CROPS_PATH) -> str | None:
+    """Canonical key for a data.gov.in commodity spelling (case-insensitive), or None if not registered."""
+    return storage_crop_aliases(path).get(str(name).strip().lower())
+
+
+def storage_crop_names(path: Path = STORAGE_CROPS_PATH) -> list[str]:
+    """All spellings to fetch (old and new), registry order."""
+    return [n for c in storage_crops(path) for n in c["names"]]
+
+
 def crop_scan(
     dates: list[str],
     out_md: Path,

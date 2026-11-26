@@ -1,0 +1,134 @@
+# F17 Hold-or-Sell: pre-registered evaluation protocol (v1, 26 Nov 2026)
+
+This file fixes the F17 data rules, features, model settings, gates, lockbox and explanation rules **before** any
+storable-crop price data is analysed. Committing it first limits forking paths. Any later change is a new
+protocol version with a DECISIONS row, and results under the old version stay reported.
+
+**Timing disclosure.** The S3b history download for the storable crops started about an hour before this commit
+(verified fetch, raw pages only). Before the commit, nobody looked at storable-crop prices. The only probe was
+the API's row totals per commodity name, which are recorded in `config/storage_crops.yaml`.
+
+## 1. Scope
+- **Crops:** `config/storage_crops.yaml` with `advise: true` (23 crops). Rice is a context series only.
+- **State:** Karnataka only.
+- **Outputs:** live in separate files and folders: `data/processed/*storage*`, `reports/storage/` with its own `LATEST_*` pointers. Nothing under `reports/forecast` or `reports/backtest` is touched, and the tomato pipeline is unchanged.
+
+## 2. Series (point in time)
+- **Daily rows:** S3b modal prices; rows flagged by the existing trailing-only outlier rule are excluded; all old/new names are joined through `storage_crops.yaml`.
+- **Member series:** market × variety, with market renames joined only after a person confirms them.
+- **Weekly price per member:** the median daily modal over the ISO week (Mon–Sun).
+- **Membership at week w:** the member reported in ≥60% of the trailing 52 weeks and in ≥8 of the trailing 26 weeks. All counts use weeks ≤ w−1.
+- **Basis:** `b_s,w` = the trailing-26-week median of `(log p_s − log median_all)`, using weeks ≤ w−1.
+- **State index:** `I_w = median over members (log p_s,w − b_s,w)`. It needs ≥3 members, otherwise NaN. It is equal-weight, because arrivals history only starts in 2021.
+- **Issue:** Monday t, using index values up to the week ending Sunday t−1. Every context input is as-of `available_at ≤ t` (registry in §4).
+
+## 3. Targets, horizons, periods
+- **Horizons:** h ∈ {1, 2, 3, 4, 6} months. Research only: 9 months (copra, arecanut, turmeric, dry chillies). Onion and potato: h ≤ 4.
+- **Sale window W(t, h):** 4 ISO weeks starting on the first Monday on or after t + h calendar months.
+- **Target:** `y = log(median of I over the observed weeks of W) − log(I_{t−1})`. Valid only if ≥3 of the 4 weeks are observed.
+- **Purge:** training and calibration rows need `target_end < retrain cutoff`. This is asserted in code.
+- **Test start:** 2015-01-01.
+- **Development:** `target_end ≤ 2025-11-30`.
+- **Lockbox:** `target_end ≥ 2025-12-01`, up to the latest S3b date. Opened **once**, with the frozen spec, by the lockbox runner. The runner refuses a second run or an uncommitted tree.
+- **Reporting:** results are also reported for first-Monday-of-month issues only, which reduces overlap.
+
+## 4. Availability rules (`available_at`)
+
+| Source | Rule |
+|---|---|
+| S3b prices | Trade date + 1 day |
+| S1 arrivals | Trade date + 1 day (reconstructed) |
+| NWDP reservoirs (S20) | Observation date + 7 days (design, until the weekly refresh lag is measured) |
+| ERA5 rain via the Open-Meteo archive (S6) | Date + 6 days |
+| MSP (S23) | Conservative dates in `assumptions.yaml` `msp.*` |
+| ONI (S24) | Season end + 1 month + 9 days |
+| DMI (S25) | Month + 2 months + 14 days |
+| Curated policy events | Notification date |
+
+A feature at issue t may only use rows with `available_at ≤ t`. Breaking this raises `LeakageError`.
+
+## 5. Features (pre-registered, ≤25)
+
+| Family | Features | Monotone constraint (on the target y) |
+|---|---|---|
+| Price/season | Position vs the 52-week median of I; I returns over 4, 13 and 26 weeks; 13-week volatility; B1 seasonal ratio for (ISO week, h); ratio to the same week last year; crop; h; ISO-week sin/cos | none |
+| Rain | Season-to-date SW monsoon (Jun–Sep) departure, production-weighted over the crop's districts; same for the NE monsoon (Oct–Dec); for copra, the 12- and 24-month lagged deficit | departure ↑ → y ↓ (−1) |
+| Water | Capacity-weighted live storage in the crop's command reservoirs (`config/reservoir_command.yaml`, human-checked); its anomaly vs the trailing 10-year same-day median; storage at the last sowing-decision date | anomaly ↑ → y ↓ (−1) |
+| MSP | `log(I / MSP in force)`; MSP announced for the next crop year (flag) | gap ↑ → y ↓ (−1) |
+| Arrivals | *Conditional:* only if the KMV backfill gives ≥10 years. Arrivals vs the seasonal norm; season-to-date cumulative vs norm | arrivals ↑ → y ↓ (−1) |
+
+Policy events are **not** model features. They appear as evidence cards, and a guard withholds hold advice for 8 weeks after a new notification for that crop.
+
+## 6. Models
+- **Baselines:**
+  - **B0:** persistence (y = 0).
+  - **B1:** seasonal ratio, the median y over training years for (crop, ISO week, h), with empirical quantiles.
+  - **B2:** last year's y for the same (ISO week, h).
+- **Core model:** pooled LightGBM, one per quantile in {0.1, 0.25, 0.5, 0.75, 0.9}, with crop and h as features. Fixed settings: `num_leaves=15, min_data_in_leaf=200, learning_rate=0.03, n_estimators=400, seed=20261126`. Quantiles are sorted so they never cross. Monotone constraints as in §5.
+- **Walk-forward:** monthly expanding window from 2015-01; retrain each month with the purge.
+- **Market level:** forecast = index forecast + an AR(1) basis reverting to the market's seasonal median basis, with intervals conformalised at market level.
+- **Calibration:** normalised CQR per h (scores scaled by the crop's trailing 13-week volatility), fitted on the last 3 purged training years at each retrain. The lower tail is checked separately.
+- **Live adaptation:** ACI with delayed feedback, γ = 0.005, logged and applied.
+- **Kill-switch:** a crop × h slice is switched off when its pinball loss on matured outcomes is worse than B1 over 26 weeks.
+- **Out-of-range check:** if >10% of an issue's features fall outside the training 1–99% range, advice is withheld.
+- **Chronos-2:** a challenger scored **only on lockbox windows** (it was released Oct 2025, so its pretraining may cover the development period). It cannot drive advice until it has a fresh, post-release record.
+- **Ablation ledger (≤6 development runs):**
+  - R1: price/season.
+  - R2: +rain.
+  - R3: +water.
+  - R4: +MSP.
+  - R5: +arrivals (conditional).
+  - R6: the final spec plus a shuffle run.
+- **Family admission:** a family is kept only if pooled development pinball loss improves **and** it improves in at least half of the crops. Every run is logged in `reports/storage/ledger.csv`.
+
+## 7. Storage economics and decision
+- **Inputs:**
+  - `ref`: the farmer's quote, else last week's market median.
+  - `c`: commission, grid {0, 5, 10}%.
+  - `ℓ`: weight/quality loss per month, `field_pending` with a grid.
+  - `r`: rent in ₹/q/month, `field_pending` with a grid unless sourced.
+  - `i`: monthly interest by scenario: own funds 0; pledge loan `to_verify` with a grid; trader credit ≥8%/month (`sourced_stale`).
+- **Formulas:**
+  - `net_now = ref × (1 − c)`
+  - `net_k = Q_k × (1 − c) × (1 − ℓ)^k − r × k`
+  - `G_k = net_k − net_now × (1 + i × k)`
+- **Excluded:** transport and hamali, equal now and later at the same mandi (labelled).
+- **States:**
+  - **HOLD_k** if max_k P10(G_k) > 0 (largest P10; ties go to the earlier window). Needs an enabled slice, the cash-need check (D23), and no policy-shock or out-of-range flag.
+  - **SELL_NOW** if P50(G_k) < 0 for every k.
+  - **UNCERTAIN** otherwise.
+- **Always shown:** the break-even rent at which P10 = 0 and at which P50 = 0.
+
+## 8. Gates (per crop × h, on development data)
+- **F1:** P50 MAE ≥ 5% better than the best of B0/B1/B2, with the 90% bootstrap CI lower bound > 0.
+- **F2:** P10–P90 coverage 75–85% and P(y < P10) between 5% and 15%.
+- **D1, model rule vs SELL_NOW:**
+  - mean G > 0 with the CI lower bound > 0, and median ≥ 0;
+  - false holds ≤ 20%;
+  - ≥ 30 independent episodes (crop × market × calendar month);
+  - the model rule ≥ the seasonal rule.
+- **Bootstrap:** crop-year blocks, 1,000 resamples.
+- **Lockbox:** a slice is switched off if its mean G < 0 or its coverage < 65%.
+- **Display:** enabled slices show the decision with "prototype, live record from <date>". Past decisions are shown in REPLAY mode, where outcomes are known.
+
+## 9. Explanations (code-computed, no LLM text)
+- **Attribution:** `pred_contrib` from the P50 model, grouped by family. A family is shown only if all three hold:
+  - it contributes ≥2% of the predicted change;
+  - its sign is the same in the last 3 monthly models;
+  - the sign agrees with §5's prior, given the observed driver value.
+
+  Each shown family carries its value, date and source, plus "association, not proof".
+- **Analog years:**
+  - **Candidates:** the same ISO week ±1 in past years, with anchor + 6 months + 4 weeks ≤ t − 1 day.
+  - **Key vector:** 3–5 drivers fixed per crop (price position, rain departure, water anomaly, MSP gap), plus regime tags that each add 1 to the distance on a mismatch.
+  - **Scaling and distance:** z-scores computed on candidates only; RMS distance with equal weights.
+  - **Selection:** K ≤ 5 with distance ≤ 1.0; if fewer than 3 qualify, "no close past year".
+  - **Display:** each analog's realised index path and G_k at the farmer's costs; the base rate over **all** years.
+  - **Labels:** if analog means don't beat B1 in development, analogs are labelled "context only".
+  - **Test:** permuting outcomes must not change which years are selected.
+- **Causal chains (pre-registered):**
+  - Paddy: storage at sowing → kharif area in the command districts (DES APY) → production → index change.
+  - Copra: lagged rain deficit → index change.
+
+  Per link, report n seasons, the share with the expected sign, and a block-bootstrap CI. The story is shown only if every link passes and today's driver is in its extreme tercile. Failures are published.
+- **Event studies:** the response vs a B1 counterfactual built from years before the event; n shown; labelled "curated with hindsight".

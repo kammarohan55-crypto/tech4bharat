@@ -11,3 +11,18 @@ gemini:
   base_url: https://generativelanguage.googleapis.com/v1beta   # verified 2026-11-07 (models list via the API)
 open_meteo:
   forecast_url: https://api.open-meteo.com/v1/forecast   # verified 2026-11-14; free, no key; daily temperature_2m_max/min
+  archive_url: https://archive-api.open-meteo.com/v1/archive   # verified 2026-11-26; 1940->, no key, CC-BY 4.0, non-commercial free tier
+# ---- F17 (long-horizon storage advice) sources; IDs S20+ in DATA_SOURCES.md ----
+nwdp:   # S20 National Water Data Portal (CKAN), Karnataka reservoirs, daily 1990->, licence "Other (Open)"
+  ckan_api: https://nwdp.nwic.gov.in/api/3/action/   # verified 2026-11-26
+  reservoir_package: reservoir-data-karnataka
+kmv:    # S21 Krishi Marata Vahini (Karnataka APMC prices + arrivals), ASP.NET report form, research use
+  date_wise_report: https://krama.karnataka.gov.in/reports/DateWiseReport.aspx   # verified 2026-11-26
+  min_interval_s: 2.0
+ceda:   # S22 CEDA Ashoka Agri Market Data API (key in .env as CEDA_API_KEY), non-commercial
+  base_url: https://api.ceda.ashoka.edu.in/v1/   # verified 2026-11-26 (401 without key)
+cacp:   # S23 MSP table
+  msp_page: https://cacp.da.gov.in/Home/MSP   # verified 2026-11-26 (2010-11 -> 2027-28)
+noaa:   # S24 ONI (ENSO), S25 DMI (IOD)
+  oni_url: https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt   # verified 2026-11-26
+  dmi_url: https://psl.noaa.gov/gcos_wgsp/Timeseries/Data/dmi.had.long.data   # verified 2026-11-26

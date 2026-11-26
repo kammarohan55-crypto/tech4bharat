@@ -1,0 +1,185 @@
+# F17 storable-crop registry (Karnataka). Exact data.gov.in spellings, verified 26 Nov 2026 by querying the S3b
+# history resource (filters[State]=Karnataka) and the live S3 board. data.gov.in renamed several commodities in early
+# 2026, so each crop lists every spelling that holds Karnataka rows ("names"); the first is the current name.
+#
+# What is NOT here on purpose (golden rule 1): harvest months, safe storage periods, storage losses and costs.
+# Harvest windows are derived from arrivals data and the official crop calendar (Agricultural Statistics at a Glance,
+# Appendix V) and live in a separate, sourced file; costs and losses live in config/assumptions.yaml with sources.
+#
+# Fields
+#   key          stable canonical id used in our tables
+#   names        exact data.gov.in Commodity spellings with Karnataka history (S3b row totals on 26 Nov 2026 in comments)
+#   kn           Kannada name (pending native-speaker review, as for all UI copy)
+#   tier         1 = cereals/pulses with MSP; 2 = oilseeds/plantation/spices/other pulses; 3 = shorter-storage vegetables;
+#                0 = context series only (never advised)
+#   horizons_weeks  product design: sale windows start this many weeks after the issue date (4-week windows)
+#   research_horizons_weeks  shown only as research, never as advice
+#   advise       false = context series only
+#   cacp_msp_names  CACP MSP commodity names (cacp.da.gov.in/json.json); absent = no MSP for this crop
+
+crops:
+  - key: paddy
+    names: ["Paddy(Common)", "Paddy(Dhan)(Common)"]   # 9,482 + 165,791
+    kn: ಭತ್ತ
+    tier: 1
+    cacp_msp_names: ["Paddy Common"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: ragi
+    names: ["Ragi(Finger Millet)", "Ragi (Finger Millet)"]   # 4,014 + 56,544
+    kn: ರಾಗಿ
+    tier: 1
+    cacp_msp_names: ["Ragi"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: maize
+    names: ["Maize"]   # 180,506
+    kn: ಮೆಕ್ಕೆಜೋಳ
+    tier: 1
+    cacp_msp_names: ["Maize"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: jowar
+    names: ["Jowar(Sorghum)"]   # 98,918
+    kn: ಜೋಳ
+    tier: 1
+    cacp_msp_names: ["Jowar-Hybrid", "Jowar-Maldandi"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: tur
+    names: ["Red gram/Arhar/Tur(whole)", "Arhar (Tur/Red Gram)(Whole)"]   # 3,709 + 61,143
+    kn: ತೊಗರಿ
+    tier: 1
+    cacp_msp_names: ["Tur (Arhar)"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: bengal_gram
+    names: ["Bengal Gram(Gram)(Whole)"]   # 91,509
+    kn: ಕಡಲೆ
+    tier: 1
+    cacp_msp_names: ["Gram"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: arecanut
+    names: ["Arecanut(Betelnut/Supari)"]   # 257,956
+    kn: ಅಡಿಕೆ
+    tier: 2
+    horizons_weeks: [4, 8, 13, 17, 26]
+    research_horizons_weeks: [39]
+    advise: true
+  - key: copra
+    names: ["Copra"]   # 49,047
+    kn: ಕೊಬ್ಬರಿ
+    tier: 2
+    cacp_msp_names: ["Copra (Milling)", "Copra (Ball)"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    research_horizons_weeks: [39]
+    advise: true
+  - key: dry_chillies
+    names: ["Dry Chillies"]   # 43,859
+    kn: ಒಣ ಮೆಣಸಿನಕಾಯಿ
+    tier: 2
+    horizons_weeks: [4, 8, 13, 17, 26]
+    research_horizons_weeks: [39]
+    advise: true
+  - key: turmeric
+    names: ["Turmeric"]   # 8,611
+    kn: ಅರಿಶಿನ
+    tier: 2
+    horizons_weeks: [4, 8, 13, 17, 26]
+    research_horizons_weeks: [39]
+    advise: true
+  - key: groundnut
+    names: ["Groundnut"]   # 98,578
+    kn: ಕಡಲೆಕಾಯಿ
+    tier: 2
+    cacp_msp_names: ["Groundnut"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: sunflower
+    names: ["Sunflower/Sunflower Seed", "Sunflower"]   # 2,627 + 65,877
+    kn: ಸೂರ್ಯಕಾಂತಿ
+    tier: 2
+    cacp_msp_names: ["Sunflower Seed"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: cotton
+    names: ["Cotton"]   # 71,412
+    kn: ಹತ್ತಿ
+    tier: 2
+    cacp_msp_names: ["Medium Staple Cotton", "Long Staple Cotton"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: green_gram
+    names: ["Green Gram(Moong)(Whole)", "Green Gram (Moong)(Whole)"]   # 3,234 + 57,808
+    kn: ಹೆಸರು
+    tier: 2
+    cacp_msp_names: ["Moong"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: black_gram
+    names: ["Black Gram(Urd Beans)(Whole)", "Black Gram (Urd Beans)(Whole)"]   # 2,306 + 37,405
+    kn: ಉದ್ದು
+    tier: 2
+    cacp_msp_names: ["Urad"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: bajra
+    names: ["Bajra(Pearl Millet/Cumbu)"]   # 45,755
+    kn: ಸಜ್ಜೆ
+    tier: 2
+    cacp_msp_names: ["Bajra"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: wheat
+    names: ["Wheat"]   # 73,473
+    kn: ಗೋಧಿ
+    tier: 2
+    cacp_msp_names: ["Wheat"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: horse_gram
+    names: ["Kulthi(Horse Gram)"]   # 32,358
+    kn: ಹುರುಳಿ
+    tier: 2
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: soyabean
+    names: ["Soyabean"]   # 33,500
+    kn: ಸೋಯಾಬೀನ್
+    tier: 2
+    cacp_msp_names: ["Soyabean Yellow", "Soyabean Black"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: safflower
+    names: ["Safflower"]   # 22,991
+    kn: ಕುಸುಬೆ
+    tier: 2
+    cacp_msp_names: ["Safflower"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: sesamum
+    names: ["Sesamum(Sesame,Gingelly,Til)"]   # 19,623
+    kn: ಎಳ್ಳು
+    tier: 2
+    cacp_msp_names: ["Sesamum"]
+    horizons_weeks: [4, 8, 13, 17, 26]
+    advise: true
+  - key: onion
+    names: ["Onion"]   # 103,652
+    kn: ಈರುಳ್ಳಿ
+    tier: 3
+    horizons_weeks: [4, 8, 13, 17]
+    advise: true
+  - key: potato
+    names: ["Potato"]   # 76,775
+    kn: ಆಲೂಗಡ್ಡೆ
+    tier: 3
+    horizons_weeks: [4, 8, 13, 17]
+    advise: true
+  - key: rice
+    names: ["Rice"]   # 167,275 (milled rice: a context series for paddy, never advised)
+    kn: ಅಕ್ಕಿ
+    tier: 0
+    horizons_weeks: []
+    advise: false

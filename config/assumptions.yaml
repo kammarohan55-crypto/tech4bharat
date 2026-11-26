@@ -350,3 +350,19 @@ quality:
     unit: share of tomato surface
     status: design
     note: "USDA Breakers starts at any definite colour break; below 2% changed surface we call it Green to ignore camera noise. Same value used in the Laboro validation (reports/quality/LATEST)."
+msp:
+  available_kharif_month_day:
+    value: "07-15"
+    unit: month-day in the crop year
+    status: design
+    note: "F17 point-in-time rule. CACP's MSP JSON has no announcement dates. Kharif MSPs are approved by CCEA around June; we treat a kharif MSP as known only from 15 July of the crop year (conservative; replace with sourced PIB dates per year)."
+  available_rabi_month_day:
+    value: "10-31"
+    unit: month-day in the crop year
+    status: design
+    note: "Rabi MSPs are approved around September-October; known from 31 October of the crop year (conservative; replace with sourced PIB dates)."
+  available_commercial_month_day:
+    value: "12-31"
+    unit: month-day of the year before the crop year
+    status: design
+    note: "Copra MSP for season Y is approved around December of Y-1; known from 31 December of Y-1 (conservative; replace with sourced PIB dates)."
