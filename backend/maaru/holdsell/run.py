@@ -57,12 +57,18 @@ def feature_rows(refresh: bool = False) -> pd.DataFrame:
 
     rows = add_price_features(target_rows(), pd.read_parquet(INDEX))
     issues = rows[["crop", "issue", "base_log"]].drop_duplicates(["crop", "issue"])
-    weights = CF.district_weights()
-    weights.to_csv(REPORTS / "data" / "district_weights.csv", index=False)
+    frozen = REPORTS / "data" / "district_weights.csv"
+    if frozen.exists():  # frozen for the v1 development cycle (protocol v1.2): every ledger run uses the same file
+        weights = pd.read_csv(frozen)
+    else:
+        weights = CF.district_weights()
+        frozen.parent.mkdir(parents=True, exist_ok=True)
+        weights.to_csv(frozen, index=False)
     for part in (
         CF.rain_features(issues, weights),
         CF.water_features(issues, weights)[0],
         CF.msp_features(issues),
+        CF.arrivals_features(issues),
     ):
         if not part.empty:
             rows = rows.merge(part, on=["crop", "issue"], how="left")

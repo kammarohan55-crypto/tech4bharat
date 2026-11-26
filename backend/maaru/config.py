@@ -57,6 +57,7 @@ class Settings(BaseModel):
     google_maps_api_key: SecretStr | None = None
     http_user_agent: str | None = None
     sentry_dsn: SecretStr | None = None
+    ceda_api_key: SecretStr | None = None
     sentry_environment: str | None = None
     sentry_traces_sample_rate: float | None = None
 
@@ -64,7 +65,7 @@ class Settings(BaseModel):
         """Which secrets are set (booleans only; never the values)."""
         return {
             name: bool(getattr(self, name) and getattr(self, name).get_secret_value())
-            for name in ("data_gov_in_api_key", "gemini_api_key", "sarvam_api_key", "google_maps_api_key")
+            for name in ("data_gov_in_api_key", "gemini_api_key", "sarvam_api_key", "google_maps_api_key", "ceda_api_key")
         }
 
 

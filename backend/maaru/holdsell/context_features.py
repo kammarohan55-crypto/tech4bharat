@@ -1,4 +1,4 @@
-"""Point-in-time context features (F17 protocol §4-§5): rain, water, MSP.
+"""Point-in-time context features (F17 protocol §4-§5): rain, water, MSP, arrivals.
 
 Every value at issue t uses rows with available_at <= t. Reference date r = t - 7 days (all daily context
 series here have a lag of <= 7 days). Climate "normals" are trailing (the previous NORMAL_YEARS years),
@@ -21,6 +21,8 @@ WATER_ANOM_YEARS = 10
 RAIN = ["sw_dep", "ne_dep", "rain_0_12_dep", "rain_12_24_dep"]
 WATER = ["water_frac", "water_anom", "water_sowing"]
 MSP = ["msp_gap", "msp_yoy"]
+ARRIVALS = ["arr_4w_anom", "arr_26w_anom"]
+ARR_NORM_YEARS = 5  # short trailing norm: limits drift from the number of reporting markets changing
 MONOTONE = {
     "sw_dep": -1,
     "ne_dep": -1,
@@ -30,6 +32,8 @@ MONOTONE = {
     "water_anom": -1,
     "water_sowing": -1,
     "msp_gap": -1,
+    "arr_4w_anom": -1,
+    "arr_26w_anom": -1,
 }
 
 
@@ -196,4 +200,52 @@ def msp_features(rows: pd.DataFrame) -> pd.DataFrame:
                 "msp_yoy": float(np.log(latest / prev)) if prev == prev else np.nan,
             }
         )
+    return pd.DataFrame(out)
+
+
+def _arr_anom(W: pd.Series, end: pd.Timestamp, weeks: int) -> float:
+    """log(arrivals over the `weeks` ISO weeks ending `end`) minus log(median of the same weeks in each of the
+    previous ARR_NORM_YEARS years). Needs >= 3 past years with arrivals in every week of the span."""
+
+    def span(e: pd.Timestamp) -> float:
+        s = W.loc[e - pd.Timedelta(weeks=weeks - 1) : e]
+        return float(s.sum()) if len(s) == weeks and (s > 0).all() else np.nan
+
+    cur = span(end)
+    past = [span(end - pd.Timedelta(weeks=52 * k)) for k in range(1, ARR_NORM_YEARS + 1)]
+    past = [v for v in past if np.isfinite(v)]
+    if not np.isfinite(cur) or len(past) < 3:
+        return np.nan
+    return float(np.log(cur) - np.log(np.median(past)))
+
+
+def arrivals_features(issues: pd.DataFrame, path=None) -> pd.DataFrame:
+    """Karnataka state arrivals (S22 CEDA, Agmarknet quantities; trade date + 1 day). Weekly sums over ISO weeks
+    Mon-Sun; at issue Monday t the last complete week ends Sunday t-1, whose last day is available on t."""
+    path = path or PROC / "ceda_storage.parquet"
+    if not path.exists():
+        return pd.DataFrame()
+    q = pd.read_parquet(path, columns=["crop", "indicator", "date", "quantity", "available_at"])
+    q = q[(q["indicator"] == "quantities") & q["quantity"].notna()]
+    out = []
+    for crop, g in issues.groupby("crop"):
+        d = q[q["crop"] == crop]
+        if d.empty:
+            continue
+        daily = d.groupby("date")["quantity"].sum()
+        W = daily.resample("W-SUN").sum(min_count=1)  # label = the Sunday that ends the ISO week
+        for t in g["issue"].unique():
+            end = pd.Timestamp(t) - pd.Timedelta(days=1)  # Sunday t-1
+            avail = d.loc[d["date"] <= end, "available_at"].max()
+            if pd.isna(avail) or avail > pd.Timestamp(t):
+                raise AssertionError("arrivals row not available at issue")  # cannot happen; guards edits
+            Wt = W.loc[:end]
+            out.append(
+                {
+                    "crop": crop,
+                    "issue": t,
+                    "arr_4w_anom": _arr_anom(Wt, end, 4),
+                    "arr_26w_anom": _arr_anom(Wt, end, 26),
+                }
+            )
     return pd.DataFrame(out)

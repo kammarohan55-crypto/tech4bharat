@@ -20,7 +20,8 @@ kmv:    # S21 Krishi Marata Vahini (Karnataka APMC prices + arrivals), ASP.NET r
   date_wise_report: https://krama.karnataka.gov.in/reports/DateWiseReport   # verified 2026-11-26 (.aspx now 301-redirects here)
   min_interval_s: 2.0
 ceda:   # S22 CEDA Ashoka Agri Market Data API (key in .env as CEDA_API_KEY), non-commercial
-  base_url: https://api.ceda.ashoka.edu.in/v1/   # verified 2026-11-26 (401 without key)
+  base_url: https://api.ceda.ashoka.edu.in/v1/   # verified 2026-11-26 (Swagger OAS 3.0 v1.0.0; key works)
+  min_interval_s: 1.5   # our own politeness choice (no published limit found)
 cacp:   # S23 MSP table
   msp_page: https://cacp.da.gov.in/Home/MSP   # verified 2026-11-26 (2010-11 -> 2027-28)
 noaa:   # S24 ONI (ENSO), S25 DMI (IOD)

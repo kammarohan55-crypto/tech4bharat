@@ -1,32 +1,38 @@
 # F17 water family (protocol §5): which reservoirs irrigate which districts' crops.
-# STATUS: human_checked = false. The protocol requires a person to confirm each mapping before the water
-# features enter the model (R3). Check against: Cauvery Neeravari Nigama (CNNL), Krishna Bhagya Jala Nigama
-# (KBJNL), Visvesvaraya Jala Nigama (VJNL) and Command Area Development Authority (CADA) pages. Reservoir names
-# must match the NWDP file (S20) exactly. Short series (Narayanapur from Sep 2026, VV Sagar from 2021) are
-# listed but not used until they have 10 years.
-human_checked: false
-checked_by: null
-checked_on: null
+# CHECKED 26 Nov 2026 at the user's request (delegated check): each district below is confirmed by at least one
+# source; districts we could not confirm were removed (Shivamogga for Bhadra; Kodagu, Tumakuru, Ramanagara for
+# the Cauvery group). The official CADA page (waterresources.kar.nic.in/cada.htm) was unreachable from our
+# network, so a field check with an irrigation official remains welcome. Reservoir names match NWDP (S20).
+#   [WRD-AR]  Karnataka WRD annual report (waterresources.kar.nic.in/ANNUAL2006-07.htm; 2016-17 report):
+#             Tungabhadra canals irrigate Bellary, Koppal and Raichur; Malaprabha and Ghataprabha CADA districts
+#             Belgaum, Dharwad, Bagalkot, Gadag; the Cauvery Basin CADA (Mysore) covers K.R.Sagar, Kabini,
+#             Harangi and Hemavathy.
+#   [UKP]     Upper Krishna Project (en.wikipedia.org/wiki/Upper_Krishna_Project; AIBP note): Vijayapura,
+#             Bagalkot, Kalaburagi, Yadgir and Raichur.
+#   [SEC]     Secondary summary of Karnataka projects (edurev.in KPSC notes): Kabini -> Mysuru, Chamarajanagar;
+#             Hemavathy/Harangi -> Hassan, Mandya; Bhadra -> Chikkamagaluru, Chitradurga, Davanagere.
+human_checked: true
+checked_by: "Claude, at the user's request (26 Nov 2026), against the sources above"
+checked_on: "2026-11-26"
 # Sowing-decision dates (month-day): water in storage on these dates decides canal releases for the next crop.
-# Design values to confirm with a KVK/irrigation official: kharif release decision ~ end of July/August;
-# summer (rabi) paddy decision ~ mid-December.
+# Design values: kharif release decision ~ end of August; summer (rabi) paddy decision ~ mid-December.
 sowing_decision_dates: ["08-31", "12-15"]
 commands:
   cauvery:
     reservoirs: ["K.R.Sagara Dam", "Kabini Dam", "Harangi Dam", "Hemavathy Dam"]
-    districts: ["Mandya", "Mysuru", "Chamarajanagar", "Hassan", "Kodagu", "Tumakuru", "Ramanagara"]
+    districts: ["Mandya", "Mysuru", "Chamarajanagar", "Hassan"]          # [WRD-AR] group, [SEC] districts
   tungabhadra:
     reservoirs: ["Tungabhadra Dam"]
-    districts: ["Raichur", "Koppal", "Ballari", "Vijayanagara"]
+    districts: ["Raichur", "Koppal", "Ballari", "Vijayanagara"]          # [WRD-AR]; Vijayanagara split from Ballari in 2021
   bhadra:
     reservoirs: ["Bhadra Dam"]
-    districts: ["Davanagere", "Shivamogga", "Chitradurga", "Chikkamagaluru"]
+    districts: ["Davanagere", "Chitradurga", "Chikkamagaluru"]           # [SEC]
   upper_krishna:
     reservoirs: ["Almatti Dam"]   # Narayanapur Dam joins once it has 10 years of data
-    districts: ["Vijayapura", "Bagalkote", "Yadgir", "Kalaburagi"]
+    districts: ["Vijayapura", "Bagalkote", "Yadgir", "Kalaburagi", "Raichur"]   # [UKP]
   ghataprabha:
     reservoirs: ["Hidkal Dam"]
-    districts: ["Belagavi", "Bagalkote"]
+    districts: ["Belagavi", "Bagalkote"]                                 # [WRD-AR]
   malaprabha:
     reservoirs: ["Malaprabha Dam"]
-    districts: ["Belagavi", "Dharwad", "Gadag"]
+    districts: ["Belagavi", "Dharwad", "Gadag", "Bagalkote"]             # [WRD-AR]

@@ -141,3 +141,37 @@ Policy events are **not** model features. They appear as evidence cards, and a g
 - **Import order.** LightGBM is loaded before pandas/pyarrow in every process (`maaru/__init__.py`): with
   pyarrow 18.1 loaded first, LightGBM 4.7 crashes on Windows (D73). No effect on results.
 
+
+## Amendment v1.2 (26 Nov 2026, before any water or arrivals result was computed)
+Committed before runs R3 and R5 start. At the time of writing, R1 was still training and no model score of any
+family had been seen. Baseline scores (B0/B1/B2) had been seen.
+- **Water family (R3) is now runnable.** The reservoir-to-district map (`config/reservoir_command.yaml`) was
+  checked on 26 Nov 2026. The user delegated the check. It was done against the Karnataka WRD annual reports,
+  the Upper Krishna Project record and a secondary summary; the sources are listed in the file. Districts that
+  could not be confirmed were removed (Shivamogga from Bhadra; Kodagu, Tumakuru, Ramanagara from the Cauvery
+  group). Confirmed districts were added (Raichur to Upper Krishna, Bagalkote to Malaprabha). The official CADA
+  page was unreachable, so a field check with an irrigation official is still welcome.
+- **Ledger order.** The map check finished after R1, R2, R4 and R6 had been queued, so the order is
+  R1, R2, R4, R6_final, then **R3 (+water)**, then **R5 (+arrivals)**. That is 6 runs, the protocol maximum.
+  Each new family is tested against the best spec so far, with the same §6 admission rule.
+- **Final spec.** If neither family is admitted, R6_final stays the record. If one or both are admitted, the
+  last admitted trial run *is* the final spec. Training is deterministic (fixed seed), so a re-run would be
+  identical and is not counted again. The shuffle test and the §8 gates are then re-run on that run.
+- **Arrivals source.** S22 CEDA (Agmarknet quantities, Karnataka state level, daily 2003 →) replaces KMV.
+  - Why: the KMV backfill is market-level and was incomplete at this point, while CEDA covers every crop from
+    2003. That is more than 10 pre-test years, so the §5 condition holds.
+  - Features:
+    - `arr_4w_anom` = log(arrivals over the 4 ISO weeks ending Sunday t−1) − log(median of the same span in
+      each of the previous 5 years, needing ≥3 years);
+    - `arr_26w_anom` = the same over 26 weeks.
+  - The 5-year norm limits drift from changes in how many markets report.
+  - Prior −1, as in §5.
+  - KMV is kept as a cross-check.
+- **District weights, disclosed limitation.** Every v1 development run uses the same frozen file,
+  `reports/storage/data/district_weights.csv`. This is the labelled S1 fallback (2021–2026 arrivals, used for
+  geography only), because KMV was not built when features were computed.
+  - What it touches: the weights only choose which districts' rain and reservoir water count for a crop. They
+    contain no prices.
+  - Why it matters: they still use post-2015 information.
+  - Follow-up: a sensitivity check against KMV 2002–2014 weights will be reported. Changing the weights needs a
+    new protocol version.
