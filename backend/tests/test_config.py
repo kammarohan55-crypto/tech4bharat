@@ -155,5 +155,6 @@ def test_settings_hide_secrets(tmp_path, monkeypatch):
         "gemini_api_key": False,
         "sarvam_api_key": False,
         "google_maps_api_key": False,
+        "ceda_api_key": False,
     }
     assert s.http_user_agent == "test-agent/0.1"

@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from maaru.data.crops import storage_crops
-from maaru.holdsell.targets import QUANTILES, b1_table, predict_b1
+from maaru.holdsell.targets import QUANTILES, b1_loo_median, b1_table, predict_b1
 
 PARAMS = dict(
     objective="quantile",
@@ -66,15 +66,22 @@ def add_price_features(rows: pd.DataFrame, index: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def with_b1(train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """b1_q50 feature: test rows get the training table's median; training rows get the leave-one-year-out
+    median, so no row's own outcome is inside its feature (protocol v2)."""
+    tab = b1_table(train)
+    te = predict_b1(test, tab).rename(columns={"q0.5": "b1_q50"})
+    tr = train.assign(b1_q50=b1_loo_median(train).to_numpy())
+    return tr, te
+
+
 def make_fp(features: list[str], monotone: dict[str, int] | None = None):
     """A fit_predict(train, test) for evaluate.walk_forward with the given feature list."""
     # Protocol v1.1 (D74): LightGBM's quantile objective does not support monotone constraints, so the priors
     # are NOT used in training; they are applied in the explanation filter (protocol §9) instead.
 
     def fp(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
-        tab = b1_table(train)
-        tr = predict_b1(train, tab).rename(columns={"q0.5": "b1_q50"})
-        te = predict_b1(test, tab).rename(columns={"q0.5": "b1_q50"})
+        tr, te = with_b1(train, test)
         out = test.copy()
         preds = []
         for q in QUANTILES:

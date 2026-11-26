@@ -48,7 +48,10 @@ def test_ceda_unwraps_output_and_matches_names():
 
     assert ceda._norm("Sesamum(Sesame,Gingelly,Til)") == ceda._norm("Sesamum(SesameGingellyTil)")
     ids = ceda.crop_ids(
-        [{"commodity_id": 2, "commodity_name": "Paddy(Dhan)(Common)"}, {"commodity_id": 999, "commodity_name": "X"}]
+        [
+            {"commodity_id": 2, "commodity_name": "Paddy(Dhan)(Common)"},
+            {"commodity_id": 999, "commodity_name": "X"},
+        ]
     )
     assert ids == {2: "paddy"}
     assert ceda.karnataka_state_id([{"census_state_id": 29, "census_state_name": "Karnataka"}]) == 29
@@ -93,8 +96,18 @@ def test_ceda_success_payload(monkeypatch):
         ceda_api_key = SecretStr("k")
 
     monkeypatch.setattr(ceda, "settings", lambda: S())
-    body = {"output": {"type": "success", "message": "Data exists", "data": [{"date": "2024-01-01T00:00:00.000Z"}]}}
+    body = {
+        "output": {
+            "type": "success",
+            "message": "Data exists",
+            "data": [{"date": "2024-01-01T00:00:00.000Z"}],
+        }
+    }
     pc = PoliteClient(
-        user_agent="test-agent", cache_dir=None, transport=httpx.MockTransport(lambda r: httpx.Response(200, json=body))
+        user_agent="test-agent",
+        cache_dir=None,
+        transport=httpx.MockTransport(lambda r: httpx.Response(200, json=body)),
     )
-    assert ceda.Client(client=pc).json("GET", "agmarknet/commodities") == json.loads(json.dumps(body))["output"]
+    assert (
+        ceda.Client(client=pc).json("GET", "agmarknet/commodities") == json.loads(json.dumps(body))["output"]
+    )

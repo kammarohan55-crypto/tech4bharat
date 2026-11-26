@@ -61,6 +61,31 @@ def b1_table(train: pd.DataFrame) -> pd.DataFrame:
     return q.reset_index()
 
 
+def b1_loo_median(train: pd.DataFrame) -> pd.Series:
+    """B1 seasonal median for TRAINING rows without the row's own outcome (leave-one-out within its
+    (crop, ISO week, h) cell, i.e. leave-one-year-out: one issue per ISO week per year). Using the full-train
+    table on training rows would put each row's own y inside its feature (target leakage; protocol v2)."""
+    t = train[["crop", "h", "y"]].assign(isow=train["issue"].dt.isocalendar().week.astype(int).to_numpy())
+    t = t[t["y"].notna()].sort_values(["crop", "isow", "h", "y"], kind="mergesort")
+    g = t.groupby(["crop", "isow", "h"], sort=False)
+    n = g["y"].transform("size").to_numpy()
+    r = g.cumcount().to_numpy()  # rank of the row's own y in its cell
+    start = np.arange(len(t)) - r  # position of the cell's first (smallest) value
+    y = t["y"].to_numpy()
+    m = n - 1  # values left after dropping the row itself
+
+    def nth_without_self(k: np.ndarray) -> np.ndarray:
+        """k-th smallest (0-based) of the cell with the row's own value removed."""
+        pos = start + np.where(k < r, k, k + 1)
+        return y[np.clip(pos, 0, len(y) - 1)]
+
+    k_lo = np.maximum((m - 1) // 2, 0)
+    k_hi = np.maximum(m // 2, 0)
+    med = np.where(m % 2 == 1, nth_without_self(k_lo), (nth_without_self(k_lo) + nth_without_self(k_hi)) / 2)
+    med = np.where(m >= 1, med, np.nan)
+    return pd.Series(med, index=t.index).reindex(train.index)
+
+
 def predict_b1(rows: pd.DataFrame, table: pd.DataFrame) -> pd.DataFrame:
     r = rows.assign(isow=lambda d: d["issue"].dt.isocalendar().week.astype(int))
     return r.merge(table, on=["crop", "isow", "h"], how="left")

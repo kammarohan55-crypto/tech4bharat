@@ -1,9 +1,12 @@
 """Weekly F17 release (protocol §6-§9): live outlook + evidence per crop, written to reports/storage/<run>/.
 
 Fits the frozen spec on rows whose sale window ended before the issue (and, until the lockbox is opened, on
-development rows only), calibrates the bands from matured out-of-sample predictions of the development run,
-and attaches evidence computed by code: family attributions (LightGBM pred_contrib), analog years and base
-rates. Slices are 'enabled' only where reports/storage/LATEST_GATES says the pre-registered gates passed.
+development rows only). Bands are calibrated exactly as in the backtest (calibrate.offsets on the development
+run's RAW out-of-sample predictions, pooled over crops per horizon, last CAL_YEARS years, vol13-scaled).
+Evidence is computed by code: driver families (LightGBM pred_contrib) shown only when they pass the §9 filter
+(>= 2% share, same sign in the last 3 monthly models, sign agrees with the §5 prior given the observed value),
+analog years and base rates. Slices are 'enabled' only where reports/storage/LATEST_GATES says the
+pre-registered gates passed.
 """
 
 from __future__ import annotations
@@ -19,9 +22,12 @@ from maaru.backtest.provenance import write_provenance
 from maaru.data.crops import storage_crops
 from maaru.holdsell import DEV_END, INDEX, PRICES, REPORTS
 from maaru.holdsell import analogs as A
-from maaru.holdsell.model import PARAMS
-from maaru.holdsell.targets import QUANTILES, b1_table, predict_b1
+from maaru.holdsell.calibrate import CAL_YEARS, MIN_CAL, offsets
+from maaru.holdsell.model import PARAMS, with_b1
+from maaru.holdsell.targets import QUANTILES
 
+# Model-structure inputs (which crop, which horizon) are not drivers: they are left out of the evidence.
+STRUCTURE = {"h", "crop_code"}
 FAMILY_OF = {
     "pos52": "price",
     "ret4": "price",
@@ -41,6 +47,8 @@ FAMILY_OF = {
     "water_sowing": "water",
     "msp_gap": "msp",
     "msp_yoy": "msp",
+    "arr_4w_anom": "arrivals",
+    "arr_26w_anom": "arrivals",
 }
 SOURCES = {
     "price": "S3b data.gov.in (Karnataka mandis)",
@@ -48,61 +56,137 @@ SOURCES = {
     "rain": "S6 ERA5 via Open-Meteo",
     "water": "S20 NWDP reservoirs",
     "msp": "S23 CACP",
+    "arrivals": "S22 CEDA (Agmarknet arrivals)",
 }
+STABLE_MODELS = 3  # §9: same sign in the last 3 monthly models
+
+
+class ReleaseError(RuntimeError):
+    pass
 
 
 def _lockbox_open() -> bool:
     return (REPORTS / "LOCKBOX_OPENED").exists()
 
 
-def _cal_offsets(dev_pred: pd.DataFrame, t: pd.Timestamp) -> dict:
-    """Normalised CQR offsets per h from matured development predictions in the 3 years before t."""
-    from maaru.holdsell.calibrate import BANDS, CAL_YEARS, _scale
-
-    hist = dev_pred[(dev_pred["target_end"] < t) & (dev_pred["issue"] >= t - pd.DateOffset(years=CAL_YEARS))]
-    off = {}
-    for h, hh in hist.dropna(subset=["y"]).groupby("h"):
-        s = _scale(hh)
-        off[int(h)] = {}
-        for lo, hi, level in BANDS:
-            e = np.maximum(hh[lo] - hh["y"], hh["y"] - hh[hi]).to_numpy() / s
-            n = len(e)
-            off[int(h)][(lo, hi)] = (
-                float(np.quantile(e, min(1.0, np.ceil((n + 1) * level) / n))) if n >= 30 else 0.0
-            )
-    return off
+def _cal_offsets(raw: pd.DataFrame, t: pd.Timestamp) -> dict:
+    """Per h: the offsets calibrate.apply would use at cutoff t (matured raw predictions, last CAL_YEARS)."""
+    hist = raw[(raw["target_end"] < t) & (raw["cutoff"] >= t - pd.DateOffset(years=CAL_YEARS))].dropna(
+        subset=["y"]
+    )
+    return {int(h): offsets(hh) for h, hh in hist.groupby("h") if len(hh) >= MIN_CAL}
 
 
-def _family_text(fam: str, row: pd.Series, contrib: float) -> str:
-    sign = "pushes the outlook up" if contrib > 0 else "pushes the outlook down"
+def _family_values(fam: str, row: pd.Series) -> dict:
+    """Observed driver values behind a family card (numbers only; the UI phrases them in Kannada/English)."""
+    pct = lambda x: round(100 * float(x), 1)  # noqa: E731
     if fam == "water" and pd.notna(row.get("water_frac")):
         a = row.get("water_anom")
+        return {"storage_pct": pct(row["water_frac"]), "anomaly_pts": pct(a) if pd.notna(a) else None}
+    if fam == "rain" and pd.notna(row.get("sw_dep")):
+        return {
+            "sw_dep_pct": pct(row["sw_dep"]),
+            "ne_dep_pct": pct(row["ne_dep"]) if pd.notna(row.get("ne_dep")) else None,
+        }
+    if fam == "msp" and pd.notna(row.get("msp_gap")):
+        return {"vs_msp_pct": pct(np.exp(row["msp_gap"]) - 1)}
+    if fam == "price" and pd.notna(row.get("pos52")):
+        return {"vs_52w_pct": pct(np.exp(row["pos52"]) - 1)}
+    if fam == "arrivals" and pd.notna(row.get("arr_4w_anom")):
+        return {"arrivals_4w_pct": pct(np.exp(row["arr_4w_anom"]) - 1)}
+    return {}
+
+
+def _family_text(fam: str, v: dict, up: bool) -> str:
+    """English fallback sentence (the UI uses kn/en templates from strings.ts with the same values)."""
+    sign = "pushes the outlook up" if up else "pushes the outlook down"
+    if fam == "water" and v:
+        a = v.get("anomaly_pts")
         return (
-            f"Reservoirs feeding this crop's districts hold {100 * row['water_frac']:.0f}% of their "
-            f"largest storage seen so far"
-            + (f", {100 * a:+.0f} points vs the 10-year median for this week" if pd.notna(a) else "")
+            f"Reservoirs feeding this crop's districts hold {v['storage_pct']:.0f}% of their largest storage seen "
+            "so far"
+            + (f", {a:+.0f} points vs the 10-year median for this week" if a is not None else "")
             + f"; associated with prices: {sign}."
         )
-    if fam == "rain" and pd.notna(row.get("sw_dep")):
-        return (
-            f"Southwest monsoon in this crop's districts: {100 * row['sw_dep']:+.0f}% vs the previous "
-            f"20 years; associated with prices: {sign}."
-        )
-    if fam == "msp" and pd.notna(row.get("msp_gap")):
-        return f"Market index is {100 * (np.exp(row['msp_gap']) - 1):+.0f}% vs the latest MSP; {sign}."
-    if fam == "price" and pd.notna(row.get("pos52")):
-        return f"Price is {100 * (np.exp(row['pos52']) - 1):+.0f}% vs its 52-week median; {sign}."
-    if fam == "season":
-        return f"The usual seasonal pattern for this time of year {sign}."
-    return f"{fam}: {sign}."
+    if fam == "rain" and v:
+        return f"Southwest monsoon in this crop's districts: {v['sw_dep_pct']:+.0f}% vs the previous 20 years; associated with prices: {sign}."
+    if fam == "msp" and v:
+        return f"Market index is {v['vs_msp_pct']:+.0f}% vs the latest MSP; {sign}."
+    if fam == "price" and v:
+        return f"Price is {v['vs_52w_pct']:+.0f}% vs its 52-week median; {sign}."
+    if fam == "arrivals" and v:
+        return f"Karnataka arrivals over the last 4 weeks: {v['arrivals_4w_pct']:+.0f}% vs the previous 5 years; {sign}."
+    return f"The usual seasonal pattern for this time of year {sign}."
+
+
+def _fits(rows: pd.DataFrame, features: list[str], t: pd.Timestamp, cache: dict) -> tuple[list, pd.DataFrame]:
+    """The 5 quantile models trained on rows matured before t (cached: the pooled model is shared by crops)."""
+    if t in cache:
+        return cache[t]
+    train = rows[(rows["target_end"] < t) & rows["y"].notna()]
+    if not _lockbox_open():
+        train = train[train["target_end"] <= pd.Timestamp(DEV_END)]
+    if train.empty:
+        cache[t] = ([], train)
+        return cache[t]
+    tr, _ = with_b1(train, train.iloc[:0])
+    models = []
+    for q in QUANTILES:
+        m = lgb.LGBMRegressor(alpha=q, **PARAMS)
+        m.fit(tr[features], tr["y"], categorical_feature=["crop_code"])
+        models.append(m)
+    cache[t] = (models, train)
+    return cache[t]
+
+
+def _family_contrib(model, X: pd.DataFrame, features: list[str]) -> dict[str, float]:
+    c = model.predict(X[features], pred_contrib=True)[:, :-1].mean(axis=0)
+    fam: dict[str, float] = {}
+    for f, v in zip(features, c, strict=True):
+        if f in STRUCTURE:
+            continue
+        k = FAMILY_OF.get(f, f)
+        fam[k] = fam.get(k, 0.0) + float(v)
+    return fam
+
+
+def _prior_agrees(
+    fam: str, contrib: float, row: pd.Series, train: pd.DataFrame, features: list[str], monotone: dict
+) -> bool:
+    """§9 / v1.1: for families with a §5 prior, the contribution's sign must match prior x (value - training median)
+    for the family's driver(s). Families without a prior (price, season) pass."""
+    signs = []
+    for f in features:
+        if FAMILY_OF.get(f) != fam or not monotone.get(f) or pd.isna(row.get(f)):
+            continue
+        dev = float(row[f]) - float(train[f].median())
+        if dev != 0:
+            signs.append(np.sign(monotone[f] * dev))
+    if not signs:
+        return fam not in {FAMILY_OF.get(f) for f in monotone}
+    expected = np.sign(np.sum(signs))
+    return expected == 0 or np.sign(contrib) == expected
+
+
+def _complete_weeks(g: pd.DataFrame, last_date: pd.Timestamp) -> pd.DataFrame:
+    """Only ISO weeks whose Sunday is on or before the latest price date (a partial week is never a base)."""
+    return g[g["week"] + pd.Timedelta(days=6) <= last_date]
 
 
 def release(features: list[str], monotone: dict, model_run: str, log=print) -> str:
     from maaru.holdsell import run as R
 
-    rows = R.feature_rows()
     idx = pd.read_parquet(INDEX)
-    dev_pred = pd.read_parquet(REPORTS / model_run / "predictions.parquet")
+    last_date = pd.read_parquet(PRICES, columns=["date"])["date"].max()
+    idx = _complete_weeks(idx.dropna(subset=["log_index"]), last_date)
+    rows = R.feature_rows()
+    if rows["issue"].max() < idx["week"].max() + pd.Timedelta(days=7):  # cache older than the index: rebuild
+        log("feature cache is older than the price index: rebuilding features")
+        rows = R.feature_rows(refresh=True)
+    raw_p = REPORTS / model_run / "predictions_raw.parquet"
+    if not raw_p.exists():
+        raise ReleaseError(f"{model_run} has no predictions_raw.parquet (re-run it with the current code)")
+    raw = pd.read_parquet(raw_p)
     gates_p = REPORTS / "LATEST_GATES"
     gates = (
         json.loads((REPORTS / gates_p.read_text().strip() / "gates.json").read_text())
@@ -110,37 +194,27 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
         else {}
     )
     reg = {c["key"]: c for c in storage_crops()}
+    cache: dict = {}
     crops = {}
-    for crop, g in idx.dropna(subset=["log_index"]).groupby("crop"):
+    for crop, g in idx.groupby("crop"):
         if crop not in rows["crop"].unique():
             continue
         last_week = g["week"].max()
         t = last_week + pd.Timedelta(days=7)
         live = rows[(rows["crop"] == crop) & (rows["issue"] == t)].copy()
-        train = rows[(rows["target_end"] < t) & rows["y"].notna()]
-        if not _lockbox_open():
-            train = train[train["target_end"] <= pd.Timestamp(DEV_END)]
-        if live.empty or train.empty:
+        models, train = _fits(rows, features, t, cache)
+        if live.empty or not models:
             continue
-        tab = b1_table(train)
-        tr = predict_b1(train, tab).rename(columns={"q0.5": "b1_q50"})
-        lv = predict_b1(live, tab).rename(columns={"q0.5": "b1_q50"})
-        P, contrib50 = [], None
-        for q in QUANTILES:
-            m = lgb.LGBMRegressor(alpha=q, **PARAMS)
-            m.fit(tr[features], tr["y"], categorical_feature=["crop_code"])
-            P.append(m.predict(lv[features]))
-            if q == 0.5:
-                contrib50 = m.predict(lv[features], pred_contrib=True)[:, :-1]
-        P = np.sort(np.column_stack(P), axis=1)
-        off = _cal_offsets(dev_pred[dev_pred["crop"] == crop], t) if not dev_pred.empty else {}
-        vol = lv["vol13"].to_numpy()
+        _, lv = with_b1(train, live)
+        P = np.sort(np.column_stack([m.predict(lv[features]) for m in models]), axis=1)
+        off = _cal_offsets(raw, t)
+        vol = lv["vol13"].to_numpy(dtype=float)
         base_log = float(lv["base_log"].iloc[0])
         windows = []
         for i, (_, r) in enumerate(lv.iterrows()):
             q = dict(zip([f"q{x:g}" for x in QUANTILES], P[i], strict=True))
+            s = vol[i] if np.isfinite(vol[i]) and vol[i] > 0 else float(np.nanmedian(raw["vol13"]))
             for (lo, hi), o in off.get(int(r["h"]), {}).items():
-                s = vol[i] if np.isfinite(vol[i]) and vol[i] > 0 else 1.0
                 q[lo], q[hi] = q[lo] - o * s, q[hi] + o * s
             qs = np.sort([q[k] for k in ("q0.1", "q0.25", "q0.5", "q0.75", "q0.9")])
             prices = np.exp(base_log + qs)
@@ -156,22 +230,36 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
                     },
                 }
             )
-        # evidence: family attribution on the median model (first horizon row), analogs, base rates
-        fam: dict[str, float] = {}
-        for f, v in zip(features, contrib50.mean(axis=0), strict=True):
-            fam[FAMILY_OF.get(f, "other")] = fam.get(FAMILY_OF.get(f, "other"), 0.0) + float(v)
-        total = sum(abs(v) for v in fam.values()) or 1.0
-        drivers = [
-            {
-                "family": k,
-                "share": round(abs(v) / total, 3),
-                "direction": "up" if v > 0 else "down",
-                "text": _family_text(k, lv.iloc[0], v),
-                "source": SOURCES.get(k, ""),
-            }
-            for k, v in sorted(fam.items(), key=lambda x: -abs(x[1]))
-            if abs(v) / total >= 0.02
-        ][:3]
+        # evidence: driver families on the median model, kept only if they pass the §9 filter
+        fam_now = _family_contrib(models[QUANTILES.index(0.5)], lv, features)
+        history = []
+        for k in range(1, STABLE_MODELS):
+            tk = t - pd.DateOffset(months=k)
+            mk, trk = _fits(rows, features, tk, cache)
+            if mk:
+                _, lvk = with_b1(trk, live)
+                history.append(_family_contrib(mk[QUANTILES.index(0.5)], lvk, features))
+        total = sum(abs(v) for v in fam_now.values()) or 1.0
+        drivers = []
+        for k, v in sorted(fam_now.items(), key=lambda x: -abs(x[1])):
+            share = abs(v) / total
+            stable = len(history) == STABLE_MODELS - 1 and all(
+                np.sign(hh.get(k, 0.0)) == np.sign(v) for hh in history
+            )
+            if share < 0.02 or not stable or not _prior_agrees(k, v, lv.iloc[0], train, features, monotone):
+                continue
+            vals = _family_values(k, lv.iloc[0])
+            drivers.append(
+                {
+                    "family": k,
+                    "share": round(share, 3),
+                    "direction": "up" if v > 0 else "down",
+                    "values": vals,
+                    "text": _family_text(k, vals, v > 0),
+                    "source": SOURCES.get(k, ""),
+                }
+            )
+        drivers = drivers[:3]
         feats_one = rows[rows["h"] == rows["h"].min()].drop_duplicates(["crop", "issue"])
         an = A.find(feats_one, crop, t)
         an["analogs"] = A.outcomes(an.get("analogs", []), crop, rows)
@@ -187,15 +275,12 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
                     "crop_year": mp.iloc[-1]["crop_year_label"],
                     "price": float(mp.iloc[-1]["msp_inr_per_q"]),
                 }
-        oor = float(
-            np.mean(
-                [
-                    (lv[f].iloc[0] < train[f].quantile(0.01)) or (lv[f].iloc[0] > train[f].quantile(0.99))
-                    for f in features
-                    if pd.notna(lv[f].iloc[0]) and train[f].notna().any()
-                ]
-            )
-        )
+        checks = [
+            (lv[f].iloc[0] < train[f].quantile(0.01)) or (lv[f].iloc[0] > train[f].quantile(0.99))
+            for f in features
+            if pd.notna(lv[f].iloc[0]) and train[f].notna().any()
+        ]
+        oor = float(np.mean(checks)) if checks else 0.0
         crops[crop] = {
             "kn": reg[crop]["kn"],
             "base_week": last_week.date().isoformat(),
@@ -215,6 +300,8 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
             },
         }
         log(f"{crop}: issue {t.date()} base {np.exp(base_log):.0f}")
+    if not crops:
+        raise ReleaseError("no crop has a live issue row: nothing published (LATEST_RELEASE unchanged)")
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_release"
     out = REPORTS / run_id
     out.mkdir(parents=True, exist_ok=True)

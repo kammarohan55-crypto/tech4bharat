@@ -120,3 +120,67 @@ def test_calibration_uses_only_matured_past_outcomes_and_fixes_coverage():
     assert (cal["q0.5"] == pred["q0.5"]).all()  # the median never moves
     first = cal[cal["cutoff"] == cut[0]]
     assert (first["cal_n"] == 0).all()  # nothing matured before the first cutoff -> no correction
+
+
+def test_one_time_charge_is_paid_in_full_for_short_holds_and_blocks_longer_ones():
+    # Rs 60/q one-time for 6 months: a 1-month hold still pays all 60 (not 60/6)
+    c = Costs(commission=0.0, loss_per_month=0.0, rent_per_month=0.0, interest_per_month=0.0,
+              fixed_per_q=60.0, paid_months=6)
+    assert gain(2430, 2400, 1, c) == pytest.approx(-30.0)
+    w = [
+        {"h": 1, "days_to_window": 30, "p10": 2430, "p50": 2500, "p90": 2600},
+        {"h": 9, "days_to_window": 270, "p10": 3000, "p50": 3200, "p90": 3400},
+    ]
+    out = decide(2400, w, c, slice_enabled={1: True, 9: True})
+    assert out["state"] == "UNCERTAIN"  # h=1 P10 gain < 0; h=9 is beyond the paid storage period
+    assert "beyond_paid_storage" in out["windows"][1]["blocked"]
+    r = break_even_rent(2700, 2400, 3, c)
+    c2 = Costs(commission=0.0, loss_per_month=0.0, rent_per_month=r, interest_per_month=0.0, fixed_per_q=60.0)
+    assert gain(2700, 2400, 3, c2) == pytest.approx(0.0, abs=1e-9)
+
+
+def _fake_release(tmp_path, monkeypatch):
+    import json
+
+    from maaru.api import main
+
+    rel = {
+        "issued_at": "2026-11-26T00:00:00+00:00",
+        "crops": {
+            "paddy": {
+                "base_price": 2400.0,
+                "slices": {"1": "enabled"},
+                "guards": [],
+                "windows": [{"h": 1, "days_to_window": 30, "p10": 2600.0, "p50": 2700.0, "p90": 2800.0}],
+            }
+        },
+    }
+    monkeypatch.setattr(main, "_storage_release", lambda: json.loads(json.dumps(rel)))
+
+
+def test_advice_rejects_impossible_inputs(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from maaru.api.main import app
+
+    _fake_release(tmp_path, monkeypatch)
+    c = TestClient(app)
+    for bad in ({"rent": -50}, {"commission_pct": 120}, {"offer": -1}, {"rent_unit": "sack"}, {"quantity": 0}):
+        assert c.post("/storage/advice", json={"crop": "paddy", **bad}).status_code == 422, bad
+
+
+def test_advice_withholds_gains_when_a_cost_is_missing(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from maaru.api.main import app
+
+    _fake_release(tmp_path, monkeypatch)
+    c = TestClient(app)
+    full = {"crop": "paddy", "commission_pct": 0, "rent": 10, "loss_pct": 0, "interest_pct": 0, "quantity": 20}
+    ok = c.post("/storage/advice", json=full).json()
+    assert ok["state"] == "HOLD" and ok["windows"][0]["gain_p10_total"] == pytest.approx(3800.0)
+    part = c.post("/storage/advice", json={k: v for k, v in full.items() if k != "loss_pct"}).json()
+    assert part["state"] == "NEEDS_COSTS" and part["missing_costs"] == ["loss"]
+    assert part["windows"][0]["gain_p10"] is None and part["chosen"] is None
+    no_rent = c.post("/storage/advice", json={k: v for k, v in full.items() if k != "rent"}).json()
+    assert no_rent["windows"][0]["break_even_rent_p10"] == pytest.approx(200.0)  # rent alone unknown

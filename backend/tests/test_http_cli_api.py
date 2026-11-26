@@ -105,6 +105,7 @@ def test_health_reports_status_without_secret_values():
         "gemini_api_key",
         "sarvam_api_key",
         "google_maps_api_key",
+        "ceda_api_key",
     }
     assert all(isinstance(v, bool) for v in body["secrets_present"].values())
     from maaru.integrations.mocks import MOCKS

@@ -11,7 +11,7 @@ type Outlook = {
   crop: string; kn: string; issued_at: string; base_week: string; base_price: number; windows: Window[];
   slices: Record<string, string>; history: { week: string; price: number }[]; msp?: { crop_year: string; price: number } | null;
   evidence?: {
-    drivers?: { family: string; text: string; source: string }[];
+    drivers?: { family: string; text: string; source: string; direction: "up" | "down"; values?: Record<string, number | null> }[];
     analogs?: { analogs: Analog[]; reason?: string | null };
     base_rates?: Record<string, { years: number; years_up: number; median_change_pct: number; first_year: number; last_year: number }>;
   };
@@ -20,11 +20,27 @@ type Outlook = {
 type Crop = { key: string; kn: string; available: boolean };
 type Advice = {
   state: string; ref_price: number; ref_source: string; missing_costs: string[];
-  chosen: (Window & { gain_p10: number; gain_p50: number }) | null;
-  windows: (Window & { gain_p10: number; gain_p50: number; gain_p10_total?: number; gain_p50_total?: number; break_even_rent_p10: number; break_even_rent_p50: number; blocked: string[] })[];
+  chosen: (Window & { gain_p10: number | null; gain_p50: number | null }) | null;
+  windows: (Window & { gain_p10: number | null; gain_p50: number | null; gain_p10_total?: number; gain_p50_total?: number; break_even_rent_p10: number | null; break_even_rent_p50: number | null; blocked: string[] })[];
 };
 
 const inr = (v: number) => `₹${Math.round(v).toLocaleString("en-IN")}`;
+const pct = (v: number, signed = true) => `${signed && v > 0 ? "+" : ""}${v.toFixed(0)}%`;
+const DRV: Record<string, [StringKey, string | null]> = {
+  water: ["drvWater", "storage_pct"], rain: ["drvRain", "sw_dep_pct"], msp: ["drvMsp", "vs_msp_pct"],
+  price: ["drvPrice", "vs_52w_pct"], arrivals: ["drvArrivals", "arrivals_4w_pct"], season: ["drvSeason", null],
+};
+
+// Driver card from API values + kn/en templates (no LLM text, no English-only sentence for Kannada readers).
+function driverText(d: { family: string; direction: "up" | "down"; values?: Record<string, number | null> }, t: T): string {
+  const [label, key] = DRV[d.family] ?? ["drvSeason", null];
+  const v = key ? d.values?.[key] : null;
+  const parts = [t(label) + (v != null ? `: ${pct(v, d.family !== "water")}` : "")];
+  const a = d.values?.anomaly_pts;
+  if (d.family === "water" && a != null) parts.push(`${a > 0 ? "+" : ""}${a.toFixed(0)} ${t("drvWaterAnom")}`);
+  parts.push(t(d.direction === "up" ? "drvUp" : "drvDown"));
+  return parts.join(" · ");
+}
 
 function FanChart({ o }: { o: Outlook }) {
   const W = 340, H = 180, P = 28;
@@ -158,7 +174,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
         <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
           <h3 className="font-semibold text-leaf-900">{t("storeWhy")}</h3>
           <ul className="mt-2 space-y-2 text-sm">
-            {(o.evidence.drivers ?? []).map((d) => (<li key={d.family} className="rounded-xl bg-stone-50 p-3">{d.text}<span className="block text-[11px] text-stone-600">{d.source}</span></li>))}
+            {(o.evidence.drivers ?? []).map((d) => (<li key={d.family} className="rounded-xl bg-stone-50 p-3">{driverText(d, t)}<span className="block text-[11px] text-stone-600">{d.source}</span></li>))}
           </ul>
           {o.evidence.base_rates && (
             <div className="mt-3">
@@ -215,9 +231,10 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
               <ul className="text-sm text-stone-700">
                 {adv.windows.map((w) => (
                   <li key={w.h} className="py-1">
-                    <b>{w.window_start} – {w.window_end}</b>: {t("storeGainBad")} {inr(w.gain_p10)} · {t("storeGainTypical")} {inr(w.gain_p50)} /q
+                    <b>{w.window_start} – {w.window_end}</b>: {w.gain_p10 == null || w.gain_p50 == null ? t("storeNoGain") : <>{t("storeGainBad")} {inr(w.gain_p10)} · {t("storeGainTypical")} {inr(w.gain_p50)} /q</>}
                     {w.gain_p50_total != null && <> · {t("storeTotal")} {inr(w.gain_p10_total ?? 0)} … {inr(w.gain_p50_total)}</>}
-                    <span className="block text-[11px] text-stone-600">{t("storeBreakEven")} {inr(Math.max(0, w.break_even_rent_p10))} /q /{t("perMonthShort")}</span>
+                    {w.break_even_rent_p10 != null && <span className="block text-[11px] text-stone-600">{t("storeBreakEven")} {inr(Math.max(0, w.break_even_rent_p10))} /q /{t("perMonthShort")}</span>}
+                    {w.blocked.includes("beyond_paid_storage") && <span className="block text-[11px] text-amber-800">{t("storeBeyondPaid")}</span>}
                   </li>
                 ))}
               </ul>

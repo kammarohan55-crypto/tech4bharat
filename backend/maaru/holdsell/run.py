@@ -58,7 +58,9 @@ def feature_rows(refresh: bool = False) -> pd.DataFrame:
     rows = add_price_features(target_rows(), pd.read_parquet(INDEX))
     issues = rows[["crop", "issue", "base_log"]].drop_duplicates(["crop", "issue"])
     frozen = REPORTS / "data" / "district_weights.csv"
-    if frozen.exists():  # frozen for the v1 development cycle (protocol v1.2): every ledger run uses the same file
+    if (
+        frozen.exists()
+    ):  # frozen for the v1 development cycle (protocol v1.2): every ledger run uses the same file
         weights = pd.read_csv(frozen)
     else:
         weights = CF.district_weights()
@@ -134,6 +136,10 @@ def model_run(label: str, rows: pd.DataFrame, features: list[str], monotone: dic
     sc.to_csv(out / "scores.csv", index=False)
     pred[["crop", "issue", "h", "target_end", "y", *E.QCOLS]].to_parquet(
         out / "predictions.parquet", index=False
+    )
+    # raw out-of-sample bands + scale: the live release calibrates from these exactly as calibrate.apply does
+    raw[["crop", "issue", "h", "cutoff", "target_end", "y", "vol13", *E.QCOLS]].to_parquet(
+        out / "predictions_raw.parquet", index=False
     )
     write_provenance(
         out,

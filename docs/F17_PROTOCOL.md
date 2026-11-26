@@ -175,3 +175,32 @@ family had been seen. Baseline scores (B0/B1/B2) had been seen.
   - Why it matters: they still use post-2015 information.
   - Follow-up: a sensitivity check against KMV 2002–2014 weights will be reported. Changing the weights needs a
     new protocol version.
+
+## Version 2 (26 Nov 2026): bug fix in the seasonal feature; the development ledger restarts
+- **What was wrong.** For *training* rows, `b1_q50` (§5 "B1 seasonal ratio") was looked up in a table built
+  from those same training rows, so each row's own outcome was inside its feature (target leakage in training).
+  Test-time predictions never saw future data, so v1 scores are honest out-of-sample numbers. But the model was
+  trained to over-trust a feature that is much weaker at test time. The code review found this on 26 Nov 2026.
+- **Fix.** Training rows get the leave-one-year-out median of their (crop, ISO week, h) cell (one issue per
+  ISO week per year, so it excludes exactly the row's own outcome). Test and live rows still use the full
+  training table. A test checks it against a brute-force calculation.
+- **v1 results stay reported.** R1 (price/season) scored pooled pinball 0.04138 vs B0 0.04288. R2 was stopped
+  before it finished, and no score of it was seen. The v1 ledger is archived as `reports/storage/ledger_v1.csv`.
+- **v2 ledger (≤6 runs), in the pre-registered order:**
+  - R1 price/season;
+  - R2 +rain;
+  - R3 +water (checked map, v1.2);
+  - R4 +MSP;
+  - R5 +arrivals (CEDA, v1.2);
+  - R6 = the final spec. Per v1.2 this is the last admitted trial (deterministic) plus the shuffle test and the
+    gates, so it uses no extra training run.
+- **Unchanged:** the admission rule, gates, cost grid, horizons, model settings, frozen district weights
+  (v1.2 limitation) and the lockbox.
+- **Release fixes found in the same review** (do not affect development scores):
+  - live bands are calibrated from the run's raw out-of-sample predictions, exactly as in the backtest;
+  - the §9 driver filter (2% share, stable sign in the last 3 monthly models, agreement with the §5 prior) is
+    now applied;
+  - crop and horizon inputs are left out of driver attribution;
+  - partial weeks are never used as the base;
+  - a stale feature cache is rebuilt;
+  - an empty release is refused.

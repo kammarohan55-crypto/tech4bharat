@@ -23,6 +23,17 @@ def _scale(df: pd.DataFrame) -> np.ndarray:
     return np.where(np.isfinite(v) & (v > 0), v, np.nanmedian(v[v > 0]) if np.any(v > 0) else 1.0)
 
 
+def offsets(hh: pd.DataFrame) -> dict[tuple[str, str], float]:
+    """Normalised split-conformal offsets for one horizon from matured RAW out-of-sample predictions."""
+    s_h = _scale(hh)
+    out = {}
+    for lo, hi, level in BANDS:
+        e = np.maximum(hh[lo] - hh["y"], hh["y"] - hh[hi]).to_numpy() / s_h
+        n = len(e)
+        out[(lo, hi)] = float(np.quantile(e, min(1.0, np.ceil((n + 1) * level) / n)))
+    return out
+
+
 def apply(pred: pd.DataFrame) -> pd.DataFrame:
     out = pred.copy()
     out["cal_n"] = 0
@@ -37,11 +48,7 @@ def apply(pred: pd.DataFrame) -> pd.DataFrame:
             m = cur & (out["h"] == h)
             if len(hh) < MIN_CAL:
                 continue
-            s_h = _scale(hh)
-            for lo, hi, level in BANDS:
-                e = np.maximum(hh[lo] - hh["y"], hh["y"] - hh[hi]).to_numpy() / s_h
-                n = len(e)
-                qhat = float(np.quantile(e, min(1.0, np.ceil((n + 1) * level) / n)))
+            for (lo, hi), qhat in offsets(hh).items():
                 s = _scale(out[m])
                 out.loc[m, lo] = out.loc[m, lo] - qhat * s
                 out.loc[m, hi] = out.loc[m, hi] + qhat * s

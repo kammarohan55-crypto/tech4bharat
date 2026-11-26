@@ -2,7 +2,8 @@
 
 Per starting quintal, for a hold of k months with sale-price quantile Q_k:
   net_now = ref x (1 - c)
-  net_k   = Q_k x (1 - c) x (1 - loss)^k - rent x k            (weight/quality loss, rent, commission)
+  net_k   = Q_k x (1 - c) x (1 - loss)^k - rent x k - fixed    (weight/quality loss, rent, commission,
+                                                                  one-time charge paid in full for any hold)
   G_k     = net_k - net_now x (1 + i x k)                       (i = monthly cost of money for that scenario)
 G_k rises with Q_k, so price quantiles map exactly onto gain quantiles.
 States: HOLD (best window by P10 gain > 0, ties -> earlier; only on an enabled slice with no guard tripped),
@@ -22,6 +23,8 @@ class Costs:
     rent_per_month: float  # Rs per quintal per month
     interest_per_month: float  # cost of money per month (scenario: own funds 0, pledge loan, trader credit)
     labels: tuple[str, ...] = field(default=())
+    fixed_per_q: float = 0.0  # one-time storage charge, Rs per quintal, paid in full whatever the hold length
+    paid_months: float | None = None  # months the one-time charge covers; longer holds are blocked
 
 
 def net_now(ref: float, c: Costs) -> float:
@@ -29,7 +32,11 @@ def net_now(ref: float, c: Costs) -> float:
 
 
 def gain(q_price: float, ref: float, k_months: float, c: Costs) -> float:
-    later = q_price * (1 - c.commission) * (1 - c.loss_per_month) ** k_months - c.rent_per_month * k_months
+    later = (
+        q_price * (1 - c.commission) * (1 - c.loss_per_month) ** k_months
+        - c.rent_per_month * k_months
+        - c.fixed_per_q
+    )
     return later - net_now(ref, c) * (1 + c.interest_per_month * k_months)
 
 
@@ -38,7 +45,7 @@ def break_even_rent(q_price: float, ref: float, k_months: float, c: Costs) -> fl
     if k_months <= 0:
         raise ValueError("k_months must be > 0")
     gross = q_price * (1 - c.commission) * (1 - c.loss_per_month) ** k_months
-    return (gross - net_now(ref, c) * (1 + c.interest_per_month * k_months)) / k_months
+    return (gross - c.fixed_per_q - net_now(ref, c) * (1 + c.interest_per_month * k_months)) / k_months
 
 
 def decide(
@@ -61,6 +68,8 @@ def decide(
             blocked.append("slice_not_enabled")
         if cash_need_days is not None and w["days_to_window"] > cash_need_days:
             blocked.append("cash_needed_sooner")
+        if c.paid_months is not None and k > c.paid_months:
+            blocked.append("beyond_paid_storage")
         blocked += list(guards)
         rows.append(
             {

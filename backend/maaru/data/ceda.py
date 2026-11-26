@@ -27,7 +27,7 @@ from maaru.data.context import PROCESSED, ipv4_client, save_raw, sources
 from maaru.data.crops import storage_crop_aliases
 
 OUT = PROCESSED / "ceda_storage.parquet"
-RETRY_WAITS_S = (5, 20, 60)
+RETRY_WAITS_S = (60, 300, 900)  # the API rate-limits (HTTP 429 seen after ~35 quick requests)
 
 
 class CedaError(RuntimeError):
@@ -38,7 +38,9 @@ class Client:
     def __init__(self, client=None):
         key = settings().ceda_api_key
         if not key or not key.get_secret_value():
-            raise CedaError("CEDA_API_KEY is not set in .env (register at api.ceda.ashoka.edu.in, then add it)")
+            raise CedaError(
+                "CEDA_API_KEY is not set in .env (register at api.ceda.ashoka.edu.in, then add it)"
+            )
         self._key = key.get_secret_value()
         self.base = sources()["ceda"]["base_url"].rstrip("/")
         self.client = client or ipv4_client(min_interval=float(sources()["ceda"].get("min_interval_s", 1.5)))
@@ -46,7 +48,7 @@ class Client:
     def _call(self, method: str, path: str, body: dict | None = None) -> bytes:
         url = f"{self.base}/{path.lstrip('/')}"
         host = httpx.URL(url).host
-        last = ""
+        last, r = "", None
         for wait in (*RETRY_WAITS_S, None):
             self.client._wait_turn(host)
             try:
@@ -63,13 +65,17 @@ class Client:
                     break
             if wait is None:
                 break
-            time.sleep(wait)
+            ra = r.headers.get("Retry-After", "") if r is not None else ""
+            time.sleep(min(900, int(ra)) if ra.isdigit() else wait)
+            r = None
         raise CedaError(f"CEDA {method} {path}: {last} (stop and check the key or the API status)")
 
     def json(self, method: str, path: str, body: dict | None = None, *, save_as: str | None = None) -> dict:
         raw = self._call(method, path, body)
         data = json.loads(raw)
-        data = data.get("output", data) if isinstance(data, dict) else data  # responses come wrapped in "output"
+        data = (
+            data.get("output", data) if isinstance(data, dict) else data
+        )  # responses come wrapped in "output"
         if isinstance(data, dict) and data.get("type") not in (None, "success"):
             raise CedaError(f"CEDA {method} {path}: {str(data.get('message'))[:120]}")
         if save_as:
@@ -119,26 +125,38 @@ def crop_ids(commodities: list[dict]) -> dict[int, str]:
     return out
 
 
+def _saved(name: str) -> bytes | None:
+    """A response already saved on an earlier day/run (resume without asking the API again)."""
+    hits = sorted((PROCESSED.parent / "raw" / "ceda").glob(f"*/{name}"))
+    return hits[-1].read_bytes() if hits else None
+
+
 def backfill(
-    start_year: int = 2002, end: date | None = None, log: Callable[[str], None] = print
+    start: str = "2002-01-01",
+    end: date | None = None,
+    indicators: tuple[str, ...] = ("quantities",),
+    log: Callable[[str], None] = print,
 ) -> pd.DataFrame:
-    """Karnataka state-level daily prices and quantities for every storable crop, one request per crop x year x
-    indicator. Writes `ceda_storage.parquet` (long format) and returns it."""
-    end = end or date.today()
+    """Karnataka state-level daily series for every storable crop: ONE request per crop x indicator for the whole
+    period (the API rate-limits). Resumes from saved raw files. Writes `ceda_storage.parquet` (long format)."""
+    end_s = (end or date.today()).isoformat()
     c = Client()
+    parts = []
     try:
         ks = karnataka_state_id(c.geographies())
         ids = crop_ids(c.commodities())
-        parts = []
         for cid, crop in sorted(ids.items(), key=lambda x: x[1]):
-            for y in range(start_year, end.year + 1):
-                a, b = f"{y}-01-01", min(f"{y}-12-31", end.isoformat())
-                for kind in ("quantities", "prices"):
-                    df = c.series(kind, cid, ks, a, b)
-                    if not df.empty:
-                        df["indicator"], df["crop"] = kind, crop
-                        parts.append(df)
-            log(f"{crop} (CEDA {cid}): done {start_year}-{end.year}")
+            for kind in indicators:
+                name = f"{kind}_c{cid}_s{ks}_{start}_{end_s}.json"
+                raw = _saved(name)
+                if raw is None:
+                    df = c.series(kind, cid, ks, start, end_s)
+                else:
+                    d = json.loads(raw)
+                    df = pd.DataFrame(d.get("output", d).get("data", []))
+                if not df.empty:
+                    parts.append(df.assign(indicator=kind, crop=crop))
+                log(f"{crop} (CEDA {cid}) {kind}: {len(df):,} days{' (saved)' if raw else ''}")
     finally:
         c.close()
     out = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
