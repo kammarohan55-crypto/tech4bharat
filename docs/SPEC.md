@@ -265,3 +265,12 @@ Farmer takes a close daylight photo of one tomato and picks the village. `POST /
 validated ripeness band (MobileNetV2 head, Laboro TEST accuracy shown), the USDA colour stage, the 3-day mean
 forecast temperature (Open-Meteo), days until fully red (measured table, cultivar range) and `sell_today` /
 `can_wait`. The photo is processed in memory and not stored; no EXIF is read. Tomato only.
+
+### F17 Store or sell (long-horizon outlook for storable crops)
+For 23 storable Karnataka crops: a weekly Karnataka price index (point in time), price bands for 4-week sale
+windows 1, 2, 3, 4 and 6 months ahead (calibrated P10–P90), and a store-or-sell decision for the farmer's own lot
+from their offer, quantity and storage costs entered in their own units (quintal/kg/tonne/bag; per month/year/
+one-time). States: HOLD (P10 gain > 0 on a slice that passed the pre-registered gates), SELL_NOW, UNCERTAIN,
+NEEDS_COSTS (break-even rent shown). Evidence by code: driver families with observed values and sources, past
+years like this one and what prices did next, and how often storing paid. Rules: `docs/F17_PROTOCOL.md`, D68–D72.
+API `/storage/crops|outlook|advice`; UI tab ಸಂಗ್ರಹ / Store.

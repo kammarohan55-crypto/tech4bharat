@@ -68,7 +68,8 @@ def add_price_features(rows: pd.DataFrame, index: pd.DataFrame) -> pd.DataFrame:
 
 def make_fp(features: list[str], monotone: dict[str, int] | None = None):
     """A fit_predict(train, test) for evaluate.walk_forward with the given feature list."""
-    mono = [int((monotone or {}).get(f, 0)) for f in features]
+    # Protocol v1.1 (D74): LightGBM's quantile objective does not support monotone constraints, so the priors
+    # are NOT used in training; they are applied in the explanation filter (protocol §9) instead.
 
     def fp(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
         tab = b1_table(train)
@@ -77,7 +78,7 @@ def make_fp(features: list[str], monotone: dict[str, int] | None = None):
         out = test.copy()
         preds = []
         for q in QUANTILES:
-            m = lgb.LGBMRegressor(alpha=q, monotone_constraints=mono, **PARAMS)
+            m = lgb.LGBMRegressor(alpha=q, **PARAMS)
             m.fit(tr[features], tr["y"], categorical_feature=["crop_code"])
             preds.append(m.predict(te[features]))
         P = np.sort(np.column_stack(preds), axis=1)  # never let quantiles cross

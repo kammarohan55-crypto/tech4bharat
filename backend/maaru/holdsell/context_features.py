@@ -170,7 +170,7 @@ def water_features(issues: pd.DataFrame, weights: pd.DataFrame) -> tuple[pd.Data
                     "crop": crop,
                     "issue": t,
                     "water_frac": v,
-                    "water_anom": v - np.nanmedian(same) if len(same) >= 5 else np.nan,
+                    "water_anom": v - np.nanmedian(same) if np.isfinite(same).sum() >= 5 else np.nan,
                     "water_sowing": frac.asof(last_sow) if last_sow is not None else np.nan,
                 }
             )

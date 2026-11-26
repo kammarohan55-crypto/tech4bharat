@@ -73,7 +73,8 @@ def fp_b1(train, test):
     t = predict_b1(test, b1_table(train))
     b0 = fp_b0(train, test)
     for c in QCOLS:
-        t[c] = t[c].fillna(b0[c].to_numpy() if len(b0) == len(t) else np.nan)
+        if len(b0) == len(t):  # same rows, same order (both are left merges on `test`)
+            t[c] = t[c].fillna(pd.Series(b0[c].to_numpy(), index=t.index))
     return _sorted(t)
 
 

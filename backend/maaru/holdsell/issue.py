@@ -111,7 +111,6 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
     )
     reg = {c["key"]: c for c in storage_crops()}
     crops = {}
-    mono = [int(monotone.get(f, 0)) for f in features]
     for crop, g in idx.dropna(subset=["log_index"]).groupby("crop"):
         if crop not in rows["crop"].unique():
             continue
@@ -128,7 +127,7 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
         lv = predict_b1(live, tab).rename(columns={"q0.5": "b1_q50"})
         P, contrib50 = [], None
         for q in QUANTILES:
-            m = lgb.LGBMRegressor(alpha=q, monotone_constraints=mono, **PARAMS)
+            m = lgb.LGBMRegressor(alpha=q, **PARAMS)
             m.fit(tr[features], tr["y"], categorical_feature=["crop_code"])
             P.append(m.predict(lv[features]))
             if q == 0.5:

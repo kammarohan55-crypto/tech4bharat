@@ -132,3 +132,12 @@ Policy events are **not** model features. They appear as evidence cards, and a g
 
   Per link, report n seasons, the share with the expected sign, and a block-bootstrap CI. The story is shown only if every link passes and today's driver is in its extreme tercile. Failures are published.
 - **Event studies:** the response vs a B1 counterfactual built from years before the event; n shown; labelled "curated with hindsight".
+
+## Amendment v1.1 (26 Nov 2026, before any development result was computed)
+- **Monotone constraints dropped from training.** LightGBM refuses `monotone_constraints` with the quantile
+  objective (error raised on the first fit). The §5 priors are kept and enforced where §9 already uses them:
+  a driver family is shown only when its fitted sign agrees with its prior. No result had been computed when
+  this changed (the first development run had not completed a single fold). D74.
+- **Import order.** LightGBM is loaded before pandas/pyarrow in every process (`maaru/__init__.py`): with
+  pyarrow 18.1 loaded first, LightGBM 4.7 crashes on Windows (D73). No effect on results.
+

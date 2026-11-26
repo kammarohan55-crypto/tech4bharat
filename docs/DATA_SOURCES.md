@@ -103,3 +103,18 @@ Plain `offset` paging over a large S3b query is **not reliable**. A full Karnata
 | S11 | Sun et al. (2022) *Sci Rep* 12:7891, Table 2 | Days from mature-green to each USDA stage at 12/15/20/25/30 °C for 3 cultivars → `config/ripening_days.yaml` | Copied from the open-access table page; cultivar caveat shown with every estimate |
 | S12 | **Open-Meteo** forecast API (free, no key) | Village daily max/min temperature, next 3 days | Live call verified for Kolar 14 Nov 2026; cached by PoliteClient |
 | — | USDA 7 CFR §51.1860 (tomato colour classification) | Stage thresholds: Breakers ≤10%, Turning 10–30%, Pink 30–60%, Light red 60–90%, Red >90% | eCFR text |
+
+## F17 store-or-sell sources (verified 26 Nov 2026; IDs from S20 to avoid earlier collisions, D70)
+
+| ID | Source | What we use | Access and point-in-time rule |
+|---|---|---|---|
+| S3b | data.gov.in variety-wise daily prices, **Karnataka, 30 spellings of 24 crops** | Daily modal prices 2002 → 2026-11 (1,945,738 raw rows, all runs verified complete with 12/12 spot checks) | Existing verified fetch; trade date + 1 day |
+| S20 | **NWDP "Reservoir Data (Manual-Daily) Karnataka"** (CKAN `package_show?id=reservoir-data-karnataka`), licence "Other (Open)" | Daily level, live/gross storage (TMC), % full, inflow, outflow, **canal withdrawal**; KRS, Kabini, Harangi, Hemavathy 1990→; Almatti, Bhadra, Tungabhadra, Hidkal, Malaprabha 2006→ | CSV 16.6 MB over IPv4 with OS-trust-store TLS; observation date + 7 days (weekly portal refresh) |
+| S21 | **Krishi Marata Vahini** (krama.karnataka.gov.in/reports/DateWiseReport), user-approved research use | Daily APMC prices **and arrivals** by market, 2002 → 2026, one request per month × crop with "AllMarkets" | Polite form posts (2 s), bounded retry, gzip raw pages in the manifest; trade date + 1 day |
+| S22 | CEDA Ashoka Agri Market API | Other-state prices/quantities (optional) | Key in `.env` (`CEDA_API_KEY`), user registers; not yet used |
+| S23 | **CACP MSP JSON** (cacp.da.gov.in/json.json) | MSP by crop and crop year 2010-11 → 2027-28 (17 F17 crops) | Conservative availability dates (`assumptions.yaml msp.*`) until PIB dates are sourced |
+| S24 | NOAA CPC Oceanic Niño Index | ENSO phase for analog years and long-lead signal | Season end + 1 month + 9 days |
+| S25 | NOAA PSL DMI (HadISST) | Indian Ocean Dipole | Month + 2 months + 14 days |
+| S6 | **Open-Meteo archive (ERA5)**, one point per district (median of its market coordinates) | Daily rainfall 1981 → 2026-11-20 for 31 districts (519,560 rows) | 20 s between requests (provider limit); date + 6 days; trailing 20-year normals |
+| S26 | **Chronos-2** (amazon/chronos-2, Apache-2.0), revision 29ec376, sha256 verified | Challenger forecaster, scored only on lockbox windows (D71) | Weights in `data/raw/models/chronos-2/` |
+| S1 | India Data Portal arrivals (already downloaded) | 244,200 Karnataka arrival rows for all storable crops, 2021 → 2026-05 | `arrivals_storage_s1.parquet`; trade date + 1 day (reconstructed) |
