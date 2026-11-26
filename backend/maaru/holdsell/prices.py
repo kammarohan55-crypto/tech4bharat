@@ -11,12 +11,25 @@ from maaru.data.pipeline import latest_complete_run, load_s3b_run
 from maaru.holdsell import PRICES, REPORTS
 
 
-def build(log=print, skip: tuple[str, ...] = ()) -> dict:
-    """`skip`: spellings whose verified download has not finished yet (they are added on a later build)."""
+def _clean_one(raw: pd.DataFrame):
+    clean, issues, _ = clean_s3b(raw)
+    return clean, issues
+
+
+def build(log=print, skip: tuple[str, ...] = (), workers: int = 6) -> dict:
+    """`skip`: spellings whose verified download has not finished yet (they are added on a later build).
+    The existing cleaning code runs per commodity spelling in parallel (its keys include the commodity, so
+    the result is identical to one big call, only faster)."""
+    from concurrent.futures import ProcessPoolExecutor
+
     summaries = latest_complete_run(crops=tuple(n for n in storage_crop_names() if n not in skip))
     raw = load_s3b_run(summaries, Manifest())
     log(f"loaded {len(raw):,} raw rows from {len(summaries)} verified runs")
-    clean, issues, rep = clean_s3b(raw)
+    parts = [g for _, g in raw.groupby(raw["commodity"].astype(str).str.strip(), sort=False)]
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        done = list(ex.map(_clean_one, parts))
+    clean = pd.concat([d[0] for d in done], ignore_index=True)
+    issues = pd.concat([d[1] for d in done], ignore_index=True)
     clean["crop"] = clean["commodity"].map(canonical_crop)
     unmapped = int(clean["crop"].isna().sum())
     if unmapped:

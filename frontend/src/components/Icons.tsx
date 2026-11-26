@@ -56,3 +56,10 @@ export const PriceTagIcon = ({ className }: P) => (
     <path d="M10 13h5M10 16h3" strokeLinecap="round" />
   </svg>
 );
+
+export const BoxIcon = ({ className }: P) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className={className} aria-hidden>
+    <path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z" strokeLinejoin="round" />
+    <path d="M8 20v-6h8v6M8 17h8" strokeLinecap="round" />
+  </svg>
+);

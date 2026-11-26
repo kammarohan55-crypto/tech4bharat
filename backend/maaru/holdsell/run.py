@@ -45,6 +45,39 @@ def target_rows() -> pd.DataFrame:
     return pd.concat(parts, ignore_index=True)
 
 
+FEATURES_CACHE = PANEL.parent / "features_storage.parquet"
+
+
+def feature_rows(refresh: bool = False) -> pd.DataFrame:
+    """Targets + every pre-registered feature family (protocol §5), point in time; cached to parquet."""
+    if FEATURES_CACHE.exists() and not refresh:
+        return pd.read_parquet(FEATURES_CACHE)
+    from maaru.holdsell import context_features as CF
+    from maaru.holdsell.model import add_price_features
+
+    rows = add_price_features(target_rows(), pd.read_parquet(INDEX))
+    issues = rows[["crop", "issue", "base_log"]].drop_duplicates(["crop", "issue"])
+    weights = CF.district_weights()
+    weights.to_csv(REPORTS / "data" / "district_weights.csv", index=False)
+    for part in (
+        CF.rain_features(issues, weights),
+        CF.water_features(issues, weights)[0],
+        CF.msp_features(issues),
+    ):
+        if not part.empty:
+            rows = rows.merge(part, on=["crop", "issue"], how="left")
+    clim = pd.read_parquet(PANEL.parent / "climate_indices.parquet")
+    oni = clim[clim["series"] == "oni"].sort_values("available_at")
+    iss = rows[["issue"]].drop_duplicates().sort_values("issue")
+    m = pd.merge_asof(iss, oni[["available_at", "value"]], left_on="issue", right_on="available_at")
+    rows = rows.merge(m[["issue", "value"]].rename(columns={"value": "oni"}), on="issue", how="left")
+    from maaru.holdsell.analogs import enso_phase
+
+    rows["enso"] = rows["oni"].map(enso_phase)
+    rows.to_parquet(FEATURES_CACHE, index=False)
+    return rows
+
+
 def _months(c: dict) -> tuple[int, ...]:
     """Registry horizons are in weeks for display; the protocol's targets are in months (§3)."""
     months = {4: 1, 8: 2, 13: 3, 17: 4, 26: 6, 39: 9}
@@ -86,9 +119,12 @@ def model_run(label: str, rows: pd.DataFrame, features: list[str], monotone: dic
 
     if ledger_count() >= MAX_DEV_RUNS:
         raise RuntimeError(f"protocol allows {MAX_DEV_RUNS} development runs; ledger is full")
+    from maaru.holdsell import calibrate
+
     run_id, out = _run_dir(f"model_{label}")
-    pred = E.walk_forward(rows, make_fp(features, monotone))
-    sc = E.score(pred).assign(model=label)
+    raw = E.walk_forward(rows, make_fp(features, monotone))
+    pred = calibrate.apply(raw)
+    sc = pd.concat([E.score(raw).assign(model=f"{label}_raw"), E.score(pred).assign(model=label)])
     sc.to_csv(out / "scores.csv", index=False)
     pred[["crop", "issue", "h", "target_end", "y", *E.QCOLS]].to_parquet(
         out / "predictions.parquet", index=False
@@ -98,14 +134,15 @@ def model_run(label: str, rows: pd.DataFrame, features: list[str], monotone: dic
         {"kind": "model", "label": label, "features": features, "monotone": monotone, "note": note},
         [PRICES, INDEX],
     )
-    pooled = float((sc["pinball"] * sc["n"]).sum() / sc["n"].sum())
+    cal = sc[sc["model"] == label]
+    pooled = float((cal["pinball"] * cal["n"]).sum() / cal["n"].sum())
     new = not LEDGER.exists()
     with LEDGER.open("a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if new:
             w.writerow(["run_id", "label", "features", "pooled_pinball", "rows", "note"])
-        w.writerow([run_id, label, json.dumps(features), round(pooled, 6), int(sc["n"].sum()), note])
-    log(f"{label}: pooled pinball {pooled:.5f} on {int(sc['n'].sum()):,} rows")
+        w.writerow([run_id, label, json.dumps(features), round(pooled, 6), int(cal["n"].sum()), note])
+    log(f"{label}: pooled pinball {pooled:.5f} on {int(cal['n'].sum()):,} rows")
     return out, sc
 
 

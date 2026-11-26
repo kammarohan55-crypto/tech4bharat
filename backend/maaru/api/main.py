@@ -184,8 +184,11 @@ def _graph_out(cfg) -> dict:
 
     snap = GRAPH.get_state(cfg)
     pending = [i.value for t in snap.tasks for i in t.interrupts]
-    return {"case_id": cfg["configurable"]["thread_id"], "waiting_for": pending[0] if pending else None,
-            "state": {k: v for k, v in snap.values.items() if k != "village"}}  # fmt: skip
+    return {
+        "case_id": cfg["configurable"]["thread_id"],
+        "waiting_for": pending[0] if pending else None,
+        "state": {k: v for k, v in snap.values.items() if k != "village"},
+    }
 
 
 @app.post("/cases")
@@ -240,8 +243,19 @@ def map_mandis() -> dict:
     mandis = yaml.safe_load((REPO_ROOT / "config" / "mandis.yaml").read_text(encoding="utf-8"))["mandis"]
     cov = pd.read_csv(sorted((REPO_ROOT / "reports" / "data").glob("coverage_*.csv"))[-1])
     ok = set(cov[(cov["commodity"] == "Tomato") & cov["eligible"]]["market"])
-    return {"mandis": [{"market": m["market"], "lat": m["lat"], "lon": m["lon"], "eligible_tomato": m["market"] in ok,
-                        "cross_check": m.get("cross_check")} for m in mandis if m["lat"]]}  # fmt: skip
+    return {
+        "mandis": [
+            {
+                "market": m["market"],
+                "lat": m["lat"],
+                "lon": m["lon"],
+                "eligible_tomato": m["market"] in ok,
+                "cross_check": m.get("cross_check"),
+            }
+            for m in mandis
+            if m["lat"]
+        ]
+    }
 
 
 @app.get("/map/villages")
@@ -293,18 +307,31 @@ def evidence_summary() -> dict:
         s for s in (mm or {}).get("scenarios", []) if s["commission_pct"] == 5 and s["risk_tolerance"] == 0
     ]
     return {
-        "status": "DRAFT (built from uncommitted code)" if v.get("provenance", {}).get("git_dirty") else "citable",
+        "status": "DRAFT (built from uncommitted code)"
+        if v.get("provenance", {}).get("git_dirty")
+        else "citable",
         "headline": {"run": (mm or {}).get("run_id"), "period": (mm or {}).get("period"), "scenarios": head},
-        "forecast": {"run": (fc or {}).get("run_id"), "metrics": (fc or {}).get("metrics"),
-                     "shuffle_collapses": ((fc or {}).get("shuffle_test") or {}).get("collapses_to_baseline")},
+        "forecast": {
+            "run": (fc or {}).get("run_id"),
+            "metrics": (fc or {}).get("metrics"),
+            "shuffle_collapses": ((fc or {}).get("shuffle_test") or {}).get("collapses_to_baseline"),
+        },
         "glut": glut,
-        "data": {"clean_price_rows": v.get("clean_rows"), "date_range": [v.get("date_min"), v.get("date_max")]},
+        "data": {
+            "clean_price_rows": v.get("clean_rows"),
+            "date_range": [v.get("date_min"), v.get("date_max")],
+        },
         "lockbox": "Dec 2025 – May 2026, not opened",
-        "limitations": ["modal prices, not prices received", "before hamali and transit loss",
-                        "2015-16 transport rates x multiplier", "commission assumed equal at all mandis",
-                        "tomato only for rupee results", "1-day forecast is not better than persistence",
-                        "glut warning calibrated but no sharper than the base rate (levels only, not shown to farmers yet)"],
-    }  # fmt: skip
+        "limitations": [
+            "modal prices, not prices received",
+            "before hamali and transit loss",
+            "2015-16 transport rates x multiplier",
+            "commission assumed equal at all mandis",
+            "tomato only for rupee results",
+            "1-day forecast is not better than persistence",
+            "glut warning calibrated but no sharper than the base rate (levels only, not shown to farmers yet)",
+        ],
+    }
 
 
 # -- voice intake (F8): Sarvam STT -> Gemini slots -> template read-back -> Sarvam TTS ------------
@@ -480,4 +507,122 @@ def _vision_reliability() -> dict | None:
         "run": m["run_id"],
         "tomato": m["tomato_vs_hand_labels"]["gemini"],
         "spot_check": m["commons_spot_check"],
+    }
+
+
+# ---- F17 Hold-or-Sell (store vs sell) --------------------------------------------------------------
+# Reads the published weekly release (reports/storage/LATEST_RELEASE); a web request never fits a model.
+# Money maths is maaru.holdsell.decide (deterministic). Unknown storage costs are never filled in: the
+# answer then carries the break-even rent instead (D72).
+
+
+def _storage_release() -> dict:
+    import json
+
+    q = REPO_ROOT / "reports" / "storage"
+    latest = q / "LATEST_RELEASE"
+    if not latest.exists():
+        raise HTTPException(503, "no store-or-sell release published yet")
+    return json.loads(
+        (q / latest.read_text(encoding="utf-8").strip() / "release.json").read_text(encoding="utf-8")
+    )
+
+
+@app.get("/storage/crops")
+def storage_crops_list() -> dict:
+    from maaru.data.crops import storage_crops
+
+    rel = None
+    try:
+        rel = _storage_release()
+    except HTTPException:
+        pass
+    have = (rel or {}).get("crops", {})
+    return {
+        "release": (rel or {}).get("issued_at"),
+        "crops": [
+            {
+                "key": c["key"],
+                "kn": c["kn"],
+                "tier": c["tier"],
+                "available": c["key"] in have,
+                "slices": have.get(c["key"], {}).get("slices", {}),
+            }
+            for c in storage_crops()
+            if c.get("advise")
+        ],
+    }
+
+
+@app.get("/storage/outlook")
+def storage_outlook(crop: str = Query(..., min_length=2)) -> dict:
+    rel = _storage_release()
+    c = rel["crops"].get(crop)
+    if c is None:
+        raise HTTPException(404, f"no outlook for {crop!r} in the current release")
+    return {
+        "crop": crop,
+        "issued_at": rel["issued_at"],
+        "model_run": rel.get("model_run"),
+        "lockbox_opened": rel.get("lockbox_opened", False),
+        **c,
+    }
+
+
+class StorageAdviceIn(BaseModel):
+    crop: str
+    ref_price: float | None = None  # farmer's offer, Rs/quintal; else the latest index price
+    cash_need_days: int | None = None
+    commission_pct: float | None = None
+    loss_pct_per_month: float | None = None
+    rent_per_q_month: float | None = None
+    interest_pct_per_month: float | None = None
+
+
+@app.post("/storage/advice")
+def storage_advice(body: StorageAdviceIn) -> dict:
+    from maaru.holdsell.decide import Costs, decide
+
+    out = storage_outlook(body.crop)
+    ref = body.ref_price or out["base_price"]
+    missing = [
+        k
+        for k in ("commission_pct", "loss_pct_per_month", "rent_per_q_month", "interest_pct_per_month")
+        if getattr(body, k) is None
+    ]
+    costs = Costs(
+        commission=(body.commission_pct or 0) / 100,
+        loss_per_month=(body.loss_pct_per_month or 0) / 100,
+        rent_per_month=body.rent_per_q_month or 0.0,
+        interest_per_month=(body.interest_pct_per_month or 0) / 100,
+        labels=tuple(f"{m} not given: set to 0 for the break-even only" for m in missing),
+    )
+    windows = [
+        {
+            "h": w["h"],
+            "days_to_window": w["days_to_window"],
+            "p10": w["p10"],
+            "p50": w["p50"],
+            "p90": w["p90"],
+        }
+        for w in out["windows"]
+    ]
+    enabled = {int(h): s == "enabled" for h, s in out.get("slices", {}).items()}
+    res = decide(
+        ref,
+        windows,
+        costs,
+        slice_enabled=enabled,
+        cash_need_days=body.cash_need_days,
+        guards=tuple(out.get("guards", [])),
+    )
+    if missing:  # without the farmer's own costs we only report break-even rents, never a hold call
+        res["state"] = "NEEDS_COSTS" if res["state"] == "HOLD" else res["state"]
+    return {
+        "crop": body.crop,
+        "ref_price": ref,
+        "ref_source": "farmer offer" if body.ref_price else "latest Karnataka index price",
+        "missing_costs": missing,
+        **res,
+        "issued_at": out["issued_at"],
     }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChartIcon, HandIcon, MicIcon, PriceTagIcon, ScaleIcon, ShieldIcon, SproutIcon, UsersIcon } from "./components/Icons";
+import { BoxIcon, ChartIcon, HandIcon, MicIcon, PriceTagIcon, ScaleIcon, ShieldIcon, SproutIcon, UsersIcon } from "./components/Icons";
 import { CaseConsole } from "./components/CaseConsole";
 import { EvidenceView } from "./components/EvidenceView";
 import { PhotoCheck } from "./components/PhotoCheck";
@@ -9,10 +9,11 @@ import { RouteMap } from "./components/RouteMap";
 import { VoiceIntake } from "./components/VoiceIntake";
 import { SchemesView } from "./components/SchemesView";
 import { StatusCard } from "./components/StatusCard";
+import { StorageAdvisor } from "./components/StorageAdvisor";
 import type { Lang } from "./i18n/strings";
 import { useLang, type T } from "./i18n/useLang";
 
-type Tab = "farmer" | "prices" | "schemes" | "cafe" | "evidence";
+type Tab = "farmer" | "prices" | "store" | "schemes" | "cafe" | "evidence";
 
 function Header({ t, toggle }: { t: T; toggle: () => void }) {
   return (
@@ -89,13 +90,14 @@ function BottomNav({ tab, setTab, t }: { tab: Tab; setTab: (t: Tab) => void; t: 
   const items: { id: Tab; label: string; icon: React.ReactNode }[] = [
     { id: "farmer", label: t("tabFarmer"), icon: <SproutIcon className="h-6 w-6" /> },
     { id: "prices", label: t("tabPrices"), icon: <PriceTagIcon className="h-6 w-6" /> },
+    { id: "store", label: t("tabStore"), icon: <BoxIcon className="h-6 w-6" /> },
     { id: "schemes", label: t("tabSchemes"), icon: <ShieldIcon className="h-6 w-6" /> },
     { id: "cafe", label: t("tabCafe"), icon: <UsersIcon className="h-6 w-6" /> },
     { id: "evidence", label: t("tabEvidence"), icon: <ChartIcon className="h-6 w-6" /> },
   ];
   return (
     <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-      <div className="mx-auto grid max-w-md grid-cols-5">
+      <div className="mx-auto grid max-w-md grid-cols-6">
         {items.map((it) => {
           const active = it.id === tab;
           return (
@@ -103,7 +105,7 @@ function BottomNav({ tab, setTab, t }: { tab: Tab; setTab: (t: Tab) => void; t: 
               key={it.id}
               onClick={() => setTab(it.id)}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center gap-0.5 py-2.5 text-xs font-medium transition ${
+              className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium leading-tight transition ${
                 active ? "text-leaf-700" : "text-stone-600"
               }`}
             >
@@ -128,6 +130,7 @@ export default function App() {
         {tab === "farmer" && <FarmerView t={t} lang={lang} />}
         {tab === "prices" && <PricesView t={t} lang={lang} />}
         {tab === "prices" && <RouteMap t={t} lang={lang} />}
+        {tab === "store" && <StorageAdvisor t={t} lang={lang} />}
         {tab === "schemes" && <SchemesView t={t} lang={lang} />}
         {tab === "cafe" && <CaseConsole t={t} lang={lang} />}
         {tab === "evidence" && <EvidenceView t={t} />}

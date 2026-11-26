@@ -366,3 +366,12 @@ msp:
     unit: month-day of the year before the crop year
     status: design
     note: "Copra MSP for season Y is approved around December of Y-1; known from 31 December of Y-1 (conservative; replace with sourced PIB dates)."
+storage_advisor:
+  cost_grid:
+    value:
+      commission_pct: [0, 5, 10]
+      loss_pct_per_month: [0.5, 1.0, 2.0]
+      rent_inr_per_q_month: [5, 10, 20]
+      interest_pct_per_month: [0, 1, 2]
+    status: design
+    note: "F17 decision backtest sensitivity grid (D72), NOT observed costs. Commission reuses the existing grid; loss, rent and interest are bracketing values until field quotes, the CWC/KSWC per-quintal conversion and sourced pledge-loan/KCC rates exist. The D1 gate uses the central point (5%, 1%/month, Rs 10/q/month, 1%/month) and every grid point is reported."

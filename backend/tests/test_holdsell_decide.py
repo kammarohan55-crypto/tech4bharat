@@ -82,3 +82,41 @@ def test_analog_selection_ignores_outcomes_and_future_years():
     br = analogs.base_rate("paddy", t, 6, tg)
     assert br["years"] >= 1 and br["last_year"] <= 2024
     assert analogs.base_rate("paddy", t, 6, tg2)["years"] == br["years"]
+
+
+def test_calibration_uses_only_matured_past_outcomes_and_fixes_coverage():
+    import numpy as np
+    import pandas as pd
+
+    from maaru.holdsell import calibrate
+
+    rng = np.random.default_rng(0)
+    cut = pd.date_range("2015-01-05", periods=60, freq="MS")
+    rows = []
+    for c in cut:
+        for _ in range(20):
+            y = rng.normal(0, 0.2)
+            rows.append(
+                {
+                    "cutoff": c,
+                    "issue": c,
+                    "h": 1,
+                    "target_end": c + pd.Timedelta(days=60),
+                    "y": y,
+                    "vol13": 0.05,
+                    "q0.1": -0.1,
+                    "q0.25": -0.05,
+                    "q0.5": 0.0,
+                    "q0.75": 0.05,
+                    "q0.9": 0.1,
+                }
+            )
+    pred = pd.DataFrame(rows)
+    raw_cov = ((pred["y"] >= pred["q0.1"]) & (pred["y"] <= pred["q0.9"])).mean()
+    cal = calibrate.apply(pred)
+    late = cal[cal["cutoff"] >= cut[40]]
+    cov = ((late["y"] >= late["q0.1"]) & (late["y"] <= late["q0.9"])).mean()
+    assert raw_cov < 0.5 and 0.7 <= cov <= 0.9  # too-narrow bands are widened to ~80%
+    assert (cal["q0.5"] == pred["q0.5"]).all()  # the median never moves
+    first = cal[cal["cutoff"] == cut[0]]
+    assert (first["cal_n"] == 0).all()  # nothing matured before the first cutoff -> no correction
