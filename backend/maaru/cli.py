@@ -385,6 +385,24 @@ def hold_baselines() -> None:
     console.print(f"wrote {out}")
 
 
+@hold_app.command("ceda")
+def hold_ceda() -> None:
+    """S22 CEDA Karnataka arrivals for every storable crop (needs CEDA_API_KEY in .env; resumable)."""
+    from maaru.data import ceda
+
+    df = ceda.backfill(log=console.print)
+    console.print(f"rows: {len(df):,}; crops: {df['crop'].nunique() if len(df) else 0}")
+
+
+@hold_app.command("kmv")
+def hold_kmv(start_year: int = typer.Option(2002, help="first year to fetch")) -> None:
+    """S21 Krishi Marata Vahini: fetch missing months (polite, resumable), then rebuild kmv_storage.parquet."""
+    from maaru.data import kmv
+
+    console.print(f"new pages: {kmv.backfill(start_year=start_year, log=console.print)}")
+    console.print(f"rows: {len(kmv.build()):,}")
+
+
 @hold_app.command("release")
 def hold_release(
     model_run: str = typer.Option(..., help="reports/storage/<run> of the frozen model"),
@@ -396,6 +414,16 @@ def hold_release(
 
     cfg = yaml.safe_load((REPORTS / model_run / "config.yaml").read_text(encoding="utf-8"))
     console.print(issue.release(cfg["features"], cfg.get("monotone") or {}, model_run, log=console.print))
+
+
+@hold_app.command("lockbox")
+def hold_lockbox(
+    model_run: str = typer.Option(..., help="reports/storage/<run> holding the frozen final spec"),
+) -> None:
+    """Open the F17 lockbox ONCE (frozen spec, committed tree); scores the model, baselines and Chronos-2."""
+    from maaru.holdsell import lockbox, run
+
+    console.print(lockbox.open_lockbox(model_run, run.feature_rows(), log=console.print))
 
 
 if __name__ == "__main__":

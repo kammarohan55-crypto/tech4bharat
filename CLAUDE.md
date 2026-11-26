@@ -104,6 +104,7 @@ Below, `python` means the backend venv's interpreter (`backend\.venv\Scripts\pyt
 - Schemes: `python -m maaru.cli schemes check-links` (re-check every official link; the app shows only passing links)
 - Backtest (P3, not built yet): `python -m maaru.cli backtest run --config config/backtest/<name>.yaml`
 - API: `python -m maaru.cli api serve --reload` (http://127.0.0.1:8000/health)
+- F17 store-or-sell (branch `f17-hold-or-sell`, rules in `docs/F17_PROTOCOL.md`): `python -m maaru.cli hold build` (prices → weekly index → features), `hold ceda` (S22 arrivals; needs `CEDA_API_KEY`), `hold kmv` (S21 KMV backfill + build), `hold baselines`, `hold release --model-run <reports/storage run>` (weekly outlook; API `/storage/*`, UI tab ಸಂಗ್ರಹ)
 - Frontend: `npm --prefix frontend install` once, then `npm --prefix frontend run dev` (http://localhost:5173, proxies `/api` to the backend) · tests: `npm --prefix frontend test` · build: `npm --prefix frontend run build`
 
 ## How to work in this repo

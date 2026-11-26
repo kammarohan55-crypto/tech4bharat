@@ -107,3 +107,18 @@ def test_msp_announced_after_the_issue_is_never_used(tmp_path, monkeypatch):
     f = CF.msp_features(rows).set_index("issue")
     assert np.isclose(f.loc["2024-07-08", "msp_gap"], np.log(2400 / 2183))  # 2024 MSP not yet announced
     assert np.isclose(f.loc["2024-07-22", "msp_gap"], np.log(2400 / 2300))
+
+
+def test_lockbox_opens_once_and_only_on_a_committed_tree(tmp_path, monkeypatch):
+    import pytest
+
+    from maaru.holdsell import lockbox
+
+    monkeypatch.setattr(lockbox, "FLAG", tmp_path / "LOCKBOX_OPENED")
+    monkeypatch.setattr(lockbox, "_tree_dirty", lambda: True)
+    with pytest.raises(lockbox.LockboxError, match="uncommitted"):
+        lockbox.preflight("any_run")
+    (tmp_path / "LOCKBOX_OPENED").write_text("earlier_run", "utf-8")
+    monkeypatch.setattr(lockbox, "_tree_dirty", lambda: False)
+    with pytest.raises(lockbox.LockboxError, match="opens once"):
+        lockbox.preflight("any_run")

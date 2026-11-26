@@ -122,3 +122,33 @@
 - 14 Nov 2026: **F15 tomato photo check** (MobileNetV2 + OpenCV, Laboro test 89.8% on the app path; days to full red from Sun et al. 2022 at the Open-Meteo forecast), **F16 any-produce photo check** (Gemini, tomato 87%, spot check 11/15), production server (`api serve --prod`, CSP, rate limits, hourly live-price refresh, PWA manifest), listen/share in Kannada, Lighthouse fixes (contrast, robots.txt). D63: pinned widely used pandas/pyarrow/duckdb/sklearn because Windows Smart App Control blocks newer DLLs; headline rerun on the pinned environment (+152 ₹/q at ×1). Code review (9 findings) fixed. 125 backend tests, 4 frontend.
 - 26 Nov 2026 (F17 day 1, branch `f17-hold-or-sell`): plan approved and saved (`docs/PLAN_F17_HOLD_OR_SELL.md`); design review adopted; **protocol pre-registered and committed (`1e6101b`) before any storable-crop price analysis** (D68–D72). Crop registry for 23 storable crops + rice context, old/new data.gov.in spellings verified by API totals. Context sources: NWDP reservoirs 1990→20 Nov 2026 (125,825 daily rows incl. canal withdrawal; S20), CACP MSP 2010-11→2027-28 (378 rows; S23; conservative availability), NOAA ONI/DMI (S24/S25). S1 arrivals for all storable crops: 244,200 Karnataka rows, 313 markets (`arrivals_storage_s1.parquet`). KMV (S21) adapter works (prices + arrivals, 2002→; AllMarkets per month); full backfill running in the background. S3b history fetch for all crops running (paddy/ragi verified complete). Chronos-2 (Apache-2.0, pinned revision, sha256 verified, S26) + CPU PyTorch 2.15 installed and smoke-tested. CEDA key pending the user's registration.
 
+- 26 Nov 2026 (F17 day 1, evening):
+  - **Reservoir map desk-checked** at the user's request against WRD annual reports and the UKP record.
+    Unconfirmed districts were dropped; the map is marked `checked`, with `human_checked: false` until a person
+    signs it off.
+  - **CEDA key** set by the user in `.env` (never printed). `maaru.data.ceda` adapter added: bearer key in the
+    header only, raw responses in the manifest. The API rate-limits at about 35 quick requests, so the
+    downloader now makes one request per crop for 2002 → today and resumes from saved files.
+  - **Arrivals family** (CEDA state arrivals, 4- and 26-week anomalies vs a trailing 5-year norm) built with a
+    no-look-ahead test.
+  - **Code review (10 findings, all fixed).** Main fix: training rows' seasonal feature contained their own
+    outcome → **protocol v2**, ledger restarted; v1 R1 (pinball 0.04138 vs B0 0.04288) stays reported. Also:
+    - release calibration now matches the backtest;
+    - §9 driver filter applied;
+    - one-time storage charges paid in full;
+    - bounded inputs;
+    - missing costs withhold gains;
+    - Kannada driver cards.
+  - **Data audit FAIL → fixed (protocol v2.1, D77–D78).**
+    - **Copra MSP rule was about a year early** (CACP row Y = season Y+1): now known from 31 Mar Y+1 (PIB dates
+      cited).
+    - Rabi MSP now known from 31 Dec; ONI per protocol.
+    - WITHHELD and RESEARCH_ONLY states; SELL_NOW only from gated horizons.
+    - The offer gets the forecast % change.
+    - Provenance hashes every input; weights pinned.
+    - Real purge test; leave-one-year-out test.
+  - **Agent store-or-sell branch:** consent → village → storage advice → farmer gate → MOCK warehouse
+    reservation (+ MOCK pledge-loan draft when cash is needed sooner). 160 backend tests and 4 frontend tests
+    pass.
+  - **Running:** v2 development ledger R1–R5 + shuffle + gates; KMV backfill (13/24 crops); CEDA arrivals
+    download (rate-limit back-off).

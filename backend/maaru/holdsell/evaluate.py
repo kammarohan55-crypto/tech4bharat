@@ -28,9 +28,11 @@ def cutoffs(start: str = TEST_START, end: str = DEV_END) -> list[pd.Timestamp]:
     return [m + pd.Timedelta(days=(7 - m.weekday()) % 7) for m in months]
 
 
-def walk_forward(rows: pd.DataFrame, fit_predict: Callable, end: str = DEV_END) -> pd.DataFrame:
+def walk_forward(
+    rows: pd.DataFrame, fit_predict: Callable, end: str = DEV_END, start: str = TEST_START
+) -> pd.DataFrame:
     """rows: make_targets output (+ any feature columns). Returns test rows with QCOLS predictions."""
-    cuts = cutoffs(end=end)
+    cuts = cutoffs(start=start, end=end)
     out = []
     for i, c in enumerate(cuts):
         nxt = cuts[i + 1] if i + 1 < len(cuts) else c + pd.DateOffset(months=1)
