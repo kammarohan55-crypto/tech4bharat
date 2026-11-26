@@ -84,11 +84,19 @@ class Client:
             save_raw("S22", "ceda", save_as, raw, f"{self.base}/{path.lstrip('/')}", rows=rows, notes=note)
         return data
 
+    def _listing(self, name: str) -> list[dict]:
+        """Reference lists change rarely and the API has a request quota: reuse the saved copy if there is one."""
+        raw = _saved(f"{name}.json")
+        if raw is not None:
+            d = json.loads(raw)
+            return d.get("output", d)["data"]
+        return self.json("GET", f"agmarknet/{name}", save_as=f"{name}.json")["data"]
+
     def commodities(self) -> list[dict]:
-        return self.json("GET", "agmarknet/commodities", save_as="commodities.json")["data"]
+        return self._listing("commodities")
 
     def geographies(self) -> list[dict]:
-        return self.json("GET", "agmarknet/geographies", save_as="geographies.json")["data"]
+        return self._listing("geographies")
 
     def series(self, kind: str, commodity_id: int, state_id: int, start: str, end: str) -> pd.DataFrame:
         """State-level daily prices or quantities (no district/market filter)."""
