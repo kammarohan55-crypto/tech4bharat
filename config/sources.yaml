@@ -17,7 +17,7 @@ nwdp:   # S20 National Water Data Portal (CKAN), Karnataka reservoirs, daily 199
   ckan_api: https://nwdp.nwic.gov.in/api/3/action/   # verified 2026-11-26
   reservoir_package: reservoir-data-karnataka
 kmv:    # S21 Krishi Marata Vahini (Karnataka APMC prices + arrivals), ASP.NET report form, research use
-  date_wise_report: https://krama.karnataka.gov.in/reports/DateWiseReport.aspx   # verified 2026-11-26
+  date_wise_report: https://krama.karnataka.gov.in/reports/DateWiseReport   # verified 2026-11-26 (.aspx now 301-redirects here)
   min_interval_s: 2.0
 ceda:   # S22 CEDA Ashoka Agri Market Data API (key in .env as CEDA_API_KEY), non-commercial
   base_url: https://api.ceda.ashoka.edu.in/v1/   # verified 2026-11-26 (401 without key)

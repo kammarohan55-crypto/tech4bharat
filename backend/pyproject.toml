@@ -27,10 +27,13 @@ dependencies = [
   "typer>=0.12",
   "rich>=13",
   "python-multipart>=0.0.9",
+  "truststore>=0.10",  # OS trust store for government hosts with incomplete chains (D70)
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
+# F17 challenger model (D71): CPU PyTorch from download.pytorch.org/whl/cpu; weights pinned in data/raw/models
+f17 = ["chronos-forecasting>=2.3"]
 
 [project.scripts]
 maaru = "maaru.cli:app"

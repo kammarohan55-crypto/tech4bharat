@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import zipfile
+from collections.abc import Iterable
 from pathlib import Path
 
 import pandas as pd
@@ -31,10 +32,15 @@ SCHEMAS = {
 
 
 def extract(
-    zip_path: Path, schema: str, state: str = "Karnataka", chunksize: int = 500_000
+    zip_path: Path,
+    schema: str,
+    state: str = "Karnataka",
+    chunksize: int = 500_000,
+    crops: Iterable[str] | None = None,
 ) -> tuple[pd.DataFrame, dict]:
+    """Karnataka rows for `crops` (exact data.gov.in spellings, case-insensitive; default: advisory crops)."""
     cols = SCHEMAS[schema]
-    crops = {c.lower() for c in advisory_crop_names()}
+    crops = {c.lower() for c in (crops or advisory_crop_names())}
     sha = {f["path"]: f["sha256"] for f in Manifest().files()}[
         zip_path.resolve().relative_to(REPO_ROOT.resolve()).as_posix()
     ]
@@ -73,21 +79,27 @@ def extract(
     return df, stats
 
 
-def build(raw_dir: Path) -> dict:
+def build(
+    raw_dir: Path,
+    crops: Iterable[str] | None = None,
+    out_path: Path = OUT,
+    report_path: Path = REPO_ROOT / "reports" / "data" / "s1_extract.json",
+) -> dict:
+    """Default call = the advisory-crop extract used by the tomato pipeline (unchanged). F17 passes the storable
+    crop spellings and its own output paths (D69) so the two pipelines never share files."""
     parts, stats = [], []
     for schema, pat in (("old", "*Old_Data*.zip"), ("new", "*New_Source*.zip")):
         z = next(raw_dir.glob(pat))
-        df, st = extract(z, schema)
+        df, st = extract(z, schema, crops=crops)
         parts.append(df)
         stats.append(st)
     out = pd.concat(parts, ignore_index=True)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out.drop(columns=["qty"]).astype(
         {"qty_unit": "string", "variety": "string", "grade": "string"}
-    ).to_parquet(OUT, index=False)
+    ).to_parquet(out_path, index=False)
     rep = {"files": stats, "rows": len(out), "by_commodity": out.groupby("commodity").size().to_dict(),
            "markets": int(out["market"].nunique())}  # fmt: skip
-    (REPO_ROOT / "reports" / "data" / "s1_extract.json").write_text(
-        json.dumps(rep, indent=2, default=str), "utf-8"
-    )
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(rep, indent=2, default=str), "utf-8")
     return rep
