@@ -21,7 +21,7 @@ type Crop = { key: string; kn: string; available: boolean };
 type Advice = {
   state: string; ref_price: number; ref_source: string; missing_costs: string[];
   chosen: (Window & { gain_p10: number; gain_p50: number }) | null;
-  windows: (Window & { gain_p10: number; gain_p50: number; break_even_rent_p10: number; break_even_rent_p50: number; blocked: string[] })[];
+  windows: (Window & { gain_p10: number; gain_p50: number; gain_p10_total?: number; gain_p50_total?: number; break_even_rent_p10: number; break_even_rent_p50: number; blocked: string[] })[];
 };
 
 const inr = (v: number) => `₹${Math.round(v).toLocaleString("en-IN")}`;
@@ -62,7 +62,11 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
   const [crop, setCrop] = useState("");
   const [o, setO] = useState<Outlook | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const [form, setForm] = useState({ offer: "", cash: "", commission: "", loss: "", rent: "", interest: "" });
+  const [form, setForm] = useState({
+    offer: "", offer_unit: "quintal", quantity: "", quantity_unit: "quintal", bag_kg: "", cash: "", commission: "",
+    rent: "", rent_unit: "quintal", rent_period: "month", rent_months: "", loss: "", loss_basis: "per_month",
+    loss_months: "", interest: "", interest_basis: "per_year",
+  });
   const [adv, setAdv] = useState<Advice | null>(null);
 
   useEffect(() => {
@@ -84,8 +88,14 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
 
   const ask = async () => {
     const num = (s: string) => (s.trim() === "" ? null : Number(s));
-    const body = { crop, ref_price: num(form.offer), cash_need_days: num(form.cash), commission_pct: num(form.commission),
-      loss_pct_per_month: num(form.loss), rent_per_q_month: num(form.rent), interest_pct_per_month: num(form.interest) };
+    const body = {
+      crop, offer: num(form.offer), offer_unit: form.offer_unit, quantity: num(form.quantity), quantity_unit: form.quantity_unit,
+      bag_kg: num(form.bag_kg), cash_need_days: num(form.cash), commission_pct: num(form.commission),
+      rent: num(form.rent), rent_unit: form.rent_unit, rent_period: form.rent_period, rent_months: num(form.rent_months),
+      loss_pct: num(form.loss), loss_basis: form.loss_basis, loss_months: num(form.loss_months),
+      interest_pct: num(form.interest), interest_basis: form.interest_basis,
+    };
+    setErr(null);
     const r = await fetch("/api/storage/advice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (r.ok) setAdv(await r.json()); else setErr((await r.json()).detail);
   };
@@ -98,6 +108,17 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
         className="mt-1 block min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm" />
     </label>
   );
+  const pick = (k: keyof typeof form, opts: [string, StringKey][], label: StringKey) => (
+    <label className="block text-xs text-stone-700">
+      {t(label)}
+      <select value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })}
+        className="mt-1 block min-h-11 w-full rounded-xl border border-stone-300 px-2 text-sm">
+        {opts.map(([v, key]) => (<option key={v} value={v}>{t(key)}</option>))}
+      </select>
+    </label>
+  );
+  const UNITS: [string, StringKey][] = [["quintal", "unitQuintal"], ["kg", "unitKg"], ["tonne", "unitTonne"], ["bag", "unitBag"]];
+  const usesBag = [form.offer_unit, form.quantity_unit, form.rent_unit].includes("bag");
 
   return (
     <div className="space-y-4">
@@ -166,13 +187,26 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
       {o && (
         <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
           <h3 className="font-semibold text-leaf-900">{t("storeAskTitle")}</h3>
+          <p className="mt-1 text-xs text-stone-600">{t("storeCostsHelp")}</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {field("offer", t("storeOffer"))}
-            {field("cash", t("storeCashDays"))}
+            {pick("offer_unit", UNITS, "storePerUnit")}
+            {field("quantity", t("storeQuantity"))}
+            {pick("quantity_unit", UNITS, "storeUnit")}
+            {usesBag && field("bag_kg", t("storeBagKg"))}
+            {usesBag && <span />}
             {field("rent", t("storeRent"))}
+            {pick("rent_unit", UNITS, "storePerUnit")}
+            {pick("rent_period", [["month", "perMonth"], ["year", "perYear"], ["one_time", "oneTime"]], "storeRentPeriod")}
+            {form.rent_period === "one_time" ? field("rent_months", t("storeMonthsStored")) : <span />}
             {field("loss", t("storeLoss"))}
-            {field("commission", t("storeCommission"))}
+            {pick("loss_basis", [["per_month", "perMonth"], ["total", "lossTotal"]], "storeLossBasis")}
+            {form.loss_basis === "total" && field("loss_months", t("storeMonthsStored"))}
+            {form.loss_basis === "total" && <span />}
             {field("interest", t("storeInterest"))}
+            {pick("interest_basis", [["per_year", "perYear"], ["per_month", "perMonth"]], "storeInterestBasis")}
+            {field("commission", t("storeCommission"))}
+            {field("cash", t("storeCashDays"))}
           </div>
           <button onClick={ask} className="mt-3 min-h-12 w-full rounded-2xl bg-leaf-900 font-semibold text-white">{t("storeAsk")}</button>
           {adv && (
@@ -180,7 +214,11 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
               <p className="rounded-2xl bg-leaf-50 p-4 text-base font-semibold text-leaf-900">{t(stateKey[adv.state] ?? "storeUncertain")}</p>
               <ul className="text-sm text-stone-700">
                 {adv.windows.map((w) => (
-                  <li key={w.h}>+{w.h}: P10 {inr(w.gain_p10)} · P50 {inr(w.gain_p50)} · {t("storeBreakEven")} {inr(Math.max(0, w.break_even_rent_p10))}/q</li>
+                  <li key={w.h} className="py-1">
+                    <b>{w.window_start} – {w.window_end}</b>: {t("storeGainBad")} {inr(w.gain_p10)} · {t("storeGainTypical")} {inr(w.gain_p50)} /q
+                    {w.gain_p50_total != null && <> · {t("storeTotal")} {inr(w.gain_p10_total ?? 0)} … {inr(w.gain_p50_total)}</>}
+                    <span className="block text-[11px] text-stone-600">{t("storeBreakEven")} {inr(Math.max(0, w.break_even_rent_p10))} /q /{t("perMonthShort")}</span>
+                  </li>
                 ))}
               </ul>
               <p className="text-[11px] text-stone-600">{t("storePrototype")}</p>

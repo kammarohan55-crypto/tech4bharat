@@ -46,9 +46,9 @@ def district_weights(pre_test_end: str = "2014-12-31") -> pd.DataFrame:
     s1 = pd.read_parquet(
         PROC / "arrivals_storage_s1.parquet", columns=["commodity", "district", "arrivals_tonnes"]
     )
-    from maaru.data.crops import canonical_crop
+    from maaru.data.crops import storage_crop_aliases
 
-    s1["crop"] = s1["commodity"].map(canonical_crop)
+    s1["crop"] = s1["commodity"].astype(str).str.strip().str.lower().map(storage_crop_aliases())
     for c in storage_crops():
         key = c["key"]
         src = "KMV 2002-2014"

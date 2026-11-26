@@ -570,32 +570,65 @@ def storage_outlook(crop: str = Query(..., min_length=2)) -> dict:
 
 
 class StorageAdviceIn(BaseModel):
+    """Farmer-entered values in the units they use (quintal / kg / tonne / bag) and periods they quote."""
+
     crop: str
-    ref_price: float | None = None  # farmer's offer, Rs/quintal; else the latest index price
+    offer: float | None = None  # today's offer; else the latest index price
+    offer_unit: str = "quintal"
+    quantity: float | None = None
+    quantity_unit: str = "quintal"
+    bag_kg: float | None = None  # needed when any unit is 'bag'
     cash_need_days: int | None = None
     commission_pct: float | None = None
-    loss_pct_per_month: float | None = None
-    rent_per_q_month: float | None = None
-    interest_pct_per_month: float | None = None
+    rent: float | None = None
+    rent_unit: str = "quintal"
+    rent_period: str = "month"  # month | year | one_time
+    rent_months: float | None = None  # months the one-time charge covers
+    loss_pct: float | None = None
+    loss_basis: str = "per_month"  # per_month | total
+    loss_months: float | None = None
+    interest_pct: float | None = None
+    interest_basis: str = "per_month"  # per_month | per_year
 
 
 @app.post("/storage/advice")
 def storage_advice(body: StorageAdviceIn) -> dict:
+    from maaru.holdsell import units as U
     from maaru.holdsell.decide import Costs, decide
 
     out = storage_outlook(body.crop)
-    ref = body.ref_price or out["base_price"]
-    missing = [
-        k
-        for k in ("commission_pct", "loss_pct_per_month", "rent_per_q_month", "interest_pct_per_month")
-        if getattr(body, k) is None
-    ]
+    try:
+        ref = (
+            U.price_per_quintal(body.offer, body.offer_unit, body.bag_kg) if body.offer else out["base_price"]
+        )
+        rent = (
+            U.rent_per_quintal_month(
+                body.rent, body.rent_unit, body.rent_period, body.rent_months, body.bag_kg
+            )
+            if body.rent is not None
+            else None
+        )
+        loss = (
+            U.loss_per_month(body.loss_pct, body.loss_basis, body.loss_months)
+            if body.loss_pct is not None
+            else None
+        )
+        intr = (
+            U.interest_per_month(body.interest_pct, body.interest_basis)
+            if body.interest_pct is not None
+            else None
+        )
+        qty_q = U.to_quintals(body.quantity, body.quantity_unit, body.bag_kg) if body.quantity else None
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
+    given = {"commission": body.commission_pct, "rent": rent, "loss": loss, "interest": intr}
+    missing = [k for k, v in given.items() if v is None]
     costs = Costs(
         commission=(body.commission_pct or 0) / 100,
-        loss_per_month=(body.loss_pct_per_month or 0) / 100,
-        rent_per_month=body.rent_per_q_month or 0.0,
-        interest_per_month=(body.interest_pct_per_month or 0) / 100,
-        labels=tuple(f"{m} not given: set to 0 for the break-even only" for m in missing),
+        loss_per_month=loss or 0.0,
+        rent_per_month=rent or 0.0,
+        interest_per_month=intr or 0.0,
+        labels=tuple(f"{m} not given: counted as 0, so only break-even figures are shown" for m in missing),
     )
     windows = [
         {
@@ -616,12 +649,20 @@ def storage_advice(body: StorageAdviceIn) -> dict:
         cash_need_days=body.cash_need_days,
         guards=tuple(out.get("guards", [])),
     )
-    if missing:  # without the farmer's own costs we only report break-even rents, never a hold call
-        res["state"] = "NEEDS_COSTS" if res["state"] == "HOLD" else res["state"]
+    if missing and res["state"] == "HOLD":  # never a hold call on costs the farmer did not give
+        res["state"] = "NEEDS_COSTS"
+    if qty_q:
+        for w in res["windows"]:
+            for k in ("gain_p10", "gain_p50", "gain_p90"):
+                w[f"{k}_total"] = round(w[k] * qty_q, 0)
     return {
         "crop": body.crop,
-        "ref_price": ref,
-        "ref_source": "farmer offer" if body.ref_price else "latest Karnataka index price",
+        "ref_price_per_q": round(ref, 2),
+        "ref_source": "your offer" if body.offer else "latest Karnataka index price",
+        "quantity_q": qty_q,
+        "rent_per_q_month": rent,
+        "loss_per_month": loss,
+        "interest_per_month": intr,
         "missing_costs": missing,
         **res,
         "issued_at": out["issued_at"],

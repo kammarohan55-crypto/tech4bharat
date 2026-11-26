@@ -361,5 +361,42 @@ def quality_vision_check(
     console.print(f"wrote {out}")
 
 
+hold_app = typer.Typer(
+    help="F17 store-or-sell: build, evaluate, gate and publish (docs/F17_PROTOCOL.md).", no_args_is_help=True
+)
+app.add_typer(hold_app, name="hold")
+
+
+@hold_app.command("build")
+def hold_build() -> None:
+    """Storable-crop prices -> weekly Karnataka index -> feature table (point in time)."""
+    from maaru.holdsell import run
+
+    console.print(run.build_all(log=console.print))
+    console.print(f"feature rows: {len(run.feature_rows(refresh=True)):,}")
+
+
+@hold_app.command("baselines")
+def hold_baselines() -> None:
+    """Score B0/B1/B2 on development data (walk-forward)."""
+    from maaru.holdsell import run
+
+    out, _ = run.baselines(log=console.print)
+    console.print(f"wrote {out}")
+
+
+@hold_app.command("release")
+def hold_release(
+    model_run: str = typer.Option(..., help="reports/storage/<run> of the frozen model"),
+) -> None:
+    """Publish this week's outlook + evidence (reports/storage/LATEST_RELEASE)."""
+    import yaml
+
+    from maaru.holdsell import REPORTS, issue
+
+    cfg = yaml.safe_load((REPORTS / model_run / "config.yaml").read_text(encoding="utf-8"))
+    console.print(issue.release(cfg["features"], cfg.get("monotone") or {}, model_run, log=console.print))
+
+
 if __name__ == "__main__":
     app()

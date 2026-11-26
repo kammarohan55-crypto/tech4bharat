@@ -5,7 +5,7 @@ from __future__ import annotations
 import pandas as pd
 
 from maaru.data.clean import clean_s3b
-from maaru.data.crops import canonical_crop, storage_crop_names
+from maaru.data.crops import storage_crop_aliases, storage_crop_names
 from maaru.data.manifest import Manifest
 from maaru.data.pipeline import latest_complete_run, load_s3b_run
 from maaru.holdsell import PRICES, REPORTS
@@ -18,19 +18,21 @@ def _clean_one(raw: pd.DataFrame):
 
 def build(log=print, skip: tuple[str, ...] = (), workers: int = 6) -> dict:
     """`skip`: spellings whose verified download has not finished yet (they are added on a later build).
-    The existing cleaning code runs per commodity spelling in parallel (its keys include the commodity, so
-    the result is identical to one big call, only faster)."""
-    from concurrent.futures import ProcessPoolExecutor
-
+    The existing cleaning code runs once per commodity spelling (its keys include the commodity, so the
+    result is identical to one big call, only much faster)."""
     summaries = latest_complete_run(crops=tuple(n for n in storage_crop_names() if n not in skip))
     raw = load_s3b_run(summaries, Manifest())
     log(f"loaded {len(raw):,} raw rows from {len(summaries)} verified runs")
-    parts = [g for _, g in raw.groupby(raw["commodity"].astype(str).str.strip(), sort=False)]
-    with ProcessPoolExecutor(max_workers=workers) as ex:
-        done = list(ex.map(_clean_one, parts))
+    # one call per commodity spelling: identical results (the cleaning keys include the commodity) and
+    # linear time; a single call over all 1.6M rows was measured to be far slower (26 Nov 2026)
+    done = []
+    for name, g in raw.groupby(raw["commodity"].astype(str).str.strip(), sort=False):
+        done.append(_clean_one(g))
+        log(f"cleaned {name}: {len(done[-1][0]):,} rows")
     clean = pd.concat([d[0] for d in done], ignore_index=True)
     issues = pd.concat([d[1] for d in done], ignore_index=True)
-    clean["crop"] = clean["commodity"].map(canonical_crop)
+    aliases = storage_crop_aliases()  # one YAML read, then a dict lookup per row
+    clean["crop"] = clean["commodity"].astype(str).str.strip().str.lower().map(aliases)
     unmapped = int(clean["crop"].isna().sum())
     if unmapped:
         raise ValueError(f"{unmapped} rows have a commodity not in storage_crops.yaml")
