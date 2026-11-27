@@ -1,0 +1,7 @@
+run_id,label,features,pooled_pinball,rows,pooled_pinball_first_monday,rows_first_monday,note
+20261127T054250Z_model_V1,V1,"[""pos52"", ""ret4"", ""ret13"", ""ret26"", ""vol13"", ""yoy"", ""h"", ""isow_sin"", ""isow_cos"", ""crop_code"", ""b1_q50"", ""msp_gap"", ""msp_yoy""]",0.043995,59287,0.044069,13668,v3 LightGBM: price + season + MSP
+20261127T061301Z_model_V2,V2,"[""pos52"", ""ret4"", ""ret13"", ""ret26"", ""vol13"", ""yoy"", ""h"", ""isow_sin"", ""isow_cos"", ""crop_code"", ""b1_q50"", ""msp_gap"", ""msp_yoy"", ""arr_kmv_4w"", ""arr_kmv_season""]",0.044023,59287,0.044142,13668,v3 LightGBM + KMV arrivals
+20261127T065715Z_model_V3,V3,"[""ets""]",0.047762,13668,0.047762,13668,"AutoETS(52) per crop, statsforecast 2.1.1"
+20261127T070335Z_model_V4,V4,"[""chronos2""]",0.044061,13668,0.044061,13668,"Chronos-2 zero-shot, revision 29ec376 (dev score may be optimistic)"
+20261127T075733Z_model_V5,V5,"[""timesfm""]",0.044956,13668,0.044956,13668,"TimesFM 2.5 zero-shot, revision 1d95242 (dev score may be optimistic)"
+20261127T075747Z_model_V6,V6,"[""lgbm"", ""ets"", ""chronos2"", ""timesfm""]",0.0431,13668,0.0431,13668,ensemble: weights 1/trailing-3y pinball per h

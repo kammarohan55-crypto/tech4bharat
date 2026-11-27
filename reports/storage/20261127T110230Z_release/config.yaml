@@ -1,0 +1,18 @@
+kind: release
+model: ensemble
+features:
+- pos52
+- ret4
+- ret13
+- ret26
+- vol13
+- yoy
+- h
+- isow_sin
+- isow_cos
+- crop_code
+- b1_q50
+- msp_gap
+- msp_yoy
+model_run: 20261127T075747Z_model_V6
+assumptions_sha256: 687afc11cd92cc3f7e3da5fd15a6c4be0dcda2ac8da7838664da4d68d1a8ad29

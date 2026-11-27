@@ -1,0 +1,33 @@
+kind: model
+label: V2
+features:
+- pos52
+- ret4
+- ret13
+- ret26
+- vol13
+- yoy
+- h
+- isow_sin
+- isow_cos
+- crop_code
+- b1_q50
+- msp_gap
+- msp_yoy
+- arr_kmv_4w
+- arr_kmv_season
+monotone:
+  sw_dep: -1
+  ne_dep: -1
+  rain_0_12_dep: -1
+  rain_12_24_dep: -1
+  water_frac: -1
+  water_anom: -1
+  water_sowing: -1
+  msp_gap: -1
+  arr_4w_anom: -1
+  arr_26w_anom: -1
+  arr_kmv_4w: -1
+  arr_kmv_season: -1
+note: v3 LightGBM + KMV arrivals
+assumptions_sha256: 687afc11cd92cc3f7e3da5fd15a6c4be0dcda2ac8da7838664da4d68d1a8ad29

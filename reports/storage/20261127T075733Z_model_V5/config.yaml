@@ -1,0 +1,7 @@
+kind: model
+label: V5
+features:
+- timesfm
+monotone: {}
+note: TimesFM 2.5 zero-shot, revision 1d95242 (dev score may be optimistic)
+assumptions_sha256: 687afc11cd92cc3f7e3da5fd15a6c4be0dcda2ac8da7838664da4d68d1a8ad29

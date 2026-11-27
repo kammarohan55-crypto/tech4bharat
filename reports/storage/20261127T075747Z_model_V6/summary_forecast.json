@@ -1,0 +1,31 @@
+{
+ "protocol": "v3",
+ "final": "V6",
+ "final_run": "20261127T075747Z_model_V6",
+ "kmv_arrivals_admitted": false,
+ "lgbm_features": [
+  "pos52",
+  "ret4",
+  "ret13",
+  "ret26",
+  "vol13",
+  "yoy",
+  "h",
+  "isow_sin",
+  "isow_cos",
+  "crop_code",
+  "b1_q50",
+  "msp_gap",
+  "msp_yoy"
+ ],
+ "shuffle_ok": true,
+ "beats_b0": true,
+ "F1_pass": 23,
+ "F2_pass": 57,
+ "slices": 117,
+ "baselines_first_monday": {
+  "B0": 0.04741919565348274,
+  "B1": 0.04648994780949091,
+  "B2": 0.06543812007800653
+ }
+}
