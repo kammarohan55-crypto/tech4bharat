@@ -33,48 +33,60 @@ base rate, so it is **not shown to farmers yet**.
 
 ## Store or sell (F17, branch `f17-hold-or-sell`): research stage, measured honestly
 
-For 18 storable Karnataka crops (paddy, ragi, maize, tur, copra, arecanut, onion…) the app shows a weekly
-**price outlook 1–6 months ahead** (middle estimate and usual P10–P90 range of a state median index), the
-evidence behind it, and a **store-or-sell calculator** that takes the farmer's own costs in their own units
-(quintal/kg/tonne/bag; per month/year/one-time). Rules were **pre-registered before any result**
-(`docs/F17_PROTOCOL.md` v1 → v2.1, every change dated and justified), with a one-time lockbox for windows ending
-from 1 Dec 2025.
+For 18–22 storable Karnataka crops (paddy, ragi, maize, tur, copra, arecanut, onion…) the Store tab shows a weekly
+**price outlook 1–6 months ahead**: the middle estimate and the usual P10–P90 range of a Karnataka market index.
+It also shows:
+- **how accurate past forecasts were**;
+- a short Kannada/English **"why"** written by Gemini, where every number is checked against code output and the
+  text is labelled as AI-written;
+- a **store-or-sell calculator** that takes the farmer's own costs in their own units.
 
-Development ledger (walk-forward from 2015, monthly retrain, 54,870 scored forecasts; lower pinball loss is better;
-a family is kept only if it improves the pooled score **and** at least half of the crops):
+Rules were **pre-registered before every result** (`docs/F17_PROTOCOL.md` v1 → v3), and nothing was tuned after
+seeing a score.
 
-| Run | Adds | Pooled pinball | Decision |
-|---|---|---|---|
-| B0 / B1 | "price stays the same" / seasonal pattern | 0.04288 / 0.04409 | baselines |
-| R1 | price + season | 0.04131 | base spec |
-| R2 | + rainfall (ERA5, district-weighted) | 0.04140 | dropped (better in 48% of crops) |
-| R3 | + reservoir water (NWDP, checked command map) | 0.04190 | dropped (17%) |
-| **R4** | **+ MSP (CACP, conservative announcement dates)** | **0.04022** | **kept (70%)** → final spec |
-| R5 | + mandi arrivals (CEDA, 2003 →) | 0.04025 | dropped (43%) |
+**Data (protocol v3):** the price index comes from Krishi Marata Vahini, Karnataka's APMC portal. It is
+2.4 M daily market rows from 2002 to 26 Nov 2026, and matches data.gov.in on 617,959 market-days (96% within 2%).
+Each week is an arrivals-weighted median across markets and varieties, built point-in-time. Recent weeks have a
+value 105/105 for 20 crops; the old data.gov.in index had 17–75.
 
-Shuffle test: training on shuffled outcomes collapses to the baseline (MAE 0.1179 vs 0.1183): no leak found.
+**Models:**
+- LightGBM (price, season, MSP);
+- AutoETS;
+- Chronos-2 and TimesFM 2.5 (open, Apache-2.0, revision-pinned);
+- an ensemble weighted by recent accuracy.
 
-**Pre-registered gates on the final spec (`reports/storage/20261127T015737Z_model_R4/`):**
+Walk-forward from 2015 with monthly retraining. The shuffle test collapses, so no leak was found.
 
-| Gate | Result |
-|---|---|
-| F1: middle estimate ≥ 5% better than the best baseline, with confidence | **9 / 117** crop × horizon slices (median gain −4.9% at 1 month, +2.2% at 4, +2.3% at 6) |
-| F2: P10–P90 covers 75–85% of outcomes | 53 / 117 (median coverage 79–81%) |
-| D1: "store only if even the bad case pays" beats selling now, at the central cost grid (5% commission, 1% loss/month, ₹10/q/month rent, 1%/month interest) | **0 / 22 crops** |
+| Pinball loss, first-Monday issues (lower is better) | Development 2015–Nov 2025 | **Lockbox Dec 2025–Nov 2026 (opened once)** |
+|---|---|---|
+| "Price stays the same" (B0) | 0.0474 | 0.0509 |
+| Seasonal pattern (B1) | 0.0465 | 0.0454 |
+| LightGBM (V1) | 0.0441 | **0.0431** |
+| Chronos-2 / TimesFM 2.5 | 0.0441 / 0.0450 | 0.0452 / 0.0483 |
+| **Ensemble (V6, frozen final)** | **0.0431** (9% better than B0) | 0.0453 (11% better than B0, level with B1) |
 
-**So no slice is enabled: every crop is shown as research only, and the app makes no store or sell call.** Why:
-prices do tend to be higher later (a perfect-foresight seller would have gained 0.4–10.9% per crop, 43.6% for
-onion), but the bad-case range a farmer has to survive is wider than what storage costs leave, so the cautious
-rule almost never says "store". One lead for the next version: the plain seasonal rule earned +10.9% on onion,
-far above our model (+0.3%). Gates were **not** re-tuned after seeing these results.
+**Typical error of the final model on the lockbox:** 8.4% at 1 month, 13.0% at 3 months, 16.2% at 6 months. Its
+range held the real price 74–80% of the time.
 
-**Limitations:** state index, not each farmer's mandi (the forecast change is applied to the farmer's own price);
-sparse recent data for some crops (paddy has an index in 51 of the last 104 weeks; 5 crops have no recent index
-and get no outlook); storage costs are a design grid until field data arrives; district weights for rain and water
-come from 2021+ arrivals (geography only; vs 2002–2014 weights the rain signal correlates 0.96–0.999, cotton 0.88);
-the reservoir map is a desk check, not yet signed off by an official. Development runs are stamped "DIRTY" only
-because the background downloader was still registering files in `data/manifest.json`; their code is commit
-`e1efe6b`. The lockbox (with the Chronos-2 challenger) has **not** been opened yet.
+**Decision gates** (each crop's own sourced storage limits and losses, e.g. onion 14.3%/month and stored only from
+the April–July harvest):
+
+| Rule | Development result | Lockbox result |
+|---|---|---|
+| "Store only if even the bad case pays" | 0 of 22 crops pass | 0 holds |
+| Seasonal rule | Positive on average for potato (+5.8%), dry chillies (+7.4%) and onion (+2.0%), but 33–41% of holds lost money (limit 20%) | Positive for 16/22 crops: dry chillies +37%, onion +8% (one year, few holds) |
+
+**So no crop is enabled: the app shows outlooks and history but makes no store or sell call.** Prices often do rise
+later. But a 1–6 month forecast is still too uncertain for the cautious rule, and the seasonal rule loses money too
+often to recommend to a farmer who cannot afford a bad year.
+
+**Limitations:**
+- state index, not each farmer's mandi (the forecast change is applied to the farmer's own price);
+- grain storage losses are still `field_pending` (field data needed);
+- the reservoir map is a desk check;
+- Chronos-2 and TimesFM saw data up to 2025 in pretraining, so only the lockbox column is clean for them.
+
+Runs: `reports/storage/ledger_v3.csv`, `20261127T075747Z_model_V6/`, `20261127T111722Z_lockbox/`. Decisions D79–D81.
 
 ## Tomato photo check (validated, new)
 

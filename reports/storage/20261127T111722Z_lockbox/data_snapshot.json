@@ -1,0 +1,12 @@
+{
+  "data\\processed\\kmv_storage.parquet": "c314176bc005be17fc0b686a6226f1e0db5258829651d58b4bca9ae4bc09b158",
+  "data\\processed\\index_storage_weekly_v3.parquet": "118865e94d88804b2f0b8433ff42a05f1388bcda03d423616c614bd7a99065cd",
+  "data\\processed\\prices_storage_s3b.parquet": "f7d6ca8b04e7082ec99444d9249a5bc0dad9e715a80a42ef08b51725c2fdc14f",
+  "data\\processed\\features_storage_v3.parquet": "0532521ce9b2d7918fb35cd2d8aac4bb7eed7467884765453d02713147827f80",
+  "reports\\storage\\data\\district_weights.csv": "8feeea31cab3cab8c2316afbf149491d78fa484c844aed1744e83cffc7fdc205",
+  "data\\processed\\rain_district_daily.parquet": "a3d09552871a40009f987e5310da8d43b31d661bd0b98e0c9af78191e9749d8e",
+  "data\\processed\\reservoirs_ka.parquet": "db03a1c4a485840d7311162afa1f42a3da108faf566e7dd4d741ba809eb4a4dd",
+  "data\\processed\\msp.parquet": "65f35dff6ef5f5ac924539c89a43108bbb69f29ae27b1ba707f0e00775af709c",
+  "data\\processed\\climate_indices.parquet": "1b46309b613b56372a24012481c61d513d0642a973023e8f3a192823d4d3bd8d",
+  "data\\processed\\ceda_storage.parquet": "4b32da0d23232ec00d57117cf993f97a2c20d1f23d75e0476b4b7410add69866"
+}

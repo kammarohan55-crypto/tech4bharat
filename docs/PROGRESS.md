@@ -168,3 +168,10 @@
   - **Weights sensitivity:** S1 vs KMV 2002–2014 rain feature correlation 0.96–0.999 (cotton 0.88, partial KMV).
   - **Open:** lockbox (one-time, with Chronos-2); KMV backfill finishing; storage costs from the field; official
     sign-off of the reservoir map.
+- 27 Nov 2026 (F17 v3):
+  - **Index:** KMV-based (complete weekly coverage).
+  - **Ledger V1–V6:** ensemble final, 9% better than B0 in development.
+  - **Lockbox** opened once: ensemble 11% better than B0 and level with the seasonal baseline; LightGBM alone was best.
+  - **Decision rules:** no crop passes; all research-only (D80–D81).
+  - **Side sessions:** sourced storage limits and losses per crop; Gemini explanations with a number guard.
+  - **Store tab:** accuracy table, past-forecast chart and AI-labelled explanations, verified at 360 px.

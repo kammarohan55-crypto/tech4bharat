@@ -1,0 +1,17 @@
+kind: lockbox
+protocol: v3
+final: V6
+model_run: 20261127T075747Z_model_V6
+candidates:
+  V1: 20261127T054250Z_model_V1
+  V2: 20261127T061301Z_model_V2
+  V3: 20261127T065715Z_model_V3
+  V4: 20261127T070335Z_model_V4
+  V5: 20261127T075733Z_model_V5
+  V6: 20261127T075747Z_model_V6
+lockbox_start: '2025-12-01'
+end: '2026-11-29'
+chronos_revision: 29ec3766d36d6f73f0696f85560a422f50e8498c
+timesfm_revision: 1d952420fba87f3c6dee4f240de0f1a0fbc790e3
+window_rule: median over window weeks of each predicted quantile (series models)
+assumptions_sha256: 687afc11cd92cc3f7e3da5fd15a6c4be0dcda2ac8da7838664da4d68d1a8ad29
