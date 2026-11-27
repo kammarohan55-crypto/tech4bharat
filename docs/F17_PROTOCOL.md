@@ -247,3 +247,69 @@ Committed before the v2 ledger starts. No v2 training run had finished.
   - New tests: walk-forward purge, and the leave-one-year-out median against brute force (ties and NaN).
 - **Reservoir map status.** The file now records a *desk check delegated by the user* (`checked: true`) and
   `human_checked: false` until a person signs it off.
+
+## Version 3 (27 Nov 2026): KMV index, model ensemble, crop-specific storage. Committed before any v3 result.
+The v2 development result (D79) is final and stays reported. v3 changes the target data and the candidate models.
+The gates (§8), the bootstrap, the lockbox boundary (windows ending ≥ 2025-12-01) and the cutoffs are unchanged.
+No v3 model has been trained or scored when this is committed.
+
+**§2 (series) replaced: KMV index** (`maaru/holdsell/index_v3.py`).
+- **Data:** S21 Krishi Marata Vahini daily market × variety prices and arrivals, 2002 →. KMV matches S3b on
+  617,959 market-day pairs (median difference 0%, 96% within 2%) and has 3+ markets in 105/105 recent weeks for
+  20 crops (the S3b index had 0–75).
+- **Weekly price:** the median daily modal per ISO week. Modal prices outside [min, max] are dropped.
+- **Weekly outlier:** dropped when |log p − trailing 13-week median of the series| > log 2 (needs ≥4 earlier
+  weeks).
+- **Member:** observed at w and in ≥4 of the trailing 26 weeks.
+- **Basis:** the trailing 26-week median of (log p − cross-sectional median), ≥4 earlier weeks.
+- **Index:** the arrivals-weighted median of basis-adjusted log prices. Weights are the trailing 52-week arrivals,
+  at least 1 q. It needs ≥3 members and nothing is interpolated.
+- **Composition:** the index follows all varieties, weighted by arrivals. Its 13-week moves correlate 0.77–0.98
+  with the v2 index for most crops (paddy 0.66, wheat 0.51); the difference is the variety mix.
+- **Excluded:** bajra has too few KMV markets (2 of the last 104 weeks indexed). It is excluded from v3 advice
+  and kept as research.
+
+**Targets, horizons, issues:** as §3, on the v3 index. All candidates are compared on **first-Monday-of-month
+issues** (the common subset). LightGBM still trains on all weekly issues.
+
+**Candidates (ledger v3, ≤6 runs, `reports/storage/ledger_v3.csv`):**
+- **V1:** LightGBM, v2 final spec (price + season + MSP).
+- **V2:** V1 + KMV arrivals, admitted by the §6 family rule:
+  - `arr_kmv_4w`: log(arrivals over the last 4 weeks) − log(median of the same weeks in the previous 5 years);
+  - `arr_kmv_season`: the same for the season-to-date sum since the crop's last 1 June.
+
+  The 5-year norm needs ≥3 years.
+- **V3:** AutoETS per crop (`statsforecast`, Apache-2.0).
+  - Fitted on the weekly log index up to the issue week and refitted at each monthly cutoff.
+  - Quantiles 0.1/0.25/0.75/0.9 come from its 80% and 50% prediction intervals.
+  - Each window quantile is the median of the weekly quantile over the window weeks.
+- **V4:** Chronos-2 zero-shot (S26, revision `29ec376`), context = weekly log index to the issue week, the same
+  window rule.
+- **V5:** TimesFM 2.5 zero-shot (`google/timesfm-2.5-200m-pytorch`, Apache-2.0, revision pinned in the manifest),
+  the same rule.
+- **V6:** ensemble. A quantile-wise weighted mean of V1 or V2 (whichever is admitted), V3, V4 and V5.
+  - Weights per horizon ∝ 1 / (trailing 3-year pinball loss on outcomes matured before the cutoff).
+  - Equal weights until 30 matured outcomes exist.
+  - Then the §6 conformal calibration.
+
+**Foundation-model caveat:** V4 and V5 were pretrained on data up to 2025, so their development scores may be
+optimistic. They are reported with that label. The lockbox is the clean test.
+
+**Final spec:** the candidate with the lowest pooled development pinball on first-Monday issues, if it beats B0.
+The §8 gates are run on it. The lockbox scores every frozen candidate once; only the final spec's slices can be
+enabled.
+
+**§7 storage economics: crop-specific.**
+- Loss per month and the maximum hold come from sourced per-crop entries (`assumptions.yaml storage_loss.*`,
+  `storage_crops.yaml`). Unknown values stay `field_pending` and use the v2 grid.
+- Onion holds are allowed only from rabi-harvest issues (Apr–Jul) up to 4 months. Kharif-harvest onion is allowed
+  up to 1 month.
+- **D1 rules (both pre-registered):**
+  - (a) P10 hold as in §7;
+  - (b) the seasonal rule: hold to the window with the largest B1 median gain when that gain is > 0 at the crop's
+    costs.
+
+  A slice is enabled under a rule only if that rule passes D1 at the crop's own costs. Rule (b) is compared with
+  selling now.
+- **Not changed after seeing results:** the cost values are fixed from their sources before the v3 decision
+  backtest runs.

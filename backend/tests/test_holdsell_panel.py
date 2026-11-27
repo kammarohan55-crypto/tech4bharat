@@ -122,3 +122,47 @@ def test_lockbox_opens_once_and_only_on_a_committed_tree(tmp_path, monkeypatch):
     monkeypatch.setattr(lockbox, "_tree_dirty", lambda: False)
     with pytest.raises(lockbox.LockboxError, match="opens once"):
         lockbox.preflight("any_run")
+
+
+def _kmv_fixture(seed=0, weeks=80, markets=6):
+    import numpy as np
+    import pandas as pd
+
+    rng = np.random.default_rng(seed)
+    days = pd.date_range("2020-01-06", periods=weeks * 7, freq="D")
+    rows = []
+    for m in range(markets):
+        level = 2000 * (1 + 0.1 * m)
+        for d in days:
+            if rng.random() < 0.5:  # markets report on about half the days
+                p = level * np.exp(0.002 * (d - days[0]).days / 7 + rng.normal(0, 0.03))
+                rows.append({"crop": "paddy", "market": f"M{m}", "variety": "COMMON", "date": d, "modal_price": p,
+                             "min_price": p * 0.9, "max_price": p * 1.1, "arrivals": 10.0 * (m + 1)})
+    return pd.DataFrame(rows)
+
+
+def test_v3_index_ignores_future_weeks_and_fills_weeks():
+    import numpy as np
+
+    from maaru.holdsell import index_v3 as V
+
+    d = _kmv_fixture()
+    _, a = V.build_index(d)
+    cut = d["date"].min() + np.timedelta64(50 * 7, "D")
+    d2 = d.copy()
+    d2.loc[d2["date"] >= cut, "modal_price"] *= 3.0  # anything from week 50 on must not change earlier weeks
+    d2.loc[d2["date"] >= cut, ["min_price", "max_price"]] *= 3.0
+    _, b = V.build_index(d2)
+    early = a["week"] < cut
+    assert np.allclose(a.loc[early, "log_index"], b.loc[early, "log_index"], equal_nan=True)
+    assert a["log_index"].iloc[10:].notna().mean() > 0.95  # relaxed membership: nearly every week has a value
+
+
+def test_v3_index_weights_follow_arrivals():
+    import numpy as np
+
+    from maaru.holdsell import index_v3 as V
+
+    v = np.array([1.0, 2.0, 10.0])
+    assert V._weighted_median(v, np.array([1.0, 1.0, 1.0])) == 2.0
+    assert V._weighted_median(v, np.array([1.0, 1.0, 10.0])) == 10.0  # the big market dominates
