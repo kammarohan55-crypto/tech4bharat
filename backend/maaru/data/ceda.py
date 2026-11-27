@@ -1,14 +1,15 @@
 """S22 CEDA Ashoka Agri Market API (Agmarknet data; non-commercial research use, D70).
 
-Spec read 26 Nov 2026 from the provider's Swagger page (api.ceda.ashoka.edu.in/documentation/, OAS 3.0, v1.0.0):
+Spec read 26 Nov 2026 from the provider's Swagger page (api.ceda.ashoka.edu.in/documentation/, OAS 3.0,
+v1.0.0):
 - GET  /agmarknet/commodities, GET /agmarknet/geographies (ids, census state/district codes)
 - POST /agmarknet/prices and /agmarknet/quantities with {commodity_id, state_id (0 = all India), from_date,
   to_date, optional district_id[] and market_id[]} -> {"data": [{date, commodity_id, census_state_id,
   census_district_id, market_id, min/max/modal_price | quantity}]}
-Auth is a bearer key read from `.env` (CEDA_API_KEY). The key is sent only in the Authorization header, never in
-a URL, file, log or error message. Every response is saved raw and registered in the manifest (sha256).
-Point in time: a trade date's value is usable from the next day (`available_at = date + 1 day`), the same rule as
-S3b, because CEDA republishes Agmarknet daily reports.
+Auth is a bearer key read from `.env` (CEDA_API_KEY). The key is sent only in the Authorization header, never
+in a URL, file, log or error message. Every response is saved raw and registered in the manifest (sha256).
+Point in time: a trade date's value is usable from the next day (`available_at = date + 1 day`), the same
+rule as S3b, because CEDA republishes Agmarknet daily reports.
 """
 
 from __future__ import annotations
@@ -85,7 +86,7 @@ class Client:
         return data
 
     def _listing(self, name: str) -> list[dict]:
-        """Reference lists change rarely and the API has a request quota: reuse the saved copy if there is one."""
+        """Reference lists change rarely and the API has a request quota: reuse a saved copy if any."""
         raw = _saved(f"{name}.json")
         if raw is not None:
             d = json.loads(raw)

@@ -42,7 +42,8 @@ def _available_at(season: str, year: int) -> pd.Timestamp:
     if "rabi" in s:
         md = get_assumption("msp.available_rabi_month_day").value
         return pd.Timestamp(f"{year}-{md}")
-    # copra: the CACP row for crop year Y is the MSP for season Y+1, approved Nov(Y)-Feb(Y+1) (assumptions note)
+    # copra: the CACP row for crop year Y is the MSP for season Y+1, approved Nov(Y)-Feb(Y+1)
+    # (see the assumptions note)
     md = get_assumption("msp.available_commercial_month_day").value
     return pd.Timestamp(f"{year + 1}-{md}")
 

@@ -218,7 +218,8 @@ def test_b1_leave_one_year_out_matches_brute_force_with_ties_and_nan():
                 for h in (1, 3):
                     v = float(rng.integers(0, 4)) / 10  # few distinct values -> many ties
                     y_val = np.nan if rng.random() < 0.15 else v
-                    rows.append({"crop": crop, "issue": pd.Timestamp.fromisocalendar(y, wk, 1), "h": h, "y": y_val})
+                    issue = pd.Timestamp.fromisocalendar(y, wk, 1)
+                    rows.append({"crop": crop, "issue": issue, "h": h, "y": y_val})
     df = pd.DataFrame(rows).sample(frac=1, random_state=1)
     got = b1_loo_median(df)
     iso = df["issue"].dt.isocalendar().week.astype(int)

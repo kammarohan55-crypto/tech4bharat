@@ -86,7 +86,9 @@ def forecast_gates(model: pd.DataFrame, baselines: dict[str, pd.DataFrame]) -> d
 def decision_backtest(model: pd.DataFrame, b1: pd.DataFrame, costs: Costs) -> pd.DataFrame:
     """Episodes = first-Monday issues where every horizon's window has a realised index value."""
     if "base_log" not in model or model["base_log"].isna().any():
-        raise ValueError("decision backtest needs base_log on every model row (rupee costs need a rupee price)")
+        raise ValueError(
+            "decision backtest needs base_log on every model row (rupee costs need rupee prices)"
+        )
     rows = []
     first_monday = model["issue"].dt.day <= 7
     mm = model[first_monday]

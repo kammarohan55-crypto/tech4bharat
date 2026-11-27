@@ -1,8 +1,8 @@
 """Store-or-sell advice for one lot, shared by the API (/storage/advice) and the agent (storage node).
 
 Reads the published weekly release (reports/storage/LATEST_RELEASE); it never fits a model. Money maths is
-`decide` (deterministic). Farmer inputs are in their own units and converted by `units`. Unknown costs are never
-filled in (golden rule 1, D76): rupee gains are withheld and HOLD/UNCERTAIN become NEEDS_COSTS (SELL_NOW
+`decide` (deterministic). Farmer inputs are in their own units and converted by `units`. Unknown costs are
+never filled in (golden rule 1, D76): rupee gains are withheld and HOLD/UNCERTAIN become NEEDS_COSTS (SELL_NOW
 stands, because costs can only lower gains). Forecast quantiles are % changes of the state index, applied to
 the farmer's offer (D77).
 """
@@ -95,7 +95,8 @@ def advise(
         labels=tuple(f"{m} not given" for m in missing),
     )
     # The forecast is a % change of the Karnataka index. Applied to the farmer's own offer (their mandi, their
-    # grade) it keeps that offer's gap to the index fixed, rather than comparing a mandi price with index rupees.
+    # grade) it keeps that offer's gap to the index fixed, rather than comparing a mandi price with index
+    # rupees.
     scale = ref / out["base_price"]
     keys = ("h", "days_to_window", "window_start", "window_end")
     windows = [

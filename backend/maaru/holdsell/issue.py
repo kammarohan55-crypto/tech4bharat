@@ -125,7 +125,8 @@ def _family_text(fam: str, v: dict, up: bool) -> str:
         return f"Price is {v['vs_13w_pct']:+.0f}% vs 13 weeks ago; {sign}."
     if fam == "arrivals" and v:
         return (
-            f"Karnataka arrivals over the last 4 weeks: {v['arrivals_4w_pct']:+.0f}% vs the previous 5 years; "
+            f"Karnataka arrivals over the last 4 weeks: {v['arrivals_4w_pct']:+.0f}% "
+            "vs the previous 5 years; "
             f"{sign}."
         )
     return f"The usual seasonal pattern for this time of year {sign}."

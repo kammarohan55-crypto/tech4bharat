@@ -396,7 +396,7 @@ def hold_ceda() -> None:
 
 @hold_app.command("kmv")
 def hold_kmv(start_year: int = typer.Option(2002, help="first year to fetch")) -> None:
-    """S21 Krishi Marata Vahini: fetch missing months (polite, resumable), then rebuild kmv_storage.parquet."""
+    """S21 Krishi Marata Vahini: fetch missing months (polite, resumable), then rebuild the parquet."""
     from maaru.data import kmv
 
     console.print(f"new pages: {kmv.backfill(start_year=start_year, log=console.print)}")
