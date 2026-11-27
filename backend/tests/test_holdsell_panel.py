@@ -136,8 +136,10 @@ def _kmv_fixture(seed=0, weeks=80, markets=6):
         for d in days:
             if rng.random() < 0.5:  # markets report on about half the days
                 p = level * np.exp(0.002 * (d - days[0]).days / 7 + rng.normal(0, 0.03))
-                rows.append({"crop": "paddy", "market": f"M{m}", "variety": "COMMON", "date": d, "modal_price": p,
-                             "min_price": p * 0.9, "max_price": p * 1.1, "arrivals": 10.0 * (m + 1)})
+                rows.append(
+                    {"crop": "paddy", "market": f"M{m}", "variety": "COMMON", "date": d, "modal_price": p,
+                     "min_price": p * 0.9, "max_price": p * 1.1, "arrivals": 10.0 * (m + 1)}
+                )
     return pd.DataFrame(rows)
 
 

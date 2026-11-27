@@ -2,9 +2,28 @@
 # history resource (filters[State]=Karnataka) and the live S3 board. data.gov.in renamed several commodities in early
 # 2026, so each crop lists every spelling that holds Karnataka rows ("names"); the first is the current name.
 #
-# What is NOT here on purpose (golden rule 1): harvest months, safe storage periods, storage losses and costs.
+# What is NOT here on purpose (golden rule 1): harvest months, storage losses and costs.
 # Harvest windows are derived from arrivals data and the official crop calendar (Agricultural Statistics at a Glance,
 # Appendix V) and live in a separate, sourced file; costs and losses live in config/assumptions.yaml with sources.
+# Storage LIMITS (F17 protocol v3 section 7, researched 27 Nov 2026) are here, each with its own status and source.
+#
+# Storage limits (advisable crops only; checked by `maaru.cli config validate` and maaru/holdsell/storage_rules.py)
+#   storage_form     warehouse | cold_store | ventilated_shed | home_bags: the storage the limit and loss apply to
+#   max_hold_months  longest hold allowed; windows starting later are blocked (reason beyond_safe_storage).
+#                    Warehouse/cold-store crops: WDRA "Total Shelf Life" for e-NWR storage, read from each commodity
+#                    page on wdra.gov.in (27 Nov 2026).
+#                    Onion: design value from sourced seasons. ICAR-DOGR (Good Agricultural Practices in Onion and
+#                    Garlic, 2022, ch. 2): rabi onion (arrives April-May) "is suitable for storage for next six months"
+#                    until kharif onion arrives in October-November; kharif and late-kharif onion "is immediately
+#                    consumed within one or two months ... and therefore does not require storage". Issues April-July
+#                    with a 4-month cap keep every window inside that season. WDRA's fresh-onion warehouse shelf life is
+#                    2 months, but farmers store rabi onion in ventilated sheds, not WDRA warehouses.
+#   max_hold_status  sourced | design
+#   max_hold_source  URL the limit (or the facts behind a design value) comes from
+#   safe_issue_months  optional: issue months (1-12) when a full-length hold is sensible; absent = every month
+#   off_season_max_hold_months  optional (needs safe_issue_months): longest hold for issues outside those months;
+#                    absent = 0 (not storable then). Windows beyond it are blocked (reason not_storable_now)
+#   storage_loss     dotted path of the crop's loss entry in config/assumptions.yaml (pct_per_month)
 #
 # Fields
 #   key          stable canonical id used in our tables
@@ -27,6 +46,11 @@ crops:
     cacp_msp_names: ["Paddy Common"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/paddy-commodities
+    storage_loss: storage_loss.paddy
   - key: ragi
     names: ["Ragi(Finger Millet)", "Ragi (Finger Millet)"]   # 4,014 + 56,544
     kn: ರಾಗಿ
@@ -35,6 +59,11 @@ crops:
     cacp_msp_names: ["Ragi"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/ragi
+    storage_loss: storage_loss.ragi
   - key: maize
     names: ["Maize"]   # 180,506
     kn: ಮೆಕ್ಕೆಜೋಳ
@@ -43,6 +72,11 @@ crops:
     cacp_msp_names: ["Maize"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/notified-commodities-and-grade-standards/agricultural/maize
+    storage_loss: storage_loss.maize
   - key: jowar
     names: ["Jowar(Sorghum)"]   # 98,918
     kn: ಜೋಳ
@@ -51,6 +85,11 @@ crops:
     cacp_msp_names: ["Jowar-Hybrid", "Jowar-Maldandi"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/notified-commodities-and-grade-standards/agricultural/jawar
+    storage_loss: storage_loss.jowar
   - key: tur
     names: ["Red gram/Arhar/Tur(whole)", "Arhar (Tur/Red Gram)(Whole)"]   # 3,709 + 61,143
     kn: ತೊಗರಿ
@@ -59,6 +98,11 @@ crops:
     cacp_msp_names: ["Tur (Arhar)"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/arhar/tur-red-gram-whole
+    storage_loss: storage_loss.tur
   - key: bengal_gram
     names: ["Bengal Gram(Gram)(Whole)"]   # 91,509
     kn: ಕಡಲೆ
@@ -67,6 +111,11 @@ crops:
     cacp_msp_names: ["Gram"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/chana-whole
+    storage_loss: storage_loss.bengal_gram
   - key: arecanut
     names: ["Arecanut(Betelnut/Supari)"]   # 257,956
     kn: ಅಡಿಕೆ
@@ -75,6 +124,11 @@ crops:
     horizons_weeks: [4, 8, 13, 17, 26]
     research_horizons_weeks: [39]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/arecnut
+    storage_loss: storage_loss.arecanut
   - key: copra
     names: ["Copra"]   # 49,047
     kn: ಕೊಬ್ಬರಿ
@@ -84,6 +138,11 @@ crops:
     horizons_weeks: [4, 8, 13, 17, 26]
     research_horizons_weeks: [39]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/ball-copra
+    storage_loss: storage_loss.copra
   - key: dry_chillies
     names: ["Dry Chillies"]   # 43,859
     kn: ಒಣ ಮೆಣಸಿನಕಾಯಿ
@@ -92,6 +151,11 @@ crops:
     horizons_weeks: [4, 8, 13, 17, 26]
     research_horizons_weeks: [39]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 18   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/chillies/red-chillies
+    storage_loss: storage_loss.dry_chillies
   - key: turmeric
     names: ["Turmeric"]   # 8,611
     kn: ಅರಿಶಿನ
@@ -100,6 +164,11 @@ crops:
     horizons_weeks: [4, 8, 13, 17, 26]
     research_horizons_weeks: [39]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/turmeric
+    storage_loss: storage_loss.turmeric
   - key: groundnut
     names: ["Groundnut"]   # 98,578
     kn: ಕಡಲೆಕಾಯಿ
@@ -108,6 +177,11 @@ crops:
     cacp_msp_names: ["Groundnut"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/groundnut
+    storage_loss: storage_loss.groundnut
   - key: sunflower
     names: ["Sunflower/Sunflower Seed", "Sunflower"]   # 2,627 + 65,877
     kn: ಸೂರ್ಯಕಾಂತಿ
@@ -116,6 +190,11 @@ crops:
     cacp_msp_names: ["Sunflower Seed"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/sunflower-oilseed
+    storage_loss: storage_loss.sunflower
   - key: cotton
     names: ["Cotton"]   # 71,412
     kn: ಹತ್ತಿ
@@ -124,6 +203,11 @@ crops:
     cacp_msp_names: ["Medium Staple Cotton", "Long Staple Cotton"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 15   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/raw-cotton
+    storage_loss: storage_loss.cotton
   - key: green_gram
     names: ["Green Gram(Moong)(Whole)", "Green Gram (Moong)(Whole)"]   # 3,234 + 57,808
     kn: ಹೆಸರು
@@ -132,6 +216,11 @@ crops:
     cacp_msp_names: ["Moong"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/moong-whole-
+    storage_loss: storage_loss.green_gram
   - key: black_gram
     names: ["Black Gram(Urd Beans)(Whole)", "Black Gram (Urd Beans)(Whole)"]   # 2,306 + 37,405
     kn: ಉದ್ದು
@@ -140,6 +229,11 @@ crops:
     cacp_msp_names: ["Urad"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/urd-whole
+    storage_loss: storage_loss.black_gram
   - key: bajra
     names: ["Bajra(Pearl Millet/Cumbu)"]   # 45,755
     kn: ಸಜ್ಜೆ
@@ -148,6 +242,11 @@ crops:
     cacp_msp_names: ["Bajra"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/bajra1
+    storage_loss: storage_loss.bajra
   - key: wheat
     names: ["Wheat"]   # 73,473
     kn: ಗೋಧಿ
@@ -156,6 +255,11 @@ crops:
     cacp_msp_names: ["Wheat"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/notified-commodities-and-grade-standards/agricultural/wheat
+    storage_loss: storage_loss.wheat
   - key: horse_gram
     names: ["Kulthi(Horse Gram)"]   # 32,358
     kn: ಹುರುಳಿ
@@ -163,6 +267,11 @@ crops:
     kmv_names: ["HORSE GRAM"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/horse-gram
+    storage_loss: storage_loss.horse_gram
   - key: soyabean
     names: ["Soyabean"]   # 33,500
     kn: ಸೋಯಾಬೀನ್
@@ -171,6 +280,11 @@ crops:
     cacp_msp_names: ["Soyabean Yellow", "Soyabean Black"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/soyabean
+    storage_loss: storage_loss.soyabean
   - key: safflower
     names: ["Safflower"]   # 22,991
     kn: ಕುಸುಬೆ
@@ -179,6 +293,11 @@ crops:
     cacp_msp_names: ["Safflower"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/safflower
+    storage_loss: storage_loss.safflower
   - key: sesamum
     names: ["Sesamum(Sesame,Gingelly,Til)"]   # 19,623
     kn: ಎಳ್ಳು
@@ -187,6 +306,11 @@ crops:
     cacp_msp_names: ["Sesamum"]
     horizons_weeks: [4, 8, 13, 17, 26]
     advise: true
+    storage_form: warehouse
+    max_hold_months: 12   # WDRA total shelf life
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/sesame-seeds
+    storage_loss: storage_loss.sesamum
   - key: onion
     names: ["Onion"]   # 103,652
     kn: ಈರುಳ್ಳಿ
@@ -194,6 +318,13 @@ crops:
     kmv_names: ["ONION"]
     horizons_weeks: [4, 8, 13, 17]
     advise: true
+    storage_form: ventilated_shed
+    max_hold_months: 4          # rabi-harvest issues only (safe_issue_months); see header
+    max_hold_status: design
+    max_hold_source: https://www.manage.gov.in/publications/eBooks/Good%20Agricultural%20Practices%20in%20Onion%20and%20Garlic.pdf
+    safe_issue_months: [4, 5, 6, 7]
+    off_season_max_hold_months: 1   # kharif / late-kharif onion: protocol v3 section 7
+    storage_loss: storage_loss.onion
   - key: potato
     names: ["Potato"]   # 76,775
     kn: ಆಲೂಗಡ್ಡೆ
@@ -201,6 +332,11 @@ crops:
     kmv_names: ["POTATO"]
     horizons_weeks: [4, 8, 13, 17]
     advise: true
+    storage_form: cold_store
+    max_hold_months: 6   # WDRA total shelf life (cold storage)
+    max_hold_status: sourced
+    max_hold_source: https://wdra.gov.in/table-potatoes
+    storage_loss: storage_loss.potato
   - key: rice
     names: ["Rice"]   # 167,275 (milled rice: a context series for paddy, never advised)
     kn: ಅಕ್ಕಿ

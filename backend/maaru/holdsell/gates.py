@@ -11,6 +11,8 @@ Bootstrap: crop-year blocks, 1,000 resamples, seed fixed. Index-level decisions 
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable, Mapping
+from typing import TYPE_CHECKING
 
 import numpy as np
 import pandas as pd
@@ -18,6 +20,9 @@ import pandas as pd
 from maaru.config import get_assumption
 from maaru.holdsell import REPORTS
 from maaru.holdsell.decide import Costs, gain
+
+if TYPE_CHECKING:
+    from maaru.holdsell.storage_rules import StorageRule
 
 N_BOOT, SEED = 1000, 20261126
 
@@ -33,16 +38,43 @@ def _block_boot(values: pd.Series, blocks: pd.Series, stat=np.mean) -> tuple[flo
     return float(np.quantile(res, 0.05)), float(np.quantile(res, 0.95))
 
 
-def central_costs() -> Costs:
+def central_costs(crop: str | None = None) -> Costs:
+    """Central cost-grid point (D72). With a crop whose storage loss is sourced (assumptions.yaml
+    storage_loss.<crop>, protocol v3 section 7), that loss replaces the grid's; otherwise the grid centre
+    stays.
+    central_costs() with no crop is exactly the v2 cost point."""
     g = get_assumption("storage_advisor.cost_grid").value
     mid = {k: v[len(v) // 2] for k, v in g.items()}
+    loss = mid["loss_pct_per_month"] / 100
+    labels: tuple[str, ...] = ("cost grid central point (design sensitivity values, not observed)",)
+    if crop is not None:
+        from maaru.holdsell.storage_rules import sourced_loss
+
+        s = sourced_loss(crop)
+        if s is not None:
+            loss = s.pct_per_month / 100
+            labels = (
+                "commission, rent and interest: cost grid central point "
+                "(design sensitivity values, not observed)",
+                f"storage loss {s.pct_per_month:g}%/month for {crop} ({s.status}: {s.source})",
+            )
+        else:
+            labels = (
+                *labels,
+                f"storage loss for {crop} not sourced: grid centre {mid['loss_pct_per_month']:g}%/month",
+            )
     return Costs(
         commission=mid["commission_pct"] / 100,
-        loss_per_month=mid["loss_pct_per_month"] / 100,
+        loss_per_month=loss,
         rent_per_month=float(mid["rent_inr_per_q_month"]),
         interest_per_month=mid["interest_pct_per_month"] / 100,
-        labels=("cost grid central point (design sensitivity values, not observed)",),
+        labels=labels,
     )
+
+
+def central_costs_by_crop(crops: Iterable[str]) -> dict[str, Costs]:
+    """crop -> central_costs(crop), for decision_backtest(costs_by_crop=...)."""
+    return {c: central_costs(c) for c in crops}
 
 
 def forecast_gates(model: pd.DataFrame, baselines: dict[str, pd.DataFrame]) -> dict:
@@ -83,8 +115,21 @@ def forecast_gates(model: pd.DataFrame, baselines: dict[str, pd.DataFrame]) -> d
     return out
 
 
-def decision_backtest(model: pd.DataFrame, b1: pd.DataFrame, costs: Costs) -> pd.DataFrame:
-    """Episodes = first-Monday issues where every horizon's window has a realised index value."""
+def decision_backtest(
+    model: pd.DataFrame,
+    b1: pd.DataFrame,
+    costs: Costs,
+    *,
+    costs_by_crop: Mapping[str, Costs] | None = None,
+    storage: Mapping[str, StorageRule] | None = None,
+) -> pd.DataFrame:
+    """Episodes = first-Monday issues where every horizon's window has a realised index value.
+
+    costs_by_crop (optional): per-crop costs (e.g. central_costs_by_crop); crops not in it use `costs`.
+    storage (optional, protocol v3 section 7): crop -> StorageRule (storage_rules.storage_rules()).
+    Horizons the rule blocks for the issue month (beyond_safe_storage / not_storable_now) are not holdable
+    by either rule and are left out of the oracle. Crops not in it have no limits.
+    With neither argument the result is the v2 backtest."""
     if "base_log" not in model or model["base_log"].isna().any():
         raise ValueError(
             "decision backtest needs base_log on every model row (rupee costs need rupee prices)"
@@ -96,11 +141,18 @@ def decision_backtest(model: pd.DataFrame, b1: pd.DataFrame, costs: Costs) -> pd
         if g["y"].isna().any():
             continue
         price0 = float(np.exp(g["base_log"].iloc[0]))  # index level at issue, Rs/q
+        c = costs_by_crop.get(crop, costs) if costs_by_crop is not None else costs
+        rule = storage.get(crop) if storage is not None else None
 
-        def best_hold(src: pd.DataFrame, g=g, price0=price0) -> tuple[int | None, float]:
+        def holdable(h, rule=rule, t=t) -> bool:
+            return rule is None or not rule.blocks(h, t.month)
+
+        def best_hold(src: pd.DataFrame, price0=price0, c=c, holdable=holdable) -> tuple[int | None, float]:
             best = (None, 0.0)
             for _, r in src.iterrows():
-                p10 = gain(price0 * np.exp(r["q0.1"]), price0, r["h"], costs)
+                if not holdable(r["h"]):
+                    continue
+                p10 = gain(price0 * np.exp(r["q0.1"]), price0, r["h"], c)
                 if p10 > best[1] or (p10 == best[1] and best[0] is not None and r["h"] < best[0]):
                     best = (int(r["h"]), p10) if p10 > 0 else best
             return best
@@ -108,7 +160,11 @@ def decision_backtest(model: pd.DataFrame, b1: pd.DataFrame, costs: Costs) -> pd
         h_m, _ = best_hold(g)
         bsrc = b1[(b1["crop"] == crop) & (b1["issue"] == t)]
         h_s, _ = best_hold(bsrc) if not bsrc.empty else (None, 0.0)
-        real = {int(r["h"]): gain(price0 * np.exp(r["y"]), price0, r["h"], costs) for _, r in g.iterrows()}
+        real = {
+            int(r["h"]): gain(price0 * np.exp(r["y"]), price0, r["h"], c)
+            for _, r in g.iterrows()
+            if holdable(r["h"])
+        }
         rows.append(
             {
                 "crop": crop,

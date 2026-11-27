@@ -118,3 +118,59 @@ Plain `offset` paging over a large S3b query is **not reliable**. A full Karnata
 | S6 | **Open-Meteo archive (ERA5)**, one point per district (median of its market coordinates) | Daily rainfall 1981 → 2026-11-20 for 31 districts (519,560 rows) | 20 s between requests (provider limit); date + 6 days; trailing 20-year normals |
 | S26 | **Chronos-2** (amazon/chronos-2, Apache-2.0), revision 29ec376, sha256 verified | Challenger forecaster, scored only on lockbox windows (D71) | Weights in `data/raw/models/chronos-2/` |
 | S1 | India Data Portal arrivals (already downloaded) | 244,200 Karnataka arrival rows for all storable crops, 2021 → 2026-05 | `arrivals_storage_s1.parquet`; trade date + 1 day (reconstructed) |
+
+### F17 v3 storage limits and losses (researched 27 Nov 2026; protocol v3 §7)
+
+Reference sources, not downloaded datasets, so no S-IDs. Values live in `config/storage_crops.yaml` (limits) and
+`config/assumptions.yaml storage_loss.*` (losses); `python -m maaru.cli config validate` checks both.
+Losses are % per month, compounded as `decide.gain` applies them; a monthly rate is derived only when the source
+states both the loss and the storage period it covers.
+
+| Crop | Storage form | Max hold (months) | Status | Max-hold source | Loss %/month | Status | Loss source |
+|---|---|---|---|---|---|---|---|
+| paddy | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/paddy-commodities) | null | field_pending | grid 0.5/1/2 until field data |
+| ragi | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/ragi) | null | field_pending | grid 0.5/1/2 until field data |
+| maize | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/notified-commodities-and-grade-standards/agricultural/maize) | null | field_pending | grid 0.5/1/2 until field data |
+| jowar | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/notified-commodities-and-grade-standards/agricultural/jawar) | null | field_pending | grid 0.5/1/2 until field data |
+| wheat | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/notified-commodities-and-grade-standards/agricultural/wheat) | null | field_pending | grid 0.5/1/2 until field data |
+| bajra | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/bajra1) | null | field_pending | grid 0.5/1/2 until field data |
+| tur | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/arhar/tur-red-gram-whole) | null | field_pending | grid 0.5/1/2 until field data |
+| bengal_gram | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/chana-whole) | null | field_pending | grid 0.5/1/2 until field data |
+| green_gram | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/moong-whole-) | null | field_pending | grid 0.5/1/2 until field data |
+| black_gram | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/urd-whole) | null | field_pending | grid 0.5/1/2 until field data |
+| horse_gram | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/horse-gram) | null | field_pending | grid 0.5/1/2 until field data |
+| groundnut | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/groundnut) | null | field_pending | grid 0.5/1/2 until field data |
+| sunflower | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/sunflower-oilseed) | null | field_pending | grid 0.5/1/2 until field data |
+| soyabean | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/soyabean) | null | field_pending | grid 0.5/1/2 until field data |
+| safflower | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/safflower) | null | field_pending | grid 0.5/1/2 until field data |
+| sesamum | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/sesame-seeds) | null | field_pending | grid 0.5/1/2 until field data |
+| cotton | warehouse | 15 | sourced | [WDRA](https://wdra.gov.in/raw-cotton) | null | field_pending | grid 0.5/1/2 until field data |
+| arecanut | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/arecnut) | null | field_pending | grid 0.5/1/2 until field data |
+| copra | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/ball-copra) | null | field_pending | grid 0.5/1/2 until field data |
+| dry_chillies | warehouse | 18 | sourced | [WDRA](https://wdra.gov.in/chillies/red-chillies) | null | field_pending | grid 0.5/1/2 until field data |
+| turmeric | warehouse | 12 | sourced | [WDRA](https://wdra.gov.in/turmeric) | null | field_pending | grid 0.5/1/2 until field data |
+| potato | cold_store | 6 | sourced | [WDRA](https://wdra.gov.in/table-potatoes) | 0.67 | sourced | [Chourasia et al. 2005](https://doi.org/10.1111/j.1745-4530.2005.00031.x) |
+| onion | ventilated_shed | 4 (issues in months 4,5,6,7; else 1) | design | [ICAR-DOGR 2022](https://www.manage.gov.in/publications/eBooks/Good%20Agricultural%20Practices%20in%20Onion%20and%20Garlic.pdf) | 14.3 | sourced | [ICAR](https://icar.org.in/en/node/4701) |
+
+- **WDRA** commodity pages list "Total Shelf Life" for e-NWR storage in registered warehouses (cold storage for table
+  potatoes). Read on each page on 27 Nov 2026. Fresh onion's WDRA shelf life is 2 months, but onion is stored in farm
+  ventilated sheds, so its limit comes from ICAR-DOGR instead.
+- **Onion seasons**, from ICAR-DOGR *Good Agricultural Practices in Onion and Garlic* (2022, ISBN 978-93-91668-35-8),
+  chapter 2. Kharif (harvested Oct–Nov) and late-kharif (Feb–Mar) onion is consumed within one or two months and does
+  not need storage. Rabi onion (April–May) "is suitable for storage for next six months", until kharif onion arrives
+  in October–November. Design: issues April–July with a 4-month cap, so every window ends by November. Other issue
+  months allow 1 month (protocol v3 §7).
+- **Onion loss**, ICAR page on DOGR trials: the bottom-and-side ventilated structure loses up to 46% in four months,
+  giving 1 − 0.54^(1/4) = 14.3%/month. The same page gives 42% in four months for a thatched bamboo structure, and
+  54.9% at 120 days in ventilated storage against 7.1% in DOGR cold storage. The 8–10%/month in the v3 brief did not
+  match any ICAR source found. RBI WP 08/2024 (TOP inflation) reportedly agrees on seasons, but rbi.org.in blocked
+  scripted access, so it was not read in full and is not cited for any value.
+- **Potato loss**, Chourasia, Maji, Baskey and Goswami (2005), *J. Food Process Eng.* 28(4):397–416, checked via
+  Crossref. Measured weight loss was 5.1–5.26% after 8 months in a commercial Indian cold store, against a stated
+  permissible limit of 5%. That gives 1 − 0.9474^(1/8) = 0.67%/month. Moisture loss only; rot and sprouting are not
+  included.
+- **Not usable as monthly storage losses**: NABCONS 2022 (PIB PRID 2151371) and ICAR-CIPHET 2015 report total
+  post-harvest loss across all farm and market stages. A GoI covered-godown norm (0.2% per 365 days plus moisture
+  driage; seen only in search snippets of state warehousing guidelines, not read in full) is for milled rice, not
+  paddy. The 21 crops with `field_pending` losses keep the v2 grid. Their best source
+  is warehouse weight-in / weight-out records with months stored (KSWC/CWC, field visits).

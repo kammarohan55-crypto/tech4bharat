@@ -375,3 +375,174 @@ storage_advisor:
       interest_pct_per_month: [0, 1, 2]
     status: design
     note: "F17 decision backtest sensitivity grid (D72), NOT observed costs. Commission reuses the existing grid; loss, rent and interest are bracketing values until field quotes, the CWC/KSWC per-quintal conversion and sourced pledge-loan/KCC rates exist. The D1 gate uses the central point (5%, 1%/month, Rs 10/q/month, 1%/month) and every grid point is reported."
+storage_loss:
+  # F17 v3 per-crop storage loss (weight + quality), percent per month, compounded: decide.gain applies
+  # (1 - loss)^k. Pointed to by storage_crops.yaml `storage_loss`. Researched 27 Nov 2026.
+  # Only figures that state BOTH a loss and the storage period it covers are converted to a monthly rate.
+  # NABCONS 2022 (PIB PRID 2151371) and ICAR-CIPHET 2015 report total post-harvest loss across every farm and
+  # market stage (harvesting, threshing, transport, storage...), not a monthly storage rate, so they are not used.
+  # A field_pending crop keeps the v2 handling: the storage_advisor.cost_grid loss values as its sensitivity grid
+  # (must match, checked by maaru/holdsell/storage_rules.py) and the grid centre in gates.central_costs.
+  onion:
+    value: 14.3
+    unit: pct_per_month
+    status: sourced
+    source: https://icar.org.in/en/node/4701
+    year: "ICAR page on ICAR-DOGR onion storage trials, read 27 Nov 2026"
+    storage_form: ventilated_shed
+    note: "ICAR: the bottom and side ventilated structure 'still results in increasing the losses up to 46% in four months storage'. Monthly rate = 1 - (1 - 0.46)^(1/4) = 14.3% (reproduces 46% at 4 months). Same page: low-cost thatched bamboo structure 42% in four months; DOGR 120-day trial 54.9% in ventilated storage vs 7.1% DOGR-cold storage and 5.0% at 0 C. The brief's 8-10%/month was not found in an ICAR source; this ICAR value is higher. Excludes rent."
+  potato:
+    value: 0.67
+    unit: pct_per_month
+    status: sourced
+    source: https://doi.org/10.1111/j.1745-4530.2005.00031.x
+    year: "2005"
+    storage_form: cold_store
+    note: "Chourasia, Maji, Baskey, Goswami (2005) J. Food Process Eng. 28(4):397-416: measured weight loss 5.2, 5.1 and 5.26% at the centre of three stacks after 8 months in a commercial Indian cold store (gunny bags); 5% after 8 months is the stated permissible limit. Monthly rate = 1 - (1 - 0.0526)^(1/8) = 0.67%. Moisture loss in a well-run store only; rot, sprouting and post-removal losses are not included."
+  paddy:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month storage loss found for paddy (27 Nov 2026). A GoI covered-godown norm (0.2% per 365 days plus moisture driage; seen only in search snippets of state warehousing guidelines, not read in full) is for milled RICE, not paddy. Collect from KSWC/CWC receipts (weight in vs out, months stored)."
+  ragi:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month storage loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  maize:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month storage loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  jowar:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month storage loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  tur:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month storage loss found (27 Nov 2026); pulse losses are mainly bruchid damage. Collect warehouse weight-in/weight-out and months stored."
+  bengal_gram:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month storage loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  arecanut:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No ICAR-CPCRI per-month loss for dried arecanut (chali) found (27 Nov 2026). Collect from TUMCOS/CAMPCO or warehouse records."
+  copra:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No ICAR-CPCRI per-month loss for copra found (27 Nov 2026). Collect from warehouse records (Tiptur, Tumakuru)."
+  dry_chillies:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Byadgi chillies are commonly cold-stored; collect cold-store weight and grade loss."
+  turmeric:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  groundnut:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  sunflower:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  cotton:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss for raw cotton (kapas) found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  green_gram:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  black_gram:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  bajra:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  wheat:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  horse_gram:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  soyabean:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  safflower:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."
+  sesamum:
+    value: null
+    unit: pct_per_month
+    status: field_pending
+    sensitivity: [0.5, 1.0, 2.0]
+    storage_form: warehouse
+    note: "No official per-month loss found (27 Nov 2026). Collect warehouse weight-in/weight-out and months stored."

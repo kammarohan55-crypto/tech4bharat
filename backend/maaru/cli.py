@@ -98,6 +98,29 @@ def config_validate(
         open_tbl.add_row(p, e.status, how)
     console.print(open_tbl)
 
+    # F17 v3 storage limits (config/storage_crops.yaml) and their loss pointers into the real assumptions.
+    from maaru.config import ASSUMPTIONS_PATH
+
+    if path is None or Path(path).resolve() == ASSUMPTIONS_PATH.resolve():
+        from maaru.data.crops import STORAGE_CROPS_PATH
+        from maaru.holdsell.storage_rules import storage_rules
+
+        try:
+            rules = storage_rules(store=store)
+        except ValueError as exc:
+            console.print(f"[bold red]FAIL[/bold red] {STORAGE_CROPS_PATH} {exc}")
+            raise typer.Exit(code=1) from None
+        n = len(rules)
+        sourced_limits = sum(r.max_hold_status == "sourced" for r in rules.values())
+        sourced_losses = sum(
+            store.entries[r.storage_loss].status in ("sourced", "sourced_stale") for r in rules.values()
+        )
+        console.print(
+            f"[bold green]PASS[/bold green] {STORAGE_CROPS_PATH} storage limits — {n} advisable crops; "
+            f"max hold sourced {sourced_limits}, design {n - sourced_limits}; "
+            f"storage loss sourced {sourced_losses}, open {n - sourced_losses}"
+        )
+
     secrets = load_settings().secret_presence()
     console.print(
         "Secrets in .env: " + ", ".join(f"{k}={'set' if v else 'missing'}" for k, v in secrets.items())
@@ -408,12 +431,37 @@ def hold_release(
     model_run: str = typer.Option(..., help="reports/storage/<run> of the frozen model"),
 ) -> None:
     """Publish this week's outlook + evidence (reports/storage/LATEST_RELEASE)."""
+    import json
+
+    import pandas as pd
     import yaml
 
     from maaru.holdsell import REPORTS, issue
+    from maaru.holdsell import context_features as CF
+    from maaru.holdsell import run as R
 
     cfg = yaml.safe_load((REPORTS / model_run / "config.yaml").read_text(encoding="utf-8"))
-    console.print(issue.release(cfg["features"], cfg.get("monotone") or {}, model_run, log=console.print))
+    label, feats = str(cfg.get("label", "")), list(cfg["features"])
+    kind = {"V3": "ets", "V4": "chronos2", "V5": "timesfm", "V6": "ensemble"}.get(label, "lgbm")
+    driver_features = feats if kind == "lgbm" else None
+    if driver_features is None:  # evidence cards come from the admitted LightGBM spec of the same ledger
+        led = pd.read_csv(R.LEDGER)
+        summ = REPORTS / model_run / "summary_forecast.json"
+        want = json.loads(summ.read_text("utf-8"))["lgbm_features"] if summ.exists() else None
+        lg = led[led["label"].isin(["V1", "V2"])]
+        row = lg[lg["features"].map(json.loads).map(lambda f: f == want)] if want else lg.tail(1)
+        driver_features = json.loads((row if len(row) else lg.tail(1)).iloc[-1]["features"])
+    console.print(
+        issue.release(
+            feats if kind == "lgbm" else driver_features,
+            CF.MONOTONE,
+            model_run,
+            log=console.print,
+            kind=kind,
+            driver_features=driver_features,
+            components=feats if kind == "ensemble" else None,
+        )
+    )
 
 
 @hold_app.command("lockbox")

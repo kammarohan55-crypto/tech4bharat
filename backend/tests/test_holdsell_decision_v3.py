@@ -1,5 +1,5 @@
-"""Protocol v3 rule (b), the seasonal rule: holds only when the B1 median gain beats costs, respects storage limits,
-and is judged on the realised outcome (fixtures, no data)."""
+"""Protocol v3 rule (b), the seasonal rule: holds only when the B1 median gain beats costs, respects storage
+limits, and is judged on the realised outcome (fixtures, no data)."""
 
 import numpy as np
 import pandas as pd
@@ -38,4 +38,5 @@ def test_sells_now_when_no_window_beats_costs_and_respects_storage_limits():
 
     b1, rows = _frames({1: 0.01, 2: 0.10, 4: 0.20}, {1: 0.05, 2: 0.3, 4: 0.5})
     r = seasonal_rule_backtest(b1, rows, {"onion": C}, storage={"onion": Rule()}).iloc[0]
-    assert r["model_h"] == 1 and r["best_possible"] == pytest.approx(50.0)  # blocked windows are not "possible"
+    assert r["model_h"] == 1
+    assert r["best_possible"] == pytest.approx(50.0)  # blocked windows are not "possible"

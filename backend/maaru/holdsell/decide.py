@@ -14,11 +14,20 @@ States (only slices that passed the pre-registered gates count, protocol section
   UNCERTAIN     otherwise.
 Break-even rent is always reported.
 Transport and hamali are equal now and later at the same mandi, so they are excluded (labelled).
+Storage limits (protocol v3 section 7, optional; config/storage_crops.yaml via holdsell.storage_rules)
+block windows:
+  beyond_safe_storage  h > max_hold_months (the crop's safe storage period in its storage form);
+  not_storable_now     the issue month is outside safe_issue_months and h > off_season_max_hold_months
+                       (e.g. kharif onion, which stores for about a month only).
 """
 
 from __future__ import annotations
 
+from collections.abc import Collection
 from dataclasses import dataclass, field
+
+BEYOND_SAFE_STORAGE = "beyond_safe_storage"
+NOT_STORABLE_NOW = "not_storable_now"
 
 
 @dataclass(frozen=True)
@@ -53,6 +62,45 @@ def break_even_rent(q_price: float, ref: float, k_months: float, c: Costs) -> fl
     return (gross - c.fixed_per_q - net_now(ref, c) * (1 + c.interest_per_month * k_months)) / k_months
 
 
+def _check_storage_args(
+    max_hold_months: float | None,
+    safe_issue_months: Collection[int] | None,
+    issue_month: int | None,
+    off_season_max_hold_months: float,
+) -> None:
+    if max_hold_months is not None and max_hold_months < 0:
+        raise ValueError("max_hold_months must be >= 0")
+    if off_season_max_hold_months < 0:
+        raise ValueError("off_season_max_hold_months must be >= 0")
+    if safe_issue_months is not None:
+        if issue_month is None:
+            raise ValueError("safe_issue_months needs issue_month")
+        if not all(1 <= m <= 12 for m in safe_issue_months):
+            raise ValueError("safe_issue_months must be months 1-12")
+    if issue_month is not None and not 1 <= issue_month <= 12:
+        raise ValueError("issue_month must be 1-12")
+
+
+def storage_blocks(
+    k_months: float,
+    *,
+    max_hold_months: float | None = None,
+    safe_issue_months: Collection[int] | None = None,
+    issue_month: int | None = None,
+    off_season_max_hold_months: float = 0.0,
+) -> list[str]:
+    """Reason codes for which a hold of k_months issued in issue_month is physically not advisable
+    ([] = allowed). With no limits given nothing is blocked."""
+    _check_storage_args(max_hold_months, safe_issue_months, issue_month, off_season_max_hold_months)
+    out = []
+    if max_hold_months is not None and k_months > max_hold_months:
+        out.append(BEYOND_SAFE_STORAGE)
+    if safe_issue_months is not None and issue_month not in safe_issue_months:
+        if k_months > off_season_max_hold_months:
+            out.append(NOT_STORABLE_NOW)
+    return out
+
+
 def decide(
     ref: float,
     windows: list[dict],
@@ -61,9 +109,16 @@ def decide(
     slice_enabled: dict[int, bool],
     cash_need_days: int | None = None,
     guards: tuple[str, ...] = (),
+    max_hold_months: float | None = None,
+    safe_issue_months: Collection[int] | None = None,
+    issue_month: int | None = None,
+    off_season_max_hold_months: float = 0.0,
 ) -> dict:
     """windows: [{"h": months, "days_to_window": int, "p10": Rs/q, "p50": Rs/q, "p90": Rs/q}, ...].
+    Optional storage limits (see the module docstring; StorageRule.limits(issue_month) builds them) block
+    windows with beyond_safe_storage / not_storable_now. Without them the result is exactly the v2 rule.
     Returns the state, the chosen window (if any) and per-window gains and break-even rents."""
+    _check_storage_args(max_hold_months, safe_issue_months, issue_month, off_season_max_hold_months)
     rows = []
     for w in sorted(windows, key=lambda x: x["h"]):
         k = w["h"]
@@ -75,6 +130,13 @@ def decide(
             blocked.append("cash_needed_sooner")
         if c.paid_months is not None and k > c.paid_months:
             blocked.append("beyond_paid_storage")
+        blocked += storage_blocks(
+            k,
+            max_hold_months=max_hold_months,
+            safe_issue_months=safe_issue_months,
+            issue_month=issue_month,
+            off_season_max_hold_months=off_season_max_hold_months,
+        )
         blocked += list(guards)
         rows.append(
             {
