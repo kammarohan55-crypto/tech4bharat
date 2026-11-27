@@ -93,6 +93,8 @@ def _family_values(fam: str, row: pd.Series) -> dict:
         return {"vs_msp_pct": pct(np.exp(row["msp_gap"]) - 1)}
     if fam == "price" and pd.notna(row.get("pos52")):
         return {"vs_52w_pct": pct(np.exp(row["pos52"]) - 1)}
+    if fam == "price" and pd.notna(row.get("ret13")):  # sparse index: 52-week median not available
+        return {"vs_13w_pct": pct(np.exp(row["ret13"]) - 1)}
     if fam == "arrivals" and pd.notna(row.get("arr_4w_anom")):
         return {"arrivals_4w_pct": pct(np.exp(row["arr_4w_anom"]) - 1)}
     return {}
@@ -117,8 +119,10 @@ def _family_text(fam: str, v: dict, up: bool) -> str:
         )
     if fam == "msp" and v:
         return f"Market index is {v['vs_msp_pct']:+.0f}% vs the latest MSP; {sign}."
-    if fam == "price" and v:
+    if fam == "price" and v.get("vs_52w_pct") is not None:
         return f"Price is {v['vs_52w_pct']:+.0f}% vs its 52-week median; {sign}."
+    if fam == "price" and v.get("vs_13w_pct") is not None:
+        return f"Price is {v['vs_13w_pct']:+.0f}% vs 13 weeks ago; {sign}."
     if fam == "arrivals" and v:
         return (
             f"Karnataka arrivals over the last 4 weeks: {v['arrivals_4w_pct']:+.0f}% vs the previous 5 years; "

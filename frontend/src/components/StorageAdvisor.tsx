@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Lang, StringKey } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
 
@@ -7,11 +7,12 @@ import type { T } from "../i18n/useLang";
 
 type Window = { h: number; window_start: string; window_end: string; days_to_window: number; p10: number; p25: number; p50: number; p75: number; p90: number };
 type Analog = { year: number; distance: number; change_pct: Record<string, number> };
+type Driver = { family: string; text: string; source: string; direction: "up" | "down"; values?: Record<string, number | null>; weights_source?: string | null };
 type Outlook = {
-  crop: string; kn: string; issued_at: string; base_week: string; base_price: number; windows: Window[];
+  crop: string; kn: string; issued_at: string; base_week: string; base_price: number; windows: Window[]; families?: string[];
   slices: Record<string, string>; history: { week: string; price: number }[]; msp?: { crop_year: string; price: number } | null;
   evidence?: {
-    drivers?: { family: string; text: string; source: string; direction: "up" | "down"; values?: Record<string, number | null>; weights_source?: string | null }[];
+    drivers?: Driver[];
     analogs?: { analogs: Analog[]; reason?: string | null };
     base_rates?: Record<string, { years: number; years_up: number; median_change_pct: number; first_year: number; last_year: number }>;
   };
@@ -25,52 +26,96 @@ type Advice = {
 };
 
 const inr = (v: number) => `${v < 0 ? "−" : ""}₹${Math.abs(Math.round(v)).toLocaleString("en-IN")}`;
-const pct = (v: number, signed = true) => `${signed && v > 0 ? "+" : ""}${v.toFixed(0)}%`;
-const SRC: Record<string, StringKey> = { price: "srcPrice", season: "srcSeason", rain: "srcRain", water: "srcWater", msp: "srcMsp", arrivals: "srcArrivals" };
-const DRV: Record<string, [StringKey, string | null]> = {
-  water: ["drvWater", "storage_pct"], rain: ["drvRain", "sw_dep_pct"], msp: ["drvMsp", "vs_msp_pct"],
-  price: ["drvPrice", "vs_52w_pct"], arrivals: ["drvArrivals", "arrivals_4w_pct"], season: ["drvSeason", null],
-};
+const pct = (v: number, signed = true, digits = 0) => `${signed && v > 0 ? "+" : ""}${v.toFixed(digits)}%`;
+const DAY = 86_400_000;
+const locale = (lang: Lang) => (lang === "kn" ? "kn-IN" : "en-IN");
+// A sale window spans four weeks across a month boundary: name it by the month of its middle.
+const monthOf = (startIso: string, lang: Lang) =>
+  new Intl.DateTimeFormat(locale(lang), { month: "long", year: "numeric" }).format(new Date(new Date(startIso).getTime() + 14 * DAY));
+const dayOf = (iso: string, lang: Lang) => new Intl.DateTimeFormat(locale(lang), { day: "numeric", month: "short", year: "numeric" }).format(new Date(iso));
+const shortMonth = (ms: number, lang: Lang) => new Intl.DateTimeFormat(locale(lang), { month: "short", year: "2-digit" }).format(new Date(ms));
+const cropName = (c: { key: string; kn: string }, lang: Lang) =>
+  lang === "kn" ? c.kn : c.key.replaceAll("_", " ").replace(/^./, (s) => s.toUpperCase());
+const months = (h: number | string, t: T) => `+${h} ${Number(h) === 1 ? t("perMonthShort") : t("monthsShort")}`;
 
-// Driver card from API values + kn/en templates (no LLM text, no English-only sentence for Kannada readers).
-function driverText(d: { family: string; direction: "up" | "down"; values?: Record<string, number | null> }, t: T): string {
-  const [label, key] = DRV[d.family] ?? ["drvSeason", null];
-  const v = key ? d.values?.[key] : null;
-  const parts = [t(label) + (v != null ? `: ${pct(v, d.family !== "water")}` : "")];
+const SRC: Record<string, StringKey> = { price: "srcPrice", season: "srcSeason", rain: "srcRain", water: "srcWater", msp: "srcMsp", arrivals: "srcArrivals" };
+const FAM: Record<string, StringKey> = { price: "famPrice", season: "famSeason", msp: "famMsp", rain: "famRain", water: "famWater", arrivals: "famArrivals" };
+// family -> [label, value key] in order of preference; season has no number by design
+const DRV: Record<string, [StringKey, string][]> = {
+  water: [["drvWater", "storage_pct"]], rain: [["drvRain", "sw_dep_pct"]], msp: [["drvMsp", "vs_msp_pct"]],
+  price: [["drvPrice", "vs_52w_pct"], ["drvPrice13", "vs_13w_pct"]], arrivals: [["drvArrivals", "arrivals_4w_pct"]],
+};
+const COST_FIELD: Record<string, "commission" | "rent" | "loss" | "interest"> = { commission: "commission", rent: "rent", loss: "loss", interest: "interest" };
+const COST_NAME: Record<string, StringKey> = { commission: "costCommission", rent: "costRent", loss: "costLoss", interest: "costInterest" };
+
+// Driver card from API values + kn/en templates (no LLM text). Returns null when a family that should carry a
+// number has none, so a card never states a direction without the evidence behind it.
+function driverText(d: Driver, t: T): string | null {
+  const opts = DRV[d.family];
+  let head = t("drvSeason");
+  if (opts) {
+    const hit = opts.find(([, k]) => d.values?.[k] != null);
+    if (!hit) return null;
+    head = `${t(hit[0])}: ${pct(d.values![hit[1]] as number, d.family !== "water")}`;
+  }
+  const parts = [head];
   const a = d.values?.anomaly_pts;
   if (d.family === "water" && a != null) parts.push(`${a > 0 ? "+" : ""}${a.toFixed(0)} ${t("drvWaterAnom")}`);
   parts.push(t(d.direction === "up" ? "drvUp" : "drvDown"));
   return parts.join(" · ");
 }
 
-function FanChart({ o, label }: { o: Outlook; label: string }) {
-  const W = 340, H = 180, P = 28;
+function FanChart({ o, t, lang }: { o: Outlook; t: T; lang: Lang }) {
+  const W = 340, H = 196, P = 30, TOP = 16;
   const hist = o.history.slice(-104);
   const pts = [...hist.map((d) => ({ x: new Date(d.week).getTime(), lo: d.price, hi: d.price })),
     ...o.windows.map((w) => ({ x: new Date(w.window_start).getTime(), lo: w.p10, hi: w.p90 }))];
   const xs = pts.map((p) => p.x), ys = pts.flatMap((p) => [p.lo, p.hi]).concat(o.msp ? [o.msp.price] : []);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys) * 0.95, Math.max(...ys) * 1.05];
-  const X = (x: number) => P + ((x - x0) / (x1 - x0 || 1)) * (W - P - 6);
-  const Y = (y: number) => H - P + -((y - y0) / (y1 - y0 || 1)) * (H - P - 8);
-  const line = hist.map((d, i) => `${i ? "L" : "M"}${X(new Date(d.week).getTime())},${Y(d.price)}`).join(" ");
+  const X = (x: number) => P + ((x - x0) / (x1 - x0 || 1)) * (W - P - 8);
+  const Y = (y: number) => H - P - ((y - y0) / (y1 - y0 || 1)) * (H - P - TOP);
+  // Weeks with no Karnataka index are left as gaps: the line never bridges missing data.
+  const line = hist.map((d, i) => {
+    const x = new Date(d.week).getTime();
+    const gap = i === 0 || x - new Date(hist[i - 1].week).getTime() > 14 * DAY;
+    return `${gap ? "M" : "L"}${X(x)},${Y(d.price)}`;
+  }).join(" ");
   const last = hist[hist.length - 1];
+  const lastX = last ? X(new Date(last.week).getTime()) : P;
   const band = (lo: keyof Window, hi: keyof Window) => {
     const top = o.windows.map((w) => `${X(new Date(w.window_start).getTime())},${Y(w[hi] as number)}`);
     const bot = [...o.windows].reverse().map((w) => `${X(new Date(w.window_start).getTime())},${Y(w[lo] as number)}`);
-    const start = last ? `${X(new Date(last.week).getTime())},${Y(last.price)}` : "";
+    const start = last ? `${lastX},${Y(last.price)}` : "";
     return `M${start} L${top.join(" L")} L${bot.join(" L")} Z`;
   };
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={label}>
-      <path d={band("p10", "p90")} className="fill-leaf-100" />
-      <path d={band("p25", "p75")} className="fill-leaf-200" />
-      <path d={line} className="fill-none stroke-stone-700" strokeWidth={1.5} />
-      <path d={`M${last ? X(new Date(last.week).getTime()) : 0},${last ? Y(last.price) : 0} ${o.windows.map((w) => `L${X(new Date(w.window_start).getTime())},${Y(w.p50)}`).join(" ")}`}
-        className="fill-none stroke-leaf-700" strokeWidth={2} strokeDasharray="4 3" />
-      {o.msp && <line x1={P} x2={W - 6} y1={Y(o.msp.price)} y2={Y(o.msp.price)} className="stroke-amber-600" strokeDasharray="2 3" />}
-      <text x={P} y={12} className="fill-stone-600 text-[10px]">{inr(y1)}</text>
-      <text x={P} y={H - P + 12} className="fill-stone-600 text-[10px]">{inr(y0)}</text>
-    </svg>
+    <figure className="mt-2">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full [&_text]:[paint-order:stroke] [&_text]:stroke-white [&_text]:[stroke-width:3px] [&_text]:[stroke-linejoin:round]" role="img" aria-label={t("chartLabel")}>
+        <path d={band("p10", "p90")} className="fill-leaf-100" />
+        <path d={band("p25", "p75")} className="fill-leaf-200" />
+        <path d={line} className="fill-none stroke-stone-700" strokeWidth={1.5} />
+        <path d={`M${lastX},${last ? Y(last.price) : 0} ${o.windows.map((w) => `L${X(new Date(w.window_start).getTime())},${Y(w.p50)}`).join(" ")}`}
+          className="fill-none stroke-leaf-700" strokeWidth={2} strokeDasharray="4 3" />
+        {o.msp && (
+          <>
+            <line x1={P} x2={W - 8} y1={Y(o.msp.price)} y2={Y(o.msp.price)} className="stroke-amber-600" strokeDasharray="2 3" />
+            <text x={W - 8} y={Y(o.msp.price) - 4} textAnchor="end" className="fill-amber-800 text-[11px]">{t("chartMsp")} {inr(o.msp.price)}</text>
+          </>
+        )}
+        <line x1={lastX} x2={lastX} y1={TOP - 4} y2={H - P} className="stroke-stone-400" strokeDasharray="1 3" />
+        <text x={lastX} y={TOP - 6} textAnchor="middle" className="fill-stone-700 text-[11px]">{t("chartToday")}</text>
+        <text x={2} y={TOP + 8} className="fill-stone-600 text-[11px]">{inr(y1)}</text>
+        <text x={2} y={H - P} className="fill-stone-600 text-[11px]">{inr(y0)}</text>
+        <text x={P} y={H - 8} className="fill-stone-600 text-[11px]">{shortMonth(x0, lang)}</text>
+        <text x={W - 8} y={H - 8} textAnchor="end" className="fill-stone-600 text-[11px]">{shortMonth(x1, lang)}</text>
+      </svg>
+      <figcaption className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-stone-700">
+        <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-stone-700" />{t("chartHistory")}</span>
+        <span className="inline-flex items-center gap-1"><span className="inline-block w-4 border-t-2 border-dashed border-leaf-700" />{t("chartMiddle")}</span>
+        <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-4 rounded-sm bg-leaf-100 ring-1 ring-leaf-200" />{t("chartRange")}</span>
+        {o.msp && <span className="inline-flex items-center gap-1"><span className="inline-block w-4 border-t-2 border-dotted border-amber-600" />{t("chartMsp")}</span>}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -78,7 +123,8 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
   const [crops, setCrops] = useState<Crop[]>([]);
   const [crop, setCrop] = useState("");
   const [o, setO] = useState<Outlook | null>(null);
-  const [err, setErr] = useState<string | null>(null);
+  const [loadErr, setLoadErr] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
   const [stale, setStale] = useState(0);
   const [form, setForm] = useState({
     offer: "", offer_unit: "quintal", quantity: "", quantity_unit: "quintal", bag_kg: "", cash: "", commission: "",
@@ -86,6 +132,9 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
     loss_months: "", interest: "", interest_basis: "per_year",
   });
   const [adv, setAdv] = useState<Advice | null>(null);
+  const [askErr, setAskErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     fetch("/api/storage/crops").then((r) => r.json()).then((d) => {
@@ -93,17 +142,21 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
       setStale((d.crops ?? []).filter((c: Crop) => c.stale_since).length);
       setCrops(list);
       if (list.length) setCrop(list[0].key);
-    }).catch(() => setErr(t("storeNoRelease")));
+      else setLoadErr(t("storeNoRelease"));
+    }).catch(() => setLoadErr(t("storeLoadError")));
   }, [t]);
 
   useEffect(() => {
     if (!crop) return;
     setAdv(null);
+    setAskErr(null);
+    setLoadErr(null);
+    setLoading(true);
     fetch(`/api/storage/outlook?crop=${encodeURIComponent(crop)}`).then(async (r) => {
-      if (!r.ok) throw new Error((await r.json()).detail);
+      if (!r.ok) throw new Error(String(r.status));
       setO(await r.json());
-    }).catch((e) => setErr(String(e.message)));
-  }, [crop]);
+    }).catch(() => { setO(null); setLoadErr(t("storeLoadError")); }).finally(() => setLoading(false));
+  }, [crop, t]);
 
   const ask = async () => {
     const num = (s: string) => (s.trim() === "" ? null : Number(s));
@@ -114,17 +167,33 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
       loss_pct: num(form.loss), loss_basis: form.loss_basis, loss_months: num(form.loss_months),
       interest_pct: num(form.interest), interest_basis: form.interest_basis,
     };
-    setErr(null);
-    const r = await fetch("/api/storage/advice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (r.ok) setAdv(await r.json()); else { const d = (await r.json()).detail; setErr(t("storeInputError") + (lang === "en" && typeof d === "string" ? ` (${d})` : "")); }
+    setAskErr(null);
+    setAdv(null); // never leave an earlier answer on screen for new numbers
+    setBusy(true);
+    try {
+      const r = await fetch("/api/storage/advice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (r.ok) {
+        setAdv(await r.json());
+        requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      } else {
+        const d = (await r.json().catch(() => ({}))).detail;
+        setAskErr(t("storeInputError") + (lang === "en" && typeof d === "string" ? ` (${d})` : ""));
+      }
+    } catch {
+      setAskErr(t("storeLoadError"));
+    } finally {
+      setBusy(false);
+    }
   };
 
+  const missing = new Set((adv?.missing_costs ?? []).map((m) => COST_FIELD[m]).filter(Boolean));
   const stateKey = useMemo(() => ({ HOLD: "storeHold", SELL_NOW: "storeSellNow", UNCERTAIN: "storeUncertain", NEEDS_COSTS: "storeNeedsCosts", RESEARCH_ONLY: "storeResearchOnly", WITHHELD: "storeWithheld" } as Record<string, StringKey>), []);
   const field = (k: keyof typeof form, label: string) => (
     <label className="block text-xs text-stone-700">
       {label}
       <input inputMode="decimal" value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })}
-        className="mt-1 block min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm" />
+        aria-invalid={missing.has(k as never) || undefined}
+        className={`mt-1 block min-h-11 w-full rounded-xl border px-3 text-sm ${missing.has(k as never) ? "border-amber-600 ring-2 ring-turmeric-100" : "border-stone-300"}`} />
     </label>
   );
   const pick = (k: keyof typeof form, opts: [string, StringKey][], label: StringKey) => (
@@ -138,34 +207,58 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
   );
   const UNITS: [string, StringKey][] = [["quintal", "unitQuintal"], ["kg", "unitKg"], ["tonne", "unitTonne"], ["bag", "unitBag"]];
   const usesBag = [form.offer_unit, form.quantity_unit, form.rent_unit].includes("bag");
+  const statuses = o ? o.windows.map((w) => o.slices[String(w.h)] === "enabled") : [];
+  const mixed = statuses.some(Boolean) && statuses.some((s) => !s);
+  const drivers = (o?.evidence?.drivers ?? []).map((d) => ({ d, text: driverText(d, t) })).filter((x) => x.text);
+  const rates = Object.entries(o?.evidence?.base_rates ?? {}).filter(([, b]) => b.years > 0);
 
   return (
     <div className="space-y-4">
       <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
         <h2 className="text-lg font-semibold text-leaf-900">{t("storeTitle")}</h2>
         <p className="mt-1 text-sm text-stone-600">{t("storeSub")}</p>
-        {err && <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{err}</p>}
         <label className="mt-3 block text-sm font-medium text-stone-700">
           {t("storeCrop")}
           <select value={crop} onChange={(e) => setCrop(e.target.value)} className="mt-1 block min-h-11 w-full rounded-xl border border-stone-300 px-3">
-            {crops.map((c) => (<option key={c.key} value={c.key}>{lang === "kn" ? c.kn : c.key.replace("_", " ")}</option>))}
+            {crops.map((c) => (<option key={c.key} value={c.key}>{cropName(c, lang)}</option>))}
           </select>
         </label>
         {stale > 0 && <p className="mt-2 text-[11px] text-stone-600">{t("storeStaleNote")}</p>}
+        {loadErr && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{loadErr}</p>}
+        {loading && <p className="mt-3 text-sm text-stone-600" aria-live="polite">{t("storeLoading")}</p>}
       </section>
 
-      {o && (
+      {o && !loading && (
         <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
-          <p className="text-xs text-stone-600">{t("storeIndexNow")} · {o.base_week}</p>
+          <p className="text-xs text-stone-600">{t("storeIndexNow")} · {dayOf(o.base_week, lang)}</p>
           <p className="text-2xl font-bold text-stone-900">{inr(o.base_price)}<span className="text-sm font-normal text-stone-600"> {t("perQuintalShort")}</span></p>
-          <FanChart o={o} label={t("chartLabel")} />
-          <ul className="mt-2 divide-y divide-stone-100">
+          {o.families && o.families.length > 0 && (
+            <p className="mt-1 text-xs text-stone-600">{t("storeUses")}: {o.families.map((f) => t(FAM[f] ?? "famPrice")).join(" · ")}</p>
+          )}
+          <FanChart o={o} t={t} lang={lang} />
+          {!mixed && statuses.length > 0 && (
+            <p className={`mt-3 rounded-xl p-3 text-xs font-medium ${statuses[0] ? "bg-leaf-100 text-leaf-900" : "bg-stone-100 text-stone-800"}`}>
+              {t(statuses[0] ? "storeAllEnabled" : "storeAllResearch")}
+            </p>
+          )}
+          <div className="mt-3 grid grid-cols-[1fr_auto] gap-x-3 border-b border-stone-100 pb-1 text-[11px] font-medium text-stone-600">
+            <span>{t("storeWindowHead")}</span><span className="text-right">{t("storeRangeHead")}</span>
+          </div>
+          <ul className="divide-y divide-stone-100">
             {o.windows.map((w) => (
-              <li key={w.h} className="flex items-center justify-between py-2 text-sm">
-                <span>{w.window_start} – {w.window_end}</span>
-                <span className="font-semibold">{inr(w.p10)} – {inr(w.p90)}</span>
-                <span className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${o.slices[String(w.h)] === "enabled" ? "bg-leaf-100 text-leaf-900" : "bg-stone-100 text-stone-700"}`}>
-                  {t(o.slices[String(w.h)] === "enabled" ? "storeEnabled" : "storeResearch")}
+              <li key={w.h} className="grid grid-cols-[1fr_auto] items-center gap-x-3 py-2 text-sm">
+                <span>
+                  <span className="block font-medium text-stone-900">{monthOf(w.window_start, lang)}</span>
+                  <span className="block text-[11px] text-stone-600">{months(w.h, t)} {t("later")}</span>
+                </span>
+                <span className="text-right">
+                  <span className="block font-semibold text-stone-900">{inr(w.p50)}</span>
+                  <span className="block text-[11px] text-stone-600">{inr(w.p10)} – {inr(w.p90)}</span>
+                  {mixed && (
+                    <span className={`mt-0.5 inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold ${o.slices[String(w.h)] === "enabled" ? "bg-leaf-100 text-leaf-900" : "bg-stone-100 text-stone-700"}`}>
+                      {t(o.slices[String(w.h)] === "enabled" ? "storeEnabled" : "storeResearch")}
+                    </span>
+                  )}
                 </span>
               </li>
             ))}
@@ -174,41 +267,11 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
         </section>
       )}
 
-      {o?.evidence && (
-        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
-          <h3 className="font-semibold text-leaf-900">{t("storeWhy")}</h3>
-          <ul className="mt-2 space-y-2 text-sm">
-            {(o.evidence.drivers ?? []).map((d) => (<li key={d.family} className="rounded-xl bg-stone-50 p-3">{driverText(d, t)}<span className="block text-[11px] text-stone-600">{t(SRC[d.family] ?? "srcPrice")}{d.weights_source ? ` · ${t("srcWeightsNote")}` : ""}</span></li>))}
-          </ul>
-          {o.evidence.base_rates && (
-            <div className="mt-3">
-              <p className="text-sm font-medium text-stone-800">{t("storePastYears")}</p>
-              <ul className="mt-1 text-sm text-stone-700">
-                {Object.entries(o.evidence.base_rates).map(([h, b]) => (
-                  <li key={h}>+{h} {t("perMonthShort")} · {b.years_up}/{b.years} {t("brYearsUp")} ({b.first_year}–{b.last_year}) · {t("brTypical")} {b.median_change_pct > 0 ? "+" : ""}{b.median_change_pct.toFixed(1)}%</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {o.evidence.analogs && o.evidence.analogs.analogs.length > 0 && (
-            <div className="mt-3">
-              <p className="text-sm font-medium text-stone-800">{t("storeAnalogs")}</p>
-              <ul className="mt-1 text-sm text-stone-700">
-                {o.evidence.analogs.analogs.map((a) => (
-                  <li key={a.year}>{a.year}: {Object.entries(a.change_pct).map(([h, v]) => `+${h} ${v.toFixed(1)}%`).join(" · ")}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <p className="mt-2 text-[11px] text-stone-600">{t("storeAssociation")}</p>
-        </section>
-      )}
-
-      {o && (
+      {o && !loading && (
         <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
           <h3 className="font-semibold text-leaf-900">{t("storeAskTitle")}</h3>
           <p className="mt-1 text-xs text-stone-600">{t("storeCostsHelp")}</p>
-          <div className="mt-2 grid grid-cols-2 gap-2">
+          <div className="mt-2 grid grid-cols-2 items-end gap-2">
             {field("offer", t("storeOffer"))}
             {pick("offer_unit", UNITS, "storePerUnit")}
             {field("quantity", t("storeQuantity"))}
@@ -228,14 +291,22 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
             {field("commission", t("storeCommission"))}
             {field("cash", t("storeCashDays"))}
           </div>
-          <button onClick={ask} className="mt-3 min-h-12 w-full rounded-2xl bg-leaf-900 font-semibold text-white">{t("storeAsk")}</button>
+          <button onClick={ask} disabled={busy} className="mt-3 min-h-12 w-full rounded-2xl bg-leaf-900 font-semibold text-white disabled:opacity-70">
+            {busy ? t("storeWorking") : t("storeAsk")}
+          </button>
+          {askErr && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{askErr}</p>}
           {adv && (
-            <div className="mt-3 space-y-2">
+            <div ref={resultRef} className="mt-3 space-y-2 scroll-mt-4" aria-live="polite">
               <p className="rounded-2xl bg-leaf-50 p-4 text-base font-semibold text-leaf-900">{t(stateKey[adv.state] ?? "storeUncertain")}</p>
+              {adv.missing_costs.length > 0 && (
+                <p className="rounded-xl bg-turmeric-100 p-3 text-sm text-stone-900">
+                  {t("storeMissing")}: {adv.missing_costs.map((m) => t(COST_NAME[m] ?? "costRent")).join(", ")}
+                </p>
+              )}
               <ul className="text-sm text-stone-700">
                 {adv.windows.map((w) => (
                   <li key={w.h} className="py-1">
-                    <b>{w.window_start} – {w.window_end}</b>: {w.gain_p10 == null || w.gain_p50 == null ? t("storeNoGain") : <>{t("storeGainBad")} {inr(w.gain_p10)} · {t("storeGainTypical")} {inr(w.gain_p50)} {t("perQuintalShort")}</>}
+                    <b>{monthOf(w.window_start, lang)}</b>: {w.gain_p10 == null || w.gain_p50 == null ? t("storeNoGain") : <>{t("storeGainBad")} {inr(w.gain_p10)} · {t("storeGainTypical")} {inr(w.gain_p50)} {t("perQuintalShort")}</>}
                     {w.gain_p50_total != null && <> · {t("storeTotal")} {inr(w.gain_p10_total ?? 0)} … {inr(w.gain_p50_total)}</>}
                     {w.break_even_rent_p10 != null && <span className="block text-[11px] text-stone-600">{w.break_even_rent_p10 <= 0 ? t("storeNeverPays") : <>{t("storeBreakEven")} {inr(w.break_even_rent_p10)} {t("perQuintalShort")} /{t("perMonthShort")}</>}</span>}
                     {w.blocked.includes("beyond_paid_storage") && <span className="block text-[11px] text-amber-800">{t("storeBeyondPaid")}</span>}
@@ -245,6 +316,52 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
               <p className="text-[11px] text-stone-600">{t("storePrototype")}</p>
             </div>
           )}
+        </section>
+      )}
+
+      {o?.evidence && !loading && (
+        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
+          <h3 className="font-semibold text-leaf-900">{t("storeWhy")}</h3>
+          <ul className="mt-2 space-y-2 text-sm">
+            {drivers.map(({ d, text }) => (
+              <li key={d.family} className="rounded-xl bg-stone-50 p-3">{text}<span className="block text-[11px] text-stone-600">{t(SRC[d.family] ?? "srcPrice")}{d.weights_source ? ` · ${t("srcWeightsNote")}` : ""}</span></li>
+            ))}
+          </ul>
+          {rates.length > 0 && (
+            <div className="mt-3">
+              <p className="text-sm font-medium text-stone-800">{t("storePastYears")}</p>
+              <div className="mt-1 grid grid-cols-3 gap-x-3 border-b border-stone-100 pb-1 text-[11px] font-medium text-stone-600">
+                <span>{t("brPeriod")}</span><span>{t("brHigher")}</span><span className="text-right">{t("brTypical")}</span>
+              </div>
+              <ul className="divide-y divide-stone-100 text-sm text-stone-800">
+                {rates.map(([h, b]) => (
+                  <li key={h} className="grid grid-cols-3 gap-x-3 py-1.5">
+                    <span>{months(h, t)}</span>
+                    <span>{b.years_up}/{b.years}</span>
+                    <span className="text-right">{pct(b.median_change_pct, true, 1)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-1 text-[11px] text-stone-600">
+                {Math.min(...rates.map(([, b]) => b.first_year))}–{Math.max(...rates.map(([, b]) => b.last_year))}
+              </p>
+            </div>
+          )}
+          {o.evidence.analogs && (
+            <div className="mt-3">
+              <p className="text-sm font-medium text-stone-800">{t("storeAnalogs")}</p>
+              {o.evidence.analogs.analogs.length > 0 ? (
+                <ul className="mt-1 text-sm text-stone-700">
+                  {o.evidence.analogs.analogs.map((a) => (
+                    <li key={a.year}>{a.year}: {Object.entries(a.change_pct).map(([h, v]) => `${months(h, t)} ${pct(v, true, 1)}`).join(" · ")}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-1 text-sm text-stone-600">{t("storeNoAnalog")}</p>
+              )}
+            </div>
+          )}
+          <p className="mt-2 text-[11px] text-stone-600">{t("storeAssociation")}</p>
         </section>
       )}
     </div>

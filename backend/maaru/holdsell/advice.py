@@ -33,11 +33,16 @@ def outlook(crop: str) -> dict:
     c = rel["crops"].get(crop)
     if c is None:
         raise NoRelease(f"no outlook for {crop!r} in the current release")
+    from maaru.holdsell.issue import FAMILY_OF, STRUCTURE
+
+    order = ("price", "season", "msp", "rain", "water", "arrivals")
+    used = {FAMILY_OF.get(f) for f in rel.get("features", []) if f not in STRUCTURE}
     return {
         "crop": crop,
         "issued_at": rel["issued_at"],
         "model_run": rel.get("model_run"),
         "lockbox_opened": rel.get("lockbox_opened", False),
+        "families": [f for f in order if f in used],
         **c,
     }
 

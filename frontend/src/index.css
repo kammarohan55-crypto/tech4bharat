@@ -71,3 +71,9 @@ body {
     animation: none;
   }
 }
+
+/* Keyboard focus: one visible ring for every control in the content area (leaf-700 on white/cream). */
+main :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--color-leaf-700);
+  outline-offset: 2px;
+}
