@@ -94,6 +94,46 @@ Ledger scripts that produced the published numbers are in `backend/scripts/f17/`
 - **Laptop sleep pauses long runs.** Keep it plugged in. The keep-awake request was denied by the app classifier.
 - **Smart App Control** blocks unsigned DLLs if it is re-enabled (D63). Never change security settings yourself.
 
+### 2b. New teammate setup: what is NOT in git, and how to get it
+
+GitHub has all the code, docs, configs, reports and `data/manifest.json`. It deliberately does **not** have the
+secrets file or the downloaded data.
+
+1. **Code:**
+
+   ```powershell
+   git clone https://github.com/kammarohan55-crypto/tech4bharat.git
+   cd tech4bharat
+   git checkout f17-hold-or-sell
+   ```
+
+   `main` is the 30 Nov submission. Merge after 30 Nov.
+2. **Keys:** the only secrets file is **`.env`** in the project root (git-ignored). Two options:
+   - Make your own keys and fill a copy of `.env.example`. This is better: usage and quotas are then yours.
+     - data.gov.in API key (free sign-up)
+     - Google AI Studio `GEMINI_API_KEY`
+     - Sarvam `SARVAM_API_KEY`
+     - CEDA `CEDA_API_KEY` (register at api.ceda.ashoka.edu.in; about 35 requests before a daily-style HTTP 429)
+     - optional `SENTRY_DSN`
+   - Or receive the owner's `.env` privately (never through GitHub or public chat).
+
+   Never commit or print it. Keep `HTTP_USER_AGENT` generic.
+3. **Data** (`data/`, git-ignored, about 7.7 GB). Either copy the owner's whole `data/` folder (zip it and share
+   privately), or at least these:
+
+   | Folder | Size | Needed for | If missing |
+   |---|---|---|---|
+   | `data/processed/` | ~70 MB | Everything F17 (KMV table, v3 index and features, MSP, rain, reservoirs, CEDA) | Rebuild with the CLI (hours) |
+   | `data/interim/` | ~220 MB | Tomato pipeline caches, case DB, explanation cache | Regenerated on use |
+   | `data/raw/models/` | 1.4 GB | Chronos-2 and TimesFM weights (pinned revisions) | Re-download the same revisions from Hugging Face; the manifest checks sha256 |
+   | `data/raw/kmv/` | 0.84 GB, 8,073 pages | Rebuilding the KMV table (`hold build`) | `hold kmv` re-downloads politely (many hours) |
+   | `data/raw/s3b/` | 1.1 GB | Tomato pipeline, v1/v2 F17 | `data fetch-historical` (hours, needs the data.gov.in key) |
+   | `data/raw/manual/` | 0.65 GB | S1 India Data Portal zips | **Cannot be re-fetched without a portal sign-in.** Copy them |
+
+   After copying, run `python -m maaru.cli data manifest-verify`. Every file is checked against its sha256.
+4. **Check:** `pytest -q backend/tests` (207 pass); `npm --prefix frontend test`; then `api serve` and
+   `npm --prefix frontend run dev`, and open the ಸಂಗ್ರಹ / Store tab.
+
 ---
 
 ## 3. Repository map
