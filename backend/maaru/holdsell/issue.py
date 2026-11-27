@@ -407,6 +407,15 @@ def release(
                 "base_rates": brs,
             },
         }
+        try:  # plain-language "why" (Gemini phrases code numbers; number guard; None -> templates only)
+            from maaru.holdsell import explain_llm as X
+
+            entry = crops[crop]
+            entry["evidence"]["explanation"] = X.explain(
+                X.pack_from_release(entry, crop, (entry.get("accuracy") or {}).get("by_h"))
+            )
+        except Exception as exc:  # noqa: BLE001 - an explanation failure never blocks the outlook
+            log(f"{crop}: explanation skipped ({type(exc).__name__})")
         log(f"{crop}: issue {t.date()} base {np.exp(base_log):.0f}")
     if not crops:
         raise ReleaseError("no crop has a live issue row: nothing published (LATEST_RELEASE unchanged)")

@@ -13,6 +13,7 @@ type Outlook = {
   slices: Record<string, string>; history: { week: string; price: number }[]; msp?: { crop_year: string; price: number } | null;
   evidence?: {
     drivers?: Driver[];
+    explanation?: { kn: string[]; en: string[] } | null;
     analogs?: { analogs: Analog[]; reason?: string | null };
     base_rates?: Record<string, { years: number; years_up: number; median_change_pct: number; first_year: number; last_year: number }>;
   };
@@ -382,6 +383,12 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
       {o?.evidence && !loading && (
         <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
           <h3 className="font-semibold text-leaf-900">{t("storeWhy")}</h3>
+          {o.evidence.explanation && (o.evidence.explanation[lang] ?? []).length > 0 && (
+            <div className="mt-2 rounded-xl bg-leaf-50 p-3 text-sm text-stone-900">
+              {(o.evidence.explanation[lang] ?? []).map((sentence, i) => (<p key={i} className={i ? "mt-1" : ""}>{sentence}</p>))}
+              <p className="mt-1 text-[11px] text-stone-600">{t("explainLabel")}</p>
+            </div>
+          )}
           <ul className="mt-2 space-y-2 text-sm">
             {drivers.map(({ d, text }) => (
               <li key={d.family} className="rounded-xl bg-stone-50 p-3">{text}<span className="block text-[11px] text-stone-600">{t(SRC[d.family] ?? "srcPrice")}{d.weights_source ? ` · ${t("srcWeightsNote")}` : ""}</span></li>
