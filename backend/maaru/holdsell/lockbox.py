@@ -59,7 +59,11 @@ def preflight(model_run: str) -> dict:
         raise LockboxError(
             "uncommitted changes outside reports/: commit first (the lockbox needs a frozen spec)"
         )
-    cfg = json.loads((REPORTS / model_run / "summary.json").read_text("utf-8"))
+    d = REPORTS / model_run
+    summ = next((d / n for n in ("summary_forecast.json", "summary.json") if (d / n).exists()), None)
+    if summ is None:
+        raise LockboxError(f"{model_run} has no summary (not a finished development run)")
+    cfg = json.loads(summ.read_text("utf-8"))
     if not (REPORTS / model_run / "predictions_raw.parquet").exists():
         raise LockboxError(f"{model_run} has no raw predictions")
     return cfg
