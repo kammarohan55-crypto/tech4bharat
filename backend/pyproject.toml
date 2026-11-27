@@ -49,6 +49,7 @@ addopts = "-ra"
 [tool.ruff]
 line-length = 110
 target-version = "py311"
+extend-exclude = ["scripts/f17"]  # verbatim records of the F17 ledger runs (kept as run, not restyled)
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

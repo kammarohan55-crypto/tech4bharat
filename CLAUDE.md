@@ -1,6 +1,7 @@
 # Maaru-Mitra: project rules for Claude Code
 
 > Read this whole file at the start of every session, then read `docs/PROGRESS.md` to see where we are.
+> **Handoff (27 Nov 2026):** `docs/AI_HANDOFF.md` has the full logic, status, results and pending work.
 > Full spec: `docs/SPEC.md` · Data: `docs/DATA_SOURCES.md` · Proof method: `docs/BACKTEST_PROTOCOL.md` · Phases: `docs/BUILD_PLAN.md` · Why things are the way they are: `docs/DECISIONS.md` (never contradict a decision silently; add a superseding row)
 
 ## What we are building
