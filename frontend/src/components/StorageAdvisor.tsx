@@ -17,6 +17,11 @@ type Outlook = {
     base_rates?: Record<string, { years: number; years_up: number; median_change_pct: number; first_year: number; last_year: number }>;
   };
   guards?: string[];
+  accuracy?: {
+    by_h?: Record<string, { n: number; typical_error_pct: number; range_held_of_10: number; first_year: number; last_year: number }>;
+    past_h?: number;
+    past?: { date: string; forecast: number; low: number; high: number; actual: number }[];
+  };
 };
 type Crop = { key: string; kn: string; available: boolean; stale_since?: string | null };
 type Advice = {
@@ -114,6 +119,36 @@ function FanChart({ o, t, lang }: { o: Outlook; t: T; lang: Lang }) {
         <span className="inline-flex items-center gap-1"><span className="inline-block w-4 border-t-2 border-dashed border-leaf-700" />{t("chartMiddle")}</span>
         <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-4 rounded-sm bg-leaf-100 ring-1 ring-leaf-200" />{t("chartRange")}</span>
         {o.msp && <span className="inline-flex items-center gap-1"><span className="inline-block w-4 border-t-2 border-dotted border-amber-600" />{t("chartMsp")}</span>}
+      </figcaption>
+    </figure>
+  );
+}
+
+// Past forecasts vs what happened (walk-forward, development period): same visual language as FanChart.
+function PastChart({ past, t, lang }: { past: { date: string; forecast: number; low: number; high: number; actual: number }[]; t: T; lang: Lang }) {
+  const W = 340, H = 170, P = 30, TOP = 12;
+  const xs = past.map((d) => new Date(d.date).getTime());
+  const ys = past.flatMap((d) => [d.low, d.high, d.actual]);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys) * 0.97, Math.max(...ys) * 1.03];
+  const X = (x: number) => P + ((x - x0) / (x1 - x0 || 1)) * (W - P - 8);
+  const Y = (y: number) => H - P - ((y - y0) / (y1 - y0 || 1)) * (H - P - TOP);
+  const band = `M${past.map((d) => `${X(new Date(d.date).getTime())},${Y(d.high)}`).join(" L")} L${[...past].reverse().map((d) => `${X(new Date(d.date).getTime())},${Y(d.low)}`).join(" L")} Z`;
+  const line = (k: "forecast" | "actual") => past.map((d, i) => `${i ? "L" : "M"}${X(new Date(d.date).getTime())},${Y(d[k])}`).join(" ");
+  return (
+    <figure className="mt-2">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full [&_text]:[paint-order:stroke] [&_text]:stroke-white [&_text]:[stroke-width:3px]" role="img" aria-label={t("accChartLabel")}>
+        <path d={band} className="fill-leaf-100" />
+        <path d={line("forecast")} className="fill-none stroke-leaf-700" strokeWidth={2} strokeDasharray="4 3" />
+        <path d={line("actual")} className="fill-none stroke-stone-800" strokeWidth={1.75} />
+        <text x={2} y={TOP + 8} className="fill-stone-600 text-[11px]">{inr(y1)}</text>
+        <text x={2} y={H - P} className="fill-stone-600 text-[11px]">{inr(y0)}</text>
+        <text x={P} y={H - 8} className="fill-stone-600 text-[11px]">{shortMonth(x0, lang)}</text>
+        <text x={W - 8} y={H - 8} textAnchor="end" className="fill-stone-600 text-[11px]">{shortMonth(x1, lang)}</text>
+      </svg>
+      <figcaption className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-stone-700">
+        <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-stone-800" />{t("accActual")}</span>
+        <span className="inline-flex items-center gap-1"><span className="inline-block w-4 border-t-2 border-dashed border-leaf-700" />{t("accForecast")}</span>
+        <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-4 rounded-sm bg-leaf-100 ring-1 ring-leaf-200" />{t("chartRange")}</span>
       </figcaption>
     </figure>
   );
@@ -315,6 +350,31 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
               </ul>
               <p className="text-[11px] text-stone-600">{t("storePrototype")}</p>
             </div>
+          )}
+        </section>
+      )}
+
+      {o?.accuracy?.by_h && !loading && (
+        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
+          <h3 className="font-semibold text-leaf-900">{t("accTitle")}</h3>
+          <p className="mt-1 text-xs text-stone-600">{t("accNote")}</p>
+          <div className="mt-2 grid grid-cols-3 gap-x-3 border-b border-stone-100 pb-1 text-[11px] font-medium text-stone-600">
+            <span>{t("brPeriod")}</span><span>{t("accTypical")}</span><span className="text-right">{t("accRangeHeld")}</span>
+          </div>
+          <ul className="divide-y divide-stone-100 text-sm text-stone-800">
+            {Object.entries(o.accuracy.by_h).map(([h, a]) => (
+              <li key={h} className="grid grid-cols-3 gap-x-3 py-1.5">
+                <span>{months(h, t)}</span>
+                <span>±{a.typical_error_pct.toFixed(1)}%</span>
+                <span className="text-right">{a.range_held_of_10}/10</span>
+              </li>
+            ))}
+          </ul>
+          {o.accuracy.past && o.accuracy.past.length > 2 && (
+            <>
+              <p className="mt-3 text-sm font-medium text-stone-800">{t("accPastTitle")} ({months(o.accuracy.past_h ?? 3, t)})</p>
+              <PastChart past={o.accuracy.past} t={t} lang={lang} />
+            </>
           )}
         </section>
       )}

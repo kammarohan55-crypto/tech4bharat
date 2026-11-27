@@ -187,8 +187,76 @@ def _complete_weeks(g: pd.DataFrame, last_date: pd.Timestamp) -> pd.DataFrame:
     return g[g["week"] + pd.Timedelta(days=6) <= last_date]
 
 
-def release(features: list[str], monotone: dict, model_run: str, log=print) -> str:
+SERIES = ("ets", "chronos2", "timesfm")
+
+
+def _live_series(name: str, live: pd.DataFrame) -> np.ndarray:
+    from maaru.holdsell import series_models as S
+
+    fp = {"ets": S.ets_fp, "chronos2": S.chronos_fp, "timesfm": S.timesfm_fp}[name]
+    out = fp(None, live, first_monday_only=False)
+    return out[[f"q{x:g}" for x in QUANTILES]].to_numpy(dtype=float)
+
+
+def accuracy(model_run: str, rows: pd.DataFrame, crop: str, past_h: int = 3) -> dict:
+    """How the published spec did in development (first-Monday issues): typical error and how often the usual
+    range held the real price, per horizon; plus 3 years of past_h-month forecasts vs what happened."""
+    p = pd.read_parquet(REPORTS / model_run / "predictions.parquet")
+    p = p[(p["crop"] == crop) & (p["issue"].dt.day <= 7)].dropna(subset=["y", "q0.5"])
+    if p.empty:
+        return {}
+    by_h = {}
+    for h, g in p.groupby("h"):
+        cov = float(((g["y"] >= g["q0.1"]) & (g["y"] <= g["q0.9"])).mean())
+        by_h[str(int(h))] = {
+            "n": int(len(g)),
+            "typical_error_pct": round(100 * float(np.abs(g["y"] - g["q0.5"]).mean()), 1),
+            "range_held_of_10": int(round(10 * cov)),
+            "first_year": int(g["issue"].dt.year.min()),
+            "last_year": int(g["issue"].dt.year.max()),
+        }
+    hh = past_h if past_h in p["h"].unique() else int(p["h"].min())
+    q = p[p["h"] == hh].merge(
+        rows[["crop", "issue", "h", "base_log", "window_start"]], on=["crop", "issue", "h"]
+    )
+    q = q[q["issue"] >= q["issue"].max() - pd.DateOffset(years=3)].sort_values("issue")
+    past = []
+    for _, r in q.iterrows():
+        past.append(
+            {
+                "date": (r["window_start"] + pd.Timedelta(days=14)).date().isoformat(),
+                "forecast": round(float(np.exp(r["base_log"] + r["q0.5"])), 0),
+                "low": round(float(np.exp(r["base_log"] + r["q0.1"])), 0),
+                "high": round(float(np.exp(r["base_log"] + r["q0.9"])), 0),
+                "actual": round(float(np.exp(r["base_log"] + r["y"])), 0),
+            }
+        )
+    return {"by_h": by_h, "past_h": int(hh), "past": past}
+
+
+def release(
+    features: list[str],
+    monotone: dict,
+    model_run: str,
+    log=print,
+    *,
+    kind: str = "lgbm",
+    driver_features: list[str] | None = None,
+    components: list[str] | None = None,
+) -> str:
+    """kind: 'lgbm' (features = its inputs), one of SERIES, or 'ensemble' (components = lgbm/series names,
+    weights = the run's latest development weights per horizon). Evidence cards come from the LightGBM spec
+    (driver_features), labelled as associations."""
     from maaru.holdsell import run as R
+
+    driver_features = driver_features or (features if kind == "lgbm" else None)
+    if not driver_features:
+        raise ReleaseError("driver_features (the LightGBM spec behind the evidence cards) is required")
+    ens_w = None
+    if kind == "ensemble":
+        w = pd.read_csv(REPORTS / model_run / "ensemble_weights.csv", parse_dates=["cutoff"])
+        w = w[w["cutoff"] == w["cutoff"].max()]
+        ens_w = {int(h): dict(zip(g["component"], g["weight"], strict=True)) for h, g in w.groupby("h")}
 
     idx = pd.read_parquet(INDEX)
     last_date = pd.read_parquet(KMV if KMV.exists() else PRICES, columns=["date"])["date"].max()
@@ -222,11 +290,25 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
             continue
         t = last_week + pd.Timedelta(days=7)
         live = rows[(rows["crop"] == crop) & (rows["issue"] == t)].copy()
-        models, train = _fits(rows, features, t, cache)
+        models, train = _fits(rows, driver_features, t, cache)
         if live.empty or not models:
             continue
         _, lv = with_b1(train, live)
-        P = np.sort(np.column_stack([m.predict(lv[features]) for m in models]), axis=1)
+        P_lgbm = np.sort(np.column_stack([m.predict(lv[driver_features]) for m in models]), axis=1)
+        if kind == "lgbm":
+            P = P_lgbm
+        elif kind in SERIES:
+            P = _live_series(kind, lv)
+        else:  # ensemble
+            parts = {c: (P_lgbm if c == "lgbm" else _live_series(c, lv)) for c in components or []}
+            P = np.zeros_like(P_lgbm)
+            for i, h in enumerate(lv["h"].astype(int)):
+                wh = ens_w.get(h) or {c: 1 / len(parts) for c in parts}
+                P[i] = sum(wh.get(c, 0.0) * parts[c][i] for c in parts)
+        P = np.sort(P, axis=1)
+        if not np.isfinite(P).all():
+            log(f"{crop}: the {kind} forecast is missing for some horizons: no outlook")
+            continue
         off = _cal_offsets(raw, t)
         vol = lv["vol13"].to_numpy(dtype=float)
         base_log = float(lv["base_log"].iloc[0])
@@ -251,14 +333,14 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
                 }
             )
         # evidence: driver families on the median model, kept only if they pass the §9 filter
-        fam_now = _family_contrib(models[QUANTILES.index(0.5)], lv, features)
+        fam_now = _family_contrib(models[QUANTILES.index(0.5)], lv, driver_features)
         history = []
         for k in range(1, STABLE_MODELS):
             tk = t - pd.DateOffset(months=k)
-            mk, trk = _fits(rows, features, tk, cache)
+            mk, trk = _fits(rows, driver_features, tk, cache)
             if mk:
                 _, lvk = with_b1(trk, live)
-                history.append(_family_contrib(mk[QUANTILES.index(0.5)], lvk, features))
+                history.append(_family_contrib(mk[QUANTILES.index(0.5)], lvk, driver_features))
         total = sum(abs(v) for v in fam_now.values()) or 1.0
         drivers = []
         for k, v in sorted(fam_now.items(), key=lambda x: -abs(x[1])):
@@ -266,7 +348,11 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
             stable = len(history) == STABLE_MODELS - 1 and all(
                 np.sign(hh.get(k, 0.0)) == np.sign(v) for hh in history
             )
-            if share < 0.02 or not stable or not _prior_agrees(k, v, lv.iloc[0], train, features, monotone):
+            if (
+                share < 0.02
+                or not stable
+                or not _prior_agrees(k, v, lv.iloc[0], train, driver_features, monotone)
+            ):
                 continue
             vals = _family_values(k, lv.iloc[0])
             drivers.append(
@@ -298,7 +384,7 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
                 }
         checks = [
             (lv[f].iloc[0] < train[f].quantile(0.01)) or (lv[f].iloc[0] > train[f].quantile(0.99))
-            for f in features
+            for f in driver_features
             if pd.notna(lv[f].iloc[0]) and train[f].notna().any()
         ]
         oor = float(np.mean(checks)) if checks else 0.0
@@ -313,6 +399,7 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
                 for w, v in zip(hist["week"], hist["log_index"], strict=True)
             ],
             "msp": msp,
+            "accuracy": accuracy(model_run, rows, crop),
             "guards": ["out_of_range"] if oor > 0.10 else [],
             "evidence": {
                 "drivers": drivers,
@@ -329,13 +416,19 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
     rel = {
         "issued_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "model_run": model_run,
-        "features": features,
+        "kind": kind,
+        "components": components,
+        "features": driver_features,
         "lockbox_opened": _lockbox_open(),
         "price_data_to": last_date.date().isoformat(),
         "stale": stale,
         "crops": crops,
     }
     (out / "release.json").write_text(json.dumps(rel, indent=1, default=str), "utf-8")
-    write_provenance(out, {"kind": "release", "features": features, "model_run": model_run}, R.run_inputs())
+    write_provenance(
+        out,
+        {"kind": "release", "model": kind, "features": driver_features, "model_run": model_run},
+        R.run_inputs(),
+    )
     (REPORTS / "LATEST_RELEASE").write_text(run_id, "utf-8")
     return run_id

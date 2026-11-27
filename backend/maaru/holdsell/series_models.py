@@ -62,10 +62,10 @@ def _first_mondays(test: pd.DataFrame) -> pd.DataFrame:
 
 
 # ---- V3 AutoETS (statsforecast, Apache-2.0) ----
-def ets_fp(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
+def ets_fp(train: pd.DataFrame, test: pd.DataFrame, *, first_monday_only: bool = True) -> pd.DataFrame:
     from statsforecast.models import AutoETS
 
-    test = _first_mondays(test)
+    test = _first_mondays(test) if first_monday_only else test
     paths = {}
     for crop, t in test[["crop", "issue"]].drop_duplicates().itertuples(index=False):
         s = context(crop, t, 520)
@@ -93,10 +93,10 @@ def _chronos():
     return Chronos2Pipeline.from_pretrained(str(CHRONOS_DIR), device_map="cpu")
 
 
-def chronos_fp(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
+def chronos_fp(train: pd.DataFrame, test: pd.DataFrame, *, first_monday_only: bool = True) -> pd.DataFrame:
     import torch
 
-    test = _first_mondays(test)
+    test = _first_mondays(test) if first_monday_only else test
     keys = [k for k in test[["crop", "issue"]].drop_duplicates().itertuples(index=False)]
     ctx, meta = [], []
     for crop, t in keys:
@@ -135,8 +135,8 @@ def _timesfm():
     return m
 
 
-def timesfm_fp(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
-    test = _first_mondays(test)
+def timesfm_fp(train: pd.DataFrame, test: pd.DataFrame, *, first_monday_only: bool = True) -> pd.DataFrame:
+    test = _first_mondays(test) if first_monday_only else test
     keys = [k for k in test[["crop", "issue"]].drop_duplicates().itertuples(index=False)]
     ctx, meta = [], []
     for crop, t in keys:
