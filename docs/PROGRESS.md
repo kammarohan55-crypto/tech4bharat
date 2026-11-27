@@ -152,3 +152,19 @@
     pass.
   - **Running:** v2 development ledger R1–R5 + shuffle + gates; KMV backfill (13/24 crops); CEDA arrivals
     download (rate-limit back-off).
+- 27 Nov 2026 (F17 day 2):
+  - **v2 ledger finished** (R1–R5; the laptop slept overnight, so runs resumed in the morning).
+    - Kept: MSP (R4, pinball 0.04022 vs 0.04131).
+    - Dropped: rain, water and arrivals.
+    - Shuffle test collapses.
+  - **Gates: F1 9/117, F2 53/117, D1 0/22 → no slice enabled** (D79); README section "Store or sell" reports this
+    honestly.
+  - **CEDA arrivals** downloaded after the quota reset: 173,420 rows, 24 crops, 2003 →.
+  - **Release** `20261127T043801Z_release`: 18 crops; 5 crops with no recent index get no outlook (freshness rule,
+    28 days). Release fit bug (out-of-range check) found by publishing and fixed.
+  - **Store tab:**
+    - browser-tested at 360/768/1440 px; design review (14 findings) all fixed;
+    - Lighthouse mobile on the Store tab: accessibility, best practices and SEO 100 in Kannada and English.
+  - **Weights sensitivity:** S1 vs KMV 2002–2014 rain feature correlation 0.96–0.999 (cotton 0.88, partial KMV).
+  - **Open:** lockbox (one-time, with Chronos-2); KMV backfill finishing; storage costs from the field; official
+    sign-off of the reservoir map.

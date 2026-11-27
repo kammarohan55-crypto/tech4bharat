@@ -1,0 +1,2 @@
+run_id,label,features,pooled_pinball,rows,note
+20261126T140859Z_model_R1,R1,"[""pos52"", ""ret4"", ""ret13"", ""ret26"", ""vol13"", ""yoy"", ""h"", ""isow_sin"", ""isow_cos"", ""crop_code"", ""b1_q50""]",0.04138,54870,price/season family

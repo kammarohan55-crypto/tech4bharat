@@ -14,3 +14,4 @@
 *.png  binary
 *.parquet binary
 *.duckdb binary
+reports/storage/data/district_weights.csv -text

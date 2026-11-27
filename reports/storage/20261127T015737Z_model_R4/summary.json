@@ -1,0 +1,49 @@
+{
+ "protocol": "v2",
+ "admitted_families": [
+  "price",
+  "msp"
+ ],
+ "features": [
+  "pos52",
+  "ret4",
+  "ret13",
+  "ret26",
+  "vol13",
+  "yoy",
+  "h",
+  "isow_sin",
+  "isow_cos",
+  "crop_code",
+  "b1_q50",
+  "msp_gap",
+  "msp_yoy"
+ ],
+ "shuffle_ok": true,
+ "shuffle_mae": 0.11794373591836674,
+ "enabled": {
+  "arecanut": [],
+  "bajra": [],
+  "bengal_gram": [],
+  "black_gram": [],
+  "copra": [],
+  "cotton": [],
+  "dry_chillies": [],
+  "green_gram": [],
+  "groundnut": [],
+  "horse_gram": [],
+  "jowar": [],
+  "maize": [],
+  "onion": [],
+  "paddy": [],
+  "potato": [],
+  "ragi": [],
+  "safflower": [],
+  "sesamum": [],
+  "soyabean": [],
+  "sunflower": [],
+  "tur": [],
+  "turmeric": [],
+  "wheat": []
+ }
+}

@@ -1,0 +1,62 @@
+{
+  "files": [
+    {
+      "file": "APMC_Arrivals_And_Prices__Old_Data_download.zip",
+      "csv": "apmc-arrivals-and-prices-old-data.csv",
+      "rows_scanned": 22642741,
+      "rows_kept": 201522,
+      "unknown_arrival_units": 0,
+      "arrival_units_seen": {
+        "Tonnes": 201522
+      },
+      "date_min": "2021-01-01",
+      "date_max": "2025-10-26"
+    },
+    {
+      "file": "APMC_Arrivals_And_Prices__New_Source_download.zip",
+      "csv": "apmc-arrivals-and-prices-new-source.csv",
+      "rows_scanned": 3861467,
+      "rows_kept": 42678,
+      "unknown_arrival_units": 0,
+      "arrival_units_seen": {
+        "Metric Tonnes": 42678
+      },
+      "date_min": "2025-10-27",
+      "date_max": "2026-05-31"
+    }
+  ],
+  "rows": 244200,
+  "by_commodity": {
+    "Arecanut(Betelnut/Supari)": 24695,
+    "Arhar (Tur/Red Gram)(Whole)": 9246,
+    "Bajra(Pearl Millet/Cumbu)": 7722,
+    "Bengal Gram(Gram)(Whole)": 15945,
+    "Black Gram (Urd Beans)(Whole)": 4547,
+    "Black Gram(Urd Beans)(Whole)": 535,
+    "Copra": 7196,
+    "Cotton": 7155,
+    "Dry Chillies": 4643,
+    "Green Gram (Moong)(Whole)": 9840,
+    "Green Gram(Moong)(Whole)": 757,
+    "Groundnut": 13624,
+    "Jowar(Sorghum)": 11898,
+    "Kulthi(Horse Gram)": 5029,
+    "Maize": 23024,
+    "Onion": 18213,
+    "Paddy(Common)": 3315,
+    "Paddy(Dhan)(Common)": 7399,
+    "Potato": 15558,
+    "Ragi (Finger Millet)": 7696,
+    "Ragi(Finger Millet)": 1383,
+    "Red Gram/Arhar/Tur(Whole)": 2212,
+    "Rice": 12879,
+    "Safflower": 3679,
+    "Sesamum(Sesame,Gingelly,Til)": 1615,
+    "Soyabean": 7428,
+    "Sunflower": 6770,
+    "Sunflower/Sunflower Seed": 1071,
+    "Turmeric": 881,
+    "Wheat": 8245
+  },
+  "markets": 313
+}

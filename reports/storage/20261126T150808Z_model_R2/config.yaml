@@ -1,0 +1,31 @@
+kind: model
+label: R2
+features:
+- pos52
+- ret4
+- ret13
+- ret26
+- vol13
+- yoy
+- h
+- isow_sin
+- isow_cos
+- crop_code
+- b1_q50
+- sw_dep
+- ne_dep
+- rain_0_12_dep
+- rain_12_24_dep
+monotone:
+  sw_dep: -1
+  ne_dep: -1
+  rain_0_12_dep: -1
+  rain_12_24_dep: -1
+  water_frac: -1
+  water_anom: -1
+  water_sowing: -1
+  msp_gap: -1
+  arr_4w_anom: -1
+  arr_26w_anom: -1
+note: v2 +rain family
+assumptions_sha256: 3e188f6345e86624370e26f16d5a14b155c70eaa0bb24286174a42a8fece75f5

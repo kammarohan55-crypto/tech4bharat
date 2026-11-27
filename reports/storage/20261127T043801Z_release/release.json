@@ -1,0 +1,5861 @@
+{
+ "issued_at": "2026-11-27T04:38:01+00:00",
+ "model_run": "20261127T015737Z_model_R4",
+ "features": [
+  "pos52",
+  "ret4",
+  "ret13",
+  "ret26",
+  "vol13",
+  "yoy",
+  "h",
+  "isow_sin",
+  "isow_cos",
+  "crop_code",
+  "b1_q50",
+  "msp_gap",
+  "msp_yoy"
+ ],
+ "lockbox_opened": false,
+ "price_data_to": "2026-11-25",
+ "stale": {
+  "cotton": "2025-03-03",
+  "dry_chillies": "2025-02-24",
+  "safflower": "2025-02-24",
+  "sesamum": "2020-06-15",
+  "turmeric": "2020-06-29"
+ },
+ "crops": {
+  "arecanut": {
+   "kn": "\u0c85\u0ca1\u0cbf\u0c95\u0cc6",
+   "base_week": "2026-11-16",
+   "base_price": 30103.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 28720.0,
+     "p25": 29744.0,
+     "p50": 31726.0,
+     "p75": 33209.0,
+     "p90": 35227.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 27535.0,
+     "p25": 29009.0,
+     "p50": 30644.0,
+     "p75": 32428.0,
+     "p90": 35605.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 27017.0,
+     "p25": 28729.0,
+     "p50": 30549.0,
+     "p75": 32944.0,
+     "p90": 37092.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 26862.0,
+     "p25": 28610.0,
+     "p50": 30614.0,
+     "p75": 33624.0,
+     "p90": 38407.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 26272.0,
+     "p25": 28550.0,
+     "p50": 31021.0,
+     "p75": 34846.0,
+     "p90": 41651.0
+    },
+    {
+     "h": 9,
+     "window_start": "2027-08-23",
+     "window_end": "2027-09-19",
+     "days_to_window": 273,
+     "p10": 24211.0,
+     "p25": 26263.0,
+     "p50": 31973.0,
+     "p75": 40718.0,
+     "p90": 49318.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research",
+    "9": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 31939.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 32140.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 32257.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 32028.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 31678.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 30448.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 30756.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 30550.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 30536.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 30276.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 29913.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 29750.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 29911.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 29839.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 29534.0
+    },
+    {
+     "week": "2025-03-03",
+     "price": 29317.0
+    },
+    {
+     "week": "2025-03-10",
+     "price": 29030.0
+    },
+    {
+     "week": "2025-03-17",
+     "price": 29397.0
+    },
+    {
+     "week": "2025-03-24",
+     "price": 28564.0
+    },
+    {
+     "week": "2025-03-31",
+     "price": 29081.0
+    },
+    {
+     "week": "2025-04-07",
+     "price": 30067.0
+    },
+    {
+     "week": "2025-04-14",
+     "price": 31346.0
+    },
+    {
+     "week": "2025-04-21",
+     "price": 31983.0
+    },
+    {
+     "week": "2025-04-28",
+     "price": 30651.0
+    },
+    {
+     "week": "2025-05-05",
+     "price": 30310.0
+    },
+    {
+     "week": "2025-05-12",
+     "price": 29748.0
+    },
+    {
+     "week": "2025-05-19",
+     "price": 30386.0
+    },
+    {
+     "week": "2025-05-26",
+     "price": 29908.0
+    },
+    {
+     "week": "2025-06-02",
+     "price": 29964.0
+    },
+    {
+     "week": "2025-06-09",
+     "price": 29842.0
+    },
+    {
+     "week": "2025-06-16",
+     "price": 29714.0
+    },
+    {
+     "week": "2025-06-23",
+     "price": 29911.0
+    },
+    {
+     "week": "2025-06-30",
+     "price": 29800.0
+    },
+    {
+     "week": "2025-07-07",
+     "price": 29815.0
+    },
+    {
+     "week": "2025-07-14",
+     "price": 30140.0
+    },
+    {
+     "week": "2025-07-21",
+     "price": 30654.0
+    },
+    {
+     "week": "2025-07-28",
+     "price": 31195.0
+    },
+    {
+     "week": "2025-08-04",
+     "price": 31187.0
+    },
+    {
+     "week": "2025-08-11",
+     "price": 31607.0
+    },
+    {
+     "week": "2025-08-18",
+     "price": 31709.0
+    },
+    {
+     "week": "2025-08-25",
+     "price": 31839.0
+    },
+    {
+     "week": "2025-09-01",
+     "price": 32091.0
+    },
+    {
+     "week": "2025-09-08",
+     "price": 32642.0
+    },
+    {
+     "week": "2025-09-15",
+     "price": 32747.0
+    },
+    {
+     "week": "2025-09-22",
+     "price": 32744.0
+    },
+    {
+     "week": "2025-09-29",
+     "price": 33831.0
+    },
+    {
+     "week": "2025-10-06",
+     "price": 34437.0
+    },
+    {
+     "week": "2025-10-13",
+     "price": 36429.0
+    },
+    {
+     "week": "2025-10-20",
+     "price": 35410.0
+    },
+    {
+     "week": "2025-10-27",
+     "price": 36684.0
+    },
+    {
+     "week": "2025-11-03",
+     "price": 36253.0
+    },
+    {
+     "week": "2026-06-08",
+     "price": 32220.0
+    },
+    {
+     "week": "2026-06-15",
+     "price": 32919.0
+    },
+    {
+     "week": "2026-06-22",
+     "price": 32435.0
+    },
+    {
+     "week": "2026-06-29",
+     "price": 32273.0
+    },
+    {
+     "week": "2026-07-06",
+     "price": 32089.0
+    },
+    {
+     "week": "2026-07-13",
+     "price": 32404.0
+    },
+    {
+     "week": "2026-07-20",
+     "price": 32919.0
+    },
+    {
+     "week": "2026-07-27",
+     "price": 33224.0
+    },
+    {
+     "week": "2026-08-03",
+     "price": 32926.0
+    },
+    {
+     "week": "2026-08-10",
+     "price": 32872.0
+    },
+    {
+     "week": "2026-08-17",
+     "price": 32057.0
+    },
+    {
+     "week": "2026-08-24",
+     "price": 32442.0
+    },
+    {
+     "week": "2026-08-31",
+     "price": 32991.0
+    },
+    {
+     "week": "2026-09-07",
+     "price": 31982.0
+    },
+    {
+     "week": "2026-09-14",
+     "price": 30967.0
+    },
+    {
+     "week": "2026-09-21",
+     "price": 30486.0
+    },
+    {
+     "week": "2026-09-28",
+     "price": 30711.0
+    },
+    {
+     "week": "2026-10-05",
+     "price": 29799.0
+    },
+    {
+     "week": "2026-10-12",
+     "price": 30336.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 30815.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 30851.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 30730.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 30596.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 30103.0
+    }
+   ],
+   "msp": null,
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "price",
+      "share": 0.508,
+      "direction": "up",
+      "values": {
+       "vs_13w_pct": -6.1
+      },
+      "text": "Price is -6% vs 13 weeks ago; pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     },
+     {
+      "family": "season",
+      "share": 0.457,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep"
+     ],
+     "current": {
+      "sw_dep": -0.3114393001
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 20,
+      "years_up": 11,
+      "median_change_pct": 1.7143896652759505,
+      "worst_change_pct": -8.415973576862168,
+      "best_change_pct": 9.369202092847972,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 20,
+      "years_up": 8,
+      "median_change_pct": -1.712556426999312,
+      "worst_change_pct": -10.25921710327914,
+      "best_change_pct": 9.743170439724501,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 20,
+      "years_up": 6,
+      "median_change_pct": -3.394847853743166,
+      "worst_change_pct": -12.541734735551469,
+      "best_change_pct": 27.50415486725899,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "4": {
+      "years": 20,
+      "years_up": 8,
+      "median_change_pct": -3.5541755625631333,
+      "worst_change_pct": -15.103786502680972,
+      "best_change_pct": 46.62542890079333,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "6": {
+      "years": 20,
+      "years_up": 6,
+      "median_change_pct": -1.9107094225657928,
+      "worst_change_pct": -23.0245741955744,
+      "best_change_pct": 30.220403688994768,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "9": {
+      "years": 20,
+      "years_up": 13,
+      "median_change_pct": 1.5073698369778121,
+      "worst_change_pct": -15.705840174766816,
+      "best_change_pct": 53.52195589156692,
+      "first_year": 2003,
+      "last_year": 2024
+     }
+    }
+   }
+  },
+  "bajra": {
+   "kn": "\u0cb8\u0c9c\u0ccd\u0c9c\u0cc6",
+   "base_week": "2026-11-16",
+   "base_price": 3134.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 2768.0,
+     "p25": 2946.0,
+     "p50": 3020.0,
+     "p75": 3222.0,
+     "p90": 3348.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 2656.0,
+     "p25": 2881.0,
+     "p50": 3021.0,
+     "p75": 3252.0,
+     "p90": 3404.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 2588.0,
+     "p25": 2856.0,
+     "p50": 3061.0,
+     "p75": 3336.0,
+     "p90": 3493.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 2619.0,
+     "p25": 2860.0,
+     "p50": 3090.0,
+     "p75": 3392.0,
+     "p90": 3594.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 2582.0,
+     "p25": 2925.0,
+     "p50": 3166.0,
+     "p75": 3522.0,
+     "p90": 3873.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 2275.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 2329.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 2319.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 2290.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 2363.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 2323.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 2396.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 2419.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 2304.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 2353.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 2375.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 2444.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 2335.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 2291.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 2299.0
+    },
+    {
+     "week": "2025-03-24",
+     "price": 2282.0
+    },
+    {
+     "week": "2025-03-31",
+     "price": 2275.0
+    },
+    {
+     "week": "2025-04-07",
+     "price": 2357.0
+    },
+    {
+     "week": "2025-04-14",
+     "price": 2232.0
+    },
+    {
+     "week": "2025-04-21",
+     "price": 2064.0
+    },
+    {
+     "week": "2025-04-28",
+     "price": 2105.0
+    },
+    {
+     "week": "2025-05-19",
+     "price": 2195.0
+    },
+    {
+     "week": "2025-07-07",
+     "price": 2467.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 3187.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 3134.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2026-27",
+    "price": 2900.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "season",
+      "share": 0.538,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.248,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     },
+     {
+      "family": "msp",
+      "share": 0.214,
+      "direction": "down",
+      "values": {
+       "vs_msp_pct": 8.1
+      },
+      "text": "Market index is +8% vs the latest MSP; pushes the outlook down.",
+      "source": "S23 CACP",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.3038265699,
+      "water_anom": -0.2406714947,
+      "msp_gap": 0.0777332819
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 22,
+      "years_up": 10,
+      "median_change_pct": -0.24786632759380423,
+      "worst_change_pct": -8.479494600662408,
+      "best_change_pct": 7.4527954916311145,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 22,
+      "years_up": 10,
+      "median_change_pct": -0.5761779194085048,
+      "worst_change_pct": -8.19339649651094,
+      "best_change_pct": 10.31530846670561,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 21,
+      "years_up": 12,
+      "median_change_pct": 0.7701202417750075,
+      "worst_change_pct": -13.048477476276743,
+      "best_change_pct": 18.421531133683967,
+      "first_year": 2003,
+      "last_year": 2023
+     },
+     "4": {
+      "years": 22,
+      "years_up": 14,
+      "median_change_pct": 3.2134388879869302,
+      "worst_change_pct": -12.511046300319407,
+      "best_change_pct": 25.738233180474325,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "6": {
+      "years": 21,
+      "years_up": 14,
+      "median_change_pct": 6.679319815544282,
+      "worst_change_pct": -15.149215045138774,
+      "best_change_pct": 31.064393073564744,
+      "first_year": 2003,
+      "last_year": 2023
+     }
+    }
+   }
+  },
+  "bengal_gram": {
+   "kn": "\u0c95\u0ca1\u0cb2\u0cc6",
+   "base_week": "2026-11-16",
+   "base_price": 7372.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 6550.0,
+     "p25": 6784.0,
+     "p50": 7318.0,
+     "p75": 8111.0,
+     "p90": 8451.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 6178.0,
+     "p25": 6497.0,
+     "p50": 7352.0,
+     "p75": 8235.0,
+     "p90": 8743.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 5704.0,
+     "p25": 6337.0,
+     "p50": 7359.0,
+     "p75": 8329.0,
+     "p90": 9091.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 5696.0,
+     "p25": 6342.0,
+     "p50": 7335.0,
+     "p75": 8479.0,
+     "p90": 9393.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 5282.0,
+     "p25": 6395.0,
+     "p50": 7440.0,
+     "p75": 8697.0,
+     "p90": 10051.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 6544.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 6638.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 6474.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 6050.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 6311.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 6426.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 6519.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 6402.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 6214.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 5945.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 5850.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 5933.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 6017.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 5768.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 5687.0
+    },
+    {
+     "week": "2025-03-03",
+     "price": 5484.0
+    },
+    {
+     "week": "2025-03-10",
+     "price": 5671.0
+    },
+    {
+     "week": "2025-03-17",
+     "price": 5672.0
+    },
+    {
+     "week": "2025-03-24",
+     "price": 5206.0
+    },
+    {
+     "week": "2025-03-31",
+     "price": 5289.0
+    },
+    {
+     "week": "2025-04-07",
+     "price": 5897.0
+    },
+    {
+     "week": "2025-04-14",
+     "price": 5842.0
+    },
+    {
+     "week": "2025-04-21",
+     "price": 5851.0
+    },
+    {
+     "week": "2025-04-28",
+     "price": 5331.0
+    },
+    {
+     "week": "2025-05-05",
+     "price": 5694.0
+    },
+    {
+     "week": "2025-05-12",
+     "price": 5516.0
+    },
+    {
+     "week": "2025-05-19",
+     "price": 5380.0
+    },
+    {
+     "week": "2025-05-26",
+     "price": 5281.0
+    },
+    {
+     "week": "2025-06-02",
+     "price": 5306.0
+    },
+    {
+     "week": "2025-06-09",
+     "price": 5822.0
+    },
+    {
+     "week": "2025-06-16",
+     "price": 5418.0
+    },
+    {
+     "week": "2025-06-23",
+     "price": 5495.0
+    },
+    {
+     "week": "2025-06-30",
+     "price": 5442.0
+    },
+    {
+     "week": "2025-07-07",
+     "price": 5719.0
+    },
+    {
+     "week": "2025-07-14",
+     "price": 5637.0
+    },
+    {
+     "week": "2025-07-28",
+     "price": 5737.0
+    },
+    {
+     "week": "2025-08-04",
+     "price": 6356.0
+    },
+    {
+     "week": "2025-09-08",
+     "price": 7068.0
+    },
+    {
+     "week": "2025-09-15",
+     "price": 6928.0
+    },
+    {
+     "week": "2025-09-22",
+     "price": 6036.0
+    },
+    {
+     "week": "2025-09-29",
+     "price": 6153.0
+    },
+    {
+     "week": "2025-10-06",
+     "price": 6077.0
+    },
+    {
+     "week": "2025-10-13",
+     "price": 6665.0
+    },
+    {
+     "week": "2025-10-27",
+     "price": 6163.0
+    },
+    {
+     "week": "2026-08-03",
+     "price": 5716.0
+    },
+    {
+     "week": "2026-08-17",
+     "price": 6282.0
+    },
+    {
+     "week": "2026-09-14",
+     "price": 6318.0
+    },
+    {
+     "week": "2026-09-28",
+     "price": 6981.0
+    },
+    {
+     "week": "2026-10-05",
+     "price": 7114.0
+    },
+    {
+     "week": "2026-10-12",
+     "price": 7788.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 7144.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 7364.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 7321.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 7442.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 7372.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2025-26",
+    "price": 5875.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "price",
+      "share": 0.434,
+      "direction": "up",
+      "values": {
+       "vs_13w_pct": 17.4
+      },
+      "text": "Price is +17% vs 13 weeks ago; pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     },
+     {
+      "family": "season",
+      "share": 0.404,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     },
+     {
+      "family": "msp",
+      "share": 0.162,
+      "direction": "down",
+      "values": {
+       "vs_msp_pct": 25.5
+      },
+      "text": "Market index is +26% vs the latest MSP; pushes the outlook down.",
+      "source": "S23 CACP",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.2816828652,
+      "water_anom": -0.1844173205,
+      "msp_gap": 0.2269458147
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 22,
+      "years_up": 11,
+      "median_change_pct": -0.0402636512708443,
+      "worst_change_pct": -23.4148977470246,
+      "best_change_pct": 14.373891417882433,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 22,
+      "years_up": 10,
+      "median_change_pct": -1.90870112322451,
+      "worst_change_pct": -29.64158034664398,
+      "best_change_pct": 32.787314467647754,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 22,
+      "years_up": 9,
+      "median_change_pct": -3.93531491494723,
+      "worst_change_pct": -37.813999438283496,
+      "best_change_pct": 35.126259763505495,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "4": {
+      "years": 22,
+      "years_up": 11,
+      "median_change_pct": -0.34660301834786855,
+      "worst_change_pct": -31.90413522797234,
+      "best_change_pct": 38.189537085926496,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "6": {
+      "years": 22,
+      "years_up": 11,
+      "median_change_pct": 0.5706920919553049,
+      "worst_change_pct": -38.18017740254529,
+      "best_change_pct": 62.044503310651145,
+      "first_year": 2002,
+      "last_year": 2024
+     }
+    }
+   }
+  },
+  "black_gram": {
+   "kn": "\u0c89\u0ca6\u0ccd\u0ca6\u0cc1",
+   "base_week": "2026-11-16",
+   "base_price": 9575.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 8295.0,
+     "p25": 8490.0,
+     "p50": 8971.0,
+     "p75": 9788.0,
+     "p90": 10998.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 7575.0,
+     "p25": 8168.0,
+     "p50": 8700.0,
+     "p75": 9683.0,
+     "p90": 10720.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 7329.0,
+     "p25": 7955.0,
+     "p50": 8692.0,
+     "p75": 9927.0,
+     "p90": 11217.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 7366.0,
+     "p25": 8059.0,
+     "p50": 9153.0,
+     "p75": 10629.0,
+     "p90": 12227.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 7506.0,
+     "p25": 8572.0,
+     "p50": 10204.0,
+     "p75": 11961.0,
+     "p90": 13889.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 5938.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 6160.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 5639.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 5747.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 6102.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 5599.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 6025.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 5879.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 5860.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 5335.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 5366.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 5436.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 5457.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 5072.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 9269.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 9575.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2026-27",
+    "price": 8200.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "season",
+      "share": 0.423,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     },
+     {
+      "family": "msp",
+      "share": 0.345,
+      "direction": "down",
+      "values": {
+       "vs_msp_pct": 16.8
+      },
+      "text": "Market index is +17% vs the latest MSP; pushes the outlook down.",
+      "source": "S23 CACP",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.232,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.3168190962,
+      "water_anom": -0.3080148243,
+      "msp_gap": 0.1550664416
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 21,
+      "years_up": 0,
+      "median_change_pct": -6.755842785110189,
+      "worst_change_pct": -19.543239517413767,
+      "best_change_pct": -0.8895359427919414,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 20,
+      "years_up": 3,
+      "median_change_pct": -10.296873801738727,
+      "worst_change_pct": -20.720538782236964,
+      "best_change_pct": 5.937996638913168,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 20,
+      "years_up": 3,
+      "median_change_pct": -7.27399482541381,
+      "worst_change_pct": -18.384826714377855,
+      "best_change_pct": 17.17109939125021,
+      "first_year": 2003,
+      "last_year": 2023
+     },
+     "4": {
+      "years": 20,
+      "years_up": 10,
+      "median_change_pct": 0.49387314765896306,
+      "worst_change_pct": -14.42120338317725,
+      "best_change_pct": 34.564183664324744,
+      "first_year": 2003,
+      "last_year": 2023
+     },
+     "6": {
+      "years": 19,
+      "years_up": 12,
+      "median_change_pct": 9.596410840367952,
+      "worst_change_pct": -23.64776884280577,
+      "best_change_pct": 61.41415820665364,
+      "first_year": 2003,
+      "last_year": 2023
+     }
+    }
+   }
+  },
+  "copra": {
+   "kn": "\u0c95\u0cca\u0cac\u0ccd\u0cac\u0cb0\u0cbf",
+   "base_week": "2026-11-16",
+   "base_price": 19534.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 16850.0,
+     "p25": 18277.0,
+     "p50": 20125.0,
+     "p75": 20518.0,
+     "p90": 22096.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 16450.0,
+     "p25": 17860.0,
+     "p50": 20156.0,
+     "p75": 20892.0,
+     "p90": 22947.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 15827.0,
+     "p25": 16858.0,
+     "p50": 19693.0,
+     "p75": 21424.0,
+     "p90": 23849.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 15037.0,
+     "p25": 16510.0,
+     "p50": 19357.0,
+     "p75": 21851.0,
+     "p90": 24216.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 14030.0,
+     "p25": 15998.0,
+     "p50": 19243.0,
+     "p75": 22394.0,
+     "p90": 25476.0
+    },
+    {
+     "h": 9,
+     "window_start": "2027-08-23",
+     "window_end": "2027-09-19",
+     "days_to_window": 273,
+     "p10": 11943.0,
+     "p25": 13498.0,
+     "p50": 19076.0,
+     "p75": 27175.0,
+     "p90": 31373.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research",
+    "9": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 12790.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 11940.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 11462.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 12567.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 12211.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 12351.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 12434.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 12563.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 12265.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 12087.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 12532.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 12215.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 12334.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 12198.0
+    },
+    {
+     "week": "2025-03-10",
+     "price": 12437.0
+    },
+    {
+     "week": "2025-03-24",
+     "price": 14794.0
+    },
+    {
+     "week": "2025-03-31",
+     "price": 15331.0
+    },
+    {
+     "week": "2025-04-07",
+     "price": 15425.0
+    },
+    {
+     "week": "2025-04-14",
+     "price": 15004.0
+    },
+    {
+     "week": "2025-04-21",
+     "price": 15121.0
+    },
+    {
+     "week": "2025-04-28",
+     "price": 14953.0
+    },
+    {
+     "week": "2025-05-05",
+     "price": 15044.0
+    },
+    {
+     "week": "2025-05-12",
+     "price": 15434.0
+    },
+    {
+     "week": "2025-05-19",
+     "price": 15697.0
+    },
+    {
+     "week": "2025-05-26",
+     "price": 16607.0
+    },
+    {
+     "week": "2025-06-02",
+     "price": 17213.0
+    },
+    {
+     "week": "2025-06-09",
+     "price": 18586.0
+    },
+    {
+     "week": "2025-06-16",
+     "price": 19549.0
+    },
+    {
+     "week": "2025-06-23",
+     "price": 20409.0
+    },
+    {
+     "week": "2025-08-04",
+     "price": 20973.0
+    },
+    {
+     "week": "2025-08-11",
+     "price": 18306.0
+    },
+    {
+     "week": "2025-08-18",
+     "price": 18550.0
+    },
+    {
+     "week": "2025-08-25",
+     "price": 19969.0
+    },
+    {
+     "week": "2025-09-01",
+     "price": 19027.0
+    },
+    {
+     "week": "2025-09-08",
+     "price": 19742.0
+    },
+    {
+     "week": "2025-09-15",
+     "price": 19416.0
+    },
+    {
+     "week": "2025-10-27",
+     "price": 18733.0
+    },
+    {
+     "week": "2026-07-27",
+     "price": 19353.0
+    },
+    {
+     "week": "2026-08-03",
+     "price": 19248.0
+    },
+    {
+     "week": "2026-08-10",
+     "price": 18399.0
+    },
+    {
+     "week": "2026-08-17",
+     "price": 19257.0
+    },
+    {
+     "week": "2026-08-24",
+     "price": 18174.0
+    },
+    {
+     "week": "2026-08-31",
+     "price": 18863.0
+    },
+    {
+     "week": "2026-09-07",
+     "price": 17919.0
+    },
+    {
+     "week": "2026-09-14",
+     "price": 18850.0
+    },
+    {
+     "week": "2026-09-21",
+     "price": 18265.0
+    },
+    {
+     "week": "2026-09-28",
+     "price": 18528.0
+    },
+    {
+     "week": "2026-10-05",
+     "price": 18409.0
+    },
+    {
+     "week": "2026-10-12",
+     "price": 19026.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 19424.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 19396.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 19121.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 19116.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 19534.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2025-26",
+    "price": 12027.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "msp",
+      "share": 0.627,
+      "direction": "down",
+      "values": {
+       "vs_msp_pct": 62.4
+      },
+      "text": "Market index is +62% vs the latest MSP; pushes the outlook down.",
+      "source": "S23 CACP",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.284,
+      "direction": "up",
+      "values": {
+       "vs_13w_pct": 1.4
+      },
+      "text": "Price is +1% vs 13 weeks ago; pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     },
+     {
+      "family": "season",
+      "share": 0.089,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.283325209,
+      "water_anom": -0.0236108045,
+      "msp_gap": 0.4849816632
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 19,
+      "years_up": 12,
+      "median_change_pct": 0.45450384385885556,
+      "worst_change_pct": -12.075198074241433,
+      "best_change_pct": 30.15220243121417,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 19,
+      "years_up": 9,
+      "median_change_pct": -0.14870308235620522,
+      "worst_change_pct": -23.39073040671822,
+      "best_change_pct": 30.72873394619031,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 18,
+      "years_up": 7,
+      "median_change_pct": -2.0168080307172542,
+      "worst_change_pct": -28.57273669408078,
+      "best_change_pct": 26.98984965124398,
+      "first_year": 2003,
+      "last_year": 2023
+     },
+     "4": {
+      "years": 20,
+      "years_up": 10,
+      "median_change_pct": -0.826511993853607,
+      "worst_change_pct": -32.82927952571574,
+      "best_change_pct": 51.62327633586532,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "6": {
+      "years": 20,
+      "years_up": 10,
+      "median_change_pct": -1.254952210904614,
+      "worst_change_pct": -41.562390772709435,
+      "best_change_pct": 65.249988213598,
+      "first_year": 2005,
+      "last_year": 2024
+     },
+     "9": {
+      "years": 20,
+      "years_up": 10,
+      "median_change_pct": 0.03407397650068145,
+      "worst_change_pct": -40.31115960826654,
+      "best_change_pct": 91.39985204514376,
+      "first_year": 2005,
+      "last_year": 2024
+     }
+    }
+   }
+  },
+  "green_gram": {
+   "kn": "\u0cb9\u0cc6\u0cb8\u0cb0\u0cc1",
+   "base_week": "2026-11-16",
+   "base_price": 8327.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 7665.0,
+     "p25": 7816.0,
+     "p50": 8329.0,
+     "p75": 8991.0,
+     "p90": 9441.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 7675.0,
+     "p25": 7808.0,
+     "p50": 8441.0,
+     "p75": 9263.0,
+     "p90": 9806.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 7455.0,
+     "p25": 7652.0,
+     "p50": 8458.0,
+     "p75": 9479.0,
+     "p90": 10109.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 7302.0,
+     "p25": 7581.0,
+     "p50": 8523.0,
+     "p75": 9668.0,
+     "p90": 10390.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 6989.0,
+     "p25": 7489.0,
+     "p50": 8472.0,
+     "p75": 9917.0,
+     "p90": 11236.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 6979.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 6670.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 6730.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 6720.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 6757.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 6436.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 6865.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 6876.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 7454.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 6949.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 6798.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 7050.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 7438.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 7341.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 6850.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 8425.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 8327.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2026-27",
+    "price": 8780.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "price",
+      "share": 0.443,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     },
+     {
+      "family": "msp",
+      "share": 0.29,
+      "direction": "up",
+      "values": {
+       "vs_msp_pct": -5.2
+      },
+      "text": "Market index is -5% vs the latest MSP; pushes the outlook up.",
+      "source": "S23 CACP",
+      "weights_source": null
+     },
+     {
+      "family": "season",
+      "share": 0.268,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.2703765187,
+      "water_anom": -0.1936225906,
+      "msp_gap": -0.0529962074
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 22,
+      "years_up": 7,
+      "median_change_pct": -2.2414731363434415,
+      "worst_change_pct": -7.480460970384495,
+      "best_change_pct": 7.132184627306071,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 22,
+      "years_up": 13,
+      "median_change_pct": 0.9148797790928143,
+      "worst_change_pct": -8.417808443369545,
+      "best_change_pct": 8.180389167643476,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 20,
+      "years_up": 11,
+      "median_change_pct": 1.2824715375104212,
+      "worst_change_pct": -18.847366682369117,
+      "best_change_pct": 10.96738006858442,
+      "first_year": 2002,
+      "last_year": 2023
+     },
+     "4": {
+      "years": 21,
+      "years_up": 14,
+      "median_change_pct": 4.535636533966159,
+      "worst_change_pct": -16.013190609092042,
+      "best_change_pct": 34.96793704935202,
+      "first_year": 2002,
+      "last_year": 2023
+     },
+     "6": {
+      "years": 21,
+      "years_up": 10,
+      "median_change_pct": -0.8156521173813602,
+      "worst_change_pct": -26.063033608483266,
+      "best_change_pct": 39.16144289613257,
+      "first_year": 2002,
+      "last_year": 2023
+     }
+    }
+   }
+  },
+  "groundnut": {
+   "kn": "\u0c95\u0ca1\u0cb2\u0cc6\u0c95\u0cbe\u0caf\u0cbf",
+   "base_week": "2026-11-16",
+   "base_price": 7916.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 6822.0,
+     "p25": 7310.0,
+     "p50": 7830.0,
+     "p75": 8130.0,
+     "p90": 8647.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 6543.0,
+     "p25": 7177.0,
+     "p50": 7833.0,
+     "p75": 8231.0,
+     "p90": 8864.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 6897.0,
+     "p25": 7452.0,
+     "p50": 8045.0,
+     "p75": 8977.0,
+     "p90": 9184.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 6723.0,
+     "p25": 7371.0,
+     "p50": 8056.0,
+     "p75": 9043.0,
+     "p90": 9418.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 6561.0,
+     "p25": 7442.0,
+     "p50": 8146.0,
+     "p75": 9439.0,
+     "p90": 10345.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 5363.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 5563.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 5222.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 4947.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 5213.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 4973.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 4904.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 5265.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 5212.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 4973.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 4871.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 4654.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 5366.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 5505.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 5834.0
+    },
+    {
+     "week": "2025-03-10",
+     "price": 6246.0
+    },
+    {
+     "week": "2025-03-17",
+     "price": 5974.0
+    },
+    {
+     "week": "2025-03-24",
+     "price": 5618.0
+    },
+    {
+     "week": "2025-03-31",
+     "price": 5436.0
+    },
+    {
+     "week": "2025-04-07",
+     "price": 5302.0
+    },
+    {
+     "week": "2025-04-14",
+     "price": 5081.0
+    },
+    {
+     "week": "2025-04-21",
+     "price": 4904.0
+    },
+    {
+     "week": "2025-04-28",
+     "price": 4711.0
+    },
+    {
+     "week": "2025-05-05",
+     "price": 4770.0
+    },
+    {
+     "week": "2026-09-28",
+     "price": 7448.0
+    },
+    {
+     "week": "2026-10-12",
+     "price": 7170.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 7534.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 8322.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 7995.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 7996.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 7916.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2026-27",
+    "price": 7517.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "price",
+      "share": 0.409,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     },
+     {
+      "family": "msp",
+      "share": 0.313,
+      "direction": "down",
+      "values": {
+       "vs_msp_pct": 5.3
+      },
+      "text": "Market index is +5% vs the latest MSP; pushes the outlook down.",
+      "source": "S23 CACP",
+      "weights_source": null
+     },
+     {
+      "family": "season",
+      "share": 0.278,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.2884726332,
+      "water_anom": -0.3270707452,
+      "msp_gap": 0.0516820331
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 23,
+      "years_up": 8,
+      "median_change_pct": -2.978842109560076,
+      "worst_change_pct": -14.34799513787569,
+      "best_change_pct": 12.32115154076132,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 23,
+      "years_up": 11,
+      "median_change_pct": -1.8807817491923617,
+      "worst_change_pct": -15.464246679456295,
+      "best_change_pct": 22.37071913104152,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 23,
+      "years_up": 14,
+      "median_change_pct": 3.547334541168201,
+      "worst_change_pct": -14.75563520878731,
+      "best_change_pct": 33.280938195993826,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "4": {
+      "years": 23,
+      "years_up": 14,
+      "median_change_pct": 4.64280186089725,
+      "worst_change_pct": -14.145889790945409,
+      "best_change_pct": 29.076117882693175,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "6": {
+      "years": 22,
+      "years_up": 15,
+      "median_change_pct": 6.058077350405444,
+      "worst_change_pct": -19.19004196899752,
+      "best_change_pct": 40.886130181561555,
+      "first_year": 2002,
+      "last_year": 2023
+     }
+    }
+   }
+  },
+  "horse_gram": {
+   "kn": "\u0cb9\u0cc1\u0cb0\u0cc1\u0cb3\u0cbf",
+   "base_week": "2026-11-16",
+   "base_price": 4644.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 4010.0,
+     "p25": 4160.0,
+     "p50": 4535.0,
+     "p75": 4915.0,
+     "p90": 5245.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 3896.0,
+     "p25": 4078.0,
+     "p50": 4537.0,
+     "p75": 5042.0,
+     "p90": 5388.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 3694.0,
+     "p25": 3974.0,
+     "p50": 4554.0,
+     "p75": 5205.0,
+     "p90": 5627.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 3630.0,
+     "p25": 3942.0,
+     "p50": 4587.0,
+     "p75": 5451.0,
+     "p90": 5899.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 3465.0,
+     "p25": 3929.0,
+     "p50": 4632.0,
+     "p75": 5610.0,
+     "p90": 6403.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 4955.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 5353.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 5205.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 5305.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 5385.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 5032.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 4974.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 4766.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 4500.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 4457.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 4572.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 4443.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 4302.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 4312.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 4069.0
+    },
+    {
+     "week": "2025-03-10",
+     "price": 3969.0
+    },
+    {
+     "week": "2025-03-17",
+     "price": 3887.0
+    },
+    {
+     "week": "2025-03-24",
+     "price": 3697.0
+    },
+    {
+     "week": "2025-04-14",
+     "price": 3466.0
+    },
+    {
+     "week": "2025-05-12",
+     "price": 3491.0
+    },
+    {
+     "week": "2025-05-19",
+     "price": 3440.0
+    },
+    {
+     "week": "2025-05-26",
+     "price": 3562.0
+    },
+    {
+     "week": "2025-06-02",
+     "price": 3439.0
+    },
+    {
+     "week": "2025-06-16",
+     "price": 3420.0
+    },
+    {
+     "week": "2025-06-23",
+     "price": 3439.0
+    },
+    {
+     "week": "2025-06-30",
+     "price": 3466.0
+    },
+    {
+     "week": "2025-07-07",
+     "price": 3513.0
+    },
+    {
+     "week": "2025-07-14",
+     "price": 3440.0
+    },
+    {
+     "week": "2025-07-28",
+     "price": 3535.0
+    },
+    {
+     "week": "2025-08-25",
+     "price": 3502.0
+    },
+    {
+     "week": "2025-09-01",
+     "price": 3739.0
+    },
+    {
+     "week": "2025-09-08",
+     "price": 3548.0
+    },
+    {
+     "week": "2025-09-22",
+     "price": 3380.0
+    },
+    {
+     "week": "2025-10-06",
+     "price": 3107.0
+    },
+    {
+     "week": "2025-10-13",
+     "price": 3290.0
+    },
+    {
+     "week": "2025-10-20",
+     "price": 3357.0
+    },
+    {
+     "week": "2025-10-27",
+     "price": 3363.0
+    },
+    {
+     "week": "2025-11-03",
+     "price": 3444.0
+    },
+    {
+     "week": "2026-08-31",
+     "price": 4998.0
+    },
+    {
+     "week": "2026-09-07",
+     "price": 4849.0
+    },
+    {
+     "week": "2026-09-21",
+     "price": 4870.0
+    },
+    {
+     "week": "2026-09-28",
+     "price": 4625.0
+    },
+    {
+     "week": "2026-10-05",
+     "price": 4735.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 4995.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 4644.0
+    }
+   ],
+   "msp": null,
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "season",
+      "share": 0.937,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom"
+     ],
+     "current": {
+      "sw_dep": -0.2738758535,
+      "water_anom": -0.0875459888
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 20,
+      "years_up": 11,
+      "median_change_pct": 2.68085477761999,
+      "worst_change_pct": -47.812766608801894,
+      "best_change_pct": 18.26500393250774,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 20,
+      "years_up": 10,
+      "median_change_pct": 1.4104515618140745,
+      "worst_change_pct": -49.161767403697546,
+      "best_change_pct": 33.20656151286185,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 19,
+      "years_up": 9,
+      "median_change_pct": -1.9730632077182952,
+      "worst_change_pct": -43.016218726982714,
+      "best_change_pct": 50.61169423631322,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "4": {
+      "years": 18,
+      "years_up": 10,
+      "median_change_pct": 2.945933877843987,
+      "worst_change_pct": -46.46079945577668,
+      "best_change_pct": 60.76245052978173,
+      "first_year": 2003,
+      "last_year": 2023
+     },
+     "6": {
+      "years": 18,
+      "years_up": 10,
+      "median_change_pct": 8.160171192088272,
+      "worst_change_pct": -48.915918671234415,
+      "best_change_pct": 68.04667539718143,
+      "first_year": 2004,
+      "last_year": 2024
+     }
+    }
+   }
+  },
+  "jowar": {
+   "kn": "\u0c9c\u0ccb\u0cb3",
+   "base_week": "2026-11-16",
+   "base_price": 3720.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 3252.0,
+     "p25": 3408.0,
+     "p50": 3716.0,
+     "p75": 3889.0,
+     "p90": 4062.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 3151.0,
+     "p25": 3315.0,
+     "p50": 3671.0,
+     "p75": 3903.0,
+     "p90": 4090.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 3041.0,
+     "p25": 3224.0,
+     "p50": 3675.0,
+     "p75": 4028.0,
+     "p90": 4264.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 2976.0,
+     "p25": 3202.0,
+     "p50": 3748.0,
+     "p75": 4202.0,
+     "p90": 4536.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 2918.0,
+     "p25": 3189.0,
+     "p50": 3782.0,
+     "p75": 4354.0,
+     "p90": 4947.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 2348.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 2272.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 2359.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 2372.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 2363.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 2366.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 2358.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 2363.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 2440.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 2332.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 2324.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 2324.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 2353.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 2315.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 2343.0
+    },
+    {
+     "week": "2025-03-03",
+     "price": 2216.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 3834.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 3778.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 3685.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 4103.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 3720.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2026-27",
+    "price": 4023.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "season",
+      "share": 0.755,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.227,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.3047396663,
+      "water_anom": -0.1654393716,
+      "msp_gap": -0.0782149129
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 23,
+      "years_up": 13,
+      "median_change_pct": 0.5107800448876265,
+      "worst_change_pct": -20.365494157710305,
+      "best_change_pct": 26.532620372930715,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 23,
+      "years_up": 10,
+      "median_change_pct": -2.5311292821921683,
+      "worst_change_pct": -25.783954427487267,
+      "best_change_pct": 10.864131988397109,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 22,
+      "years_up": 9,
+      "median_change_pct": -3.160585726327969,
+      "worst_change_pct": -33.69780723408407,
+      "best_change_pct": 35.67947736989674,
+      "first_year": 2002,
+      "last_year": 2023
+     },
+     "4": {
+      "years": 22,
+      "years_up": 11,
+      "median_change_pct": 1.1773102196994678,
+      "worst_change_pct": -30.50572328670482,
+      "best_change_pct": 80.93079962155943,
+      "first_year": 2002,
+      "last_year": 2023
+     },
+     "6": {
+      "years": 22,
+      "years_up": 12,
+      "median_change_pct": 4.408070632566852,
+      "worst_change_pct": -34.42676435794936,
+      "best_change_pct": 76.51533308655492,
+      "first_year": 2002,
+      "last_year": 2023
+     }
+    }
+   }
+  },
+  "maize": {
+   "kn": "\u0cae\u0cc6\u0c95\u0ccd\u0c95\u0cc6\u0c9c\u0ccb\u0cb3",
+   "base_week": "2026-11-16",
+   "base_price": 3088.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 2972.0,
+     "p25": 2999.0,
+     "p50": 3085.0,
+     "p75": 3130.0,
+     "p90": 3229.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 2925.0,
+     "p25": 2961.0,
+     "p50": 3127.0,
+     "p75": 3284.0,
+     "p90": 3353.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 2946.0,
+     "p25": 2976.0,
+     "p50": 3225.0,
+     "p75": 3326.0,
+     "p90": 3393.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 2850.0,
+     "p25": 2962.0,
+     "p50": 3225.0,
+     "p75": 3378.0,
+     "p90": 3484.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 2716.0,
+     "p25": 2958.0,
+     "p50": 3216.0,
+     "p75": 3439.0,
+     "p90": 3743.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 2193.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 2200.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 2229.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 2231.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 2234.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 2269.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 2294.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 2278.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 2276.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 2256.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 2270.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 2281.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 2296.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 2306.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 2311.0
+    },
+    {
+     "week": "2025-03-03",
+     "price": 2290.0
+    },
+    {
+     "week": "2025-03-10",
+     "price": 2378.0
+    },
+    {
+     "week": "2025-03-17",
+     "price": 2349.0
+    },
+    {
+     "week": "2025-03-24",
+     "price": 2355.0
+    },
+    {
+     "week": "2025-03-31",
+     "price": 2333.0
+    },
+    {
+     "week": "2025-04-07",
+     "price": 2318.0
+    },
+    {
+     "week": "2025-04-14",
+     "price": 2320.0
+    },
+    {
+     "week": "2025-04-21",
+     "price": 2292.0
+    },
+    {
+     "week": "2025-04-28",
+     "price": 2274.0
+    },
+    {
+     "week": "2025-05-05",
+     "price": 2276.0
+    },
+    {
+     "week": "2025-05-12",
+     "price": 2277.0
+    },
+    {
+     "week": "2025-05-19",
+     "price": 2263.0
+    },
+    {
+     "week": "2025-05-26",
+     "price": 2259.0
+    },
+    {
+     "week": "2025-06-02",
+     "price": 2251.0
+    },
+    {
+     "week": "2025-06-09",
+     "price": 2247.0
+    },
+    {
+     "week": "2025-06-16",
+     "price": 2251.0
+    },
+    {
+     "week": "2025-06-23",
+     "price": 2261.0
+    },
+    {
+     "week": "2025-06-30",
+     "price": 2286.0
+    },
+    {
+     "week": "2025-07-07",
+     "price": 2442.0
+    },
+    {
+     "week": "2025-07-14",
+     "price": 2416.0
+    },
+    {
+     "week": "2025-07-21",
+     "price": 2475.0
+    },
+    {
+     "week": "2025-07-28",
+     "price": 2339.0
+    },
+    {
+     "week": "2025-10-06",
+     "price": 2095.0
+    },
+    {
+     "week": "2025-10-13",
+     "price": 1959.0
+    },
+    {
+     "week": "2025-10-27",
+     "price": 1837.0
+    },
+    {
+     "week": "2025-11-03",
+     "price": 1831.0
+    },
+    {
+     "week": "2026-06-29",
+     "price": 2133.0
+    },
+    {
+     "week": "2026-07-13",
+     "price": 2323.0
+    },
+    {
+     "week": "2026-07-20",
+     "price": 2292.0
+    },
+    {
+     "week": "2026-07-27",
+     "price": 2431.0
+    },
+    {
+     "week": "2026-08-03",
+     "price": 2510.0
+    },
+    {
+     "week": "2026-08-10",
+     "price": 2453.0
+    },
+    {
+     "week": "2026-08-17",
+     "price": 2514.0
+    },
+    {
+     "week": "2026-08-24",
+     "price": 2378.0
+    },
+    {
+     "week": "2026-08-31",
+     "price": 2541.0
+    },
+    {
+     "week": "2026-09-07",
+     "price": 2561.0
+    },
+    {
+     "week": "2026-09-14",
+     "price": 2610.0
+    },
+    {
+     "week": "2026-09-21",
+     "price": 2527.0
+    },
+    {
+     "week": "2026-09-28",
+     "price": 2543.0
+    },
+    {
+     "week": "2026-10-05",
+     "price": 2500.0
+    },
+    {
+     "week": "2026-10-12",
+     "price": 2606.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 2671.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 2878.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 3013.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 3046.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 3088.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2026-27",
+    "price": 2410.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "season",
+      "share": 0.481,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.289,
+      "direction": "up",
+      "values": {
+       "vs_13w_pct": 22.9
+      },
+      "text": "Price is +23% vs 13 weeks ago; pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     },
+     {
+      "family": "msp",
+      "share": 0.23,
+      "direction": "down",
+      "values": {
+       "vs_msp_pct": 28.2
+      },
+      "text": "Market index is +28% vs the latest MSP; pushes the outlook down.",
+      "source": "S23 CACP",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.2703369447,
+      "water_anom": -0.3078631583,
+      "msp_gap": 0.248037158
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 23,
+      "years_up": 17,
+      "median_change_pct": 2.360065406822942,
+      "worst_change_pct": -3.315772492672564,
+      "best_change_pct": 20.157978273321064,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 23,
+      "years_up": 18,
+      "median_change_pct": 3.3994475401223134,
+      "worst_change_pct": -3.217681312448706,
+      "best_change_pct": 32.36471053172634,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 23,
+      "years_up": 17,
+      "median_change_pct": 4.996358282341973,
+      "worst_change_pct": -14.882336356790237,
+      "best_change_pct": 37.092659309349244,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "4": {
+      "years": 23,
+      "years_up": 19,
+      "median_change_pct": 6.893641446738985,
+      "worst_change_pct": -17.587285578486423,
+      "best_change_pct": 46.44289047380317,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "6": {
+      "years": 23,
+      "years_up": 21,
+      "median_change_pct": 8.862441999639593,
+      "worst_change_pct": -20.606304616758763,
+      "best_change_pct": 53.91959967291928,
+      "first_year": 2002,
+      "last_year": 2024
+     }
+    }
+   }
+  },
+  "onion": {
+   "kn": "\u0c88\u0cb0\u0cc1\u0cb3\u0ccd\u0cb3\u0cbf",
+   "base_week": "2026-11-16",
+   "base_price": 4000.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 2285.0,
+     "p25": 2920.0,
+     "p50": 3854.0,
+     "p75": 4536.0,
+     "p90": 5442.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 2027.0,
+     "p25": 2608.0,
+     "p50": 3518.0,
+     "p75": 4120.0,
+     "p90": 5116.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 1868.0,
+     "p25": 2335.0,
+     "p50": 3428.0,
+     "p75": 4265.0,
+     "p90": 5520.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 1825.0,
+     "p25": 2296.0,
+     "p50": 3446.0,
+     "p75": 4519.0,
+     "p90": 5870.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 3352.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 3711.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 3991.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 3961.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 3045.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 2568.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 2676.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 2641.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 2530.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 2680.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 2416.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 2414.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 2637.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 2759.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 2390.0
+    },
+    {
+     "week": "2025-03-03",
+     "price": 2406.0
+    },
+    {
+     "week": "2025-03-10",
+     "price": 2239.0
+    },
+    {
+     "week": "2025-03-17",
+     "price": 1890.0
+    },
+    {
+     "week": "2025-03-24",
+     "price": 1555.0
+    },
+    {
+     "week": "2025-03-31",
+     "price": 1586.0
+    },
+    {
+     "week": "2025-04-07",
+     "price": 1587.0
+    },
+    {
+     "week": "2025-04-14",
+     "price": 1502.0
+    },
+    {
+     "week": "2025-04-21",
+     "price": 1572.0
+    },
+    {
+     "week": "2025-04-28",
+     "price": 1566.0
+    },
+    {
+     "week": "2025-05-05",
+     "price": 1586.0
+    },
+    {
+     "week": "2025-05-12",
+     "price": 1588.0
+    },
+    {
+     "week": "2025-05-19",
+     "price": 1600.0
+    },
+    {
+     "week": "2025-05-26",
+     "price": 1634.0
+    },
+    {
+     "week": "2025-06-02",
+     "price": 1779.0
+    },
+    {
+     "week": "2025-06-09",
+     "price": 1809.0
+    },
+    {
+     "week": "2025-06-16",
+     "price": 1878.0
+    },
+    {
+     "week": "2025-06-23",
+     "price": 1881.0
+    },
+    {
+     "week": "2025-06-30",
+     "price": 1964.0
+    },
+    {
+     "week": "2025-07-07",
+     "price": 1989.0
+    },
+    {
+     "week": "2025-07-14",
+     "price": 1849.0
+    },
+    {
+     "week": "2025-07-21",
+     "price": 1826.0
+    },
+    {
+     "week": "2025-07-28",
+     "price": 1797.0
+    },
+    {
+     "week": "2025-08-04",
+     "price": 1784.0
+    },
+    {
+     "week": "2025-08-11",
+     "price": 1771.0
+    },
+    {
+     "week": "2025-08-18",
+     "price": 1791.0
+    },
+    {
+     "week": "2025-08-25",
+     "price": 1843.0
+    },
+    {
+     "week": "2025-09-01",
+     "price": 1815.0
+    },
+    {
+     "week": "2025-09-08",
+     "price": 1800.0
+    },
+    {
+     "week": "2025-09-15",
+     "price": 1800.0
+    },
+    {
+     "week": "2025-09-22",
+     "price": 1797.0
+    },
+    {
+     "week": "2025-09-29",
+     "price": 1980.0
+    },
+    {
+     "week": "2025-10-06",
+     "price": 1616.0
+    },
+    {
+     "week": "2025-10-13",
+     "price": 1647.0
+    },
+    {
+     "week": "2025-10-20",
+     "price": 1694.0
+    },
+    {
+     "week": "2025-10-27",
+     "price": 1650.0
+    },
+    {
+     "week": "2025-11-03",
+     "price": 1312.0
+    },
+    {
+     "week": "2026-06-22",
+     "price": 1450.0
+    },
+    {
+     "week": "2026-06-29",
+     "price": 1813.0
+    },
+    {
+     "week": "2026-07-06",
+     "price": 1993.0
+    },
+    {
+     "week": "2026-07-13",
+     "price": 2190.0
+    },
+    {
+     "week": "2026-07-20",
+     "price": 2190.0
+    },
+    {
+     "week": "2026-07-27",
+     "price": 2227.0
+    },
+    {
+     "week": "2026-08-03",
+     "price": 2200.0
+    },
+    {
+     "week": "2026-08-10",
+     "price": 2493.0
+    },
+    {
+     "week": "2026-08-17",
+     "price": 2339.0
+    },
+    {
+     "week": "2026-08-24",
+     "price": 3706.0
+    },
+    {
+     "week": "2026-08-31",
+     "price": 4219.0
+    },
+    {
+     "week": "2026-09-07",
+     "price": 4229.0
+    },
+    {
+     "week": "2026-09-14",
+     "price": 3799.0
+    },
+    {
+     "week": "2026-09-21",
+     "price": 3916.0
+    },
+    {
+     "week": "2026-09-28",
+     "price": 3834.0
+    },
+    {
+     "week": "2026-10-05",
+     "price": 3617.0
+    },
+    {
+     "week": "2026-10-12",
+     "price": 3583.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 3617.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 3956.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 3771.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 3800.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 4000.0
+    }
+   ],
+   "msp": null,
+   "guards": [
+    "out_of_range"
+   ],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "season",
+      "share": 0.799,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.2,
+      "direction": "up",
+      "values": {
+       "vs_13w_pct": 71.0
+      },
+      "text": "Price is +71% vs 13 weeks ago; pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom"
+     ],
+     "current": {
+      "sw_dep": -0.2134328942,
+      "water_anom": -0.0949305354
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 23,
+      "years_up": 8,
+      "median_change_pct": -4.09080173100469,
+      "worst_change_pct": -58.84710421926238,
+      "best_change_pct": 106.99702233923799,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 23,
+      "years_up": 6,
+      "median_change_pct": -25.61710881975693,
+      "worst_change_pct": -68.36244281286464,
+      "best_change_pct": 133.42683341156132,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 23,
+      "years_up": 2,
+      "median_change_pct": -38.63625440607961,
+      "worst_change_pct": -69.31886477103293,
+      "best_change_pct": 54.102157061554344,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "4": {
+      "years": 23,
+      "years_up": 1,
+      "median_change_pct": -39.44095246431621,
+      "worst_change_pct": -70.13669888782195,
+      "best_change_pct": 50.03786128955632,
+      "first_year": 2002,
+      "last_year": 2024
+     }
+    }
+   }
+  },
+  "paddy": {
+   "kn": "\u0cad\u0ca4\u0ccd\u0ca4",
+   "base_week": "2026-11-16",
+   "base_price": 2977.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 2753.0,
+     "p25": 2814.0,
+     "p50": 2988.0,
+     "p75": 3046.0,
+     "p90": 3091.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 2667.0,
+     "p25": 2743.0,
+     "p50": 2985.0,
+     "p75": 3090.0,
+     "p90": 3131.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 2628.0,
+     "p25": 2662.0,
+     "p50": 2991.0,
+     "p75": 3144.0,
+     "p90": 3180.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 2558.0,
+     "p25": 2628.0,
+     "p50": 3019.0,
+     "p75": 3173.0,
+     "p90": 3231.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 2405.0,
+     "p25": 2612.0,
+     "p50": 3017.0,
+     "p75": 3254.0,
+     "p90": 3535.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 2329.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 2065.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 2305.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 2262.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 2206.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 2212.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 2181.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 2212.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 2169.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 2289.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 2239.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 2331.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 2332.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 2315.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 2342.0
+    },
+    {
+     "week": "2025-03-03",
+     "price": 2294.0
+    },
+    {
+     "week": "2025-05-19",
+     "price": 2358.0
+    },
+    {
+     "week": "2025-05-26",
+     "price": 2320.0
+    },
+    {
+     "week": "2025-06-02",
+     "price": 2323.0
+    },
+    {
+     "week": "2025-06-09",
+     "price": 2305.0
+    },
+    {
+     "week": "2025-06-16",
+     "price": 2321.0
+    },
+    {
+     "week": "2025-06-23",
+     "price": 2254.0
+    },
+    {
+     "week": "2025-06-30",
+     "price": 2325.0
+    },
+    {
+     "week": "2025-07-07",
+     "price": 2224.0
+    },
+    {
+     "week": "2025-07-14",
+     "price": 2300.0
+    },
+    {
+     "week": "2025-07-21",
+     "price": 2307.0
+    },
+    {
+     "week": "2025-07-28",
+     "price": 2345.0
+    },
+    {
+     "week": "2025-10-27",
+     "price": 2475.0
+    },
+    {
+     "week": "2025-11-03",
+     "price": 2500.0
+    },
+    {
+     "week": "2026-06-22",
+     "price": 2411.0
+    },
+    {
+     "week": "2026-06-29",
+     "price": 2433.0
+    },
+    {
+     "week": "2026-07-06",
+     "price": 2455.0
+    },
+    {
+     "week": "2026-07-13",
+     "price": 2604.0
+    },
+    {
+     "week": "2026-07-20",
+     "price": 2491.0
+    },
+    {
+     "week": "2026-07-27",
+     "price": 2587.0
+    },
+    {
+     "week": "2026-08-03",
+     "price": 2614.0
+    },
+    {
+     "week": "2026-08-10",
+     "price": 2696.0
+    },
+    {
+     "week": "2026-08-17",
+     "price": 2723.0
+    },
+    {
+     "week": "2026-08-24",
+     "price": 2492.0
+    },
+    {
+     "week": "2026-08-31",
+     "price": 2602.0
+    },
+    {
+     "week": "2026-09-07",
+     "price": 2618.0
+    },
+    {
+     "week": "2026-09-14",
+     "price": 2543.0
+    },
+    {
+     "week": "2026-09-21",
+     "price": 2727.0
+    },
+    {
+     "week": "2026-09-28",
+     "price": 2598.0
+    },
+    {
+     "week": "2026-10-05",
+     "price": 2731.0
+    },
+    {
+     "week": "2026-10-12",
+     "price": 2774.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 2595.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 2800.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 2830.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 2915.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 2977.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2026-27",
+    "price": 2441.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "price",
+      "share": 0.555,
+      "direction": "up",
+      "values": {
+       "vs_13w_pct": 9.3
+      },
+      "text": "Price is +9% vs 13 weeks ago; pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     },
+     {
+      "family": "msp",
+      "share": 0.432,
+      "direction": "down",
+      "values": {
+       "vs_msp_pct": 22.0
+      },
+      "text": "Market index is +22% vs the latest MSP; pushes the outlook down.",
+      "source": "S23 CACP",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.2826246859,
+      "water_anom": -0.289659497,
+      "msp_gap": 0.1984709222
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 21,
+      "years_up": 16,
+      "median_change_pct": 1.0914450887883564,
+      "worst_change_pct": -5.401917522504962,
+      "best_change_pct": 11.534673892654057,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 21,
+      "years_up": 16,
+      "median_change_pct": 1.229568652771773,
+      "worst_change_pct": -5.259499188974526,
+      "best_change_pct": 14.865936345175834,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 20,
+      "years_up": 16,
+      "median_change_pct": 1.988801798920492,
+      "worst_change_pct": -5.655286667573689,
+      "best_change_pct": 13.712045778891957,
+      "first_year": 2003,
+      "last_year": 2022
+     },
+     "4": {
+      "years": 20,
+      "years_up": 16,
+      "median_change_pct": 1.9255963550434574,
+      "worst_change_pct": -5.32190677829475,
+      "best_change_pct": 14.004946546777886,
+      "first_year": 2003,
+      "last_year": 2022
+     },
+     "6": {
+      "years": 22,
+      "years_up": 16,
+      "median_change_pct": 1.8387343699369119,
+      "worst_change_pct": -6.21644672254098,
+      "best_change_pct": 16.252076090786716,
+      "first_year": 2003,
+      "last_year": 2024
+     }
+    }
+   }
+  },
+  "potato": {
+   "kn": "\u0c86\u0cb2\u0cc2\u0c97\u0ca1\u0ccd\u0ca1\u0cc6",
+   "base_week": "2026-11-16",
+   "base_price": 1719.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 1204.0,
+     "p25": 1376.0,
+     "p50": 1558.0,
+     "p75": 1780.0,
+     "p90": 1947.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 1131.0,
+     "p25": 1327.0,
+     "p50": 1558.0,
+     "p75": 1835.0,
+     "p90": 2012.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 1056.0,
+     "p25": 1234.0,
+     "p50": 1483.0,
+     "p75": 1885.0,
+     "p90": 2134.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 1041.0,
+     "p25": 1228.0,
+     "p50": 1498.0,
+     "p75": 1963.0,
+     "p90": 2210.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 2762.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 2700.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 2700.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 2712.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 2745.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 2617.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 2522.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 2467.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 2587.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 2500.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 2277.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 2000.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 1952.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 1931.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 1945.0
+    },
+    {
+     "week": "2025-03-03",
+     "price": 2000.0
+    },
+    {
+     "week": "2025-03-10",
+     "price": 1950.0
+    },
+    {
+     "week": "2025-03-17",
+     "price": 1835.0
+    },
+    {
+     "week": "2025-03-24",
+     "price": 1848.0
+    },
+    {
+     "week": "2025-03-31",
+     "price": 1806.0
+    },
+    {
+     "week": "2025-04-07",
+     "price": 1803.0
+    },
+    {
+     "week": "2025-04-14",
+     "price": 1765.0
+    },
+    {
+     "week": "2025-04-21",
+     "price": 1879.0
+    },
+    {
+     "week": "2025-04-28",
+     "price": 1948.0
+    },
+    {
+     "week": "2025-05-05",
+     "price": 1899.0
+    },
+    {
+     "week": "2025-05-12",
+     "price": 1941.0
+    },
+    {
+     "week": "2025-05-19",
+     "price": 2000.0
+    },
+    {
+     "week": "2025-05-26",
+     "price": 2000.0
+    },
+    {
+     "week": "2025-06-02",
+     "price": 1954.0
+    },
+    {
+     "week": "2025-06-09",
+     "price": 1937.0
+    },
+    {
+     "week": "2025-06-16",
+     "price": 1917.0
+    },
+    {
+     "week": "2025-06-23",
+     "price": 1904.0
+    },
+    {
+     "week": "2025-06-30",
+     "price": 1912.0
+    },
+    {
+     "week": "2025-07-07",
+     "price": 1874.0
+    },
+    {
+     "week": "2025-07-14",
+     "price": 1870.0
+    },
+    {
+     "week": "2025-07-21",
+     "price": 1915.0
+    },
+    {
+     "week": "2025-07-28",
+     "price": 1904.0
+    },
+    {
+     "week": "2025-08-04",
+     "price": 1894.0
+    },
+    {
+     "week": "2025-08-11",
+     "price": 1856.0
+    },
+    {
+     "week": "2025-08-18",
+     "price": 1782.0
+    },
+    {
+     "week": "2025-08-25",
+     "price": 1957.0
+    },
+    {
+     "week": "2025-09-01",
+     "price": 1788.0
+    },
+    {
+     "week": "2025-09-08",
+     "price": 1777.0
+    },
+    {
+     "week": "2025-09-15",
+     "price": 1774.0
+    },
+    {
+     "week": "2025-09-22",
+     "price": 1764.0
+    },
+    {
+     "week": "2025-09-29",
+     "price": 1780.0
+    },
+    {
+     "week": "2025-10-06",
+     "price": 1771.0
+    },
+    {
+     "week": "2025-10-13",
+     "price": 1818.0
+    },
+    {
+     "week": "2025-10-20",
+     "price": 1906.0
+    },
+    {
+     "week": "2025-10-27",
+     "price": 2006.0
+    },
+    {
+     "week": "2025-11-03",
+     "price": 1949.0
+    },
+    {
+     "week": "2026-06-15",
+     "price": 1446.0
+    },
+    {
+     "week": "2026-06-22",
+     "price": 1500.0
+    },
+    {
+     "week": "2026-06-29",
+     "price": 1534.0
+    },
+    {
+     "week": "2026-07-06",
+     "price": 1562.0
+    },
+    {
+     "week": "2026-07-13",
+     "price": 1500.0
+    },
+    {
+     "week": "2026-07-20",
+     "price": 1565.0
+    },
+    {
+     "week": "2026-07-27",
+     "price": 1535.0
+    },
+    {
+     "week": "2026-08-03",
+     "price": 1625.0
+    },
+    {
+     "week": "2026-08-10",
+     "price": 1600.0
+    },
+    {
+     "week": "2026-08-17",
+     "price": 1841.0
+    },
+    {
+     "week": "2026-08-24",
+     "price": 1675.0
+    },
+    {
+     "week": "2026-08-31",
+     "price": 1685.0
+    },
+    {
+     "week": "2026-09-07",
+     "price": 1659.0
+    },
+    {
+     "week": "2026-09-14",
+     "price": 1682.0
+    },
+    {
+     "week": "2026-09-21",
+     "price": 1665.0
+    },
+    {
+     "week": "2026-09-28",
+     "price": 1648.0
+    },
+    {
+     "week": "2026-10-05",
+     "price": 1767.0
+    },
+    {
+     "week": "2026-10-12",
+     "price": 1698.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 1695.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 1695.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 1918.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 1711.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 1719.0
+    }
+   ],
+   "msp": null,
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "season",
+      "share": 0.893,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.106,
+      "direction": "up",
+      "values": {
+       "vs_13w_pct": -6.6
+      },
+      "text": "Price is -7% vs 13 weeks ago; pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom"
+     ],
+     "current": {
+      "sw_dep": -0.2165313873,
+      "water_anom": -0.0241932665
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 22,
+      "years_up": 6,
+      "median_change_pct": -7.878865239728472,
+      "worst_change_pct": -29.398861696667645,
+      "best_change_pct": 36.11693842840593,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 22,
+      "years_up": 5,
+      "median_change_pct": -11.485903082883887,
+      "worst_change_pct": -45.54577874750451,
+      "best_change_pct": 17.70419743561269,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 22,
+      "years_up": 6,
+      "median_change_pct": -19.35563215008923,
+      "worst_change_pct": -53.74008211437686,
+      "best_change_pct": 9.193180040791882,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "4": {
+      "years": 22,
+      "years_up": 8,
+      "median_change_pct": -15.319336454334298,
+      "worst_change_pct": -53.09129922653534,
+      "best_change_pct": 29.761208878960478,
+      "first_year": 2002,
+      "last_year": 2024
+     }
+    }
+   }
+  },
+  "ragi": {
+   "kn": "\u0cb0\u0cbe\u0c97\u0cbf",
+   "base_week": "2026-11-16",
+   "base_price": 3340.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 3362.0,
+     "p25": 3455.0,
+     "p50": 3590.0,
+     "p75": 3620.0,
+     "p90": 3786.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 3361.0,
+     "p25": 3456.0,
+     "p50": 3642.0,
+     "p75": 3708.0,
+     "p90": 3876.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 3361.0,
+     "p25": 3453.0,
+     "p50": 3714.0,
+     "p75": 3947.0,
+     "p90": 4048.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 3328.0,
+     "p25": 3440.0,
+     "p50": 3706.0,
+     "p75": 3903.0,
+     "p90": 4185.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 3249.0,
+     "p25": 3429.0,
+     "p50": 3763.0,
+     "p75": 4022.0,
+     "p90": 4385.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 3122.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 3095.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 3098.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 3132.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 3157.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 3087.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 3206.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 3205.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 3230.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 3205.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 3290.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 3293.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 3316.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 3315.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 3179.0
+    },
+    {
+     "week": "2025-03-03",
+     "price": 3104.0
+    },
+    {
+     "week": "2026-08-31",
+     "price": 3350.0
+    },
+    {
+     "week": "2026-09-07",
+     "price": 3331.0
+    },
+    {
+     "week": "2026-09-14",
+     "price": 3331.0
+    },
+    {
+     "week": "2026-09-21",
+     "price": 3300.0
+    },
+    {
+     "week": "2026-09-28",
+     "price": 3280.0
+    },
+    {
+     "week": "2026-10-05",
+     "price": 3345.0
+    },
+    {
+     "week": "2026-10-12",
+     "price": 3401.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 3491.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 3418.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 3358.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 3339.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 3340.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2026-27",
+    "price": 5205.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "msp",
+      "share": 0.769,
+      "direction": "up",
+      "values": {
+       "vs_msp_pct": -35.8
+      },
+      "text": "Market index is -36% vs the latest MSP; pushes the outlook up.",
+      "source": "S23 CACP",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.215,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.2155033889,
+      "water_anom": -0.3194220408,
+      "msp_gap": -0.4435070243
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 22,
+      "years_up": 14,
+      "median_change_pct": 2.2987960460462364,
+      "worst_change_pct": -5.234111118644391,
+      "best_change_pct": 10.020767963430032,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 22,
+      "years_up": 13,
+      "median_change_pct": 3.678919499956934,
+      "worst_change_pct": -8.808548030700091,
+      "best_change_pct": 14.891866428740341,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 21,
+      "years_up": 13,
+      "median_change_pct": 3.2500171063647887,
+      "worst_change_pct": -6.4379436465401,
+      "best_change_pct": 21.36436623023059,
+      "first_year": 2003,
+      "last_year": 2023
+     },
+     "4": {
+      "years": 21,
+      "years_up": 15,
+      "median_change_pct": 5.258569259966528,
+      "worst_change_pct": -7.56788811092155,
+      "best_change_pct": 23.06723406319382,
+      "first_year": 2003,
+      "last_year": 2023
+     },
+     "6": {
+      "years": 21,
+      "years_up": 13,
+      "median_change_pct": 6.462861902573147,
+      "worst_change_pct": -11.148314628020927,
+      "best_change_pct": 19.029980213701457,
+      "first_year": 2003,
+      "last_year": 2023
+     }
+    }
+   }
+  },
+  "soyabean": {
+   "kn": "\u0cb8\u0ccb\u0caf\u0cbe\u0cac\u0cc0\u0ca8\u0ccd",
+   "base_week": "2026-11-16",
+   "base_price": 7295.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 6680.0,
+     "p25": 7122.0,
+     "p50": 7669.0,
+     "p75": 7996.0,
+     "p90": 8159.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 6493.0,
+     "p25": 6985.0,
+     "p50": 7677.0,
+     "p75": 8149.0,
+     "p90": 8449.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 6569.0,
+     "p25": 6978.0,
+     "p50": 7728.0,
+     "p75": 8652.0,
+     "p90": 9247.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 6575.0,
+     "p25": 7030.0,
+     "p50": 7787.0,
+     "p75": 8684.0,
+     "p90": 9442.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 6221.0,
+     "p25": 6857.0,
+     "p50": 7748.0,
+     "p75": 8706.0,
+     "p90": 9912.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 4016.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 4022.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 4021.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 3986.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 3994.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 4027.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 3988.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 4030.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 4060.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 3919.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 4025.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 4001.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 3986.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 3984.0
+    },
+    {
+     "week": "2026-09-28",
+     "price": 5444.0
+    },
+    {
+     "week": "2026-10-05",
+     "price": 5538.0
+    },
+    {
+     "week": "2026-10-12",
+     "price": 5807.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 6349.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 6889.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 6963.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 7061.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 7295.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2026-27",
+    "price": 5708.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "msp",
+      "share": 0.474,
+      "direction": "down",
+      "values": {
+       "vs_msp_pct": 27.8
+      },
+      "text": "Market index is +28% vs the latest MSP; pushes the outlook down.",
+      "source": "S23 CACP",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.413,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     },
+     {
+      "family": "season",
+      "share": 0.114,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.4334949875,
+      "water_anom": -0.0132492022,
+      "msp_gap": 0.2452917947
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 16,
+      "years_up": 9,
+      "median_change_pct": 2.0880603392090524,
+      "worst_change_pct": -9.022970703018663,
+      "best_change_pct": 29.41078302930635,
+      "first_year": 2007,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 16,
+      "years_up": 11,
+      "median_change_pct": 6.586515735093257,
+      "worst_change_pct": -10.617296226048545,
+      "best_change_pct": 31.997494135970594,
+      "first_year": 2007,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 14,
+      "years_up": 9,
+      "median_change_pct": 5.411506198033478,
+      "worst_change_pct": -11.798886555214704,
+      "best_change_pct": 31.97074786324905,
+      "first_year": 2007,
+      "last_year": 2023
+     },
+     "4": {
+      "years": 15,
+      "years_up": 13,
+      "median_change_pct": 13.632371714115576,
+      "worst_change_pct": -9.653299914469804,
+      "best_change_pct": 53.56065083393806,
+      "first_year": 2007,
+      "last_year": 2023
+     },
+     "6": {
+      "years": 15,
+      "years_up": 12,
+      "median_change_pct": 9.386120425803934,
+      "worst_change_pct": -11.202582891299173,
+      "best_change_pct": 72.90007485950876,
+      "first_year": 2007,
+      "last_year": 2023
+     }
+    }
+   }
+  },
+  "sunflower": {
+   "kn": "\u0cb8\u0cc2\u0cb0\u0ccd\u0caf\u0c95\u0cbe\u0c82\u0ca4\u0cbf",
+   "base_week": "2026-11-16",
+   "base_price": 7521.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 6759.0,
+     "p25": 7302.0,
+     "p50": 7339.0,
+     "p75": 7742.0,
+     "p90": 8048.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 6628.0,
+     "p25": 7189.0,
+     "p50": 7351.0,
+     "p75": 7964.0,
+     "p90": 8304.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 6352.0,
+     "p25": 6929.0,
+     "p50": 7257.0,
+     "p75": 7994.0,
+     "p90": 8479.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 6336.0,
+     "p25": 6833.0,
+     "p50": 7283.0,
+     "p75": 8126.0,
+     "p90": 8767.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 6112.0,
+     "p25": 6799.0,
+     "p50": 7407.0,
+     "p75": 8392.0,
+     "p90": 9397.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 5830.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 5758.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 5945.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 5931.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 5734.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 5632.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 5868.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 5718.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 5873.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 5914.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 6004.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 6041.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 5995.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 5887.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 5804.0
+    },
+    {
+     "week": "2025-04-14",
+     "price": 5279.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 8134.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 7712.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 7817.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 7611.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 7521.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2026-27",
+    "price": 8343.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "season",
+      "share": 0.405,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.257,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.2713206615,
+      "water_anom": -0.1457286029,
+      "msp_gap": -0.1037256076
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 23,
+      "years_up": 11,
+      "median_change_pct": -0.35230189826720437,
+      "worst_change_pct": -16.477768247507086,
+      "best_change_pct": 29.982719898940992,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 23,
+      "years_up": 12,
+      "median_change_pct": 0.9481449729265901,
+      "worst_change_pct": -18.297909332061167,
+      "best_change_pct": 41.298058419443095,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 22,
+      "years_up": 8,
+      "median_change_pct": -2.507510530022461,
+      "worst_change_pct": -20.797789056610107,
+      "best_change_pct": 47.26418521496167,
+      "first_year": 2002,
+      "last_year": 2023
+     },
+     "4": {
+      "years": 22,
+      "years_up": 9,
+      "median_change_pct": -2.542376569409188,
+      "worst_change_pct": -18.89959263076405,
+      "best_change_pct": 42.03379317604152,
+      "first_year": 2002,
+      "last_year": 2023
+     },
+     "6": {
+      "years": 22,
+      "years_up": 10,
+      "median_change_pct": -0.7308729009744663,
+      "worst_change_pct": -23.833410820642975,
+      "best_change_pct": 24.887295253376294,
+      "first_year": 2002,
+      "last_year": 2023
+     }
+    }
+   }
+  },
+  "tur": {
+   "kn": "\u0ca4\u0cca\u0c97\u0cb0\u0cbf",
+   "base_week": "2026-11-16",
+   "base_price": 9599.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 8178.0,
+     "p25": 8778.0,
+     "p50": 9383.0,
+     "p75": 10572.0,
+     "p90": 10693.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 8151.0,
+     "p25": 8745.0,
+     "p50": 9349.0,
+     "p75": 10769.0,
+     "p90": 10948.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 7762.0,
+     "p25": 8455.0,
+     "p50": 9357.0,
+     "p75": 11079.0,
+     "p90": 11289.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 7327.0,
+     "p25": 8368.0,
+     "p50": 9402.0,
+     "p75": 11284.0,
+     "p90": 11696.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 7098.0,
+     "p25": 8344.0,
+     "p50": 9473.0,
+     "p75": 11564.0,
+     "p90": 12456.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 8889.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 9998.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 9982.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 9468.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 8485.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 7911.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 7594.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 7322.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 7139.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 7252.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 7015.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 6806.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 7101.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 6994.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 6965.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 10012.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 9599.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2026-27",
+    "price": 8450.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "msp",
+      "share": 0.419,
+      "direction": "down",
+      "values": {
+       "vs_msp_pct": 13.6
+      },
+      "text": "Market index is +14% vs the latest MSP; pushes the outlook down.",
+      "source": "S23 CACP",
+      "weights_source": null
+     },
+     {
+      "family": "season",
+      "share": 0.388,
+      "direction": "down",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook down.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.192,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.3607751371,
+      "water_anom": -0.4253889588,
+      "msp_gap": 0.1274928175
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 21,
+      "years_up": 9,
+      "median_change_pct": -3.907549636108898,
+      "worst_change_pct": -23.199525688435163,
+      "best_change_pct": 13.681810552946683,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 21,
+      "years_up": 10,
+      "median_change_pct": -2.814158056043803,
+      "worst_change_pct": -33.208396471441716,
+      "best_change_pct": 19.004406890024338,
+      "first_year": 2003,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 20,
+      "years_up": 7,
+      "median_change_pct": -1.1131113876314713,
+      "worst_change_pct": -38.00702164479425,
+      "best_change_pct": 21.939976949565576,
+      "first_year": 2003,
+      "last_year": 2023
+     },
+     "4": {
+      "years": 20,
+      "years_up": 8,
+      "median_change_pct": -2.272042360398041,
+      "worst_change_pct": -40.370058795724404,
+      "best_change_pct": 27.11784799859849,
+      "first_year": 2003,
+      "last_year": 2023
+     },
+     "6": {
+      "years": 20,
+      "years_up": 9,
+      "median_change_pct": -1.0978111043683736,
+      "worst_change_pct": -39.31869926457411,
+      "best_change_pct": 43.071934445454914,
+      "first_year": 2003,
+      "last_year": 2023
+     }
+    }
+   }
+  },
+  "wheat": {
+   "kn": "\u0c97\u0ccb\u0ca7\u0cbf",
+   "base_week": "2026-11-16",
+   "base_price": 3500.0,
+   "windows": [
+    {
+     "h": 1,
+     "window_start": "2026-12-28",
+     "window_end": "2027-01-24",
+     "days_to_window": 35,
+     "p10": 3306.0,
+     "p25": 3410.0,
+     "p50": 3542.0,
+     "p75": 3603.0,
+     "p90": 3742.0
+    },
+    {
+     "h": 2,
+     "window_start": "2027-01-25",
+     "window_end": "2027-02-21",
+     "days_to_window": 63,
+     "p10": 3253.0,
+     "p25": 3367.0,
+     "p50": 3558.0,
+     "p75": 3650.0,
+     "p90": 3795.0
+    },
+    {
+     "h": 3,
+     "window_start": "2027-03-01",
+     "window_end": "2027-03-28",
+     "days_to_window": 98,
+     "p10": 3226.0,
+     "p25": 3342.0,
+     "p50": 3571.0,
+     "p75": 3704.0,
+     "p90": 3860.0
+    },
+    {
+     "h": 4,
+     "window_start": "2027-03-29",
+     "window_end": "2027-04-25",
+     "days_to_window": 126,
+     "p10": 3240.0,
+     "p25": 3344.0,
+     "p50": 3566.0,
+     "p75": 3759.0,
+     "p90": 3940.0
+    },
+    {
+     "h": 6,
+     "window_start": "2027-05-24",
+     "window_end": "2027-06-20",
+     "days_to_window": 182,
+     "p10": 3048.0,
+     "p25": 3298.0,
+     "p50": 3576.0,
+     "p75": 3807.0,
+     "p90": 4157.0
+    }
+   ],
+   "slices": {
+    "1": "research",
+    "2": "research",
+    "3": "research",
+    "4": "research",
+    "6": "research"
+   },
+   "history": [
+    {
+     "week": "2024-11-18",
+     "price": 3238.0
+    },
+    {
+     "week": "2024-11-25",
+     "price": 3238.0
+    },
+    {
+     "week": "2024-12-02",
+     "price": 3229.0
+    },
+    {
+     "week": "2024-12-09",
+     "price": 3245.0
+    },
+    {
+     "week": "2024-12-16",
+     "price": 3157.0
+    },
+    {
+     "week": "2024-12-23",
+     "price": 3238.0
+    },
+    {
+     "week": "2024-12-30",
+     "price": 3238.0
+    },
+    {
+     "week": "2025-01-06",
+     "price": 3238.0
+    },
+    {
+     "week": "2025-01-13",
+     "price": 3198.0
+    },
+    {
+     "week": "2025-01-20",
+     "price": 3351.0
+    },
+    {
+     "week": "2025-01-27",
+     "price": 3318.0
+    },
+    {
+     "week": "2025-02-03",
+     "price": 3460.0
+    },
+    {
+     "week": "2025-02-10",
+     "price": 3451.0
+    },
+    {
+     "week": "2025-02-17",
+     "price": 3365.0
+    },
+    {
+     "week": "2025-02-24",
+     "price": 3204.0
+    },
+    {
+     "week": "2025-03-10",
+     "price": 3225.0
+    },
+    {
+     "week": "2025-05-12",
+     "price": 2688.0
+    },
+    {
+     "week": "2025-05-19",
+     "price": 3037.0
+    },
+    {
+     "week": "2025-06-23",
+     "price": 3700.0
+    },
+    {
+     "week": "2025-06-30",
+     "price": 3225.0
+    },
+    {
+     "week": "2025-07-07",
+     "price": 3114.0
+    },
+    {
+     "week": "2025-07-14",
+     "price": 3098.0
+    },
+    {
+     "week": "2026-10-19",
+     "price": 2864.0
+    },
+    {
+     "week": "2026-10-26",
+     "price": 3046.0
+    },
+    {
+     "week": "2026-11-02",
+     "price": 2764.0
+    },
+    {
+     "week": "2026-11-09",
+     "price": 3308.0
+    },
+    {
+     "week": "2026-11-16",
+     "price": 3500.0
+    }
+   ],
+   "msp": {
+    "crop_year": "2025-26",
+    "price": 2585.0
+   },
+   "guards": [],
+   "evidence": {
+    "drivers": [
+     {
+      "family": "msp",
+      "share": 0.632,
+      "direction": "down",
+      "values": {
+       "vs_msp_pct": 35.4
+      },
+      "text": "Market index is +35% vs the latest MSP; pushes the outlook down.",
+      "source": "S23 CACP",
+      "weights_source": null
+     },
+     {
+      "family": "price",
+      "share": 0.33,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b data.gov.in (Karnataka mandis)",
+      "weights_source": null
+     },
+     {
+      "family": "season",
+      "share": 0.038,
+      "direction": "up",
+      "values": {},
+      "text": "The usual seasonal pattern for this time of year pushes the outlook up.",
+      "source": "S3b history, training years only",
+      "weights_source": null
+     }
+    ],
+    "analogs": {
+     "analogs": [],
+     "drivers": [
+      "sw_dep",
+      "water_anom",
+      "msp_gap"
+     ],
+     "current": {
+      "sw_dep": -0.2318539919,
+      "water_anom": -0.1441899664,
+      "msp_gap": 0.3030329807
+     },
+     "enso": "el_nino",
+     "reason": "no close past year"
+    },
+    "base_rates": {
+     "1": {
+      "years": 22,
+      "years_up": 15,
+      "median_change_pct": 1.6295109319469203,
+      "worst_change_pct": -5.266172302531702,
+      "best_change_pct": 12.375693913688668,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "2": {
+      "years": 22,
+      "years_up": 17,
+      "median_change_pct": 1.9461904194558954,
+      "worst_change_pct": -6.834904352789984,
+      "best_change_pct": 11.017085077101818,
+      "first_year": 2002,
+      "last_year": 2024
+     },
+     "3": {
+      "years": 21,
+      "years_up": 13,
+      "median_change_pct": 3.591760677254907,
+      "worst_change_pct": -11.218018679166676,
+      "best_change_pct": 17.554643227881073,
+      "first_year": 2002,
+      "last_year": 2023
+     },
+     "4": {
+      "years": 21,
+      "years_up": 17,
+      "median_change_pct": 3.7392869236594795,
+      "worst_change_pct": -10.426824274437408,
+      "best_change_pct": 16.31012513335297,
+      "first_year": 2002,
+      "last_year": 2023
+     },
+     "6": {
+      "years": 21,
+      "years_up": 15,
+      "median_change_pct": 4.050643938256382,
+      "worst_change_pct": -18.495670189518044,
+      "best_change_pct": 18.650060342902552,
+      "first_year": 2002,
+      "last_year": 2023
+     }
+    }
+   }
+  }
+ }
+}

@@ -31,6 +31,51 @@ The forecaster was improved (v1→v3) while looking at development-period result
 untouched lockbox is the clean test. Glut warning: AUC 0.67; after calibration its Brier score (0.134) equals the
 base rate, so it is **not shown to farmers yet**.
 
+## Store or sell (F17, branch `f17-hold-or-sell`): research stage, measured honestly
+
+For 18 storable Karnataka crops (paddy, ragi, maize, tur, copra, arecanut, onion…) the app shows a weekly
+**price outlook 1–6 months ahead** (middle estimate and usual P10–P90 range of a state median index), the
+evidence behind it, and a **store-or-sell calculator** that takes the farmer's own costs in their own units
+(quintal/kg/tonne/bag; per month/year/one-time). Rules were **pre-registered before any result**
+(`docs/F17_PROTOCOL.md` v1 → v2.1, every change dated and justified), with a one-time lockbox for windows ending
+from 1 Dec 2025.
+
+Development ledger (walk-forward from 2015, monthly retrain, 54,870 scored forecasts; lower pinball loss is better;
+a family is kept only if it improves the pooled score **and** at least half of the crops):
+
+| Run | Adds | Pooled pinball | Decision |
+|---|---|---|---|
+| B0 / B1 | "price stays the same" / seasonal pattern | 0.04288 / 0.04409 | baselines |
+| R1 | price + season | 0.04131 | base spec |
+| R2 | + rainfall (ERA5, district-weighted) | 0.04140 | dropped (better in 48% of crops) |
+| R3 | + reservoir water (NWDP, checked command map) | 0.04190 | dropped (17%) |
+| **R4** | **+ MSP (CACP, conservative announcement dates)** | **0.04022** | **kept (70%)** → final spec |
+| R5 | + mandi arrivals (CEDA, 2003 →) | 0.04025 | dropped (43%) |
+
+Shuffle test: training on shuffled outcomes collapses to the baseline (MAE 0.1179 vs 0.1183): no leak found.
+
+**Pre-registered gates on the final spec (`reports/storage/20261127T015737Z_model_R4/`):**
+
+| Gate | Result |
+|---|---|
+| F1: middle estimate ≥ 5% better than the best baseline, with confidence | **9 / 117** crop × horizon slices (median gain −4.9% at 1 month, +2.2% at 4, +2.3% at 6) |
+| F2: P10–P90 covers 75–85% of outcomes | 53 / 117 (median coverage 79–81%) |
+| D1: "store only if even the bad case pays" beats selling now, at the central cost grid (5% commission, 1% loss/month, ₹10/q/month rent, 1%/month interest) | **0 / 22 crops** |
+
+**So no slice is enabled: every crop is shown as research only, and the app makes no store or sell call.** Why:
+prices do tend to be higher later (a perfect-foresight seller would have gained 0.4–10.9% per crop, 43.6% for
+onion), but the bad-case range a farmer has to survive is wider than what storage costs leave, so the cautious
+rule almost never says "store". One lead for the next version: the plain seasonal rule earned +10.9% on onion,
+far above our model (+0.3%). Gates were **not** re-tuned after seeing these results.
+
+**Limitations:** state index, not each farmer's mandi (the forecast change is applied to the farmer's own price);
+sparse recent data for some crops (paddy has an index in 51 of the last 104 weeks; 5 crops have no recent index
+and get no outlook); storage costs are a design grid until field data arrives; district weights for rain and water
+come from 2021+ arrivals (geography only; vs 2002–2014 weights the rain signal correlates 0.96–0.999, cotton 0.88);
+the reservoir map is a desk check, not yet signed off by an official. Development runs are stamped "DIRTY" only
+because the background downloader was still registering files in `data/manifest.json`; their code is commit
+`e1efe6b`. The lockbox (with the Chronos-2 challenger) has **not** been opened yet.
+
 ## Tomato photo check (validated, new)
 
 A close photo of one tomato gives its ripeness and **how many days until it is fully red at the village's

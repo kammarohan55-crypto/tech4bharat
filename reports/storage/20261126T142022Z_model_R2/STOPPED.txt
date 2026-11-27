@@ -1,0 +1,1 @@
+Stopped on 26 Nov 2026 before completion (protocol v2, D75): v1 code had the b1_q50 training leak. No score from this run was seen.

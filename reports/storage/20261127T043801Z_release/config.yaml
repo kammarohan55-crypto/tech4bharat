@@ -1,0 +1,17 @@
+kind: release
+features:
+- pos52
+- ret4
+- ret13
+- ret26
+- vol13
+- yoy
+- h
+- isow_sin
+- isow_cos
+- crop_code
+- b1_q50
+- msp_gap
+- msp_yoy
+model_run: 20261127T015737Z_model_R4
+assumptions_sha256: 3e188f6345e86624370e26f16d5a14b155c70eaa0bb24286174a42a8fece75f5

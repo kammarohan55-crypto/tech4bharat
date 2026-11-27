@@ -1,0 +1,6 @@
+run_id,label,features,pooled_pinball,rows,note
+20261126T145345Z_model_R1,R1,"[""pos52"", ""ret4"", ""ret13"", ""ret26"", ""vol13"", ""yoy"", ""h"", ""isow_sin"", ""isow_cos"", ""crop_code"", ""b1_q50""]",0.041311,54870,v2 price/season family
+20261126T150808Z_model_R2,R2,"[""pos52"", ""ret4"", ""ret13"", ""ret26"", ""vol13"", ""yoy"", ""h"", ""isow_sin"", ""isow_cos"", ""crop_code"", ""b1_q50"", ""sw_dep"", ""ne_dep"", ""rain_0_12_dep"", ""rain_12_24_dep""]",0.041401,54870,v2 +rain family
+20261126T152238Z_model_R3,R3,"[""pos52"", ""ret4"", ""ret13"", ""ret26"", ""vol13"", ""yoy"", ""h"", ""isow_sin"", ""isow_cos"", ""crop_code"", ""b1_q50"", ""water_frac"", ""water_anom"", ""water_sowing""]",0.041897,54870,v2 +water family
+20261127T015737Z_model_R4,R4,"[""pos52"", ""ret4"", ""ret13"", ""ret26"", ""vol13"", ""yoy"", ""h"", ""isow_sin"", ""isow_cos"", ""crop_code"", ""b1_q50"", ""msp_gap"", ""msp_yoy""]",0.040219,54870,v2 +msp family
+20261127T041458Z_model_R5,R5,"[""pos52"", ""ret4"", ""ret13"", ""ret26"", ""vol13"", ""yoy"", ""h"", ""isow_sin"", ""isow_cos"", ""crop_code"", ""b1_q50"", ""msp_gap"", ""msp_yoy"", ""arr_4w_anom"", ""arr_26w_anom""]",0.040253,54870,v2 +arrivals family

@@ -1,0 +1,25 @@
+kind: model
+label: R1
+features:
+- pos52
+- ret4
+- ret13
+- ret26
+- vol13
+- yoy
+- h
+- isow_sin
+- isow_cos
+- crop_code
+- b1_q50
+monotone:
+  sw_dep: -1
+  ne_dep: -1
+  rain_0_12_dep: -1
+  rain_12_24_dep: -1
+  water_frac: -1
+  water_anom: -1
+  water_sowing: -1
+  msp_gap: -1
+note: price/season family
+assumptions_sha256: 639c030d377e9338d8bf86857c9a373969f8c6100178e6891d8fe0cd54c2e339
