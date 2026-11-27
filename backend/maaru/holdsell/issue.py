@@ -20,7 +20,7 @@ import pandas as pd
 
 from maaru.backtest.provenance import write_provenance
 from maaru.data.crops import storage_crops
-from maaru.holdsell import DEV_END, INDEX, PRICES, REPORTS
+from maaru.holdsell import DEV_END, INDEX, KMV, PRICES, REPORTS
 from maaru.holdsell import analogs as A
 from maaru.holdsell.calibrate import CAL_YEARS, MIN_CAL, offsets
 from maaru.holdsell.model import PARAMS, with_b1
@@ -191,7 +191,7 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
     from maaru.holdsell import run as R
 
     idx = pd.read_parquet(INDEX)
-    last_date = pd.read_parquet(PRICES, columns=["date"])["date"].max()
+    last_date = pd.read_parquet(KMV if KMV.exists() else PRICES, columns=["date"])["date"].max()
     idx = _complete_weeks(idx.dropna(subset=["log_index"]), last_date)
     rows = R.feature_rows()
     if rows["issue"].max() < idx["week"].max() + pd.Timedelta(days=7):  # cache older than the index: rebuild

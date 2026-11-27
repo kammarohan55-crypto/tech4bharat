@@ -1,8 +1,9 @@
 """F17 runs: build data products, score baselines/models on development data, log every run (protocol §6).
 
 Every run folder under reports/storage/<run_id>/ gets config.yaml, git_commit.txt and data_snapshot.json
-(write_provenance) plus metrics. reports/storage/ledger.csv lists every development model run; the protocol
-allows at most 6 (R1-R6) and the ledger refuses a 7th.
+(write_provenance) plus metrics. reports/storage/ledger_v3.csv lists every protocol-v3 development run
+(V1-V6);
+the ledger refuses a 7th. The v1/v2 ledger (ledger.csv) is closed and kept for the record.
 """
 
 from __future__ import annotations
@@ -17,20 +18,26 @@ import pandas as pd
 
 from maaru.backtest.provenance import write_provenance
 from maaru.data.crops import storage_crops
-from maaru.holdsell import DEV_END, INDEX, PANEL, PRICES, REPORTS, panel, prices, targets
+from maaru.holdsell import DEV_END, INDEX, KMV, PANEL, PRICES, REPORTS, index_v3, targets
 from maaru.holdsell import evaluate as E
 
-LEDGER = REPORTS / "ledger.csv"
+LEDGER = REPORTS / "ledger_v3.csv"
 MAX_DEV_RUNS = 6
 
 
-def build_all(log=print, skip: tuple[str, ...] = ()) -> dict:
-    rep = prices.build(log=log, skip=skip)
-    wk, idx = panel.build_index(prices.load())
+def build_all(log=print, rebuild_kmv: bool = True) -> dict:
+    """Protocol v3: KMV daily rows -> weekly members -> KMV index (index_v3). Rice is context only."""
+    from maaru.data import kmv
+
+    daily = kmv.build() if rebuild_kmv or not KMV.exists() else pd.read_parquet(KMV)
+    wk, idx = index_v3.build_index(daily[daily["crop"] != "rice"])
     wk.to_parquet(PANEL, index=False)
     idx.to_parquet(INDEX, index=False)
-    rep["index_weeks"] = int(idx["log_index"].notna().sum())
-    return rep
+    log(
+        f"KMV rows {len(daily):,} to {daily['date'].max().date()}; "
+        f"index weeks {int(idx['log_index'].notna().sum()):,}"
+    )
+    return {"kmv_rows": len(daily), "index_weeks": int(idx["log_index"].notna().sum())}
 
 
 def target_rows() -> pd.DataFrame:
@@ -46,7 +53,7 @@ def target_rows() -> pd.DataFrame:
     return pd.concat(parts, ignore_index=True)
 
 
-FEATURES_CACHE = PANEL.parent / "features_storage.parquet"
+FEATURES_CACHE = PANEL.parent / "features_storage_v3.parquet"
 WEIGHTS_SHA256 = "8feeea31cab3cab8c2316afbf149491d78fa484c844aed1744e83cffc7fdc205"  # protocol v2.1
 
 
@@ -55,7 +62,7 @@ def run_inputs() -> list:
     proc = PANEL.parent
     names = ("rain_district_daily", "reservoirs_ka", "msp", "climate_indices", "ceda_storage")
     extra = [proc / f"{n}.parquet" for n in names]
-    files = [PRICES, INDEX, FEATURES_CACHE, REPORTS / "data" / "district_weights.csv", *extra]
+    files = [KMV, INDEX, PRICES, FEATURES_CACHE, REPORTS / "data" / "district_weights.csv", *extra]
     return [f for f in files if f.exists()]
 
 
@@ -78,6 +85,7 @@ def feature_rows(refresh: bool = False) -> pd.DataFrame:
         CF.water_features(issues, weights)[0],
         CF.msp_features(issues),
         CF.arrivals_features(issues),
+        CF.kmv_arrivals_features(issues),
     ):
         if not part.empty:
             rows = rows.merge(part, on=["crop", "issue"], how="left")
@@ -130,17 +138,32 @@ def ledger_count() -> int:
 
 
 def model_run(label: str, rows: pd.DataFrame, features: list[str], monotone: dict, note: str, log=print):
+    """LightGBM candidate: walk-forward on all weekly issues, then recorded like every other candidate."""
     from maaru.holdsell.model import make_fp
 
+    if ledger_count() >= MAX_DEV_RUNS:
+        raise RuntimeError(f"protocol allows {MAX_DEV_RUNS} development runs; ledger is full")
+    raw = E.walk_forward(rows, make_fp(features, monotone))
+    return record_run(label, raw, features, monotone, note, log=log)
+
+
+def first_mondays(df: pd.DataFrame) -> pd.DataFrame:
+    """Protocol v3: all candidates are compared on first-Monday-of-month issues (the common subset)."""
+    return df[df["issue"].dt.day <= 7]
+
+
+def record_run(label: str, raw: pd.DataFrame, features: list[str], monotone: dict, note: str, log=print):
+    """Calibrate (protocol §6), score on all rows and first-Monday issues, write files, add a ledger row."""
     if ledger_count() >= MAX_DEV_RUNS:
         raise RuntimeError(f"protocol allows {MAX_DEV_RUNS} development runs; ledger is full")
     from maaru.holdsell import calibrate
 
     run_id, out = _run_dir(f"model_{label}")
-    raw = E.walk_forward(rows, make_fp(features, monotone))
     pred = calibrate.apply(raw)
     sc = pd.concat([E.score(raw).assign(model=f"{label}_raw"), E.score(pred).assign(model=label)])
     sc.to_csv(out / "scores.csv", index=False)
+    fm = E.score(first_mondays(pred)).assign(model=label)
+    fm.to_csv(out / "scores_first_monday.csv", index=False)
     pred[["crop", "issue", "h", "target_end", "y", *E.QCOLS]].to_parquet(
         out / "predictions.parquet", index=False
     )
@@ -155,13 +178,39 @@ def model_run(label: str, rows: pd.DataFrame, features: list[str], monotone: dic
     )
     cal = sc[sc["model"] == label]
     pooled = float((cal["pinball"] * cal["n"]).sum() / cal["n"].sum())
+    pooled_fm = float((fm["pinball"] * fm["n"]).sum() / fm["n"].sum())
     new = not LEDGER.exists()
     with LEDGER.open("a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         if new:
-            w.writerow(["run_id", "label", "features", "pooled_pinball", "rows", "note"])
-        w.writerow([run_id, label, json.dumps(features), round(pooled, 6), int(cal["n"].sum()), note])
-    log(f"{label}: pooled pinball {pooled:.5f} on {int(cal['n'].sum()):,} rows")
+            w.writerow(
+                [
+                    "run_id",
+                    "label",
+                    "features",
+                    "pooled_pinball",
+                    "rows",
+                    "pooled_pinball_first_monday",
+                    "rows_first_monday",
+                    "note",
+                ]
+            )
+        w.writerow(
+            [
+                run_id,
+                label,
+                json.dumps(features),
+                round(pooled, 6),
+                int(cal["n"].sum()),
+                round(pooled_fm, 6),
+                int(fm["n"].sum()),
+                note,
+            ]
+        )
+    log(
+        f"{label}: pooled pinball {pooled:.5f} on {int(cal['n'].sum()):,} rows; first-Monday "
+        f"{pooled_fm:.5f} on {int(fm['n'].sum()):,}"
+    )
     return out, sc
 
 

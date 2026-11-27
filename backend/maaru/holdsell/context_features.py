@@ -250,3 +250,42 @@ def arrivals_features(issues: pd.DataFrame, path=None) -> pd.DataFrame:
                 }
             )
     return pd.DataFrame(out)
+
+
+KMV_ARRIVALS = ["arr_kmv_4w", "arr_kmv_season"]
+MONOTONE.update({"arr_kmv_4w": -1, "arr_kmv_season": -1})
+
+
+def kmv_arrivals_features(issues: pd.DataFrame, panel_path=None) -> pd.DataFrame:
+    """Protocol v3 V2 family: Karnataka arrivals summed over KMV markets (S21, trade date + 1 day).
+    arr_kmv_4w: last 4 ISO weeks (ending Sunday t-1) vs the same weeks in the previous 5 years (>= 3 years).
+    arr_kmv_season: season-to-date since the last 1 June (weeks ending <= t-1) vs the same span in earlier
+    years."""
+    from maaru.holdsell import PANEL
+
+    path = panel_path or PANEL
+    if not path.exists():
+        return pd.DataFrame()
+    wk = pd.read_parquet(path, columns=["crop", "week", "arrivals"])
+    out = []
+    for crop, g in issues.groupby("crop"):
+        a = wk[wk["crop"] == crop]
+        if a.empty:
+            continue
+        # weekly label = Monday the week starts; the week ends Sunday = label + 6 days
+        W = a.groupby("week")["arrivals"].sum().asfreq("W-MON")
+        W.index = W.index + pd.Timedelta(days=6)  # relabel by the Sunday that ends the week
+        for t in g["issue"].unique():
+            end = pd.Timestamp(t) - pd.Timedelta(days=1)
+            Wt = W.loc[:end]
+            june = pd.Timestamp(end.year if end.month >= 6 else end.year - 1, 6, 1)
+            n_season = max(1, int((end - june).days // 7))
+            out.append(
+                {
+                    "crop": crop,
+                    "issue": t,
+                    "arr_kmv_4w": _arr_anom(Wt, end, 4),
+                    "arr_kmv_season": _arr_anom(Wt, end, n_season),
+                }
+            )
+    return pd.DataFrame(out)
