@@ -17,14 +17,14 @@ type Outlook = {
   };
   guards?: string[];
 };
-type Crop = { key: string; kn: string; available: boolean };
+type Crop = { key: string; kn: string; available: boolean; stale_since?: string | null };
 type Advice = {
   state: string; ref_price: number; ref_source: string; missing_costs: string[];
   chosen: (Window & { gain_p10: number | null; gain_p50: number | null }) | null;
   windows: (Window & { gain_p10: number | null; gain_p50: number | null; gain_p10_total?: number; gain_p50_total?: number; break_even_rent_p10: number | null; break_even_rent_p50: number | null; blocked: string[] })[];
 };
 
-const inr = (v: number) => `₹${Math.round(v).toLocaleString("en-IN")}`;
+const inr = (v: number) => `${v < 0 ? "−" : ""}₹${Math.abs(Math.round(v)).toLocaleString("en-IN")}`;
 const pct = (v: number, signed = true) => `${signed && v > 0 ? "+" : ""}${v.toFixed(0)}%`;
 const SRC: Record<string, StringKey> = { price: "srcPrice", season: "srcSeason", rain: "srcRain", water: "srcWater", msp: "srcMsp", arrivals: "srcArrivals" };
 const DRV: Record<string, [StringKey, string | null]> = {
@@ -79,6 +79,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
   const [crop, setCrop] = useState("");
   const [o, setO] = useState<Outlook | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [stale, setStale] = useState(0);
   const [form, setForm] = useState({
     offer: "", offer_unit: "quintal", quantity: "", quantity_unit: "quintal", bag_kg: "", cash: "", commission: "",
     rent: "", rent_unit: "quintal", rent_period: "month", rent_months: "", loss: "", loss_basis: "per_month",
@@ -89,6 +90,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
   useEffect(() => {
     fetch("/api/storage/crops").then((r) => r.json()).then((d) => {
       const list = (d.crops ?? []).filter((c: Crop) => c.available);
+      setStale((d.crops ?? []).filter((c: Crop) => c.stale_since).length);
       setCrops(list);
       if (list.length) setCrop(list[0].key);
     }).catch(() => setErr(t("storeNoRelease")));
@@ -149,6 +151,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
             {crops.map((c) => (<option key={c.key} value={c.key}>{lang === "kn" ? c.kn : c.key.replace("_", " ")}</option>))}
           </select>
         </label>
+        {stale > 0 && <p className="mt-2 text-[11px] text-stone-600">{t("storeStaleNote")}</p>}
       </section>
 
       {o && (
@@ -182,7 +185,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
               <p className="text-sm font-medium text-stone-800">{t("storePastYears")}</p>
               <ul className="mt-1 text-sm text-stone-700">
                 {Object.entries(o.evidence.base_rates).map(([h, b]) => (
-                  <li key={h}>+{h} · {b.years_up}/{b.years} ({b.first_year}–{b.last_year}) · {b.median_change_pct.toFixed(1)}%</li>
+                  <li key={h}>+{h} {t("perMonthShort")} · {b.years_up}/{b.years} {t("brYearsUp")} ({b.first_year}–{b.last_year}) · {t("brTypical")} {b.median_change_pct > 0 ? "+" : ""}{b.median_change_pct.toFixed(1)}%</li>
                 ))}
               </ul>
             </div>

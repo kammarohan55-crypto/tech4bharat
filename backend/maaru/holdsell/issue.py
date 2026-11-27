@@ -59,6 +59,7 @@ SOURCES = {
     "arrivals": "S22 CEDA (Agmarknet arrivals)",
 }
 STABLE_MODELS = 3  # §9: same sign in the last 3 monthly models
+STALE_DAYS = 28  # no outlook when the latest complete index week ended more than 4 weeks before the data
 
 
 class ReleaseError(RuntimeError):
@@ -142,7 +143,7 @@ def _fits(rows: pd.DataFrame, features: list[str], t: pd.Timestamp, cache: dict)
         m = lgb.LGBMRegressor(alpha=q, **PARAMS)
         m.fit(tr[features], tr["y"], categorical_feature=["crop_code"])
         models.append(m)
-    cache[t] = (models, train)
+    cache[t] = (models, tr)  # training rows as fitted (with the leave-one-year-out b1_q50)
     return cache[t]
 
 
@@ -205,10 +206,15 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
     wsrc = pd.read_csv(REPORTS / "data" / "district_weights.csv").groupby("crop")["weights_source"].first()
     cache: dict = {}
     crops = {}
+    stale: dict[str, str] = {}
     for crop, g in idx.groupby("crop"):
         if crop not in rows["crop"].unique():
             continue
         last_week = g["week"].max()
+        if last_week + pd.Timedelta(days=6) < last_date - pd.Timedelta(days=STALE_DAYS):
+            stale[crop] = last_week.date().isoformat()  # too few reporting markets lately: no outlook
+            log(f"{crop}: no recent index (last complete week {last_week.date()}): no outlook")
+            continue
         t = last_week + pd.Timedelta(days=7)
         live = rows[(rows["crop"] == crop) & (rows["issue"] == t)].copy()
         models, train = _fits(rows, features, t, cache)
@@ -320,6 +326,8 @@ def release(features: list[str], monotone: dict, model_run: str, log=print) -> s
         "model_run": model_run,
         "features": features,
         "lockbox_opened": _lockbox_open(),
+        "price_data_to": last_date.date().isoformat(),
+        "stale": stale,
         "crops": crops,
     }
     (out / "release.json").write_text(json.dumps(rel, indent=1, default=str), "utf-8")

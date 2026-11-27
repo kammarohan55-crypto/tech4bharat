@@ -572,6 +572,7 @@ def storage_crops_list() -> dict:
                 "kn": c["kn"],
                 "tier": c["tier"],
                 "available": c["key"] in have,
+                "stale_since": (rel or {}).get("stale", {}).get(c["key"]),
                 "slices": have.get(c["key"], {}).get("slices", {}),
             }
             for c in storage_crops()
