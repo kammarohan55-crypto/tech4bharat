@@ -26,6 +26,7 @@
 - Backend lint, configuration validation and the staged Git whitespace check passed. Checked all 35 staged implementation files for local credential values and credential-bearing URLs. Verified the Git-staged release and B1 comparison against their recorded SHA-256 digests.
 - Replayed the real ensemble for paddy from the frozen weekly inputs in an isolated output directory. Across all five horizons, every published price quantile matched the pilot exactly (maximum difference ₹0/q). All five seasonal quantiles matched the frozen comparator at each horizon. Also checked the new LightGBM quantiles, raw interval calibration inputs and weekly marker. The original release was preserved.
 - A final consent audit covered both case types. Direct sell and storage requests reject storage details supplied before approval; a regression test exercises both paths.
+- Verified the bundle in a separate repository seeded with the original `e898f25` branch. It fast-forwarded successfully, and the recovered release and B1 files matched their recorded SHA-256 values. The final consent fix is commit `a63e6f1`.
 
 ## Transfer from the original F17 checkout
 
