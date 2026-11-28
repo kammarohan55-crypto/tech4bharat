@@ -14,8 +14,8 @@ For variety indices use the same v3 index construction independently for each ex
 
 For both pinned foundation models compare price-only with the same price series plus known annual calendar sine and cosine, and log weekly arrivals published by the issue. Only contiguous complete matched histories with at least 60 weeks enter. Use no future arrivals. Use the same crop, horizon, context and issue in each pair. Use the existing 48-week path and four-week sale-window target. The November pilot is an engineering replay only. Freeze prospective inputs and predictions before sale windows open. Compare paired pinball and coverage after 52 matured issues per crop/horizon. The v4 candidate and model weights remain frozen.
 
-## Policy and public context
-
 Implementation detail recorded before running either covariate model: TimesFM requires every dynamic regressor over the full forecast horizon. Use the log of one plus reported arrivals lagged by 48 weeks (the maximum forecast path) at each weekly step in both models. All of these arrivals have already been reported by issue, including over the forecast horizon. For crops with a published MSP, include the primary crop price floor as of each historical week and carry the already announced value over the future path. Skip unavailable inputs or issues and record why.
+
+## Policy and public context
 
 Curate dated official notifications by affected crop. Withhold storage advice from notification day through day 55 inclusive. Curated historical events are labelled as hindsight selections. Compare their four-week realised log-index change with the seasonal B1 median estimated only from completed windows in earlier years. Exclude missing or incomplete windows and report sample size. An event comparison describes association only. Reference data on central-pool stocks and district area and production must carry the original period, unit and release date or a labelled availability assumption. Rain and reservoir admission requires the reviewed command map in the handoff.
