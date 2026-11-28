@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Lang } from "../i18n/strings";
+import type { Lang, StringKey } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
 
 type Gate =
@@ -8,11 +8,24 @@ type Gate =
   | { gate: "money"; kind: "warehouse_reservation" | "pledge_loan_draft"; quantity_q?: number };
 type Reply = { case_id: string; waiting_for: (Gate & { gate_id: string }) | null; state: { status: string; actions?: { reference: string; kind: string }[] } };
 
+const endLabels: Record<string, StringKey> = {
+  "ended: no consent": "caseDeclined",
+  "ended: reservation declined": "caseDeclined",
+  "ended: sell now (see the Prices tab)": "chooseSellNow",
+  "ended: decide later": "decideLater",
+  "storage reserved (MOCK)": "warehouseReserved",
+};
+const decisionLabels: Partial<Record<string, StringKey>> = {
+  RESEARCH_ONLY: "storeResearchOnly",
+  WITHHELD: "storeWithheld",
+};
+
 export function StorageCase({ crop, lang, t, inputs }: { crop: string; lang: Lang; t: T; inputs: () => object }) {
   const [reply, setReply] = useState<Reply | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const gate = reply?.waiting_for;
+  const decisionLabel = gate?.gate === "farmer_decides_storage" ? decisionLabels[gate.state] : undefined;
   const button = "min-h-11 rounded-xl px-4 py-2 font-semibold ring-1 ring-leaf-700 disabled:opacity-50";
 
   async function send(body: object) {
@@ -40,7 +53,7 @@ export function StorageCase({ crop, lang, t, inputs }: { crop: string; lang: Lan
       <button className={button} disabled={busy} onClick={() => send({ consent: false })}>{t("no")}</button>
     </>}
     {gate?.gate === "farmer_decides_storage" && <>
-      <p>{gate.state === "RESEARCH_ONLY" ? t("storeResearchOnly") : gate.state === "WITHHELD" ? t("storeWithheld") : gate.explanation}</p>
+      <p>{decisionLabel ? t(decisionLabel) : gate.explanation}</p>
       {gate.windows.filter(w => gate.reservable_horizons.includes(w.h)).map(w =>
         <button key={w.h} className={button} disabled={busy} onClick={() => send({ action: "store", h: w.h })}>{t("selectStorageWindow")} · {w.window_start} – {w.window_end}</button>
       )}
@@ -55,7 +68,7 @@ export function StorageCase({ crop, lang, t, inputs }: { crop: string; lang: Lan
       <button className={button} disabled={busy} onClick={() => send({ approve: false })}>{t("decline")}</button>
     </>}
     {reply && !gate && <>
-      <p>{reply.state.status === "ended: no consent" ? t("caseDeclined") : reply.state.status.startsWith("ended: sell now") ? t("chooseSellNow") : reply.state.status === "ended: decide later" ? t("decideLater") : reply.state.status === "storage reserved (MOCK)" ? t("warehouseReserved") : reply.state.status === "ended: reservation declined" ? t("caseDeclined") : t("caseUnavailable")}</p>
+      <p>{t(endLabels[reply.state.status] ?? "caseUnavailable")}</p>
       {reply.state.actions?.map(a => <p key={a.reference}>{t("mock")} · {t(a.kind === "pledge_loan_draft" ? "pledgeDraft" : "warehouseReserved")} · {a.reference}</p>)}
       <button className={button} onClick={() => { setReply(null); setError(false); }}>{t("newCase")}</button>
     </>}

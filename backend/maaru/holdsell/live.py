@@ -5,8 +5,9 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 from dataclasses import asdict
-from datetime import date
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -22,6 +23,7 @@ PRICE_KEYS = ("p10", "p25", "p50", "p75", "p90")
 V4_START = "2026-12-01"
 GAMMA = 0.005
 KILL_WEEKS = 26
+MARKET_ZONE = ZoneInfo("Asia/Kolkata")
 
 
 def read(path):
@@ -82,8 +84,14 @@ def pilot_baselines(run, rel, today):
     digest = sha256_file(REPORTS / run / "release.json")
     if sidecar.exists():
         saved = read(sidecar)
-        if saved["release_sha256"] != digest:
-            raise ValueError("Pilot release changed after B1 freeze")
+        _, features_sha = snapshot_entry(run, "features_storage_v3.parquet")
+        earliest = min(w["window_start"] for c in rel["crops"].values() for w in c["windows"])
+        if (
+            saved["release_sha256"] != digest
+            or saved["features_sha256"] != features_sha
+            or saved["frozen_on"] >= earliest
+        ):
+            raise ValueError("Pilot provenance changed after B1 freeze")
         return saved["forecasts"]
     if min(w["window_start"] for c in rel["crops"].values() for w in c["windows"]) <= today.isoformat():
         raise ValueError("Too late to freeze the pilot seasonal comparator")
@@ -203,7 +211,7 @@ def build_report(archives, past, index, observed, index_sha):
             continue
         pilot = {}
         if any("b1" not in w for c in rel["crops"].values() for w in c["windows"]):
-            pilot = pilot_baselines(run, rel, date.today())
+            pilot = pilot_baselines(run, rel, datetime.now(MARKET_ZONE).date())
         for crop, c in rel["crops"].items():
             for w in c["windows"]:
                 key = (marker.stem, crop, w["h"])
@@ -300,12 +308,17 @@ def score_archives():
         rel = read(release_path)
         info = rel["weekly_refresh"]
         day = date.fromisoformat(info["observed_on"])
-        if info["week"] != marker.stem or day < date.fromisoformat(marker.stem) or day > date.today():
+        today = datetime.now(MARKET_ZONE).date()
+        if (
+            info["week"] != marker.stem
+            or (day - timedelta(days=day.weekday())).isoformat() != marker.stem
+            or day > today
+        ):
             raise ValueError("Archive marker and observation date disagree")
         _, digest = snapshot_entry(run, INDEX.name)
         sidecar = REPORTS / "live" / f"{run}.b1.json"
         if any("b1" not in w for c in rel["crops"].values() for w in c["windows"]):
-            pilot_baselines(run, rel, date.today())
+            pilot_baselines(run, rel, today)
         provenance = {
             "release": run,
             "release_sha256": sha256_file(release_path),

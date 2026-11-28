@@ -160,7 +160,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
   const [crops, setCrops] = useState<Crop[]>([]);
   const [crop, setCrop] = useState("");
   const [o, setO] = useState<Outlook | null>(null);
-  const [loadErr, setLoadErr] = useState<string | null>(null);
+  const [loadErr, setLoadErr] = useState<StringKey | null>(null);
   const [loading, setLoading] = useState(false);
   const [stale, setStale] = useState(0);
   const [form, setForm] = useState({
@@ -174,26 +174,37 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
   const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetch("/api/storage/crops").then((r) => r.json()).then((d) => {
+    const controller = new AbortController();
+    fetch("/api/storage/crops", { signal: controller.signal }).then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    }).then((d) => {
+      if (controller.signal.aborted) return;
       const list = (d.crops ?? []).filter((c: Crop) => c.available);
       setStale((d.crops ?? []).filter((c: Crop) => c.stale_since).length);
       setCrops(list);
       if (list.length) setCrop(list[0].key);
-      else setLoadErr(t("storeNoRelease"));
-    }).catch(() => setLoadErr(t("storeLoadError")));
-  }, [t]);
+      else setLoadErr("storeNoRelease");
+    }).catch(() => { if (!controller.signal.aborted) setLoadErr("storeLoadError"); });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     if (!crop) return;
+    const controller = new AbortController();
     setAdv(null);
     setAskErr(null);
     setLoadErr(null);
     setLoading(true);
-    fetch(`/api/storage/outlook?crop=${encodeURIComponent(crop)}`).then(async (r) => {
+    fetch(`/api/storage/outlook?crop=${encodeURIComponent(crop)}`, { signal: controller.signal }).then(async (r) => {
       if (!r.ok) throw new Error(String(r.status));
-      setO(await r.json());
-    }).catch(() => { setO(null); setLoadErr(t("storeLoadError")); }).finally(() => setLoading(false));
-  }, [crop, t]);
+      const outlook = await r.json();
+      if (!controller.signal.aborted) setO(outlook);
+    }).catch(() => {
+      if (!controller.signal.aborted) { setO(null); setLoadErr("storeLoadError"); }
+    }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [crop]);
 
   const inputs = () => {
     const num = (s: string) => (s.trim() === "" ? null : Number(s));
@@ -264,7 +275,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
           </select>
         </label>
         {stale > 0 && <p className="mt-2 text-[11px] text-stone-600">{t("storeStaleNote")}</p>}
-        {loadErr && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{loadErr}</p>}
+        {loadErr && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{t(loadErr)}</p>}
         {loading && <p className="mt-3 text-sm text-stone-600" aria-live="polite">{t("storeLoading")}</p>}
       </section>
 

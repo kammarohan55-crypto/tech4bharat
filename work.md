@@ -16,10 +16,27 @@
 | 2. Field cost evidence | Deferred at the team's request. Warehouse rent, mandi handling charges, commissions and crop losses still need dated local evidence. Unknown values remain explicit. |
 | 3. Farmer and café cases | Both open the storage case form in English and Kannada. Storage inputs enter the case after consent. The server enforces the research and storage limits, verifies the release again at approval and binds mock financial approvals to their own steps. A retried reservation approval cannot also approve a pledge draft. |
 | 4. Validation | Reproduced the [market and crop audit](reports/data/f17_handoff_audit.md). There are 201 rename candidates for the four crops. The earlier 109 covered tomato and onion. All 12 interim map points match their OSM source records. Human market-identity confirmation, physical-phone speech tests, native Kannada review and crop-specific costs for onion, potato and beans are deferred. Net farmer gains for these crops remain unverified. |
-| 5. F17 delivery | Protocol and implementation are on the feature branch. The submission branch is frozen through 30 November. A merge into main is a separate, later team decision. |
+| 5. F17 delivery | Committed the protocol at `7d307f2` and implementation at `6d62a8c`. GitHub returned HTTP 403 for the push because the signed-in account lacks write access. The owner can fast-forward F17 from the Git bundle below. The submission branch is frozen through 30 November. A merge into main is a separate, later team decision. |
 
 ## Verification
 
 - The complete backend suite passed 221 tests. Regression cases cover maturity dates, sparse reporting, point-in-time B1, unchanged first-vintage scores, forecast fingerprint changes, 26-week gaps, adaptive intervals, the seasonal guard, consent, disabled reservations and separate financial approvals.
-- All four frontend tests and the production TypeScript/Vite build passed. In the running app, the English farmer case reached the research-only decision and closed on **Decide later**. The café opened the Kannada storage form. The further Kannada consent click was interrupted by the browser tool's credit limit. Physical-device and native-language checks remain deferred.
+- All four frontend tests and the production TypeScript/Vite build passed. In the running app, the English farmer case reached the research-only decision and closed on **Decide later**. The café opened the Kannada storage form. The further Kannada consent click was interrupted by the browser tool's credit limit. I exercised both languages through the live frontend API proxy, including a Kannada explanation, consent, a research-only choice and closure without booking. Switching the interface language now preserves the current crop and case. Physical-device and native-language checks remain deferred.
 - Re-ran `hold score` and `hold refresh` against the November archive. The second refresh reused the published release. The archived pilot was issued from the working tree at `e898f25`; its original provenance file retains that fact.
+- Backend lint, configuration validation and the staged Git whitespace check passed. Checked all 35 staged implementation files for local credential values and credential-bearing URLs. Verified the Git-staged release and B1 comparison against their recorded SHA-256 digests.
+- Replayed the real ensemble for paddy from the frozen weekly inputs in an isolated output directory. Across all five horizons, every published price quantile matched the pilot exactly (maximum difference ₹0/q). All five seasonal quantiles matched the frozen comparator at each horizon. Also checked the new LightGBM quantiles, raw interval calibration inputs and weekly marker. The original release was preserved.
+
+## Transfer from the original F17 checkout
+
+The local handoff contains two files alongside the repository folder. `F17-handoff.bundle` carries the commits since `e898f25`. `F17-weekly-data-2026-11-28.zip` contains the two restored prediction Parquets, the dated daily KMV data, weekly index and feature cache, source record, and 54 raw KMV reports. All 60 ZIP entries were read back and matched against their recorded fingerprints. The recipient also needs the original private data handoff and pinned forecasting models.
+
+Place the bundle beside a clone that has `e898f25`, then run these commands from inside the clone.
+
+```powershell
+git switch f17-hold-or-sell
+git bundle verify ../F17-handoff.bundle
+git fetch ../F17-handoff.bundle refs/heads/f17-hold-or-sell
+git merge --ff-only FETCH_HEAD
+```
+
+Extract the ZIP into the clone's root, preserving the `data/` and `reports/` paths. Run `backend\.venv\Scripts\python -m maaru.cli hold score`. A teammate with repository write access can then run `git push origin f17-hold-or-sell`.
