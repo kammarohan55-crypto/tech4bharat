@@ -65,13 +65,15 @@ def audit(case_id: str, node: str, event: str, payload: Any = None, db=AUDIT_DB)
 def consent_node(s: Case) -> Case:
     ans = interrupt({"gate": "consent", "ask": "May Maaru-Mitra store your crop, quantity and village to advise you? "
                      "Nothing is shared without asking again."})  # fmt: skip
-    ok = bool(ans.get("consent"))
+    ok = ans.get("consent") is True
     audit(s["case_id"], "consent", "approved" if ok else "declined")
     out: Case = {"consent": ok, "status": "consented" if ok else "ended: no consent",
                  "approvals": [{"gate": "consent", "approved": ok}]}  # fmt: skip
     if ok:  # personal data enters the case only after consent
         out["village_name"] = str(ans.get("village_name") or "")
         out["owes_trader"] = ans.get("owes_trader")
+        if s.get("intent") == "store" and "storage" in ans:
+            out["storage"] = ans["storage"]
     return out
 
 
@@ -156,6 +158,10 @@ def storage_node(s: Case) -> Case:
 
 def storage_choose_node(s: Case) -> Case:
     adv = s["storage_advice"]
+    # Cash timing alone allows the farmer to request a separately approved pledge draft.
+    reservable = {w["h"] for w in adv["windows"] if not set(w["blocked"]) - {"cash_needed_sooner"}}
+    if not adv.get("quantity_q") or adv.get("missing_costs") or adv["state"] in {"RESEARCH_ONLY", "WITHHELD"}:
+        reservable.clear()
     ans = interrupt(
         {
             "gate": "farmer_decides_storage",
@@ -165,7 +171,8 @@ def storage_choose_node(s: Case) -> Case:
                 {k: w.get(k) for k in ("h", "window_start", "window_end", "gain_p10", "gain_p50", "blocked")}
                 for w in adv["windows"]
             ],
-            "choices": ["store", "sell_now", "later"],
+            "choices": (["store"] if reservable else []) + ["sell_now", "later"],
+            "reservable_horizons": sorted(reservable),
         }
     )
     action = ans.get("action")
@@ -174,7 +181,7 @@ def storage_choose_node(s: Case) -> Case:
     choice = {"action": action, "h": h, "matches_advice": bool(adv.get("chosen") and adv["chosen"]["h"] == h)}
     audit(s["case_id"], "storage_choose", action or "later", {"h": h})
     approvals = s.get("approvals", []) + [{"gate": "farmer_decides_storage", **choice}]
-    if action == "store" and window is not None:
+    if action == "store" and window is not None and h in reservable:
         return {"storage_choice": choice, "approvals": approvals, "status": "chosen: store"}
     if action == "sell_now":
         return {
@@ -185,40 +192,63 @@ def storage_choose_node(s: Case) -> Case:
     return {"storage_choice": None, "approvals": approvals, "status": "ended: decide later"}
 
 
+def _storage_still_available(s: Case) -> bool:
+    from maaru.holdsell.advice import NoRelease, outlook
+
+    previous = s["storage_advice"]
+    try:
+        current = outlook(previous["crop"])
+    except NoRelease:
+        return False
+    return (current["issued_at"] == previous["issued_at"] and not current.get("guards")
+            and current["slices"].get(str(s["storage_choice"]["h"])) == "enabled")
+
+
 def storage_act_node(s: Case) -> Case:
     adv, ch = s["storage_advice"], s["storage_choice"]
     qty = adv.get("quantity_q")
     if not qty:
         return {"status": "ended: quantity needed to reserve storage"}
+    if not _storage_still_available(s):
+        return {"status": "ended: storage outlook changed"}
     ans = interrupt(
-        {"gate": "money", "ask": f"Reserve warehouse space for {qty:g} quintals of {adv['crop']}? (MOCK)"}
+        {"gate": "money", "kind": "warehouse_reservation", "quantity_q": qty, "crop": adv["crop"],
+         "ask": f"Reserve warehouse space for {qty:g} quintals of {adv['crop']}? (MOCK)"}
     )
     approvals = s.get("approvals", []) + [
-        {"gate": "money", "action": "warehouse_reservation", "approved": bool(ans.get("approve"))}
+        {"gate": "money", "action": "warehouse_reservation", "approved": ans.get("approve") is True}
     ]
-    if not ans.get("approve"):
+    if ans.get("approve") is not True:
         audit(s["case_id"], "storage_act", "declined")
         return {"approvals": approvals, "status": "ended: reservation declined"}
+    if not _storage_still_available(s):
+        return {"approvals": approvals, "status": "ended: storage outlook changed"}
     actions = s.get("actions", []) + [mocks.reserve_warehouse(adv["crop"], qty)]
     audit(s["case_id"], "storage_act", "mock_reservation", {"mock": True, "h": ch["h"]})
-    cash = (s.get("storage") or {}).get("cash_need_days")
-    window = next(w for w in adv["windows"] if w["h"] == ch["h"])
-    if (
-        cash is not None and window["days_to_window"] > cash
-    ):  # cash needed before the sale window: offer a loan
-        ans2 = interrupt(
-            {
-                "gate": "money",
-                "ask": f"Draft a pledge loan on the stored {adv['crop']}? (MOCK, nothing is submitted)",
-            }
-        )
-        approvals.append(
-            {"gate": "money", "action": "pledge_loan_draft", "approved": bool(ans2.get("approve"))}
-        )
-        if ans2.get("approve"):
-            actions.append(mocks.draft_pledge_loan(adv["crop"], qty))
-            audit(s["case_id"], "storage_act", "mock_pledge_draft", {"mock": True})
     return {"approvals": approvals, "actions": actions, "status": "storage reserved (MOCK)"}
+
+
+def _needs_pledge(s: Case) -> bool:
+    if s.get("status") != "storage reserved (MOCK)":
+        return False
+    cash = (s.get("storage") or {}).get("cash_need_days")
+    window = next(w for w in s["storage_advice"]["windows"] if w["h"] == s["storage_choice"]["h"])
+    return cash is not None and window["days_to_window"] > cash
+
+
+def storage_pledge_node(s: Case) -> Case:
+    adv = s["storage_advice"]
+    if not _storage_still_available(s):
+        return {"status": "ended: storage outlook changed"}
+    ans = interrupt({"gate": "money", "kind": "pledge_loan_draft", "crop": adv["crop"],
+                     "ask": f"Draft a pledge loan on the stored {adv['crop']}? (MOCK, nothing is submitted)"})
+    ok = ans.get("approve") is True
+    approvals = s["approvals"] + [{"gate": "money", "action": "pledge_loan_draft", "approved": ok}]
+    actions = list(s["actions"])
+    if ok:
+        actions.append(mocks.draft_pledge_loan(adv["crop"], adv["quantity_q"]))
+        audit(s["case_id"], "storage_pledge", "mock_pledge_draft", {"mock": True})
+    return {"approvals": approvals, "actions": actions}
 
 
 CASES_DB = REPO_ROOT / "data" / "interim" / "cases.sqlite"
@@ -234,8 +264,9 @@ def build_graph(checkpointer=None):
                      ("choose", choose_node), ("act", act_node), ("storage", storage_node),
                      ("storage_choose", storage_choose_node), ("storage_act", storage_act_node)):  # fmt: skip
         g.add_node(name, fn)
+    g.add_node("storage_pledge", storage_pledge_node)
     g.add_edge(START, "consent")
-    g.add_conditional_edges("consent", lambda s: "locate" if s.get("consent") else END)
+    g.add_conditional_edges("consent", lambda s: END if not s.get("consent") else "storage" if s.get("intent") == "store" and not s.get("village_name") else "locate")
     g.add_conditional_edges(
         "locate",
         lambda s: END if not s.get("village") else "storage" if s.get("intent") == "store" else "decide",
@@ -247,7 +278,8 @@ def build_graph(checkpointer=None):
             "storage_act" if s.get("storage_choice") and s["storage_choice"].get("action") == "store" else END
         ),
     )
-    g.add_edge("storage_act", END)
+    g.add_conditional_edges("storage_act", lambda s: "storage_pledge" if _needs_pledge(s) else END)
+    g.add_edge("storage_pledge", END)
     g.add_edge("decide", "choose")
     g.add_conditional_edges("choose", lambda s: "act" if s.get("choice") else END)
     g.add_edge("act", END)

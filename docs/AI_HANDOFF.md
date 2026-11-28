@@ -136,6 +136,30 @@ secrets file or the downloaded data.
 
 ---
 
+### 2c. Restoring the frozen V6 files and running a weekly refresh
+
+Use Python 3.11 and the CPU build of PyTorch. With the project's `uv` setup, install the forecast
+environment from the repository root. The commands below assume a separate environment at `backend/.venv`.
+
+```powershell
+uv pip install --python backend/.venv/Scripts/python.exe --torch-backend cpu -e "backend[f17,dev]"
+backend\.venv\Scripts\python.exe backend/scripts/f17/restore_v6.py
+backend\.venv\Scripts\python.exe -m maaru.cli hold refresh
+```
+
+Restoration runs once against the original data snapshot. It replays the admitted LightGBM, ETS, Chronos-2
+and TimesFM models, compares the raw and calibrated scores and ensemble weights with the committed tables,
+then installs both prediction Parquets under `reports/storage/20261127T075747Z_model_V6/`. It resumes
+from completed monthly folds in `data/interim/f17_replay/`. The development ledger and lockbox are preserved.
+
+Run `hold refresh` once per week in Karnataka time. It reads the public KMV reports for the previous and
+current calendar months and covers intervening months after a missed run. It retains each dated raw report
+in the manifest and carries the historical rows forward into `data/interim/f17_weekly/`. Each successful
+issue archives its forecasts, actual publication time and source hashes in `reports/storage/`. The weekly
+index is `reports/storage/live/YYYY-MM-DD.txt` (the issue week's Monday). The publisher then switches
+`LATEST_RELEASE` for the running Store tab. Missing crop data is marked stale. A failed run leaves the last
+published issue available, and repeating a successful week returns its existing status.
+
 ## 3. Repository map
 
 ```
@@ -336,19 +360,22 @@ Runs:
 ## 6. What is NOT done, and how to do it (priority order)
 
 1. **Live track record (the only clean way forward now that the lockbox is used).**
-   - Build `hold refresh` + a weekly job: KMV fetch for the last 2 months → `hold build` → `hold release`, and
-     archive each release's forecasts.
-   - Add a scorer that, once windows mature, compares archived forecasts with the realised index. This is the
-     "live record".
-   - Add ACI (adaptive conformal, γ = 0.005; protocol §6) and the kill switch (pinball worse than B1 over 26 weeks
-     switches a slice off).
-   - Schedule it with Windows Task Scheduler or the app's scheduled tasks; Sentry cron check-ins (ask the user
-     first).
+   - Weekly fetch, rebuild, release and archiving are implemented. Section 2c describes restoration and operation.
+   - Each weekly refresh scores completed sale windows using the first available verified weekly index. Run
+     `python -m maaru.cli hold score` to verify the archive or recover after an interrupted publication.
+     Inspect `reports/storage/live/YYYY-MM-DD.scores.json` for pending, insufficient-data and matured counts,
+     adaptive coverage and disabled crop/horizon pairs. The first pilot window closes 24 January 2027.
+   - The feedback step applies γ = 0.005 and turns a slice off after 26 consecutive paired weeks worse than
+     B1. New weekly releases freeze the B1 and LightGBM quantiles, ensemble residual inputs and seasonal choices.
+   - To continue the pilot from a new checkout, also copy the dated daily KMV Parquet referenced by
+     `weekly_refresh.daily_file` in the latest archived weekly release. The next fetch checks its SHA-256.
+     The private handoff's original data and two restored model-run prediction Parquets are also needed.
+   - This checkout uses a local Codex automation on Mondays at 08:00 Asia/Kolkata. A new checkout needs its
+     own schedule and forecast environment. Sentry cron check-ins remain optional.
    - Done when weekly releases accumulate and the scores appear in `reports/storage/live/`.
 2. **Protocol v4, pre-registered before any new result.**
-   - Candidates suggested by the evidence: (i) LightGBM alone (best on the lockbox); (ii) rule (b) for dry
-     chillies, onion (rabi months only) and potato, with a stricter false-hold limit or a P25-based guard.
-   - Judge them **only on the live record** (from Dec 2026), never on data already seen.
+   - [Registered protocol and decision thresholds](F17_LIVE_PROTOCOL.md), committed before outcomes on
+     28 November. The prospective comparison includes weekly issues dated from 1 December 2026.
 3. **Field data that unlocks advice.**
    - Grain, pulse and oilseed storage loss (now `field_pending`).
    - KSWC/WDRA warehouse rent.
@@ -374,12 +401,14 @@ Runs:
    - causal chains (paddy: storage at sowing → area → production; DES APY data needed);
    - FCI stocks;
    - contacts directory (KVK/RSK/WDRA/KSWC).
-9. **Agent store branch in the UI:** the café/farmer case flow should offer `intent: "store"` for storable crops
-   (API and tests exist).
+9. **Agent store branch in the UI:** farmer and café entry points now open the same bilingual storage
+   case. Research and withheld windows provide a price view. A warehouse reservation and pledge-loan
+   draft each require a separate, current approval and are clearly marked MOCK.
 10. **Merge `f17-hold-or-sell` into `main` after 30 Nov** (user decision). Then update the README top section.
 11. **Tomato pipeline open items** (PROGRESS "Still open"):
     - mandi map spot-check;
-    - 109 market-rename reviews;
+    - 201 candidate rename rows for four crops, including the 109 tomato/onion rows in the original handoff
+      ([reproducible audit](../reports/data/f17_handoff_audit.md));
     - field trips (commission, hamali, transport quotes, transit damage, onion storage, payment delay);
     - native Kannada review;
     - real-phone voice test;

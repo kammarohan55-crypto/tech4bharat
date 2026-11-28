@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Lang, StringKey } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
+import { StorageCase } from "./StorageCase";
 
 // F17 Store or sell: every number comes from /api/storage/* (published weekly release + deterministic
 // decision code). Slices that did not pass the pre-registered gates are shown as research only.
@@ -194,15 +195,18 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
     }).catch(() => { setO(null); setLoadErr(t("storeLoadError")); }).finally(() => setLoading(false));
   }, [crop, t]);
 
-  const ask = async () => {
+  const inputs = () => {
     const num = (s: string) => (s.trim() === "" ? null : Number(s));
-    const body = {
-      crop, offer: num(form.offer), offer_unit: form.offer_unit, quantity: num(form.quantity), quantity_unit: form.quantity_unit,
+    return {
+      offer: num(form.offer), offer_unit: form.offer_unit, quantity: num(form.quantity), quantity_unit: form.quantity_unit,
       bag_kg: num(form.bag_kg), cash_need_days: num(form.cash), commission_pct: num(form.commission),
       rent: num(form.rent), rent_unit: form.rent_unit, rent_period: form.rent_period, rent_months: num(form.rent_months),
       loss_pct: num(form.loss), loss_basis: form.loss_basis, loss_months: num(form.loss_months),
       interest_pct: num(form.interest), interest_basis: form.interest_basis,
     };
+  };
+  const ask = async () => {
+    const body = { crop, ...inputs() };
     setAskErr(null);
     setAdv(null); // never leave an earlier answer on screen for new numbers
     setBusy(true);
@@ -331,6 +335,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
             {busy ? t("storeWorking") : t("storeAsk")}
           </button>
           {askErr && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{askErr}</p>}
+          <StorageCase key={crop} crop={crop} t={t} lang={lang} inputs={inputs} />
           {adv && (
             <div ref={resultRef} className="mt-3 space-y-2 scroll-mt-4" aria-live="polite">
               <p className="rounded-2xl bg-leaf-50 p-4 text-base font-semibold text-leaf-900">{t(stateKey[adv.state] ?? "storeUncertain")}</p>

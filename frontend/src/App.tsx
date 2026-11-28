@@ -62,10 +62,11 @@ function Step({ icon, title, sub, n }: { icon: React.ReactNode; title: string; s
   );
 }
 
-function FarmerView({ t, lang }: { t: T; lang: Lang }) {
+function FarmerView({ t, lang, openStore }: { t: T; lang: Lang; openStore: () => void }) {
   return (
     <div className="space-y-4">
       <VoiceIntake t={t} lang={lang} />
+      <button className="min-h-12 w-full rounded-2xl bg-leaf-900 px-4 text-white" onClick={openStore}>{t("openStorageCase")}</button>
       <PhotoCheck t={t} lang={lang} />
       <ProduceCheck t={t} lang={lang} />
 
@@ -127,12 +128,12 @@ export default function App() {
     <div className="mx-auto min-h-screen max-w-md bg-cream pb-28 shadow-xl shadow-stone-900/5">
       <Header t={t} toggle={toggle} />
       <main className="relative z-[1] -mt-10 space-y-4 px-4">
-        {tab === "farmer" && <FarmerView t={t} lang={lang} />}
+        {tab === "farmer" && <FarmerView t={t} lang={lang} openStore={() => setTab("store")} />}
         {tab === "prices" && <PricesView t={t} lang={lang} />}
         {tab === "prices" && <RouteMap t={t} lang={lang} />}
         {tab === "store" && <StorageAdvisor t={t} lang={lang} />}
         {tab === "schemes" && <SchemesView t={t} lang={lang} />}
-        {tab === "cafe" && <CaseConsole t={t} lang={lang} />}
+        {tab === "cafe" && <CaseConsole t={t} lang={lang} openStore={() => setTab("store")} />}
         {tab === "evidence" && <EvidenceView t={t} />}
         <p className="px-2 pt-2 text-center text-xs text-stone-600">{t("principle")}</p>
       </main>

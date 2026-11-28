@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import json
 from datetime import UTC, datetime
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import lightgbm as lgb
 import numpy as np
@@ -68,6 +70,17 @@ class ReleaseError(RuntimeError):
 
 def _lockbox_open() -> bool:
     return (REPORTS / "LOCKBOX_OPENED").exists()
+
+
+def publish_pointer(path: Path, run_id: str) -> None:
+    """Readers see either complete archive across a restart."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(mode="w", dir=path.parent, encoding="utf-8", delete=False) as tmp:
+        tmp.write(run_id)
+    try:
+        Path(tmp.name).replace(path)
+    finally:
+        Path(tmp.name).unlink(missing_ok=True)
 
 
 def _cal_offsets(raw: pd.DataFrame, t: pd.Timestamp) -> dict:
@@ -198,10 +211,14 @@ def _live_series(name: str, live: pd.DataFrame) -> np.ndarray:
     return out[[f"q{x:g}" for x in QUANTILES]].to_numpy(dtype=float)
 
 
-def accuracy(model_run: str, rows: pd.DataFrame, crop: str, past_h: int = 3) -> dict:
+def accuracy(model_run: str, rows: pd.DataFrame, crop: str, past_h: int = 3, *, predictions=None) -> dict:
     """How the published spec did in development (first-Monday issues): typical error and how often the usual
     range held the real price, per horizon; plus 3 years of past_h-month forecasts vs what happened."""
-    p = pd.read_parquet(REPORTS / model_run / "predictions.parquet")
+    p = (
+        predictions
+        if predictions is not None
+        else pd.read_parquet(REPORTS / model_run / "predictions.parquet")
+    )
     p = p[(p["crop"] == crop) & (p["issue"].dt.day <= 7)].dropna(subset=["y", "q0.5"])
     if p.empty:
         return {}
@@ -243,6 +260,9 @@ def release(
     kind: str = "lgbm",
     driver_features: list[str] | None = None,
     components: list[str] | None = None,
+    weekly: dict | None = None,
+    feedback: dict | None = None,
+    live_residuals: list[dict] | None = None,
 ) -> str:
     """kind: 'lgbm' (features = its inputs), one of SERIES, or 'ensemble' (components = lgbm/series names,
     weights = the run's latest development weights per horizon). Evidence cards come from the LightGBM spec
@@ -260,21 +280,30 @@ def release(
 
     idx = pd.read_parquet(INDEX)
     last_date = pd.read_parquet(KMV if KMV.exists() else PRICES, columns=["date"])["date"].max()
-    idx = _complete_weeks(idx.dropna(subset=["log_index"]), last_date)
+    complete_through = pd.Timestamp(weekly["observed_on"]) - pd.Timedelta(days=1) if weekly else last_date
+    idx = _complete_weeks(idx.dropna(subset=["log_index"]), complete_through)
     rows = R.feature_rows()
     if rows["issue"].max() < idx["week"].max() + pd.Timedelta(days=7):  # cache older than the index: rebuild
         log("feature cache is older than the price index: rebuilding features")
         rows = R.feature_rows(refresh=True)
+    from maaru.holdsell import live as tracking
+
+    baseline = tracking.baselines(rows, pd.Timestamp(weekly["week"])) if weekly else {}
+    controls = feedback or {}
     raw_p = REPORTS / model_run / "predictions_raw.parquet"
     if not raw_p.exists():
         raise ReleaseError(f"{model_run} has no predictions_raw.parquet (re-run it with the current code)")
     raw = pd.read_parquet(raw_p)
+    if live_residuals:
+        # Raw predictions and outcomes share the log-price origin within each row.
+        recent = pd.DataFrame(live_residuals)
+        for column in ("cutoff", "target_end"):
+            recent[column] = pd.to_datetime(recent[column])
+        raw = pd.concat([raw, recent], ignore_index=True)
+    calibrated = pd.read_parquet(raw_p.with_name("predictions.parquet"))
     gates_p = REPORTS / "LATEST_GATES"
-    gates = (
-        json.loads((REPORTS / gates_p.read_text().strip() / "gates.json").read_text())
-        if gates_p.exists()
-        else {}
-    )
+    gate_file = REPORTS / gates_p.read_text().strip() / "gates.json" if gates_p.exists() else None
+    gates = json.loads(gate_file.read_text()) if gate_file else {}
     reg = {c["key"]: c for c in storage_crops()}
     wsrc = pd.read_csv(REPORTS / "data" / "district_weights.csv").groupby("crop")["weights_source"].first()
     cache: dict = {}
@@ -284,6 +313,10 @@ def release(
         if crop not in rows["crop"].unique():
             continue
         last_week = g["week"].max()
+        if weekly and last_week.date().isoformat() != weekly["base_week"]:
+            stale[crop] = last_week.date().isoformat()
+            log(f"{crop}: no index for the weekly issue; last observation {last_week.date()}")
+            continue
         if last_week + pd.Timedelta(days=6) < last_date - pd.Timedelta(days=STALE_DAYS):
             stale[crop] = last_week.date().isoformat()  # too few reporting markets lately: no outlook
             log(f"{crop}: no recent index (last complete week {last_week.date()}): no outlook")
@@ -316,9 +349,19 @@ def release(
         for i, (_, r) in enumerate(lv.iterrows()):
             q = dict(zip([f"q{x:g}" for x in QUANTILES], P[i], strict=True))
             s = vol[i] if np.isfinite(vol[i]) and vol[i] > 0 else float(np.nanmedian(raw["vol13"]))
-            for (lo, hi), o in off.get(int(r["h"]), {}).items():
+            h = int(r["h"])
+            state = controls.get(f"{crop}/{h}")
+            corrections = off.get(h, {})
+            if state and corrections:
+                history = raw[
+                    (raw["h"] == h)
+                    & (raw["target_end"] < t)
+                    & (raw["cutoff"] >= t - pd.DateOffset(years=CAL_YEARS))
+                ].dropna(subset=["y"])
+                corrections = offsets(history, (1 - state["alpha80"], 1 - state["alpha50"]))
+            for (lo, hi), o in corrections.items():
                 q[lo], q[hi] = q[lo] - o * s, q[hi] + o * s
-            qs = np.sort([q[k] for k in ("q0.1", "q0.25", "q0.5", "q0.75", "q0.9")])
+            qs = tracking.nested(q) if weekly else np.sort([q[f"q{x:g}"] for x in QUANTILES])
             prices = np.exp(base_log + qs)
             windows.append(
                 {
@@ -332,6 +375,10 @@ def release(
                     },
                 }
             )
+            if weekly:
+                windows[-1]["raw_log_prices"] = (base_log + P[i]).tolist()
+                windows[-1]["calibration_scale"] = float(s)
+                windows[-1].update(b1=baseline[crop, h], lightgbm=tracking.price_vector(base_log + P_lgbm[i]))
         # evidence: driver families on the median model, kept only if they pass the §9 filter
         fam_now = _family_contrib(models[QUANTILES.index(0.5)], lv, driver_features)
         history = []
@@ -399,7 +446,7 @@ def release(
                 for w, v in zip(hist["week"], hist["log_index"], strict=True)
             ],
             "msp": msp,
-            "accuracy": accuracy(model_run, rows, crop),
+            "accuracy": accuracy(model_run, rows, crop, predictions=calibrated),
             "guards": ["out_of_range"] if oor > 0.10 else [],
             "evidence": {
                 "drivers": drivers,
@@ -407,6 +454,13 @@ def release(
                 "base_rates": brs,
             },
         }
+        if weekly:
+            for w in windows:
+                if controls.get(f"{crop}/{w['h']}", {}).get("disabled"):
+                    crops[crop]["slices"][str(w["h"])] = "research"
+            choice = tracking.seasonal_choice(crop, t.date(), crops[crop]["base_price"], windows)
+            if choice is not None:
+                crops[crop]["v4_seasonal"] = choice
         try:  # plain-language "why" (Gemini phrases code numbers; number guard; None -> templates only)
             from maaru.holdsell import explain_llm as X
 
@@ -421,7 +475,7 @@ def release(
         raise ReleaseError("no crop has a live issue row: nothing published (LATEST_RELEASE unchanged)")
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_release"
     out = REPORTS / run_id
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=False)
     rel = {
         "issued_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "model_run": model_run,
@@ -433,11 +487,33 @@ def release(
         "stale": stale,
         "crops": crops,
     }
-    (out / "release.json").write_text(json.dumps(rel, indent=1, default=str), "utf-8")
+    if weekly:
+        rel["weekly_refresh"] = weekly
+    (out / "release.json").write_text(json.dumps(rel, indent=1, default=str, allow_nan=False), "utf-8")
+    inputs = R.run_inputs()
+    if weekly:
+        from maaru.holdsell.series_models import CHRONOS_DIR, TIMESFM_DIR
+
+        inputs += [KMV.parent / "source.json"]
+        if gate_file:
+            inputs.append(gate_file)
+        inputs += [
+            p / name for p in (CHRONOS_DIR, TIMESFM_DIR) for name in ("config.json", "model.safetensors")
+        ]
+        names = (
+            "predictions_raw.parquet",
+            "predictions.parquet",
+            "ensemble_weights.csv",
+            "summary_forecast.json",
+            "config.yaml",
+        )
+        inputs.extend(REPORTS / model_run / name for name in names)
     write_provenance(
         out,
         {"kind": "release", "model": kind, "features": driver_features, "model_run": model_run},
-        R.run_inputs(),
+        inputs,
     )
-    (REPORTS / "LATEST_RELEASE").write_text(run_id, "utf-8")
+    if weekly:
+        publish_pointer(REPORTS / "live" / (weekly["week"] + ".txt"), run_id)
+    publish_pointer(REPORTS / "LATEST_RELEASE", run_id)
     return run_id

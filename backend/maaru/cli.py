@@ -426,6 +426,22 @@ def hold_kmv(start_year: int = typer.Option(2002, help="first year to fetch")) -
     console.print(f"rows: {len(kmv.build()):,}")
 
 
+@hold_app.command("score")
+def hold_score() -> None:
+    """Score the archived weekly forecasts against first-observed completed windows."""
+    from maaru.holdsell.refresh import score
+
+    typer.echo(score())
+
+
+@hold_app.command("refresh")
+def hold_refresh() -> None:
+    """Update recent KMV months and publish this week's frozen F17 ensemble outlook."""
+    from maaru.holdsell.refresh import refresh
+
+    refresh()
+
+
 @hold_app.command("release")
 def hold_release(
     model_run: str = typer.Option(..., help="reports/storage/<run> of the frozen model"),

@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import logging
 import os
+import sqlite3
 import threading
 from collections import Counter
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, closing
 from functools import lru_cache
 
 import yaml
@@ -199,11 +200,11 @@ class StorageCostsIn(BaseModel):
 
 class CaseIn(BaseModel):
     crop: str
-    crates: int
+    crates: int | None = None
     intent: Literal["sell", "store"] = "sell"  # "store" -> F17 store-or-sell branch for storable crops
     storage: StorageCostsIn | None = None
-    commission_pct: float  # explicit sensitivity value (commission is field_pending); must be on its grid
-    transport_multiplier: float  # must be on the declared grid
+    commission_pct: float | None = None
+    transport_multiplier: float | None = None
     lang: str = "en"
     # village_name and owes_trader are personal: they arrive only with the consent answer (resume payload)
 
@@ -212,7 +213,7 @@ def _graph_out(cfg) -> dict:
     from maaru.agent.graph import GRAPH
 
     snap = GRAPH.get_state(cfg)
-    pending = [i.value for t in snap.tasks for i in t.interrupts]
+    pending = [{**i.value, "gate_id": i.id} for t in snap.tasks for i in t.interrupts]
     return {
         "case_id": cfg["configurable"]["thread_id"],
         "waiting_for": pending[0] if pending else None,
@@ -228,7 +229,11 @@ def start_case(body: CaseIn) -> dict:
     from maaru.config import assumptions
 
     comm_grid = assumptions().entries["mandi_charges.commission_agent_pct_of_gross"].sensitivity
-    if body.commission_pct not in comm_grid:
+    if body.intent == "store" and any(v is not None for v in (body.storage, body.crates, body.commission_pct, body.transport_multiplier)):
+        raise HTTPException(422, "Send storage inputs only with the consent answer")
+    if body.intent == "sell" and (body.crates is None or body.transport_multiplier is None):
+        raise HTTPException(422, "Sell cases require crates and transport_multiplier")
+    if body.intent == "sell" and body.commission_pct not in comm_grid:
         raise HTTPException(
             422, f"commission_pct must be one of {comm_grid} (not observed yet; a sensitivity value)"
         )
@@ -239,13 +244,38 @@ def start_case(body: CaseIn) -> dict:
 
 @app.post("/cases/{case_id}/resume")
 def resume_case(case_id: str, answer: dict) -> dict:
+    # Serialize the check-and-resume across server workers. Do not hold the
+    # LangGraph checkpoint database open while it writes its own transaction.
+    db = REPO_ROOT / "data/interim/case_resume.sqlite"
+    with closing(sqlite3.connect(db, timeout=30)) as lock:
+        lock.execute("BEGIN IMMEDIATE")
+        return _resume_case(case_id, answer)
+
+
+def _resume_case(case_id: str, answer: dict) -> dict:
     from langgraph.types import Command
 
     from maaru.agent.graph import GRAPH
 
     cfg = {"configurable": {"thread_id": case_id}}
-    if not GRAPH.get_state(cfg).values:
+    snap = GRAPH.get_state(cfg)
+    if not snap.values:
         raise HTTPException(404, "unknown case")
+    if snap.values.get("intent") == "store":
+        gate = next((i for task in snap.tasks for i in task.interrupts), None)
+        if gate is None or ("gate_id" in answer and answer["gate_id"] != gate.id):
+            return _graph_out(cfg)  # stale browser retry: return the current step without advancing
+        if gate.value["gate"] == "money" and answer.get("gate_id") != gate.id:
+            raise HTTPException(422, "Approve the displayed money step using its gate_id")
+    if "storage" in answer:
+        if snap.next != ("consent",) or snap.values.get("intent") != "store" or answer.get("consent") is not True:
+            raise HTTPException(422, "Storage inputs require the storage consent step")
+        from pydantic import ValidationError
+
+        try:
+            answer["storage"] = StorageCostsIn.model_validate(answer["storage"]).model_dump()
+        except ValidationError:
+            raise HTTPException(422, "Check the storage amounts, units and periods") from None
     GRAPH.invoke(Command(resume=answer), cfg)
     return _graph_out(cfg)
 
@@ -564,6 +594,9 @@ def storage_crops_list() -> dict:
     except HTTPException:
         pass
     have = (rel or {}).get("crops", {})
+    from maaru.holdsell.advice import live_controls
+
+    controls = live_controls()
     return {
         "release": (rel or {}).get("issued_at"),
         "crops": [
@@ -573,7 +606,10 @@ def storage_crops_list() -> dict:
                 "tier": c["tier"],
                 "available": c["key"] in have,
                 "stale_since": (rel or {}).get("stale", {}).get(c["key"]),
-                "slices": have.get(c["key"], {}).get("slices", {}),
+                "slices": {
+                    h: "research" if controls.get(f"{c['key']}/{h}", {}).get("disabled") else state
+                    for h, state in have.get(c["key"], {}).get("slices", {}).items()
+                },
             }
             for c in storage_crops()
             if c.get("advise")

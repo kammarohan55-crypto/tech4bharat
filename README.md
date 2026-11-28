@@ -10,6 +10,11 @@ Agentic AI.
 
 ## What we measured (real data, honest)
 
+On the F17 branch, the Store tab publishes weekly Karnataka price outlooks. The 28 November pilot includes
+22 crops and 112 research-only sale windows. The farmer and café views can open a consent-based storage case.
+The first window closes on 24 January 2027. See the [weekly score record](reports/storage/live/2026-11-23.scores.json)
+and the [handoff and verification log](work.md).
+
 Walk-forward backtest, tomato, 60 seeded villages around Kolar/Chikkaballapur, **2023-01-01 → 2025-07-01** (actual decision
 dates in the development period; the lockbox Dec 2025 – May 2026 is untouched). Source: `reports/backtest/<LATEST_MM>/summary.md`.
 

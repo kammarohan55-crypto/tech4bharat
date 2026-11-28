@@ -252,3 +252,70 @@ def test_store_branch_missing_costs_and_sell_now_end_without_actions(monkeypatch
     G.GRAPH.invoke(Command(resume={"action": "sell_now"}), cfg)
     s = G.GRAPH.get_state(cfg).values
     assert s["status"].startswith("ended: sell now") and not s.get("actions")
+
+
+def test_research_window_cannot_be_reserved_by_direct_resume(monkeypatch):
+    cfg = start_store(COSTS, monkeypatch)
+    assert waiting(cfg)[0]["reservable_horizons"] == [1]
+    G.GRAPH.invoke(Command(resume={"action": "store", "h": 3}), cfg)
+    snap = G.GRAPH.get_state(cfg)
+    assert not snap.next and not snap.values.get("actions")
+
+
+def test_storage_http_case_sends_costs_only_after_consent(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from maaru.api.main import app
+    from maaru.holdsell import advice
+
+    monkeypatch.setattr(advice, "release", lambda: REL)
+    client = TestClient(app)
+    assert client.post("/cases", json={"intent": "store", "crop": "paddy", "storage": COSTS}).status_code == 422
+    case = client.post("/cases", json={"intent": "store", "crop": "paddy", "lang": "kn"}).json()
+    assert case["waiting_for"]["gate"] == "consent" and not case["state"].get("storage")
+    url = f"/cases/{case['case_id']}/resume"
+    assert client.post(url, json={"consent": False, "storage": COSTS}).status_code == 422
+    assert client.post(url, json={"consent": True, "storage": {"quantity": -1}}).status_code == 422
+    gate = client.post(url, json={"consent": True, "storage": COSTS}).json()["waiting_for"]
+    assert gate["gate"] == "farmer_decides_storage" and gate["reservable_horizons"] == [1]
+    funding = client.post(url, json={"action": "store", "h": 1}).json()
+    assert funding["waiting_for"]["kind"] == "warehouse_reservation" and not funding["state"].get("actions")
+    assert client.post(url, json={"approve": True}).status_code == 422
+    declined = client.post(url, json={"approve": False, "gate_id": funding["waiting_for"]["gate_id"]}).json()
+    assert not declined["state"].get("actions") and not declined["waiting_for"]
+
+
+def test_live_switch_overrides_manual_release_and_pending_reservation(monkeypatch, tmp_path):
+    from maaru.holdsell import advice
+
+    monkeypatch.setattr(advice, "REPORTS", tmp_path)
+    cfg = start_store(COSTS, monkeypatch)
+    G.GRAPH.invoke(Command(resume={"action": "store", "h": 1}), cfg)
+    assert waiting(cfg)[0]["gate"] == "money"
+    (tmp_path / "live").mkdir()
+    (tmp_path / "live/2026-11-30.scores.json").write_text('{"slices":{"paddy/1":{"disabled":true}}}')
+    assert advice.outlook("paddy")["slices"]["1"] == "research"
+    G.GRAPH.invoke(Command(resume={"approve": True}), cfg)
+    s = G.GRAPH.get_state(cfg).values
+    assert s["status"] == "ended: storage outlook changed" and not s.get("actions")
+
+
+def test_http_retry_does_not_approve_next_financial_action(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from maaru.api.main import app
+    from maaru.holdsell import advice
+
+    monkeypatch.setattr(advice, "release", lambda: REL)
+    client = TestClient(app)
+    case = client.post("/cases", json={"intent": "store", "crop": "paddy"}).json()
+    url = f"/cases/{case['case_id']}/resume"
+    client.post(url, json={"consent": True, "storage": {**COSTS, "cash_need_days": 1}})
+    money = client.post(url, json={"action": "store", "h": 1}).json()["waiting_for"]
+    approved = {"approve": True, "gate_id": money["gate_id"]}
+    pledge = client.post(url, json=approved).json()
+    assert pledge["waiting_for"]["kind"] == "pledge_loan_draft"
+    retry = client.post(url, json=approved).json()
+    assert retry["waiting_for"] == pledge["waiting_for"] and retry["state"]["actions"] == pledge["state"]["actions"]
+    done = client.post(url, json={"gate_id": pledge["waiting_for"]["gate_id"], "approve": False}).json()
+    assert [a["kind"] for a in done["state"]["actions"]] == ["warehouse_booking"]

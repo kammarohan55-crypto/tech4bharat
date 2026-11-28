@@ -10,6 +10,7 @@ the farmer's offer (D77).
 from __future__ import annotations
 
 import json
+from datetime import date, timedelta
 
 from maaru.holdsell import REPORTS
 from maaru.holdsell import units as U
@@ -28,6 +29,11 @@ def release() -> dict:
     return json.loads((REPORTS / run / "release.json").read_text(encoding="utf-8"))
 
 
+def live_controls() -> dict:
+    scores = max((REPORTS / "live").glob("????-??-??.scores.json"), default=None)
+    return json.loads(scores.read_text("utf-8"))["slices"] if scores else {}
+
+
 def outlook(crop: str) -> dict:
     rel = release()
     c = rel["crops"].get(crop)
@@ -37,6 +43,12 @@ def outlook(crop: str) -> dict:
 
     order = ("price", "season", "msp", "rain", "water", "arrivals")
     used = {FAMILY_OF.get(f) for f in rel.get("features", []) if f not in STRUCTURE}
+    # A manual issue can follow a weekly one. A tripped live switch still applies.
+    controls = live_controls()
+    slices = dict(c.get("slices", {}))
+    for h in slices:
+        if controls.get(f"{crop}/{h}", {}).get("disabled"):
+            slices[h] = "research"
     return {
         "crop": crop,
         "issued_at": rel["issued_at"],
@@ -44,6 +56,7 @@ def outlook(crop: str) -> dict:
         "lockbox_opened": rel.get("lockbox_opened", False),
         "families": [f for f in order if f in used],
         **c,
+        "slices": slices,
     }
 
 
@@ -104,6 +117,14 @@ def advise(
         for w in out["windows"]
     ]
     enabled = {int(h): s == "enabled" for h, s in out.get("slices", {}).items()}
+    from maaru.holdsell.storage_rules import storage_rules
+
+    rule = storage_rules().get(out.get("crop"))
+    issue = (
+        (date.fromisoformat(out["base_week"]) + timedelta(days=7))
+        if out.get("base_week")
+        else date.fromisoformat(out["issued_at"][:10])
+    )
     res = decide(
         ref,
         windows,
@@ -111,6 +132,7 @@ def advise(
         slice_enabled=enabled,
         cash_need_days=cash_need_days,
         guards=tuple(out.get("guards", [])),
+        **(rule.limits(issue.month) if rule else {}),
     )
     if missing:
         if res["state"] in ("HOLD", "UNCERTAIN"):  # SELL_NOW holds (costs only lower gains); others stand

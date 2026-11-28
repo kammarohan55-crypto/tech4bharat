@@ -1,0 +1,23 @@
+{
+  "data\\interim\\f17_weekly\\2026-11-28\\kmv_storage.parquet": "276897a76780ba6eb19dc29ca50caf6c8c878bb19c8dfbff3e6419458217801b",
+  "data\\interim\\f17_weekly\\2026-11-28\\index_storage_weekly_v3.parquet": "fcbe6d3084afd3d2b3d85347662722fe7dc0e2f891f879452860516e0be19a34",
+  "data\\processed\\prices_storage_s3b.parquet": "f7d6ca8b04e7082ec99444d9249a5bc0dad9e715a80a42ef08b51725c2fdc14f",
+  "data\\interim\\f17_weekly\\2026-11-28\\features_storage_v3.parquet": "c004114fd2156bcf51775b4d5cd46589ea223836f0d79937ffddaca17e0ed853",
+  "reports\\storage\\data\\district_weights.csv": "8feeea31cab3cab8c2316afbf149491d78fa484c844aed1744e83cffc7fdc205",
+  "data\\processed\\rain_district_daily.parquet": "a3d09552871a40009f987e5310da8d43b31d661bd0b98e0c9af78191e9749d8e",
+  "data\\processed\\reservoirs_ka.parquet": "db03a1c4a485840d7311162afa1f42a3da108faf566e7dd4d741ba809eb4a4dd",
+  "data\\processed\\msp.parquet": "65f35dff6ef5f5ac924539c89a43108bbb69f29ae27b1ba707f0e00775af709c",
+  "data\\processed\\climate_indices.parquet": "1b46309b613b56372a24012481c61d513d0642a973023e8f3a192823d4d3bd8d",
+  "data\\processed\\ceda_storage.parquet": "4b32da0d23232ec00d57117cf993f97a2c20d1f23d75e0476b4b7410add69866",
+  "data\\interim\\f17_weekly\\2026-11-28\\source.json": "fcb0ac7f16402e190fd3c6a7929e9e75f3fa34e97fc91ef2eef7cfae4eead691",
+  "reports\\storage\\20261127T111722Z_lockbox\\gates.json": "fcbf03d50232d0de0c674d2ce196eccbb85b6c538d4b51385178c239906a30eb",
+  "data\\raw\\models\\chronos-2\\29ec3766d36d6f73f0696f85560a422f50e8498c\\config.json": "ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031",
+  "data\\raw\\models\\chronos-2\\29ec3766d36d6f73f0696f85560a422f50e8498c\\model.safetensors": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+  "data\\raw\\models\\timesfm-2.5\\1d952420fba87f3c6dee4f240de0f1a0fbc790e3\\config.json": "cd3315b760d5cc7e278d7afdf41b897031ced888fc6c115bd9b3ac0ea2c47408",
+  "data\\raw\\models\\timesfm-2.5\\1d952420fba87f3c6dee4f240de0f1a0fbc790e3\\model.safetensors": "2f776efe6245e42b24bc4153ffdf61810140210e4bd3b01fb21f7aa779ab6ce8",
+  "reports\\storage\\20261127T075747Z_model_V6\\predictions_raw.parquet": "71ed99ed36ee07a954124e9e67d8c85814aa25fc0573c211bdbce6aa0e4b4299",
+  "reports\\storage\\20261127T075747Z_model_V6\\predictions.parquet": "5f76fc3d6063046566dd7015e4ec648b011b865e077ca45e7caf97ede162e36d",
+  "reports\\storage\\20261127T075747Z_model_V6\\ensemble_weights.csv": "39af27dceefdcc5c9f32b82a94c817d4f5cce2a21e230c581ced77c6e21b476c",
+  "reports\\storage\\20261127T075747Z_model_V6\\summary_forecast.json": "dde6a0667a570895680514b7e10b1e65d4084fdcae1037880a04abb69d35132f",
+  "reports\\storage\\20261127T075747Z_model_V6\\config.yaml": "ed7bf1b4434a88b0ce96dc92df50cbab4b4e2b8ee0624e7e1c657eb811e7abc7"
+}

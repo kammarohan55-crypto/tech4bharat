@@ -175,3 +175,24 @@
   - **Decision rules:** no crop passes; all research-only (D80–D81).
   - **Side sessions:** sourced storage limits and losses per crop; Gemini explanations with a number guard.
   - **Store tab:** accuracy table, past-forecast chart and AI-labelled explanations, verified at 360 px.
+
+### 28 Nov 2026 · F17 weekly publication
+
+The frozen V6 replay restored both prediction Parquets with 13,911 rows each, including 13,668 scored
+outcomes. Across 761 previously published forecast windows, the largest difference after rounding was
+₹1 per quintal. The replay checks the archived scores and ensemble weights before installing either file.
+See the [restoration and refresh instructions](AI_HANDOFF.md#2c-restoring-the-frozen-v6-files-and-running-a-weekly-refresh).
+
+The [weekly release](../reports/storage/20261128T063718Z_release/release.json) for 23 November includes
+22 crops and 112 research-only forecast windows. The refresh verified 54 KMV reports and retained daily
+market history from 2002 through 27 November 2026. Bajra lacked a current weekly index. The Store API
+returned all 112 archived windows. The backend test suite passed all 211 tests.
+
+### 28 November · Prospective scoring and cases
+
+The [live scoring record](../reports/storage/live/2026-11-23.scores.json) contains 112 pending windows.
+The first possible completed-window observation is 25 January 2027. Weekly refreshes now calculate adaptive
+intervals and the B1 switch, and freeze prospective comparators under the [v4 protocol](F17_LIVE_PROTOCOL.md).
+Both farmer and café flows now open storage cases. Research-only and withheld windows cannot be reserved,
+and the mock warehouse reservation and pledge draft require different approvals. The backend passed 221 tests.
+The [work log](../work.md) records the handoff, verification and deferred field checks.

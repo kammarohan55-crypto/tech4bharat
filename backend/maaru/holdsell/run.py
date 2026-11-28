@@ -18,7 +18,7 @@ import pandas as pd
 
 from maaru.backtest.provenance import write_provenance
 from maaru.data.crops import storage_crops
-from maaru.holdsell import DEV_END, INDEX, KMV, PANEL, PRICES, REPORTS, index_v3, targets
+from maaru.holdsell import DEV_END, INDEX, KMV, PANEL, PRICES, PROCESSED, REPORTS, index_v3, targets
 from maaru.holdsell import evaluate as E
 
 LEDGER = REPORTS / "ledger_v3.csv"
@@ -59,9 +59,8 @@ WEIGHTS_SHA256 = "8feeea31cab3cab8c2316afbf149491d78fa484c844aed1744e83cffc7fdc2
 
 def run_inputs() -> list:
     """Every file a development run or release reads (hashed into data_snapshot.json)."""
-    proc = PANEL.parent
     names = ("rain_district_daily", "reservoirs_ka", "msp", "climate_indices", "ceda_storage")
-    extra = [proc / f"{n}.parquet" for n in names]
+    extra = [PROCESSED / f"{n}.parquet" for n in names]
     files = [KMV, INDEX, PRICES, FEATURES_CACHE, REPORTS / "data" / "district_weights.csv", *extra]
     return [f for f in files if f.exists()]
 
@@ -89,7 +88,7 @@ def feature_rows(refresh: bool = False) -> pd.DataFrame:
     ):
         if not part.empty:
             rows = rows.merge(part, on=["crop", "issue"], how="left")
-    clim = pd.read_parquet(PANEL.parent / "climate_indices.parquet")
+    clim = pd.read_parquet(PROCESSED / "climate_indices.parquet")
     oni = clim[clim["series"] == "oni"].sort_values("available_at")
     iss = rows[["issue"]].drop_duplicates().sort_values("issue")
     m = pd.merge_asof(iss, oni[["available_at", "value"]], left_on="issue", right_on="available_at")

@@ -21,7 +21,7 @@ const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { maximumFractionDi
 const btn = "rounded-xl px-3.5 py-2 text-sm font-semibold transition active:scale-95 disabled:opacity-50";
 const card = "rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100";
 
-export function CaseConsole({ t, lang }: { t: T; lang: Lang }) {
+export function CaseConsole({ t, lang, openStore }: { t: T; lang: Lang; openStore: () => void }) {
   const [crops, setCrops] = useState<{ name: string; kn: string }[]>([]);
   const [form, setForm] = useState<{ crop: string; crates: number; village_name: string; commission_pct: number | null; transport_multiplier: number; owes_trader: boolean }>({ crop: "Tomato", crates: 0, village_name: "", commission_pct: null, transport_multiplier: 1, owes_trader: false });
   const [c, setC] = useState<CaseOut | null>(null);
@@ -53,6 +53,7 @@ export function CaseConsole({ t, lang }: { t: T; lang: Lang }) {
         <h2 className="text-xl font-bold text-leaf-900">{t("cafeTitle")}</h2>
         {!c && (
           <div className="mt-3 space-y-3 text-sm">
+            <button className={`${btn} min-h-11 w-full bg-leaf-900 text-white`} onClick={openStore}>{t("openStorageCase")}</button>
             <div className="flex flex-wrap gap-2">
               {crops.map((cr) => (
                 <button
