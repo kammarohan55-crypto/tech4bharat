@@ -16,4 +16,6 @@ For both pinned foundation models compare price-only with the same price series 
 
 ## Policy and public context
 
+Implementation detail recorded before running either covariate model: TimesFM requires every dynamic regressor over the full forecast horizon. Use the log of one plus reported arrivals lagged by 48 weeks (the maximum forecast path) at each weekly step in both models. All of these arrivals have already been reported by issue, including over the forecast horizon. For crops with a published MSP, include the primary crop price floor as of each historical week and carry the already announced value over the future path. Skip unavailable inputs or issues and record why.
+
 Curate dated official notifications by affected crop. Withhold storage advice from notification day through day 55 inclusive. Curated historical events are labelled as hindsight selections. Compare their four-week realised log-index change with the seasonal B1 median estimated only from completed windows in earlier years. Exclude missing or incomplete windows and report sample size. An event comparison describes association only. Reference data on central-pool stocks and district area and production must carry the original period, unit and release date or a labelled availability assumption. Rain and reservoir admission requires the reviewed command map in the handoff.
