@@ -302,6 +302,14 @@ def geo_build(districts: list[str] = typer.Option(["Kolar", "Chikkaballapura", "
     console.print_json(data=distances.build(raw))
 
 
+@backtest_app.command("crop-evidence")
+def backtest_crop_evidence() -> None:
+    """Evaluate comparable onion, potato and beans prices and the route costs a switch could cover."""
+    from maaru.backtest.crop_evidence import run
+
+    console.print(run())
+
+
 @backtest_app.command("baselines")
 def backtest_baselines() -> None:
     """P3: B0 / B1 / OR on real tomato prices over the declared cost grid (writes reports/backtest/<run>/)."""
@@ -424,6 +432,20 @@ def hold_kmv(start_year: int = typer.Option(2002, help="first year to fetch")) -
 
     console.print(f"new pages: {kmv.backfill(start_year=start_year, log=console.print)}")
     console.print(f"rows: {len(kmv.build()):,}")
+
+
+@hold_app.command("tariff")
+def hold_tariff(warehouse: str, crop: str, bag_kg: float, on: str | None = typer.Option(None)) -> None:
+    """Look up the dated CWC bag-storage rate. Use paddy_non_basmati, maize or wheat."""
+    from datetime import date
+
+    from maaru.costs.cwc import bag_tariff, market_date
+
+    try:
+        day = date.fromisoformat(on) if on else market_date()
+        console.print_json(data=bag_tariff(warehouse, crop, bag_kg, day))
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from None
 
 
 @hold_app.command("score")

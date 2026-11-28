@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Lang, StringKey } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
 import { StorageCase } from "./StorageCase";
+import { WarehouseRates } from "./WarehouseRates";
 
 // F17 Store or sell: every number comes from /api/storage/* (published weekly release + deterministic
 // decision code). Slices that did not pass the pre-registered gates are shown as research only.
@@ -346,6 +347,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
             {busy ? t("storeWorking") : t("storeAsk")}
           </button>
           {askErr && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{askErr}</p>}
+          <WarehouseRates key={`tariffs-${crop}`} crop={crop} t={t} />
           <StorageCase key={crop} crop={crop} t={t} lang={lang} inputs={inputs} />
           {adv && (
             <div ref={resultRef} className="mt-3 space-y-2 scroll-mt-4" aria-live="polite">

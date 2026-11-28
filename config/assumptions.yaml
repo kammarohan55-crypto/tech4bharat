@@ -145,6 +145,31 @@ credit:
     note: "Effective KCC rate for small/marginal farmers after interest subvention and prompt-repayment incentive (D25). Cite the current RBI KCC master circular and the Modified Interest Subvention Scheme notice (S14)."
 
 storage:
+  cwc_bag_tariff_fy2026_27:
+    status: sourced
+    source: https://cewacor.nic.in/Docs/REVISEDstorageTARIFFFY2627.pdf
+    year: "2026–27, circular dated 28 February 2026, effective 1 April 2026"
+    unit: paise per bag per month
+    note: "CWC Annex I facility categories and Annex II bag tariffs. Listed rows include insurance. Before eligible rebates and applicable taxes or additional services. Facility availability and actual depositor invoices are separate. Do not apply to KSWC or vegetable cold stores."
+    value:
+      valid_from: "2026-04-01"
+      valid_through: "2027-03-31"
+      warehouses: {Tumkur: 780, Davangere: 780, Hubli: 860, Belgaum: 950, BNG-I/APMC/Yeshwanthpur: 1090}
+      categories: [780, 860, 950, 1090]
+      commodities:
+        wheat:
+          - {max_kg: 50, paise: [657, 723, 789, 890]}
+          - {max_kg: 75, paise: [1035, 1138, 1243, 1402]}
+          - {max_kg: 100, paise: [1265, 1392, 1521, 1714]}
+        paddy_non_basmati:
+          - {max_kg: 35, paise: [746, 763, 850, 1052]}
+          - {max_kg: 50, paise: [959, 1003, 1117, 1352]}
+          - {max_kg: 75, paise: [1333, 1478, 1626, 1851]}
+          - {max_kg: 85, paise: [1540, 1709, 1880, 2140]}
+        maize:
+          - {max_kg: 50, paise: [746, 827, 910, 1036]}
+          - {max_kg: 75, paise: [1103, 1223, 1345, 1531]}
+          - {max_kg: 100, paise: [1333, 1478, 1626, 1851]}
   cwc_tariff_reference_inr_per_sqft_month:
     status: sourced_stale
     source: https://cewacor.nic.in/Docs/Warehouse_wise_tariff2425.pdf

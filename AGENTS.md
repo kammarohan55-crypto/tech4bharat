@@ -100,6 +100,8 @@ Below, `python` means the backend venv's interpreter (`backend\.venv\Scripts\pyt
 - Tests: `python -m pytest -q backend/tests` · lint: `python -m ruff check backend`
 - Config: `python -m maaru.cli config validate` (fails loudly on a broken assumptions file), `python -m maaru.cli config show <dotted.path>`
 - Manifest: `python -m maaru.cli data manifest-list`, `data manifest-verify`, `data manifest-add <file> --source S1 --url <page> --by human`
+- Crop evidence: `python -m maaru.cli backtest crop-evidence` writes the development-period price errors and route break-even report.
+- Warehouse rent: `python -m maaru.cli hold tariff Tumkur paddy_non_basmati 50 --on 2026-11-28` looks up a monthly list price for a specified facility and bag weight.
 - Data: `python -m maaru.cli data fetch-historical` (verified S3b history for config/crops.yaml), `data build` (clean + validate + coverage reports), `data fetch-live` (live price board refresh; `--force` ignores the rate limit)
 - Schemes: `python -m maaru.cli schemes check-links` (re-check every official link; the app shows only passing links)
 - Backtest (P3, not built yet): `python -m maaru.cli backtest run --config config/backtest/<name>.yaml`

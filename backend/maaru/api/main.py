@@ -620,6 +620,16 @@ def storage_crops_list() -> dict:
     }
 
 
+@app.get("/storage/tariffs")
+def storage_tariffs(crop: str, bag_kg: float = Query(gt=0, allow_inf_nan=False)) -> list[dict]:
+    from maaru.costs.cwc import market_date, warehouse_rates
+
+    try:
+        return warehouse_rates(crop, bag_kg, market_date())
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
+
+
 @app.get("/storage/outlook")
 def storage_outlook(crop: str = Query(..., min_length=2)) -> dict:
     from maaru.holdsell.advice import NoRelease, outlook
