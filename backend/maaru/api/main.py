@@ -229,7 +229,10 @@ def start_case(body: CaseIn) -> dict:
     from maaru.config import assumptions
 
     comm_grid = assumptions().entries["mandi_charges.commission_agent_pct_of_gross"].sensitivity
-    if body.intent == "store" and any(v is not None for v in (body.storage, body.crates, body.commission_pct, body.transport_multiplier)):
+    if body.storage is not None or (
+        body.intent == "store"
+        and any(v is not None for v in (body.crates, body.commission_pct, body.transport_multiplier))
+    ):
         raise HTTPException(422, "Send storage inputs only with the consent answer")
     if body.intent == "sell" and (body.crates is None or body.transport_multiplier is None):
         raise HTTPException(422, "Sell cases require crates and transport_multiplier")

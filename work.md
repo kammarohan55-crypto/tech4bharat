@@ -25,6 +25,7 @@
 - Re-ran `hold score` and `hold refresh` against the November archive. The second refresh reused the published release. The archived pilot was issued from the working tree at `e898f25`; its original provenance file retains that fact.
 - Backend lint, configuration validation and the staged Git whitespace check passed. Checked all 35 staged implementation files for local credential values and credential-bearing URLs. Verified the Git-staged release and B1 comparison against their recorded SHA-256 digests.
 - Replayed the real ensemble for paddy from the frozen weekly inputs in an isolated output directory. Across all five horizons, every published price quantile matched the pilot exactly (maximum difference ₹0/q). All five seasonal quantiles matched the frozen comparator at each horizon. Also checked the new LightGBM quantiles, raw interval calibration inputs and weekly marker. The original release was preserved.
+- A final consent audit covered both case types. Direct sell and storage requests reject storage details supplied before approval; a regression test exercises both paths.
 
 ## Transfer from the original F17 checkout
 

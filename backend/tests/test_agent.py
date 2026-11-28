@@ -271,6 +271,10 @@ def test_storage_http_case_sends_costs_only_after_consent(monkeypatch):
     monkeypatch.setattr(advice, "release", lambda: REL)
     client = TestClient(app)
     assert client.post("/cases", json={"intent": "store", "crop": "paddy", "storage": COSTS}).status_code == 422
+    assert client.post("/cases", json={
+        "crop": "Tomato", "intent": "sell", "crates": 2, "commission_pct": 5,
+        "transport_multiplier": 1, "storage": COSTS,
+    }).status_code == 422
     case = client.post("/cases", json={"intent": "store", "crop": "paddy", "lang": "kn"}).json()
     assert case["waiting_for"]["gate"] == "consent" and not case["state"].get("storage")
     url = f"/cases/{case['case_id']}/resume"
