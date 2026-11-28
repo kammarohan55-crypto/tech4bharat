@@ -1,0 +1,1133 @@
+{
+  "scope": "All-India central pool opening stocks",
+  "unit": "lakh metric tonnes",
+  "observed_at": "2026-11-28",
+  "historical_published_at": null,
+  "historical_forecast_eligible": false,
+  "availability": "Observation dates are first-of-month stock dates. Public release dates for individual observations were not established.",
+  "months": 85,
+  "records": [
+    {
+      "as_of": "2019-01-01",
+      "rice": 182.91,
+      "wheat": 271.21,
+      "coarsegrains": 2.01,
+      "total": 456.13,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2019-02-01",
+      "rice": 227.96,
+      "wheat": 239.31,
+      "coarsegrains": 2.01,
+      "total": 469.28,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2019-03-01",
+      "rice": 263.91,
+      "wheat": 201.09,
+      "coarsegrains": 1.15,
+      "total": 466.15,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2019-04-01",
+      "rice": 293.94,
+      "wheat": 169.92,
+      "coarsegrains": 0.58,
+      "total": 464.44,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2019-05-01",
+      "rice": 290.56,
+      "wheat": 331.6,
+      "coarsegrains": 1.51,
+      "total": 623.67,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2019-06-01",
+      "rice": 275.81,
+      "wheat": 465.6,
+      "coarsegrains": 1.46,
+      "total": 742.87,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2019-07-01",
+      "rice": 284.21,
+      "wheat": 458.31,
+      "coarsegrains": 1.46,
+      "total": 743.98,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2019-08-01",
+      "rice": 275.3,
+      "wheat": 435.88,
+      "coarsegrains": 1.47,
+      "total": 712.65,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2019-09-01",
+      "rice": 254.25,
+      "wheat": 414.9,
+      "coarsegrains": 1.47,
+      "total": 670.62,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2019-10-01",
+      "rice": 249.16,
+      "wheat": 393.16,
+      "coarsegrains": 1.11,
+      "total": 643.43,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2019-11-01",
+      "rice": 231.05,
+      "wheat": 373.77,
+      "coarsegrains": 3.88,
+      "total": 608.7,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2019-12-01",
+      "rice": 212.79,
+      "wheat": 351.75,
+      "coarsegrains": 3.21,
+      "total": 567.75,
+      "sources": [
+        "foodgrain_sep2022.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-01-01",
+      "rice": 237.15,
+      "wheat": 327.96,
+      "coarsegrains": 3.24,
+      "total": 568.35,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-02-01",
+      "rice": 274.51,
+      "wheat": 303.66,
+      "coarsegrains": 3.24,
+      "total": 581.41,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-03-01",
+      "rice": 309.76,
+      "wheat": 275.21,
+      "coarsegrains": 0.24,
+      "total": 585.21,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-04-01",
+      "rice": 322.39,
+      "wheat": 247.0,
+      "coarsegrains": 1.27,
+      "total": 570.66,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-05-01",
+      "rice": 285.03,
+      "wheat": 357.7,
+      "coarsegrains": 1.27,
+      "total": 644.0,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-06-01",
+      "rice": 274.44,
+      "wheat": 558.25,
+      "coarsegrains": 2.11,
+      "total": 834.8,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-07-01",
+      "rice": 271.71,
+      "wheat": 549.91,
+      "coarsegrains": 2.11,
+      "total": 823.73,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-08-01",
+      "rice": 253.4,
+      "wheat": 513.28,
+      "coarsegrains": 1.87,
+      "total": 768.55,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-09-01",
+      "rice": 221.95,
+      "wheat": 478.32,
+      "coarsegrains": 1.37,
+      "total": 701.64,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-10-01",
+      "rice": 192.61,
+      "wheat": 437.38,
+      "coarsegrains": 1.34,
+      "total": 631.33,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-11-01",
+      "rice": 167.92,
+      "wheat": 402.99,
+      "coarsegrains": 4.99,
+      "total": 575.9,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2020-12-01",
+      "rice": 145.4,
+      "wheat": 367.54,
+      "coarsegrains": 10.01,
+      "total": 522.95,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-01-01",
+      "rice": 186.69,
+      "wheat": 342.9,
+      "coarsegrains": 3.2,
+      "total": 532.79,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-02-01",
+      "rice": 243.62,
+      "wheat": 318.31,
+      "coarsegrains": 3.52,
+      "total": 565.45,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-03-01",
+      "rice": 282.37,
+      "wheat": 295.41,
+      "coarsegrains": 4.66,
+      "total": 582.44,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-04-01",
+      "rice": 291.18,
+      "wheat": 273.04,
+      "coarsegrains": 7.97,
+      "total": 572.19,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-05-01",
+      "rice": 304.85,
+      "wheat": 525.65,
+      "coarsegrains": 7.5,
+      "total": 838.0,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-06-01",
+      "rice": 299.25,
+      "wheat": 602.91,
+      "coarsegrains": 7.44,
+      "total": 909.6,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-07-01",
+      "rice": 296.89,
+      "wheat": 603.56,
+      "coarsegrains": 6.3,
+      "total": 906.75,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-08-01",
+      "rice": 291.08,
+      "wheat": 564.8,
+      "coarsegrains": 5.45,
+      "total": 861.33,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-09-01",
+      "rice": 268.32,
+      "wheat": 517.87,
+      "coarsegrains": 2.51,
+      "total": 788.7,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-10-01",
+      "rice": 253.26,
+      "wheat": 468.52,
+      "coarsegrains": 1.88,
+      "total": 723.66,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-11-01",
+      "rice": 229.22,
+      "wheat": 419.81,
+      "coarsegrains": 1.49,
+      "total": 650.52,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2021-12-01",
+      "rice": 213.03,
+      "wheat": 378.53,
+      "coarsegrains": 1.54,
+      "total": 593.1,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-01-01",
+      "rice": 221.54,
+      "wheat": 330.12,
+      "coarsegrains": 1.8,
+      "total": 553.46,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-02-01",
+      "rice": 263.36,
+      "wheat": 282.73,
+      "coarsegrains": 2.88,
+      "total": 548.97,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-03-01",
+      "rice": 295.75,
+      "wheat": 234.0,
+      "coarsegrains": 3.31,
+      "total": 533.06,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-04-01",
+      "rice": 323.22,
+      "wheat": 189.9,
+      "coarsegrains": 4.83,
+      "total": 517.95,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-05-01",
+      "rice": 332.68,
+      "wheat": 303.46,
+      "coarsegrains": 4.13,
+      "total": 640.27,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-06-01",
+      "rice": 331.2,
+      "wheat": 311.42,
+      "coarsegrains": 2.71,
+      "total": 645.33,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-07-01",
+      "rice": 317.07,
+      "wheat": 285.1,
+      "coarsegrains": 3.96,
+      "total": 606.13,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-08-01",
+      "rice": 279.52,
+      "wheat": 266.45,
+      "coarsegrains": 3.58,
+      "total": 549.55,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-09-01",
+      "rice": 244.63,
+      "wheat": 248.22,
+      "coarsegrains": 3.01,
+      "total": 495.86,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-10-01",
+      "rice": 204.67,
+      "wheat": 227.46,
+      "coarsegrains": 2.63,
+      "total": 434.76,
+      "sources": [
+        "foodgrain_sep2022.pdf",
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-11-01",
+      "rice": 165.97,
+      "wheat": 210.46,
+      "coarsegrains": 2.64,
+      "total": 379.07,
+      "sources": [
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2022-12-01",
+      "rice": 115.42,
+      "wheat": 190.27,
+      "coarsegrains": 2.9,
+      "total": 308.59,
+      "sources": [
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf"
+      ]
+    },
+    {
+      "as_of": "2023-01-01",
+      "rice": 125.35,
+      "wheat": 171.7,
+      "coarsegrains": 1.17,
+      "total": 298.22,
+      "sources": [
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2023-02-01",
+      "rice": 169.63,
+      "wheat": 154.44,
+      "coarsegrains": 1.19,
+      "total": 325.26,
+      "sources": [
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2023-03-01",
+      "rice": 210.54,
+      "wheat": 116.7,
+      "coarsegrains": 2.61,
+      "total": 329.85,
+      "sources": [
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2023-04-01",
+      "rice": 248.6,
+      "wheat": 83.45,
+      "coarsegrains": 4.35,
+      "total": 336.4,
+      "sources": [
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2023-05-01",
+      "rice": 265.06,
+      "wheat": 290.28,
+      "coarsegrains": 4.89,
+      "total": 560.23,
+      "sources": [
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2023-06-01",
+      "rice": 262.23,
+      "wheat": 313.88,
+      "coarsegrains": 4.36,
+      "total": 580.47,
+      "sources": [
+        "foodgrain_may2023.pdf",
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2023-07-01",
+      "rice": 253.49,
+      "wheat": 301.45,
+      "coarsegrains": 4.43,
+      "total": 559.37,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2023-08-01",
+      "rice": 242.96,
+      "wheat": 280.39,
+      "coarsegrains": 4.0,
+      "total": 527.35,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2023-09-01",
+      "rice": 232.88,
+      "wheat": 260.37,
+      "coarsegrains": 3.28,
+      "total": 496.53,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2023-10-01",
+      "rice": 221.87,
+      "wheat": 239.95,
+      "coarsegrains": 2.34,
+      "total": 464.16,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2023-11-01",
+      "rice": 200.38,
+      "wheat": 218.76,
+      "coarsegrains": 2.1,
+      "total": 421.24,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2023-12-01",
+      "rice": 183.57,
+      "wheat": 191.96,
+      "coarsegrains": 1.83,
+      "total": 377.36,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-01-01",
+      "rice": 181.76,
+      "wheat": 163.53,
+      "coarsegrains": 1.77,
+      "total": 347.06,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-02-01",
+      "rice": 210.25,
+      "wheat": 132.66,
+      "coarsegrains": 3.91,
+      "total": 346.82,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-03-01",
+      "rice": 262.86,
+      "wheat": 96.92,
+      "coarsegrains": 3.9,
+      "total": 363.68,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-04-01",
+      "rice": 301.57,
+      "wheat": 75.02,
+      "coarsegrains": 3.83,
+      "total": 380.42,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-05-01",
+      "rice": 319.07,
+      "wheat": 259.55,
+      "coarsegrains": 4.57,
+      "total": 583.19,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-06-01",
+      "rice": 325.18,
+      "wheat": 299.05,
+      "coarsegrains": 3.92,
+      "total": 628.15,
+      "sources": [
+        "foodgrain_may2024.pdf",
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-07-01",
+      "rice": 326.14,
+      "wheat": 282.61,
+      "coarsegrains": 6.31,
+      "total": 615.06,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-08-01",
+      "rice": 327.5,
+      "wheat": 268.12,
+      "coarsegrains": 6.33,
+      "total": 601.95,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-09-01",
+      "rice": 323.11,
+      "wheat": 251.46,
+      "coarsegrains": 3.66,
+      "total": 578.23,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-10-01",
+      "rice": 310.59,
+      "wheat": 237.83,
+      "coarsegrains": 2.23,
+      "total": 550.65,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-11-01",
+      "rice": 296.92,
+      "wheat": 222.64,
+      "coarsegrains": 3.16,
+      "total": 522.72,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2024-12-01",
+      "rice": 280.28,
+      "wheat": 206.0,
+      "coarsegrains": 2.22,
+      "total": 488.5,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-01-01",
+      "rice": 290.92,
+      "wheat": 184.11,
+      "coarsegrains": 1.82,
+      "total": 476.85,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-02-01",
+      "rice": 340.06,
+      "wheat": 161.74,
+      "coarsegrains": 1.53,
+      "total": 503.33,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-03-01",
+      "rice": 367.92,
+      "wheat": 134.06,
+      "coarsegrains": 0.86,
+      "total": 502.84,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-04-01",
+      "rice": 382.09,
+      "wheat": 117.94,
+      "coarsegrains": 1.31,
+      "total": 501.34,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-05-01",
+      "rice": 381.47,
+      "wheat": 356.72,
+      "coarsegrains": 3.16,
+      "total": 741.35,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-06-01",
+      "rice": 369.28,
+      "wheat": 379.9,
+      "coarsegrains": 4.55,
+      "total": 753.73,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-07-01",
+      "rice": 377.83,
+      "wheat": 358.78,
+      "coarsegrains": 5.15,
+      "total": 741.76,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-08-01",
+      "rice": 379.72,
+      "wheat": 346.61,
+      "coarsegrains": 5.47,
+      "total": 731.8,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-09-01",
+      "rice": 369.06,
+      "wheat": 332.97,
+      "coarsegrains": 4.31,
+      "total": 706.34,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-10-01",
+      "rice": 356.1,
+      "wheat": 320.33,
+      "coarsegrains": 3.18,
+      "total": 679.61,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-11-01",
+      "rice": 335.91,
+      "wheat": 307.27,
+      "coarsegrains": 2.04,
+      "total": 645.22,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2025-12-01",
+      "rice": 311.87,
+      "wheat": 291.41,
+      "coarsegrains": 1.09,
+      "total": 604.37,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    },
+    {
+      "as_of": "2026-01-01",
+      "rice": 309.38,
+      "wheat": 274.63,
+      "coarsegrains": 0.65,
+      "total": 584.66,
+      "sources": [
+        "dfpd_dec2025_table.csv"
+      ]
+    }
+  ],
+  "overlapping_month_checks": 82,
+  "revisions": [],
+  "reported_total_discrepancies_over_0_02": [],
+  "quarterly_cross_checks": [
+    {
+      "as_of": "2020-01-01",
+      "wheat_norm": 138.0,
+      "rice_norm": 76.1,
+      "wheat_actual_minus_norm": 189.96,
+      "rice_actual_minus_norm": 161.05
+    },
+    {
+      "as_of": "2020-04-01",
+      "wheat_norm": 74.6,
+      "rice_norm": 135.8,
+      "wheat_actual_minus_norm": 172.4,
+      "rice_actual_minus_norm": 186.59
+    },
+    {
+      "as_of": "2020-07-01",
+      "wheat_norm": 275.8,
+      "rice_norm": 135.4,
+      "wheat_actual_minus_norm": 274.11,
+      "rice_actual_minus_norm": 136.31
+    },
+    {
+      "as_of": "2020-10-01",
+      "wheat_norm": 205.2,
+      "rice_norm": 102.5,
+      "wheat_actual_minus_norm": 232.18,
+      "rice_actual_minus_norm": 90.11
+    },
+    {
+      "as_of": "2021-01-01",
+      "wheat_norm": 138.0,
+      "rice_norm": 76.1,
+      "wheat_actual_minus_norm": 204.9,
+      "rice_actual_minus_norm": 110.59
+    },
+    {
+      "as_of": "2021-04-01",
+      "wheat_norm": 74.6,
+      "rice_norm": 135.8,
+      "wheat_actual_minus_norm": 198.44,
+      "rice_actual_minus_norm": 155.38
+    },
+    {
+      "as_of": "2021-07-01",
+      "wheat_norm": 275.8,
+      "rice_norm": 135.4,
+      "wheat_actual_minus_norm": 327.76,
+      "rice_actual_minus_norm": 161.49
+    },
+    {
+      "as_of": "2021-10-01",
+      "wheat_norm": 205.2,
+      "rice_norm": 102.5,
+      "wheat_actual_minus_norm": 263.32,
+      "rice_actual_minus_norm": 150.76
+    },
+    {
+      "as_of": "2022-01-01",
+      "wheat_norm": 138.0,
+      "rice_norm": 76.1,
+      "wheat_actual_minus_norm": 192.12,
+      "rice_actual_minus_norm": 145.44
+    },
+    {
+      "as_of": "2022-04-01",
+      "wheat_norm": 74.6,
+      "rice_norm": 135.8,
+      "wheat_actual_minus_norm": 115.3,
+      "rice_actual_minus_norm": 187.42
+    },
+    {
+      "as_of": "2022-07-01",
+      "wheat_norm": 275.8,
+      "rice_norm": 135.4,
+      "wheat_actual_minus_norm": 9.3,
+      "rice_actual_minus_norm": 181.67
+    },
+    {
+      "as_of": "2022-10-01",
+      "wheat_norm": 205.2,
+      "rice_norm": 102.5,
+      "wheat_actual_minus_norm": 22.26,
+      "rice_actual_minus_norm": 102.17
+    },
+    {
+      "as_of": "2023-01-01",
+      "wheat_norm": 138.0,
+      "rice_norm": 76.1,
+      "wheat_actual_minus_norm": 33.7,
+      "rice_actual_minus_norm": 49.25
+    },
+    {
+      "as_of": "2023-04-01",
+      "wheat_norm": 74.6,
+      "rice_norm": 135.8,
+      "wheat_actual_minus_norm": 8.85,
+      "rice_actual_minus_norm": 112.8
+    },
+    {
+      "as_of": "2023-07-01",
+      "wheat_norm": 275.8,
+      "rice_norm": 135.4,
+      "wheat_actual_minus_norm": 25.65,
+      "rice_actual_minus_norm": 118.09
+    },
+    {
+      "as_of": "2023-10-01",
+      "wheat_norm": 205.2,
+      "rice_norm": 102.5,
+      "wheat_actual_minus_norm": 34.75,
+      "rice_actual_minus_norm": 119.37
+    },
+    {
+      "as_of": "2024-01-01",
+      "wheat_norm": 138.0,
+      "rice_norm": 76.1,
+      "wheat_actual_minus_norm": 25.53,
+      "rice_actual_minus_norm": 105.66
+    },
+    {
+      "as_of": "2024-04-01",
+      "wheat_norm": 74.6,
+      "rice_norm": 135.8,
+      "wheat_actual_minus_norm": 0.42,
+      "rice_actual_minus_norm": 165.77
+    },
+    {
+      "as_of": "2024-07-01",
+      "wheat_norm": 275.8,
+      "rice_norm": 135.4,
+      "wheat_actual_minus_norm": 6.81,
+      "rice_actual_minus_norm": 190.74
+    },
+    {
+      "as_of": "2024-10-01",
+      "wheat_norm": 205.2,
+      "rice_norm": 102.5,
+      "wheat_actual_minus_norm": 32.63,
+      "rice_actual_minus_norm": 208.09
+    },
+    {
+      "as_of": "2025-01-01",
+      "wheat_norm": 138.0,
+      "rice_norm": 76.1,
+      "wheat_actual_minus_norm": 46.11,
+      "rice_actual_minus_norm": 214.82
+    },
+    {
+      "as_of": "2025-04-01",
+      "wheat_norm": 74.6,
+      "rice_norm": 135.8,
+      "wheat_actual_minus_norm": 43.34,
+      "rice_actual_minus_norm": 246.29
+    },
+    {
+      "as_of": "2025-07-01",
+      "wheat_norm": 275.8,
+      "rice_norm": 135.4,
+      "wheat_actual_minus_norm": 82.98,
+      "rice_actual_minus_norm": 242.43
+    },
+    {
+      "as_of": "2025-10-01",
+      "wheat_norm": 205.2,
+      "rice_norm": 102.5,
+      "wheat_actual_minus_norm": 115.13,
+      "rice_actual_minus_norm": 253.6
+    },
+    {
+      "as_of": "2026-01-01",
+      "wheat_norm": 138.0,
+      "rice_norm": 76.1,
+      "wheat_actual_minus_norm": 136.63,
+      "rice_actual_minus_norm": 233.28
+    }
+  ],
+  "quarterly_source": "https://dfpd.gov.in/WriteReadData/Other/361518fe-d148-4bf6-8719-52120a2f9334.pdf",
+  "karnataka_snapshot": {
+    "region": "Karnataka",
+    "as_of": "2026-10-01",
+    "rice": 10.17,
+    "wheat": 0.93,
+    "rice_plus_wheat": 11.1,
+    "source": "fci_stock_listing.html"
+  },
+  "sources_file": "sources.json"
+}

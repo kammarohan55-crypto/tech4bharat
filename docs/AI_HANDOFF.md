@@ -357,7 +357,7 @@ Runs:
 
 ---
 
-## 6. What is NOT done, and how to do it (priority order)
+## 6. Delivery status and outstanding work
 
 1. **Live track record (the only clean way forward now that the lockbox is used).**
    - Weekly fetch, rebuild, release and archiving are implemented. Section 2c describes restoration and operation.
@@ -381,26 +381,29 @@ Runs:
    - KSWC/WDRA warehouse rent.
    - Commission and hamali per mandi.
    - Put them in `config/assumptions.yaml` with a source and `status: sourced`.
-4. **Market-level forecasts** (protocol §6, not built). Today the state-index % change is applied to the farmer's
-   offer.
-   - Model each market's basis (log market − log index) as AR(1) reverting to its seasonal median.
-   - Widen the intervals by basis volatility.
-   - Use KMV market series (`panel_storage_weekly_v3.parquet`).
-5. **Variety-specific indices** (paddy common vs fine/Sona Masuri, arecanut Rashi/Chali, copra milling/ball). The
-   v3 index mixes varieties, which explains part of the v2/v3 disagreement for paddy and wheat. Group varieties in
-   `storage_crops.yaml` (human review) and build one index per group.
-6. **Foundation models with covariates.** Chronos-2 supports past and future covariates (MSP announced, arrivals);
-   TimesFM has `forecast_with_covariates`. Pre-register first.
+4. **Market-level forecasts.** Store shows dated research ranges for an exact market and variety where enough
+   prior observations exist. The seasonal market basis and interval calibration use verified KMV observations
+   and the archived development forecast. The registered method is in [F17 research extensions](F17_RESEARCH_EXTENSIONS.md).
+5. **Variety-specific indices.** Store calculates an index across reporting markets for each exact KMV label.
+   Combining aliases such as local paddy grades into a single group still needs the team's variety review.
+6. **Foundation models with covariates.** The engineering pilot ran both pinned models with matched price-only
+   and covariate inputs. In the forecast environment install the optional CPU dependency with
+   `python -m pip install -e "backend[f17,f17-research]"`. After each successful `hold refresh`, run
+   `python -m maaru.cli hold covariates` and `python -m maaru.cli hold covariate-scores`. Retrying reuses
+   the crop files. The Monday schedule includes both commands. Comparisons require 52 matured paired issues
+   per crop and horizon. See [paired scoring](../reports/storage/covariates/scores.json).
 7. **Rain and water families** were not admitted in v2 (rain 48% of crops better, water 17%).
    - Retry only with KMV 2002–2014 district weights (sensitivity: rain correlation 0.96–0.999 vs current weights)
      and the checked command map.
    - The reservoir map (`config/reservoir_command.yaml`) needs **human sign-off** (`human_checked: false`).
-8. **Not built from the original plan:**
-   - curated policy-event table + guard (export bans, stock limits, duty changes);
-   - event studies;
-   - causal chains (paddy: storage at sowing → area → production; DES APY data needed);
-   - FCI stocks;
-   - contacts directory (KVK/RSK/WDRA/KSWC).
+8. **Policy and public evidence.** Three selected government notices cover a stock limit, an export restriction
+   and a duty change. The guard uses the announcement time and applies only to directly affected crops.
+   Run `python -m maaru.cli hold event-studies` for the retrospective comparisons. Maintaining the list
+   requires adding dated notices as they are verified. Store includes six bilingual agency contacts and dated
+   national rice or wheat stocks. The [public evidence audit](../reports/data/public_context/README.md)
+   documents 85 monthly stock observations, 1,195 Karnataka rice records and six command-area comparisons.
+   The paddy production-to-price link lacks timely published data. The twelve copra comparisons support
+   no causal advice. The separate public-context ZIP restores the eight raw inputs.
 9. **Agent store branch in the UI:** farmer and café entry points now open the same bilingual storage
    case. Research and withheld windows provide a price view. A warehouse reservation and pledge-loan
    draft each require a separate, current approval and are clearly marked MOCK.
@@ -412,12 +415,13 @@ Runs:
     - field trips (commission, hamali, transport quotes, transit damage, onion storage, payment delay);
     - native Kannada review;
     - real-phone voice test;
-    - rupee results for onion, potato and beans.
+    - farm-level net rupee gains for onion, potato and beans. The [development study](../reports/backtest/20261128T090221Z_crop_evidence/summary.json)
+      records the available gross price comparisons and gaps in route coverage.
 12. **Housekeeping:**
-    - The development runs from 27 Nov are stamped "DIRTY" because side sessions and the downloader were editing
-      files. The code for each run is recorded in the protocol and commits; re-run on a clean tree for citable
-      stamps.
-    - `test_concurrent_adds_from_two_processes_lose_nothing` can flake under heavy CPU (it passes alone).
+    - The [clean development replay](../reports/storage/reproduction_20261128/README.md) records the verified
+      comparisons and a historical volatility fallback issue in V1 and V2. The original runs retain their stamps.
+    - The manifest regression now waits for both writer processes to finish startup before racing their updates.
+      It checks each expected path and reaps subprocesses on failure.
     - The commit security-review plugin returned HTTP 401 (re-authenticate it).
 
 ---

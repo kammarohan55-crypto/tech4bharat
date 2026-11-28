@@ -1,0 +1,29 @@
+{
+  "source": "Directorate of Economics and Statistics, Ministry of Agriculture and Farmers Welfare; OGD India",
+  "source_url": "https://www.data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997",
+  "unit_source": "https://www.data.gov.in/catalog/district-wise-season-wise-crop-production-statistics-0",
+  "crop_as_published": "Rice",
+  "state": "Karnataka",
+  "rows": 1195,
+  "districts": 30,
+  "years": [
+    1997,
+    2014
+  ],
+  "season_counts": {
+    "Kharif": 500,
+    "Summer": 451,
+    "Rabi": 244
+  },
+  "area_unit": "hectares",
+  "production_unit": "tonnes",
+  "yield_unit": "kg per hectare, derived as 1000 times production divided by area",
+  "official_api_updated_at": "2021-07-13T15:50:06Z",
+  "observed_at": "2026-11-28",
+  "individual_release_dates": null,
+  "mirror_comparison": "All district-season-year keys, area and production values match both official API pages exactly.",
+  "records_file": "karnataka_rice_district_season.csv",
+  "records_sha256": "f6e5ed6b0d4615734d59e6a309ff601ed81b77f41e5e807ea7bbed4b3b3b9ba1",
+  "sources_file": "sources.json",
+  "historical_forecast_eligible": false
+}

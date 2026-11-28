@@ -1,0 +1,12 @@
+{
+  "crop": "turmeric",
+  "release": "20261128T063718Z_release",
+  "week": "2026-11-23",
+  "windows": [],
+  "release_sha256": "e1bd8f5a98525c761f21cb7b2c3ea0ce796764596b4d014729dbb73cb4c3cac4",
+  "snapshot_sha256": "3b2b5bd9abda00a55dc7e35f902ef93bed531821a51a1762849ae73fc0d19e52",
+  "code_sha256": "c24a625134041cb06766b9c15537dcd6b590a7b33391f330b3c69424f4d7eae1",
+  "reason": "insufficient contiguous observations",
+  "recorded_at": "2026-11-28T13:41:57.866386+00:00",
+  "prospective": false
+}

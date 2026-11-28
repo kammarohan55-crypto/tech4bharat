@@ -1,0 +1,31 @@
+{
+ "inputs_sha256": {
+  "covariates/20261128T063718Z_release/arecanut.json": "a787ef3dffc5c8a531684a216153ca1988b451733f6bb36560127f714bf1a5a2",
+  "covariates/20261128T063718Z_release/bengal_gram.json": "34144c0b2dcdc95e491ebcf9f5086de943a06398a6aab3876673564f716254ea",
+  "covariates/20261128T063718Z_release/black_gram.json": "2b762e8062b592154a0afdc8ecc2064654ece884ef9f11dbf56dce7c281de2f9",
+  "covariates/20261128T063718Z_release/copra.json": "8d76ac9dd63e7793c1fa60ff216171bdc10905be66d4bcc9f8d8bfdbda82b556",
+  "covariates/20261128T063718Z_release/cotton.json": "70eff08fc48434bd71156b10ea57fbf6237cddeadd0da0316bb7caa0cd669f4d",
+  "covariates/20261128T063718Z_release/dry_chillies.json": "eff0466d1281ae22a5b26f45e2359ca6b1b14bc11f52ecb17f12125ea9716157",
+  "covariates/20261128T063718Z_release/green_gram.json": "8475bc24962df80d3914583d07095e9fa6411fa984aebf2bd69a360022b0fb98",
+  "covariates/20261128T063718Z_release/groundnut.json": "afa59edf58f69dcefbabe5189d362324b09a0c1c16f9708cf43ff7663b56c1c2",
+  "covariates/20261128T063718Z_release/horse_gram.json": "5c0ba0b926ec3e829a50403a052d46d130d47d5ec7e26a274c2e83d4fbe3b303",
+  "covariates/20261128T063718Z_release/jowar.json": "4021a9b2b4d3f3d542bd0512b563b27fb2e3b736b0a02b85f27b0388a4a68364",
+  "covariates/20261128T063718Z_release/maize.json": "c71f9c84b8717ab0ed16837b8feb6ad6d6f7c95254c9d905a5dc160d1a6956c2",
+  "covariates/20261128T063718Z_release/onion.json": "5cb0e08e30117ba9b87dff7c3a44ec6e1ed3c83dd72f38b4d08064c415ba9f2a",
+  "covariates/20261128T063718Z_release/paddy.json": "35971b4ec2f76d68d0bb75c62fe90fd8ccf2227e752248e61bdf6a245c329c73",
+  "covariates/20261128T063718Z_release/potato.json": "cf20bdbcd00324e0ee14d938936d398ef42784c79bf7483d681ba3a254856d40",
+  "covariates/20261128T063718Z_release/ragi.json": "0279f13e9ee0e71042d41e9bfe276ddef6129800572d1665894c2da8b4be083e",
+  "covariates/20261128T063718Z_release/safflower.json": "8221a6161787975a81f90c4d95113ea1a3a7a823e43f4dc8ad3af5897265e986",
+  "covariates/20261128T063718Z_release/sesamum.json": "257fdea00c5287d13f5a3070af2c8c53deecb733852c20e59d1366f85ae51078",
+  "covariates/20261128T063718Z_release/soyabean.json": "2ff23b3e7950c9c3c0e1f5c9ff9c89108f1f951fe1efa216557903d8182560dd",
+  "covariates/20261128T063718Z_release/sunflower.json": "4b1af9069bba1019c71a4a205777d51ba9faf37fcc2c8c681774aa2a4f2da77e",
+  "covariates/20261128T063718Z_release/tur.json": "292b4030eda7272116c369da5cfcebd5fc9992817e02a8b9a1e0d54fefa7b1a3",
+  "covariates/20261128T063718Z_release/turmeric.json": "e24f8faf2d33aaf5115fd586a23e2e63354cc7799807237b4517ae1cd2c9aa9d",
+  "covariates/20261128T063718Z_release/wheat.json": "a3e07e6e9a1338a35290c8d9464ab9cffd8df12c3e8c4386fa220626e74024ea",
+  "live/2026-11-23.scores.json": "dd0ac3e79f4aa8427dc2689ee55131e6298be66430b359d70d298dd79785a2c6"
+ },
+ "pending": 0,
+ "pilot_windows": 101,
+ "prospective_windows": 0,
+ "slices": []
+}

@@ -15,6 +15,10 @@ On the F17 branch, the Store tab publishes weekly Karnataka price outlooks. The 
 The first window closes on 24 January 2027. See the [weekly score record](reports/storage/live/2026-11-23.scores.json)
 and the [handoff and verification log](work.md).
 
+Open Store to inspect an exact mandi and variety, compare published warehouse rents, or find agriculture and warehouse contacts.
+The [three-minute demo](reports/submission/maaru-mitra-demo.mp4) follows a farmer and café operator through the app.
+The [judge deck](reports/submission/maaru-mitra-judges.pptx) summarises the prototype and the measured tomato results.
+
 Walk-forward backtest, tomato, 60 seeded villages around Kolar/Chikkaballapur, **2023-01-01 → 2025-07-01** (actual decision
 dates in the development period; the lockbox Dec 2025 – May 2026 is untouched). Source: `reports/backtest/<LATEST_MM>/summary.md`.
 
@@ -182,6 +186,13 @@ live-price refresh, add-to-home-screen manifest. **Windows note:** Smart App Con
 native DLLs; `backend/pyproject.toml` pins widely used releases that load (D63).
 
 ## Data provenance
+
+| Evidence used by the app | How to trace it |
+| --- | --- |
+| Daily mandi prices and arrivals | S3/S3b and S21 entries in `data/manifest.json`, dated weekly inputs in the [F17 handoff](docs/AI_HANDOFF.md) |
+| Warehouse rent | [CWC circular, facilities and bag bands](reports/data/f17_public_cost_evidence.md) |
+| Central-pool stocks, district rice area and production | [Public sources, dates and reconciliation](reports/data/public_context/README.md) |
+| Simulated tomato decision outcomes | [Pinned development run](reports/backtest/20261114T040531Z_tomato_mm/summary.md) |
 
 Every raw file is in `data/manifest.json` with sha256; every decision and its reason is in `docs/DECISIONS.md`;
 sources and how they were verified are in `docs/DATA_SOURCES.md`; numbers not read from data live in

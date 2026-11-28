@@ -1,0 +1,936 @@
+{
+  "status": "retrospective_descriptive_only",
+  "farmer_story_eligible": false,
+  "map_human_checked": false,
+  "method": "Direction of year-on-year changes within each command. Include consecutive complete Kharif district sets only. Water uses summed live storage divided by summed maximum live storage observed through the issue cutoff. Require all command reservoirs within seven days of the issue-minus-seven-day reference. Commands can overlap and are never pooled. The 90% interval resamples whole crop years 1,000 times. Ties are reported separately.",
+  "timing_limit": "31 August is the protocol's design date. District-specific planting or canal-release dates were not observed. DES reports district-wide crop areas, including irrigated and other land. This association cannot establish water caused the area change.",
+  "production_to_price": {
+    "status": "unavailable",
+    "reason": "No crop-year-specific publication dates for DES production. The series ends in 2014 before the F17 development evaluation begins. No production estimate was backdated into a forecast."
+  },
+  "map_sha256": "9c94b3c54ab309b63022a3f7b0c19e8d58b93634ddb78ee4c7834141224f92a8",
+  "water_sha256": "db03a1c4a485840d7311162afa1f42a3da108faf566e7dd4d741ba809eb4a4dd",
+  "commands": [
+    {
+      "command": "cauvery",
+      "districts_in_archive": [
+        "MANDYA",
+        "MYSORE",
+        "CHAMARAJANAGAR",
+        "HASSAN"
+      ],
+      "water_to_area": {
+        "seasons": 16,
+        "comparisons": 16,
+        "ties": 0,
+        "share_expected_sign": 0.625,
+        "ci90": [
+          0.4375,
+          0.8125
+        ]
+      },
+      "area_to_production": {
+        "seasons": 16,
+        "comparisons": 16,
+        "ties": 0,
+        "share_expected_sign": 0.875,
+        "ci90": [
+          0.75,
+          1.0
+        ]
+      },
+      "annual_observations": [
+        {
+          "year": 1998,
+          "as_of": "1998-08-31",
+          "area_ha": 228170.0,
+          "production_tonnes": 652307.0,
+          "water_fraction": 0.42599489993045364,
+          "oldest_water_date": "1998-08-24",
+          "latest_water_available_at": "1998-08-31"
+        },
+        {
+          "year": 1999,
+          "as_of": "1999-08-31",
+          "area_ha": 219068.0,
+          "production_tonnes": 645470.0,
+          "water_fraction": 0.0023427091965628186,
+          "oldest_water_date": "1999-08-24",
+          "latest_water_available_at": "1999-08-31"
+        },
+        {
+          "year": 2000,
+          "as_of": "2000-08-31",
+          "area_ha": 223167.0,
+          "production_tonnes": 625544.0,
+          "water_fraction": 0.0020310420982296257,
+          "oldest_water_date": "2000-08-24",
+          "latest_water_available_at": "2000-08-31"
+        },
+        {
+          "year": 2001,
+          "as_of": "2001-08-31",
+          "area_ha": 229047.0,
+          "production_tonnes": 686746.0,
+          "water_fraction": 0.0018960391467707847,
+          "oldest_water_date": "2001-08-24",
+          "latest_water_available_at": "2001-08-31"
+        },
+        {
+          "year": 2002,
+          "as_of": "2002-08-31",
+          "area_ha": 174841.0,
+          "production_tonnes": 439366.0,
+          "water_fraction": 0.0013930726052584252,
+          "oldest_water_date": "2002-08-24",
+          "latest_water_available_at": "2002-08-31"
+        },
+        {
+          "year": 2003,
+          "as_of": "2003-08-31",
+          "area_ha": 176334.0,
+          "production_tonnes": 485159.0,
+          "water_fraction": 0.000741303970309398,
+          "oldest_water_date": "2003-08-24",
+          "latest_water_available_at": "2003-08-31"
+        },
+        {
+          "year": 2004,
+          "as_of": "2004-08-31",
+          "area_ha": 237240.0,
+          "production_tonnes": 733074.46,
+          "water_fraction": 0.002360313829911806,
+          "oldest_water_date": "2004-08-24",
+          "latest_water_available_at": "2004-08-31"
+        },
+        {
+          "year": 2005,
+          "as_of": "2005-08-31",
+          "area_ha": 222873.0,
+          "production_tonnes": 625629.0,
+          "water_fraction": 0.0024778807400379927,
+          "oldest_water_date": "2005-08-24",
+          "latest_water_available_at": "2005-08-31"
+        },
+        {
+          "year": 2006,
+          "as_of": "2006-08-31",
+          "area_ha": 221236.0,
+          "production_tonnes": 608163.0,
+          "water_fraction": 0.0024861437176845872,
+          "oldest_water_date": "2006-08-24",
+          "latest_water_available_at": "2006-08-31"
+        },
+        {
+          "year": 2007,
+          "as_of": "2007-08-31",
+          "area_ha": 233100.0,
+          "production_tonnes": 683119.0,
+          "water_fraction": 0.002487238778399544,
+          "oldest_water_date": "2007-08-24",
+          "latest_water_available_at": "2007-08-31"
+        },
+        {
+          "year": 2008,
+          "as_of": "2008-08-31",
+          "area_ha": 241861.0,
+          "production_tonnes": 706202.69,
+          "water_fraction": 0.0024581649164174377,
+          "oldest_water_date": "2008-08-24",
+          "latest_water_available_at": "2008-08-31"
+        },
+        {
+          "year": 2009,
+          "as_of": "2009-08-31",
+          "area_ha": 229446.0,
+          "production_tonnes": 695822.9,
+          "water_fraction": 0.0022260667978823167,
+          "oldest_water_date": "2009-08-24",
+          "latest_water_available_at": "2009-08-31"
+        },
+        {
+          "year": 2010,
+          "as_of": "2010-08-31",
+          "area_ha": 219256.0,
+          "production_tonnes": 715223.0,
+          "water_fraction": 0.0016494899549396205,
+          "oldest_water_date": "2010-08-24",
+          "latest_water_available_at": "2010-08-31"
+        },
+        {
+          "year": 2011,
+          "as_of": "2011-08-31",
+          "area_ha": 225851.0,
+          "production_tonnes": 738604.0,
+          "water_fraction": 0.002365532458005312,
+          "oldest_water_date": "2011-08-24",
+          "latest_water_available_at": "2011-08-31"
+        },
+        {
+          "year": 2012,
+          "as_of": "2012-08-31",
+          "area_ha": 190739.0,
+          "production_tonnes": 553524.0,
+          "water_fraction": 0.0014575754595056104,
+          "oldest_water_date": "2012-08-24",
+          "latest_water_available_at": "2012-08-31"
+        },
+        {
+          "year": 2013,
+          "as_of": "2013-08-31",
+          "area_ha": 209303.0,
+          "production_tonnes": 703765.0,
+          "water_fraction": 0.0024238551818576972,
+          "oldest_water_date": "2013-08-24",
+          "latest_water_available_at": "2013-08-31"
+        },
+        {
+          "year": 2014,
+          "as_of": "2014-08-31",
+          "area_ha": 204788.0,
+          "production_tonnes": 694863.0,
+          "water_fraction": 0.002411046624953466,
+          "oldest_water_date": "2014-08-24",
+          "latest_water_available_at": "2014-08-31"
+        }
+      ]
+    },
+    {
+      "command": "tungabhadra",
+      "districts_in_archive": [
+        "RAICHUR",
+        "KOPPAL",
+        "BELLARY"
+      ],
+      "water_to_area": {
+        "seasons": 5,
+        "comparisons": 5,
+        "ties": 1,
+        "share_expected_sign": 0.4,
+        "ci90": [
+          0.0,
+          0.8
+        ]
+      },
+      "area_to_production": {
+        "seasons": 16,
+        "comparisons": 16,
+        "ties": 0,
+        "share_expected_sign": 0.8125,
+        "ci90": [
+          0.625,
+          0.9375
+        ]
+      },
+      "annual_observations": [
+        {
+          "year": 1998,
+          "as_of": "1998-08-31",
+          "area_ha": 140787.0,
+          "production_tonnes": 470153.0,
+          "water_fraction": null
+        },
+        {
+          "year": 1999,
+          "as_of": "1999-08-31",
+          "area_ha": 174980.0,
+          "production_tonnes": 572450.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2000,
+          "as_of": "2000-08-31",
+          "area_ha": 179744.0,
+          "production_tonnes": 591610.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2001,
+          "as_of": "2001-08-31",
+          "area_ha": 170006.0,
+          "production_tonnes": 556031.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2002,
+          "as_of": "2002-08-31",
+          "area_ha": 184503.0,
+          "production_tonnes": 642363.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2003,
+          "as_of": "2003-08-31",
+          "area_ha": 153008.0,
+          "production_tonnes": 516120.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2004,
+          "as_of": "2004-08-31",
+          "area_ha": 182125.0,
+          "production_tonnes": 544142.71,
+          "water_fraction": null
+        },
+        {
+          "year": 2005,
+          "as_of": "2005-08-31",
+          "area_ha": 204065.0,
+          "production_tonnes": 596939.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2006,
+          "as_of": "2006-08-31",
+          "area_ha": 187766.0,
+          "production_tonnes": 631341.0,
+          "water_fraction": 1.0,
+          "oldest_water_date": "2006-08-24",
+          "latest_water_available_at": "2006-08-31"
+        },
+        {
+          "year": 2007,
+          "as_of": "2007-08-31",
+          "area_ha": 211396.0,
+          "production_tonnes": 715153.0,
+          "water_fraction": 1.0,
+          "oldest_water_date": "2007-08-24",
+          "latest_water_available_at": "2007-08-31"
+        },
+        {
+          "year": 2008,
+          "as_of": "2008-08-31",
+          "area_ha": 212713.0,
+          "production_tonnes": 767668.14,
+          "water_fraction": null
+        },
+        {
+          "year": 2009,
+          "as_of": "2009-08-31",
+          "area_ha": 213784.0,
+          "production_tonnes": 615615.55,
+          "water_fraction": 0.9944163463483715,
+          "oldest_water_date": "2009-08-24",
+          "latest_water_available_at": "2009-08-31"
+        },
+        {
+          "year": 2010,
+          "as_of": "2010-08-31",
+          "area_ha": 230371.0,
+          "production_tonnes": 819886.0,
+          "water_fraction": 1.0,
+          "oldest_water_date": "2010-08-24",
+          "latest_water_available_at": "2010-08-31"
+        },
+        {
+          "year": 2011,
+          "as_of": "2011-08-31",
+          "area_ha": 225172.0,
+          "production_tonnes": 797747.0,
+          "water_fraction": 0.9647481286668016,
+          "oldest_water_date": "2011-08-24",
+          "latest_water_available_at": "2011-08-31"
+        },
+        {
+          "year": 2012,
+          "as_of": "2012-08-31",
+          "area_ha": 233065.0,
+          "production_tonnes": 775710.0,
+          "water_fraction": 0.8963281408051791,
+          "oldest_water_date": "2012-08-24",
+          "latest_water_available_at": "2012-08-31"
+        },
+        {
+          "year": 2013,
+          "as_of": "2013-08-31",
+          "area_ha": 223307.0,
+          "production_tonnes": 772398.0,
+          "water_fraction": 0.9421808618248028,
+          "oldest_water_date": "2013-08-24",
+          "latest_water_available_at": "2013-08-31"
+        },
+        {
+          "year": 2014,
+          "as_of": "2014-08-31",
+          "area_ha": 214972.0,
+          "production_tonnes": 753231.0,
+          "water_fraction": 0.9647481286668016,
+          "oldest_water_date": "2014-08-24",
+          "latest_water_available_at": "2014-08-31"
+        }
+      ]
+    },
+    {
+      "command": "bhadra",
+      "districts_in_archive": [
+        "DAVANGERE",
+        "CHITRADURGA",
+        "CHIKMAGALUR"
+      ],
+      "water_to_area": {
+        "seasons": 6,
+        "comparisons": 6,
+        "ties": 0,
+        "share_expected_sign": 0.8333333333333334,
+        "ci90": [
+          0.5,
+          1.0
+        ]
+      },
+      "area_to_production": {
+        "seasons": 16,
+        "comparisons": 16,
+        "ties": 0,
+        "share_expected_sign": 0.875,
+        "ci90": [
+          0.75,
+          1.0
+        ]
+      },
+      "annual_observations": [
+        {
+          "year": 1998,
+          "as_of": "1998-08-31",
+          "area_ha": 116197.0,
+          "production_tonnes": 335709.0,
+          "water_fraction": null
+        },
+        {
+          "year": 1999,
+          "as_of": "1999-08-31",
+          "area_ha": 121785.0,
+          "production_tonnes": 350595.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2000,
+          "as_of": "2000-08-31",
+          "area_ha": 123694.0,
+          "production_tonnes": 381083.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2001,
+          "as_of": "2001-08-31",
+          "area_ha": 118182.0,
+          "production_tonnes": 344160.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2002,
+          "as_of": "2002-08-31",
+          "area_ha": 113457.0,
+          "production_tonnes": 288173.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2003,
+          "as_of": "2003-08-31",
+          "area_ha": 97229.0,
+          "production_tonnes": 250351.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2004,
+          "as_of": "2004-08-31",
+          "area_ha": 104586.0,
+          "production_tonnes": 295125.77999999997,
+          "water_fraction": null
+        },
+        {
+          "year": 2005,
+          "as_of": "2005-08-31",
+          "area_ha": 115816.0,
+          "production_tonnes": 332054.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2006,
+          "as_of": "2006-08-31",
+          "area_ha": 117238.0,
+          "production_tonnes": 350545.0,
+          "water_fraction": 0.9967940386448315,
+          "oldest_water_date": "2006-08-24",
+          "latest_water_available_at": "2006-08-31"
+        },
+        {
+          "year": 2007,
+          "as_of": "2007-08-31",
+          "area_ha": 63547.0,
+          "production_tonnes": 176667.0,
+          "water_fraction": 0.9945585304566329,
+          "oldest_water_date": "2007-08-24",
+          "latest_water_available_at": "2007-08-31"
+        },
+        {
+          "year": 2008,
+          "as_of": "2008-08-31",
+          "area_ha": 116787.0,
+          "production_tonnes": 347091.95999999996,
+          "water_fraction": null
+        },
+        {
+          "year": 2009,
+          "as_of": "2009-08-31",
+          "area_ha": 120889.0,
+          "production_tonnes": 366882.77,
+          "water_fraction": 0.9626174670230192,
+          "oldest_water_date": "2009-08-24",
+          "latest_water_available_at": "2009-08-31"
+        },
+        {
+          "year": 2010,
+          "as_of": "2010-08-31",
+          "area_ha": 124773.0,
+          "production_tonnes": 401119.0,
+          "water_fraction": 0.6796447969652556,
+          "oldest_water_date": "2010-08-24",
+          "latest_water_available_at": "2010-08-31"
+        },
+        {
+          "year": 2011,
+          "as_of": "2011-08-31",
+          "area_ha": 125007.0,
+          "production_tonnes": 400369.0,
+          "water_fraction": 0.9837227347185102,
+          "oldest_water_date": "2011-08-24",
+          "latest_water_available_at": "2011-08-31"
+        },
+        {
+          "year": 2012,
+          "as_of": "2012-08-31",
+          "area_ha": 113708.0,
+          "production_tonnes": 334730.0,
+          "water_fraction": 0.5975342701957066,
+          "oldest_water_date": "2012-08-24",
+          "latest_water_available_at": "2012-08-31"
+        },
+        {
+          "year": 2013,
+          "as_of": "2013-08-31",
+          "area_ha": 113815.0,
+          "production_tonnes": 356636.0,
+          "water_fraction": 0.994999568928356,
+          "oldest_water_date": "2013-08-24",
+          "latest_water_available_at": "2013-08-31"
+        },
+        {
+          "year": 2014,
+          "as_of": "2014-08-31",
+          "area_ha": 113634.0,
+          "production_tonnes": 362108.0,
+          "water_fraction": 0.9941029399086129,
+          "oldest_water_date": "2014-08-24",
+          "latest_water_available_at": "2014-08-31"
+        }
+      ]
+    },
+    {
+      "command": "upper_krishna",
+      "districts_in_archive": [
+        "BIJAPUR",
+        "BAGALKOT",
+        "YADGIR",
+        "GULBARGA",
+        "RAICHUR"
+      ],
+      "water_to_area": {
+        "seasons": 3,
+        "comparisons": 3,
+        "ties": 1,
+        "share_expected_sign": 0.3333333333333333,
+        "ci90": [
+          0.0,
+          0.6666666666666666
+        ]
+      },
+      "area_to_production": {
+        "seasons": 4,
+        "comparisons": 4,
+        "ties": 0,
+        "share_expected_sign": 0.25,
+        "ci90": [
+          0.0,
+          0.5
+        ]
+      },
+      "annual_observations": [
+        {
+          "year": 2010,
+          "as_of": "2010-08-31",
+          "area_ha": 156221.0,
+          "production_tonnes": 421736.0,
+          "water_fraction": 0.9795469415234068,
+          "oldest_water_date": "2010-08-24",
+          "latest_water_available_at": "2010-08-31"
+        },
+        {
+          "year": 2011,
+          "as_of": "2011-08-31",
+          "area_ha": 160837.0,
+          "production_tonnes": 455616.0,
+          "water_fraction": 0.9976579019732413,
+          "oldest_water_date": "2011-08-24",
+          "latest_water_available_at": "2011-08-31"
+        },
+        {
+          "year": 2012,
+          "as_of": "2012-08-31",
+          "area_ha": 165546.0,
+          "production_tonnes": 424679.0,
+          "water_fraction": 0.975071353391301,
+          "oldest_water_date": "2012-08-24",
+          "latest_water_available_at": "2012-08-31"
+        },
+        {
+          "year": 2013,
+          "as_of": "2013-08-31",
+          "area_ha": 162887.0,
+          "production_tonnes": 460840.0,
+          "water_fraction": 1.0,
+          "oldest_water_date": "2013-08-24",
+          "latest_water_available_at": "2013-08-31"
+        },
+        {
+          "year": 2014,
+          "as_of": "2014-08-31",
+          "area_ha": 151022.0,
+          "production_tonnes": 470112.0,
+          "water_fraction": 1.0,
+          "oldest_water_date": "2014-08-24",
+          "latest_water_available_at": "2014-08-31"
+        }
+      ]
+    },
+    {
+      "command": "ghataprabha",
+      "districts_in_archive": [
+        "BELGAUM",
+        "BAGALKOT"
+      ],
+      "water_to_area": {
+        "seasons": 5,
+        "comparisons": 5,
+        "ties": 1,
+        "share_expected_sign": 0.4,
+        "ci90": [
+          0.0,
+          0.8
+        ]
+      },
+      "area_to_production": {
+        "seasons": 16,
+        "comparisons": 16,
+        "ties": 0,
+        "share_expected_sign": 0.4375,
+        "ci90": [
+          0.25,
+          0.625
+        ]
+      },
+      "annual_observations": [
+        {
+          "year": 1998,
+          "as_of": "1998-08-31",
+          "area_ha": 62898.0,
+          "production_tonnes": 114366.0,
+          "water_fraction": null
+        },
+        {
+          "year": 1999,
+          "as_of": "1999-08-31",
+          "area_ha": 63555.0,
+          "production_tonnes": 119859.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2000,
+          "as_of": "2000-08-31",
+          "area_ha": 63981.0,
+          "production_tonnes": 105548.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2001,
+          "as_of": "2001-08-31",
+          "area_ha": 63833.0,
+          "production_tonnes": 56761.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2002,
+          "as_of": "2002-08-31",
+          "area_ha": 65966.0,
+          "production_tonnes": 38104.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2003,
+          "as_of": "2003-08-31",
+          "area_ha": 68109.0,
+          "production_tonnes": 49061.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2004,
+          "as_of": "2004-08-31",
+          "area_ha": 71262.0,
+          "production_tonnes": 115163.52,
+          "water_fraction": null
+        },
+        {
+          "year": 2005,
+          "as_of": "2005-08-31",
+          "area_ha": 66797.0,
+          "production_tonnes": 145855.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2006,
+          "as_of": "2006-08-31",
+          "area_ha": 67039.0,
+          "production_tonnes": 99190.0,
+          "water_fraction": 1.0,
+          "oldest_water_date": "2006-08-24",
+          "latest_water_available_at": "2006-08-31"
+        },
+        {
+          "year": 2007,
+          "as_of": "2007-08-31",
+          "area_ha": 69327.0,
+          "production_tonnes": 100232.0,
+          "water_fraction": 1.0,
+          "oldest_water_date": "2007-08-24",
+          "latest_water_available_at": "2007-08-31"
+        },
+        {
+          "year": 2008,
+          "as_of": "2008-08-31",
+          "area_ha": 71166.0,
+          "production_tonnes": 93450.70000000001,
+          "water_fraction": null
+        },
+        {
+          "year": 2009,
+          "as_of": "2009-08-31",
+          "area_ha": 71863.0,
+          "production_tonnes": 84198.09,
+          "water_fraction": 0.919051687313114,
+          "oldest_water_date": "2009-08-24",
+          "latest_water_available_at": "2009-08-31"
+        },
+        {
+          "year": 2010,
+          "as_of": "2010-08-31",
+          "area_ha": 68475.0,
+          "production_tonnes": 139588.0,
+          "water_fraction": 0.9038872276804785,
+          "oldest_water_date": "2010-08-24",
+          "latest_water_available_at": "2010-08-31"
+        },
+        {
+          "year": 2011,
+          "as_of": "2011-08-31",
+          "area_ha": 68294.0,
+          "production_tonnes": 159012.0,
+          "water_fraction": 1.0,
+          "oldest_water_date": "2011-08-24",
+          "latest_water_available_at": "2011-08-31"
+        },
+        {
+          "year": 2012,
+          "as_of": "2012-08-31",
+          "area_ha": 63662.0,
+          "production_tonnes": 94943.0,
+          "water_fraction": 0.6839790575916229,
+          "oldest_water_date": "2012-08-24",
+          "latest_water_available_at": "2012-08-31"
+        },
+        {
+          "year": 2013,
+          "as_of": "2013-08-31",
+          "area_ha": 58651.0,
+          "production_tonnes": 123741.0,
+          "water_fraction": 0.9805235602094241,
+          "oldest_water_date": "2013-08-24",
+          "latest_water_available_at": "2013-08-31"
+        },
+        {
+          "year": 2014,
+          "as_of": "2014-08-31",
+          "area_ha": 59963.0,
+          "production_tonnes": 176764.0,
+          "water_fraction": 0.8106806282722513,
+          "oldest_water_date": "2014-08-24",
+          "latest_water_available_at": "2014-08-31"
+        }
+      ]
+    },
+    {
+      "command": "malaprabha",
+      "districts_in_archive": [
+        "BELGAUM",
+        "DHARWAD",
+        "GADAG",
+        "BAGALKOT"
+      ],
+      "water_to_area": {
+        "seasons": 6,
+        "comparisons": 6,
+        "ties": 0,
+        "share_expected_sign": 0.3333333333333333,
+        "ci90": [
+          0.0,
+          0.6666666666666666
+        ]
+      },
+      "area_to_production": {
+        "seasons": 16,
+        "comparisons": 16,
+        "ties": 0,
+        "share_expected_sign": 0.3125,
+        "ci90": [
+          0.125,
+          0.5
+        ]
+      },
+      "annual_observations": [
+        {
+          "year": 1998,
+          "as_of": "1998-08-31",
+          "area_ha": 100711.0,
+          "production_tonnes": 149945.0,
+          "water_fraction": null
+        },
+        {
+          "year": 1999,
+          "as_of": "1999-08-31",
+          "area_ha": 103829.0,
+          "production_tonnes": 159726.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2000,
+          "as_of": "2000-08-31",
+          "area_ha": 103488.0,
+          "production_tonnes": 160891.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2001,
+          "as_of": "2001-08-31",
+          "area_ha": 103486.0,
+          "production_tonnes": 66495.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2002,
+          "as_of": "2002-08-31",
+          "area_ha": 105438.0,
+          "production_tonnes": 48393.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2003,
+          "as_of": "2003-08-31",
+          "area_ha": 98443.0,
+          "production_tonnes": 58404.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2004,
+          "as_of": "2004-08-31",
+          "area_ha": 95564.0,
+          "production_tonnes": 132048.16,
+          "water_fraction": null
+        },
+        {
+          "year": 2005,
+          "as_of": "2005-08-31",
+          "area_ha": 91255.0,
+          "production_tonnes": 193158.0,
+          "water_fraction": null
+        },
+        {
+          "year": 2006,
+          "as_of": "2006-08-31",
+          "area_ha": 92963.0,
+          "production_tonnes": 135688.0,
+          "water_fraction": 0.98859477124183,
+          "oldest_water_date": "2006-08-24",
+          "latest_water_available_at": "2006-08-31"
+        },
+        {
+          "year": 2007,
+          "as_of": "2007-08-31",
+          "area_ha": 96493.0,
+          "production_tonnes": 148738.0,
+          "water_fraction": 0.18312883435582822,
+          "oldest_water_date": "2007-08-24",
+          "latest_water_available_at": "2007-08-31"
+        },
+        {
+          "year": 2008,
+          "as_of": "2008-08-31",
+          "area_ha": 104965.0,
+          "production_tonnes": 122853.30000000002,
+          "water_fraction": null
+        },
+        {
+          "year": 2009,
+          "as_of": "2009-08-31",
+          "area_ha": 99472.0,
+          "production_tonnes": 115687.79,
+          "water_fraction": 0.09586503067484663,
+          "oldest_water_date": "2009-08-24",
+          "latest_water_available_at": "2009-08-31"
+        },
+        {
+          "year": 2010,
+          "as_of": "2010-08-31",
+          "area_ha": 97221.0,
+          "production_tonnes": 175160.0,
+          "water_fraction": 0.09953374233128834,
+          "oldest_water_date": "2010-08-24",
+          "latest_water_available_at": "2010-08-31"
+        },
+        {
+          "year": 2011,
+          "as_of": "2011-08-31",
+          "area_ha": 94991.0,
+          "production_tonnes": 187735.0,
+          "water_fraction": 0.12888957055214725,
+          "oldest_water_date": "2011-08-24",
+          "latest_water_available_at": "2011-08-31"
+        },
+        {
+          "year": 2012,
+          "as_of": "2012-08-31",
+          "area_ha": 91968.0,
+          "production_tonnes": 121077.0,
+          "water_fraction": 0.04075460122699386,
+          "oldest_water_date": "2012-08-24",
+          "latest_water_available_at": "2012-08-31"
+        },
+        {
+          "year": 2013,
+          "as_of": "2013-08-31",
+          "area_ha": 82367.0,
+          "production_tonnes": 152727.0,
+          "water_fraction": 0.1095276073619632,
+          "oldest_water_date": "2013-08-24",
+          "latest_water_available_at": "2013-08-31"
+        },
+        {
+          "year": 2014,
+          "as_of": "2014-08-31",
+          "area_ha": 81561.0,
+          "production_tonnes": 211947.0,
+          "water_fraction": 0.09616564417177914,
+          "oldest_water_date": "2014-08-24",
+          "latest_water_available_at": "2014-08-31"
+        }
+      ]
+    }
+  ]
+}

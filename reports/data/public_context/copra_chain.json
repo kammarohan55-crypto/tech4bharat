@@ -1,0 +1,197 @@
+{
+  "status": "development_descriptive_only",
+  "farmer_story_eligible": false,
+  "development_target_end_cutoff": "2025-11-30",
+  "evaluation_starts": "2015-01-01",
+  "method": "Monthly first-Monday F17 development issues. For each protocol rain window and horizon report positive future index changes among deficits, ties separately, and the unconditional rise share. Whole issue years resampled 1,000 times for a 90% percentile interval. Nine months is research only. Windows and horizons overlap. These descriptive rates are not adjusted for seasonality, confounding or multiple comparisons.",
+  "rain": "ERA5 daily rainfall weighted by KMV copra arrival shares from 2002\u20132014, with identical district names reconciled. The current rain span must have complete days and districts. The last rain day is issue minus seven days, known by issue minus one day under the protocol. The normal uses up to twenty preceding same-calendar windows, at least ten with 90% day coverage.",
+  "inputs": {
+    "reports/storage/data/district_weights_kmv_2002_2014.csv": "17cfce24f890d66ecc03062db3babbf12a881041356ff2d3b5ef2e30de57ee40",
+    "data/processed/rain_district_daily.parquet": "a3d09552871a40009f987e5310da8d43b31d661bd0b98e0c9af78191e9749d8e",
+    "data/processed/features_storage_v3.parquet": "0532521ce9b2d7918fb35cd2d8aac4bb7eed7467884765453d02713147827f80"
+  },
+  "comparisons_file": "copra_rain_comparisons.csv",
+  "comparisons_sha256": "dcf678d2a42d92cde1ed475c468054b423812afad70e14664c2615a0b19448fb",
+  "results": [
+    {
+      "driver": "rain_0_12_dep",
+      "horizon_months": 1,
+      "deficit_issues": 48,
+      "eligible_issues": 129,
+      "all_issues_price_rise_share": 0.4263565891472868,
+      "seasons": 7,
+      "comparisons": 48,
+      "ties": 0,
+      "share_expected_sign": 0.4791666666666667,
+      "ci90": [
+        0.43636363636363634,
+        0.5294117647058824
+      ]
+    },
+    {
+      "driver": "rain_0_12_dep",
+      "horizon_months": 2,
+      "deficit_issues": 48,
+      "eligible_issues": 129,
+      "all_issues_price_rise_share": 0.43410852713178294,
+      "seasons": 7,
+      "comparisons": 48,
+      "ties": 0,
+      "share_expected_sign": 0.4583333333333333,
+      "ci90": [
+        0.3148148148148148,
+        0.5945945945945946
+      ]
+    },
+    {
+      "driver": "rain_0_12_dep",
+      "horizon_months": 3,
+      "deficit_issues": 48,
+      "eligible_issues": 127,
+      "all_issues_price_rise_share": 0.41732283464566927,
+      "seasons": 7,
+      "comparisons": 48,
+      "ties": 0,
+      "share_expected_sign": 0.4791666666666667,
+      "ci90": [
+        0.2857142857142857,
+        0.6590909090909091
+      ]
+    },
+    {
+      "driver": "rain_0_12_dep",
+      "horizon_months": 4,
+      "deficit_issues": 48,
+      "eligible_issues": 126,
+      "all_issues_price_rise_share": 0.4603174603174603,
+      "seasons": 7,
+      "comparisons": 48,
+      "ties": 0,
+      "share_expected_sign": 0.5625,
+      "ci90": [
+        0.3392445054945055,
+        0.7714935064935065
+      ]
+    },
+    {
+      "driver": "rain_0_12_dep",
+      "horizon_months": 6,
+      "deficit_issues": 48,
+      "eligible_issues": 124,
+      "all_issues_price_rise_share": 0.5080645161290323,
+      "seasons": 7,
+      "comparisons": 48,
+      "ties": 0,
+      "share_expected_sign": 0.6458333333333334,
+      "ci90": [
+        0.3555197132616488,
+        0.9038919413919414
+      ]
+    },
+    {
+      "driver": "rain_0_12_dep",
+      "horizon_months": 9,
+      "deficit_issues": 48,
+      "eligible_issues": 122,
+      "all_issues_price_rise_share": 0.5,
+      "seasons": 7,
+      "comparisons": 48,
+      "ties": 0,
+      "share_expected_sign": 0.625,
+      "ci90": [
+        0.30740203193033383,
+        0.9138177339901478
+      ]
+    },
+    {
+      "driver": "rain_12_24_dep",
+      "horizon_months": 1,
+      "deficit_issues": 53,
+      "eligible_issues": 129,
+      "all_issues_price_rise_share": 0.4263565891472868,
+      "seasons": 8,
+      "comparisons": 53,
+      "ties": 0,
+      "share_expected_sign": 0.39622641509433965,
+      "ci90": [
+        0.2608695652173913,
+        0.5117221873035825
+      ]
+    },
+    {
+      "driver": "rain_12_24_dep",
+      "horizon_months": 2,
+      "deficit_issues": 53,
+      "eligible_issues": 129,
+      "all_issues_price_rise_share": 0.43410852713178294,
+      "seasons": 8,
+      "comparisons": 53,
+      "ties": 0,
+      "share_expected_sign": 0.4339622641509434,
+      "ci90": [
+        0.23995652173913043,
+        0.5714285714285714
+      ]
+    },
+    {
+      "driver": "rain_12_24_dep",
+      "horizon_months": 3,
+      "deficit_issues": 52,
+      "eligible_issues": 127,
+      "all_issues_price_rise_share": 0.41732283464566927,
+      "seasons": 8,
+      "comparisons": 52,
+      "ties": 0,
+      "share_expected_sign": 0.38461538461538464,
+      "ci90": [
+        0.18181818181818182,
+        0.5581737346101231
+      ]
+    },
+    {
+      "driver": "rain_12_24_dep",
+      "horizon_months": 4,
+      "deficit_issues": 51,
+      "eligible_issues": 126,
+      "all_issues_price_rise_share": 0.4603174603174603,
+      "seasons": 8,
+      "comparisons": 51,
+      "ties": 0,
+      "share_expected_sign": 0.47058823529411764,
+      "ci90": [
+        0.25431818181818183,
+        0.6786428571428571
+      ]
+    },
+    {
+      "driver": "rain_12_24_dep",
+      "horizon_months": 6,
+      "deficit_issues": 49,
+      "eligible_issues": 124,
+      "all_issues_price_rise_share": 0.5080645161290323,
+      "seasons": 8,
+      "comparisons": 49,
+      "ties": 0,
+      "share_expected_sign": 0.46938775510204084,
+      "ci90": [
+        0.22722984562607204,
+        0.731729094076655
+      ]
+    },
+    {
+      "driver": "rain_12_24_dep",
+      "horizon_months": 9,
+      "deficit_issues": 47,
+      "eligible_issues": 122,
+      "all_issues_price_rise_share": 0.5,
+      "seasons": 8,
+      "comparisons": 47,
+      "ties": 0,
+      "share_expected_sign": 0.48936170212765956,
+      "ci90": [
+        0.24298584298584303,
+        0.7681159420289855
+      ]
+    }
+  ]
+}

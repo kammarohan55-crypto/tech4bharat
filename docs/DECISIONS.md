@@ -123,3 +123,11 @@
 - **Rule (b):** positive for 16/22 crops (dry chillies +37%, onion +8%; one year).
 - **Outcome:** no slice is enabled, because development gates failed and the lockbox only switches off. Any change now (for example LightGBM alone, or enabling the seasonal rule) is a new version, and needs a fresh live record. | `reports/storage/20261127T111722Z_lockbox/`, protocol v3 |
 
+### 28 November · F17 research extensions
+
+Market ranges, exact-variety indices and paired foundation-model experiments use the [registered research protocol](F17_RESEARCH_EXTENSIONS.md). A market range needs a current observation and at least 30 matched outcomes at its horizon. The prospective comparison requires 52 matured issues per crop and horizon. Human-reviewed variety groups and reservoir commands still need sign-off.
+
+Historical government policy notices, national foodgrain stocks and the paddy and copra studies provide context. Their source and publication limits are recorded in the [public evidence audit](../reports/data/public_context/README.md). A direct notification suppresses advice for eight weeks from its announcement. A notice about processed white rice is shown as related information for paddy.
+
+The clean replay identified a historical missing-volatility fallback in V1 and V2. New multi-issue runs use only observations available through each forecast issue to fill that value. Use the recorded clean checkout to reproduce the original intervals. The [development audit](../reports/storage/reproduction_20261128/README.md) documents the difference.
+

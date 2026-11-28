@@ -19,6 +19,8 @@ from maaru.holdsell.market import WEEK, _inputs, latest_id, verified
 from maaru.holdsell.series_models import CHRONOS_DIR, HORIZON_WEEKS, TIMESFM_DIR, _chronos, load_timesfm
 from maaru.holdsell.targets import QUANTILES
 
+IMPLEMENTATION_SHA256 = sha256_file(Path(__file__))
+
 
 def inputs(state, arrivals, msp, issue):
     future = pd.date_range(issue, periods=HORIZON_WEEKS, freq="W-MON")
@@ -118,7 +120,7 @@ def experiment(crop, run_id=None):
         "windows": [],
         "release_sha256": sha256_file(REPORTS / run_id / "release.json"),
         "snapshot_sha256": sha256_file(REPORTS / run_id / "data_snapshot.json"),
-        "code_sha256": sha256_file(Path(__file__)),
+        "code_sha256": IMPLEMENTATION_SHA256,
     }
     if prepared is None:
         record["reason"] = "insufficient contiguous observations"

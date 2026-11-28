@@ -1,0 +1,83 @@
+{
+  "files": [
+    {
+      "path": "data/raw/des_apy/2026-11-28/crop_production.csv",
+      "source_id": "DES-APY",
+      "url_or_page": "https://raw.githubusercontent.com/ankitaS11/Crop-Yield-Prediction-in-India-using-ML/master/crop_production.csv",
+      "downloaded_at": "2026-11-28T13:12:54+00:00",
+      "downloaded_by": "code",
+      "sha256": "5b2637058ca4aff2ef7c0e0f2f391bca712300d082693b585f489871fd91d520",
+      "notes": "Mirror used only for validation against the authenticated OGD API."
+    },
+    {
+      "path": "data/raw/des_apy/2026-11-28/ogd_karnataka_rice_0000.json",
+      "source_id": "DES-APY",
+      "url_or_page": "https://api.data.gov.in/resource/35be999b-0208-4354-b557-f6ca9a5355de?format=json&limit=1000&filters%5Bstate_name%5D=Karnataka&filters%5Bcrop%5D=Rice&offset=0",
+      "downloaded_at": "2026-11-28T13:28:01+00:00",
+      "downloaded_by": "code",
+      "sha256": "ecdd8b68261a3ae647bb0fb65a6464c37ae394a6ba4e8027f290ebaff1e03a09",
+      "notes": "Official DES OGD records for Karnataka Rice. Offset 0."
+    },
+    {
+      "path": "data/raw/des_apy/2026-11-28/ogd_karnataka_rice_1000.json",
+      "source_id": "DES-APY",
+      "url_or_page": "https://api.data.gov.in/resource/35be999b-0208-4354-b557-f6ca9a5355de?format=json&limit=1000&filters%5Bstate_name%5D=Karnataka&filters%5Bcrop%5D=Rice&offset=1000",
+      "downloaded_at": "2026-11-28T13:28:01+00:00",
+      "downloaded_by": "code",
+      "sha256": "52e15f20f68f55728239fa87788535a1e192c944156ee4da2869caddbccfe2b5",
+      "notes": "Official DES OGD records for Karnataka Rice. Offset 1000."
+    },
+    {
+      "path": "data/raw/fci/2026-11-28/dfpd_2026_01_quarterly.pdf",
+      "source_id": "FCI-STOCK",
+      "url_or_page": "https://dfpd.gov.in/WriteReadData/Other/361518fe-d148-4bf6-8719-52120a2f9334.pdf",
+      "downloaded_at": "2026-11-28T13:12:45+00:00",
+      "downloaded_by": "code",
+      "sha256": "1ca4934cfae1d796fe7d3b22e69d8a83d001ad93e7beb347627c544af8469401",
+      "notes": "DFPD quarterly wheat and rice actuals and norms in lakh tonnes."
+    },
+    {
+      "path": "data/raw/fci/2026-11-28/fci_stock_listing.html",
+      "source_id": "FCI-STOCK",
+      "url_or_page": "https://fci.gov.in/statistical-data/stock",
+      "downloaded_at": "2026-11-28T13:12:46+00:00",
+      "downloaded_by": "code",
+      "sha256": "2c0bbc76451dc489f1acee8b4e7e358b6a3256649cb40f2a840f84e773a524b2",
+      "notes": "HTML snapshot of a paginated stock register, including Karnataka."
+    },
+    {
+      "path": "data/raw/fci/2026-11-28/foodgrain_sep2022.pdf",
+      "source_id": "FCI-STOCK",
+      "url_or_page": "https://dfpd.gov.in/WriteReadData/FoodBulletinUploadDocuments/eb81cda0-51a0-455e-89cc-170155d05a1b_FoodgrainBulletinforSeptember2022.pdf",
+      "downloaded_at": "2026-11-28T13:27:13+00:00",
+      "downloaded_by": "code",
+      "sha256": "15c57bb3ac3d77fcbf5072d79e09e1291a84b023f4f48075746a113ce8e1fad6",
+      "notes": "Original September 2022 bulletin. Monthly central pool table."
+    },
+    {
+      "path": "data/raw/fci/2026-11-28/foodgrain_may2023.pdf",
+      "source_id": "FCI-STOCK",
+      "url_or_page": "https://dfpd.gov.in/WriteReadData/FoodBulletinUploadDocuments/e3c25f9a-c92e-4418-af59-6304bc81a856_FoodgrainBulletinforMay2023.pdf",
+      "downloaded_at": "2026-11-28T13:29:02+00:00",
+      "downloaded_by": "code",
+      "sha256": "be22555f60660931c4c8319180118fabee2e942a5fd46c361250c3401501fba0",
+      "notes": "Original May 2023 bulletin. Monthly central pool table."
+    },
+    {
+      "path": "data/raw/fci/2026-11-28/foodgrain_may2024.pdf",
+      "source_id": "FCI-STOCK",
+      "url_or_page": "https://dfpd.gov.in/WriteReadData/FoodBulletinUploadDocuments/d14502d5-30a8-42c0-af46-d1804f9d1e7f_foodgrain%20Bulletin%20for%20May%2C2024.pdf",
+      "downloaded_at": "2026-11-28T13:29:49+00:00",
+      "downloaded_by": "code",
+      "sha256": "83ce5a212af5579d5e4f2f811eb2bb153e6cdcf23103b46041de7bd478dcc626",
+      "notes": "Original May 2024 bulletin. Monthly central pool table."
+    }
+  ],
+  "december_2025_table": {
+    "url": "https://dfpd.gov.in/WriteReadData/FoodBulletinUploadDocuments/8cc19261-0d0a-4ca7-b589-ab8708fb1b4d_Foodgrains%20Bulletin%20for%20December%2C%202025.pdf",
+    "path": "reports/data/public_context/dfpd_dec2025_table.csv",
+    "method": "Printed page 12 from the publicly indexed official bulletin. Numerical cells extracted from the publisher's rendered table. The original file endpoint returned 404 during collection.",
+    "observed_at": "2026-11-28",
+    "sha256": "5815c7414e1968001f4d19516d93b32680d6eed4c22ac91cb09134e9b47cc78d"
+  }
+}
