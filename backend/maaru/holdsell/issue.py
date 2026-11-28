@@ -455,6 +455,11 @@ def release(
             },
         }
         if weekly:
+            from datetime import datetime as dt
+
+            from maaru.holdsell.public_context import IST, policy_guards
+
+            crops[crop]["guards"] += policy_guards(crop, dt.fromisoformat(weekly["week"]).replace(tzinfo=IST))
             for w in windows:
                 if controls.get(f"{crop}/{w['h']}", {}).get("disabled"):
                     crops[crop]["slices"][str(w["h"])] = "research"
@@ -501,6 +506,7 @@ def release(
             p / name for p in (CHRONOS_DIR, TIMESFM_DIR) for name in ("config.json", "model.safetensors")
         ]
         names = (
+            "data_snapshot.json",
             "predictions_raw.parquet",
             "predictions.parquet",
             "ensemble_weights.csv",

@@ -20,7 +20,22 @@ BANDS = (("q0.1", "q0.9", 0.80), ("q0.25", "q0.75", 0.50))
 
 def _scale(df: pd.DataFrame) -> np.ndarray:
     v = df["vol13"].to_numpy(dtype=float) if "vol13" in df else np.ones(len(df))
-    return np.where(np.isfinite(v) & (v > 0), v, np.nanmedian(v[v > 0]) if np.any(v > 0) else 1.0)
+    valid = np.isfinite(v) & (v > 0)
+    return np.where(valid, v, np.median(v[valid]) if valid.any() else 1.0)
+
+
+def _issue_scales(fold: pd.DataFrame) -> np.ndarray:
+    """For a missing scale, only the same or earlier issues in this fold can supply its fallback."""
+    if "vol13" not in fold:
+        return np.ones(len(fold))
+    values = fold["vol13"].to_numpy(dtype=float)
+    valid = np.isfinite(values) & (values > 0)
+    issues = fold["issue"].to_numpy()
+    scales = values.copy()
+    for issue in np.unique(issues[~valid]):
+        known = values[valid & (issues <= issue)]
+        scales[(issues == issue) & ~valid] = np.median(known) if len(known) else 1.0
+    return scales
 
 
 def offsets(hh: pd.DataFrame, levels: tuple[float, float] = (0.8, 0.5)) -> dict[tuple[str, str], float]:
@@ -48,8 +63,8 @@ def apply(pred: pd.DataFrame) -> pd.DataFrame:
             m = cur & (out["h"] == h)
             if len(hh) < MIN_CAL:
                 continue
+            s = _issue_scales(out[m])
             for (lo, hi), qhat in offsets(hh).items():
-                s = _scale(out[m])
                 out.loc[m, lo] = out.loc[m, lo] - qhat * s
                 out.loc[m, hi] = out.loc[m, hi] + qhat * s
             out.loc[m, "cal_n"] = len(hh)

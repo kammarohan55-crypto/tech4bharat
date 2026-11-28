@@ -1,0 +1,37 @@
+# Curated national announcements. 'crops' triggers the eight-week research guard.
+# Related commodities can display a separately labelled historical reference.
+policy_events:
+  - id: tur_urad_stock_limits_2023
+    announced: "2023-06-02T21:14:00+05:30"
+    effective: "2023-06-02"
+    crops: [tur, black_gram]
+    related: []
+    en: India imposed stock limits for tur and urad on specified traders, retailers, millers and importers.
+    kn: ಭಾರತದಲ್ಲಿ ತೊಗರಿ ಮತ್ತು ಉದ್ದಿಗೆ ಕೆಲವು ವ್ಯಾಪಾರಿಗಳು, ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರಿಗಳು, ಗಿರಣಿಗಳು ಮತ್ತು ಆಮದುದಾರರ ದಾಸ್ತಾನಿಗೆ ಮಿತಿ ವಿಧಿಸಲಾಯಿತು.
+    url: https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1929525
+  - id: white_rice_export_2023
+    announced: "2023-07-20T18:26:00+05:30"
+    effective: "2023-07-20"
+    crops: []
+    related: [paddy]
+    en: India prohibited exports of non-basmati white rice. This concerns a processed product of paddy.
+    kn: ಬಾಸ್ಮತಿ ಅಲ್ಲದ ಬಿಳಿ ಅಕ್ಕಿಯ ರಫ್ತಿಗೆ ಭಾರತ ನಿಷೇಧ ಹೇರಿತು. ಇದು ಭತ್ತದಿಂದ ತಯಾರಾಗುವ ಅಕ್ಕಿಗೆ ಸಂಬಂಧಿಸಿದೆ.
+    url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=1941139
+  - id: onion_export_duty_2025
+    announced: "2025-03-22T19:18:00+05:30"
+    effective: "2025-04-01"
+    crops: [onion]
+    related: []
+    en: India announced the withdrawal of the 20% onion export duty from 1 April 2025.
+    kn: 2025ರ ಏಪ್ರಿಲ್ 1ರಿಂದ ಈರುಳ್ಳಿಯ ಮೇಲಿನ 20% ರಫ್ತು ಸುಂಕವನ್ನು ಹಿಂತೆಗೆದುಕೊಳ್ಳುವುದಾಗಿ ಭಾರತ ಪ್ರಕಟಿಸಿತು.
+    url: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2114060
+
+contacts:
+  checked: "2026-11-28"
+  entries:
+    - {en: "Kisan Call Centre · 1800 180 1551", kn: "ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್ · 1800 180 1551", url: "https://mkisan.gov.in/Alpha/images/Detailed%20Writeup%20on%20mKisan.pdf", phone: "18001801551"}
+    - {en: "Chintamani Krishi Vigyan Kendra · Kurubur Farm", kn: "ಚಿಂತಾಮಣಿ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ · ಕುರುಬೂರು", url: "https://www.uasbangalore.edu.in/en/krishi-vigyan-kendra-chikkaballapura/"}
+    - {en: "Kolar Krishi Vigyan Kendra · Tamaka Farm", kn: "ಕೋಲಾರ ಕೃಷಿ ವಿಜ್ಞಾನ ಕೇಂದ್ರ · ತಮಕ", url: "https://www.icar.gov.in/en/node/15049"}
+    - {en: "Chikkaballapur agriculture offices and Raitha Samparka Kendras", kn: "ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಕೃಷಿ ಕಚೇರಿಗಳು ಮತ್ತು ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರಗಳು", url: "https://chikkaballapur.nic.in/en/agriculture/"}
+    - {en: "WDRA · warehouse registration enquiries", kn: "ಡಬ್ಲ್ಯುಡಿಆರ್‌ಎ · ಉಗ್ರಾಣ ನೋಂದಣಿ ವಿಚಾರಣೆ", url: "https://www.india.gov.in/category/infrastructure-industries/subcategory/manufacturing-retail/details/website-of-warehousing-development-and-regulatory-authority"}
+    - {en: "Karnataka State Warehousing Corporation · 2024 office directory", kn: "ಕರ್ನಾಟಕ ರಾಜ್ಯ ಉಗ್ರಾಣ ನಿಗಮ · 2024ರ ಕಚೇರಿ ಕೈಪಿಡಿ", url: "https://www.cewacor.nic.in/WriteReadData/Centralize/Latest%20News/CWC_DIGITAL_DIARY_2024.pdf"}

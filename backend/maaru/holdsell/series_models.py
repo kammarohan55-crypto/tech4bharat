@@ -118,6 +118,10 @@ def chronos_fp(train: pd.DataFrame, test: pd.DataFrame, *, first_monday_only: bo
 # ---- V5 TimesFM 2.5 (S27) ----
 @lru_cache(maxsize=1)
 def _timesfm():
+    return load_timesfm()
+
+
+def load_timesfm(*, backcast=False):
     import timesfm
 
     m = timesfm.TimesFM_2p5_200M_torch(torch_compile=False)
@@ -130,6 +134,7 @@ def _timesfm():
             use_continuous_quantile_head=True,
             fix_quantile_crossing=True,
             per_core_batch_size=32,
+            return_backcast=backcast,
         )
     )
     return m

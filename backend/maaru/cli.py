@@ -448,12 +448,40 @@ def hold_tariff(warehouse: str, crop: str, bag_kg: float, on: str | None = typer
         raise typer.BadParameter(str(exc)) from None
 
 
+@hold_app.command("event-studies")
+def hold_event_studies() -> None:
+    """Compare dated policy news to earlier seasonal price changes in the development period."""
+    from maaru.holdsell.public_context import write_studies
+
+    typer.echo(write_studies())
+
+
+@hold_app.command("covariates")
+def hold_covariates(crop: str | None = None) -> None:
+    """Freeze paired price-only and covariate forecasts in the separate research archive."""
+    from maaru.holdsell.advice import release
+    from maaru.holdsell.covariates import experiment
+    from maaru.holdsell.market import latest_id
+
+    run_id = latest_id()
+    for key in ([crop] if crop else sorted(release()["crops"])):
+        typer.echo(experiment(key, run_id))
+
+
 @hold_app.command("score")
 def hold_score() -> None:
     """Score the archived weekly forecasts against first-observed completed windows."""
     from maaru.holdsell.refresh import score
 
     typer.echo(score())
+
+
+@hold_app.command("covariate-scores")
+def hold_covariate_scores() -> None:
+    """Score prospective paired forecasts against first-observed weekly outcomes."""
+    from maaru.holdsell.covariates import score_experiments
+
+    typer.echo(score_experiments())
 
 
 @hold_app.command("refresh")

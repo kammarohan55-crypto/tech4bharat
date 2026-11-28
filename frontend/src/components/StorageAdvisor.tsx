@@ -3,6 +3,8 @@ import type { Lang, StringKey } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
 import { StorageCase } from "./StorageCase";
 import { WarehouseRates } from "./WarehouseRates";
+import { MarketOutlook } from "./MarketOutlook";
+import { StorageSources, type GrainStocks, type PolicyEvent } from "./StorageSources";
 
 // F17 Store or sell: every number comes from /api/storage/* (published weekly release + deterministic
 // decision code). Slices that did not pass the pre-registered gates are shown as research only.
@@ -20,6 +22,8 @@ type Outlook = {
     base_rates?: Record<string, { years: number; years_up: number; median_change_pct: number; first_year: number; last_year: number }>;
   };
   guards?: string[];
+  policy_events?: PolicyEvent[];
+  central_pool?: GrainStocks | null;
   accuracy?: {
     by_h?: Record<string, { n: number; typical_error_pct: number; range_held_of_10: number; first_year: number; last_year: number }>;
     past_h?: number;
@@ -316,6 +320,8 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
             ))}
           </ul>
           <p className="mt-2 text-[11px] text-stone-600">{t("storeIndexNote")}</p>
+          <MarketOutlook key={crop} crop={crop} t={t} />
+          <StorageSources events={o.policy_events ?? []} stocks={o.central_pool} lang={lang} t={t} />
         </section>
       )}
 

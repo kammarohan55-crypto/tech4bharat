@@ -34,6 +34,8 @@ dependencies = [
 dev = ["pytest>=8", "ruff>=0.5"]
 # F17 challenger model (D71): CPU PyTorch from download.pytorch.org/whl/cpu; weights pinned in data/raw/models
 f17 = ["chronos-forecasting==2.3.2", "statsforecast==2.1.1", "timesfm[torch]==2.0.2"]
+# Install alongside f17 for the separate CPU covariate experiment.
+f17-research = ["jax[cpu]==0.10.2"]
 
 [project.scripts]
 maaru = "maaru.cli:app"

@@ -108,19 +108,41 @@ def test_concurrent_adds_from_two_processes_lose_nothing(tmp_path):
     import subprocess
     import sys
     import textwrap
+    import time
 
     m, root = make_manifest(tmp_path)
     for i in range(40):
         (root / "data" / "raw" / "s3b" / f"f{i:02d}.json").write_text(str(i))
     script = textwrap.dedent(f"""
         import sys
+        import time
         from pathlib import Path
         from maaru.data.manifest import Manifest
         root = Path(r"{root}")
         m = Manifest(path=root / "data" / "manifest.json", root=root)
+        (root / ("ready-" + sys.argv[1])).touch()
+        while not (root / "start").exists():
+            time.sleep(0.05)
         for i in range(int(sys.argv[1]), 40, 2):
             m.add(root / "data" / "raw" / "s3b" / f"f{{i:02d}}.json", source_id="S3b", url_or_page="https://e.org")
     """)
-    procs = [subprocess.Popen([sys.executable, "-c", script, str(k)]) for k in (0, 1)]
-    assert all(p.wait(timeout=120) == 0 for p in procs)
-    assert len(m.files()) == 40
+    procs = []
+    try:
+        for k in (0, 1):
+            procs.append(subprocess.Popen([sys.executable, "-c", script, str(k)]))
+        # Give Windows native-library imports their own budget so the 120-second
+        # writer deadline measures contention on the manifest itself.
+        startup_deadline = time.monotonic() + 300
+        while not all((root / f"ready-{k}").exists() for k in (0, 1)):
+            assert all(p.poll() is None for p in procs), "manifest writer failed during startup"
+            assert time.monotonic() < startup_deadline, "manifest writer could not start"
+            time.sleep(0.05)
+        (root / "start").touch()
+        deadline = time.monotonic() + 120
+        assert all(p.wait(timeout=max(0, deadline - time.monotonic())) == 0 for p in procs)
+    finally:
+        for p in procs:
+            if p.poll() is None:
+                p.kill()
+            p.wait()
+    assert {e["path"] for e in m.files()} == {f"data/raw/s3b/f{i:02d}.json" for i in range(40)}

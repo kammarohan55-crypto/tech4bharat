@@ -122,6 +122,7 @@ def test_evidence_endpoint_reads_reports_and_labels_status():
     body = TestClient(app).get("/evidence/summary").json()
     assert body["status"].startswith(("DRAFT", "citable"))
     assert "not opened" in body["lockbox"] and body["limitations"]
+    assert {float(s["transport_multiplier"]) for s in body["headline"]["scenarios"]} == {1.0, 1.5, 2.0}
 
 
 def test_field_quotes_replace_stale_bands(tmp_path, monkeypatch):

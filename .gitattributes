@@ -18,3 +18,7 @@ reports/storage/data/district_weights.csv -text
 # These byte-level fingerprints link the weekly comparison archive across checkouts.
 reports/storage/*_release/release.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 reports/storage/live/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+reports/storage/*_release/data_snapshot.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+reports/storage/covariates/*/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+reports/submission/*.mp4 binary
+reports/submission/*.pptx binary

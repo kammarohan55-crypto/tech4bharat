@@ -366,7 +366,8 @@ def evidence_summary() -> dict:
     val = sorted((rep / "data").glob("validation_*.json"))
     v = load(val[-1]) if val else {}
     head = [
-        s for s in (mm or {}).get("scenarios", []) if s["commission_pct"] == 5 and s["risk_tolerance"] == 0
+        s for s in (mm or {}).get("scenarios", [])
+        if s.get("commission_pct") in (5, "5", "5.0") and s.get("risk_tolerance") in (0, "0", "0.0")
     ]
     return {
         "status": "DRAFT (built from uncommitted code)"
@@ -618,6 +619,34 @@ def storage_crops_list() -> dict:
             if c.get("advise")
         ],
     }
+
+
+@app.get("/storage/contacts")
+def storage_contacts() -> dict:
+    from maaru.holdsell.public_context import directory
+
+    return directory()["contacts"]
+
+
+@app.get("/storage/market")
+def storage_market(crop: str, market: str | None = None, variety: str | None = None,
+                   release: str | None = None) -> dict:
+    from maaru.holdsell import market as markets
+    from maaru.holdsell.advice import NoRelease
+
+    try:
+        current = markets.latest_id()
+        if release and current != release:
+            raise HTTPException(409, "The weekly release has changed")
+        if market is None and variety is None:
+            return markets.market_options(current, crop)
+        if variety and market is None:
+            return markets.variety_result(current, crop, variety)
+        if market and variety:
+            return markets.market_result(current, crop, market, variety)
+        raise HTTPException(422, "Provide the exact market and variety")
+    except (NoRelease, FileNotFoundError) as exc:
+        raise HTTPException(404, "Market evidence is unavailable for this selection") from exc
 
 
 @app.get("/storage/tariffs")

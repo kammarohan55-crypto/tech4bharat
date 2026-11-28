@@ -79,7 +79,7 @@ def member_price(wk, market, variety):
 
 
 def fitted_basis(basis, issue):
-    earlier = basis.loc[:issue - WEEK]
+    earlier = basis.loc[: issue - WEEK]
     if earlier.empty or pd.isna(earlier.get(issue - WEEK, np.nan)):
         return None
     monthly = earlier.groupby(earlier.index.month).agg(["median", "count"])
@@ -125,8 +125,11 @@ def _corrections(pred, price, state):
                 score = max(center + row[lo] - actual.median(), actual.median() - center - row[hi])
                 if np.isfinite(score):
                     scores.setdefault((h, level), []).append(score)
-    return {k: (max(0.0, sorted(s)[math.ceil((len(s) + 1) * k[1]) - 1]), len(s))
-            for k, s in scores.items() if len(s) >= MIN_CAL}
+    return {
+        k: (max(0.0, sorted(s)[math.ceil((len(s) + 1) * k[1]) - 1]), len(s))
+        for k, s in scores.items()
+        if len(s) >= MIN_CAL
+    }
 
 
 @lru_cache(maxsize=128)
@@ -137,7 +140,10 @@ def market_result(run_id, crop, market, variety):
     if fit is None:
         raise NoRelease("Insufficient current market history")
     model = REPORTS / release["model_run"]
-    devsnap = json.loads((model / "data_snapshot.json").read_text("utf-8"))
+    devfile = model / "data_snapshot.json"
+    if devfile.relative_to(REPO_ROOT).as_posix() in {k.replace(chr(92), "/") for k in snap}:
+        verified(devfile, snap)
+    devsnap = json.loads(devfile.read_text("utf-8"))
     dev_daily = verified(PROCESSED / "kmv_storage.parquet", devsnap)
     dev_index = verified(PROCESSED / "index_storage_weekly_v3.parquet", devsnap)
     cutoff = pd.Timestamp(DEV_END) + pd.Timedelta(days=1)
@@ -148,16 +154,31 @@ def market_result(run_id, crop, market, variety):
     for window in release["crops"][crop]["windows"]:
         h = window["h"]
         shift = projected(fit, issue, pd.Timestamp(window["window_start"]))
-        if not np.isfinite(shift) or (h, .8) not in corr or (h, .5) not in corr:
+        if not np.isfinite(shift) or (h, 0.8) not in corr or (h, 0.5) not in corr:
             continue
-        outer, n = corr[h, .8]
-        inner, _ = corr[h, .5]
+        outer, n = corr[h, 0.8]
+        inner, _ = corr[h, 0.5]
         bounds = np.log([window[k] for k in QKEYS]) + shift + [-outer, -inner, 0, inner, outer]
         bounds[0], bounds[-1] = min(bounds[:2]), max(bounds[-2:])
-        rows.append({"h": h, "start": window["window_start"], "end": window["window_end"], "cal_n": n,
-                     **dict(zip(QKEYS, np.exp(bounds).round().astype(int).tolist(), strict=True))})
-    return {"release": run_id, "crop": crop, "market": market, "variety": variety,
-            "base_week": str((issue-WEEK).date()), "research_only": True, "windows": rows}
+        rows.append(
+            {
+                "h": h,
+                "start": window["window_start"],
+                "end": window["window_end"],
+                "cal_n": n,
+                **dict(zip(QKEYS, np.exp(bounds).round().astype(int).tolist(), strict=True)),
+            }
+        )
+    return {
+        "release": run_id,
+        "crop": crop,
+        "market": market,
+        "variety": variety,
+        "base_week": str((issue - WEEK).date()),
+        "research_only": True,
+        "interval_level": BANDS[0][2],
+        "windows": rows,
+    }
 
 
 @lru_cache(maxsize=24)
@@ -178,5 +199,12 @@ def variety_result(run_id, crop, variety):
     if last.empty:
         raise NoRelease("Insufficient market coverage for this variety")
     r = last.iloc[0]
-    return {"release": run_id, "crop": crop, "variety": variety, "week": str(r.week.date()),
-            "inr_q": round(float(np.exp(r.log_index))), "markets": int(r.members), "source": "S21 KMV"}
+    return {
+        "release": run_id,
+        "crop": crop,
+        "variety": variety,
+        "week": str(r.week.date()),
+        "inr_q": round(float(np.exp(r.log_index))),
+        "markets": int(r.members),
+        "source": "S21 KMV",
+    }

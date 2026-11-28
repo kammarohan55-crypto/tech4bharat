@@ -35,6 +35,10 @@ def live_controls() -> dict:
 
 
 def outlook(crop: str) -> dict:
+    from datetime import datetime
+
+    from maaru.holdsell.public_context import IST, central_pool, events_for
+
     rel = release()
     c = rel["crops"].get(crop)
     if c is None:
@@ -49,6 +53,10 @@ def outlook(crop: str) -> dict:
     for h in slices:
         if controls.get(f"{crop}/{h}", {}).get("disabled"):
             slices[h] = "research"
+    events = events_for(crop, datetime.now(IST))
+    guards = list(c.get("guards", []))
+    if any(e["active_guard"] for e in events) and "policy_notification" not in guards:
+        guards.append("policy_notification")
     return {
         "crop": crop,
         "issued_at": rel["issued_at"],
@@ -56,6 +64,9 @@ def outlook(crop: str) -> dict:
         "lockbox_opened": rel.get("lockbox_opened", False),
         "families": [f for f in order if f in used],
         **c,
+        "policy_events": events,
+        "central_pool": central_pool(crop),
+        "guards": guards,
         "slices": slices,
     }
 
