@@ -19,3 +19,7 @@ Implementation detail recorded before running either covariate model: TimesFM re
 ## Policy and public context
 
 Curate dated official notifications by affected crop. Withhold storage advice from notification day through day 55 inclusive. Curated historical events are labelled as hindsight selections. Compare their four-week realised log-index change with the seasonal B1 median estimated only from completed windows in earlier years. Exclude missing or incomplete windows and report sample size. An event comparison describes association only. Reference data on central-pool stocks and district area and production must carry the original period, unit and release date or a labelled availability assumption. Rain and reservoir admission requires the reviewed command map in the handoff.
+
+## Correction for future multi-issue calibration
+
+The independent development replay identified a volatility fallback that used later observations within the same monthly test fold in V1 and V2. For new runs compute a missing current volatility using only positive, finite values available by that issue in the same fold and horizon. Keep the original unit-scale fallback when none are available. Historical calibration offsets may use all rows whose target windows matured before the cutoff. Retain the original ledger, reproduction checkout, gates and V6 releases. Test invariance to changes in later weekly observations and equivalence on single-issue folds before using the correction.
