@@ -1,0 +1,10 @@
+start: '2023-01-01'
+end: '2025-11-30'
+lookback_days: 7
+radius_km: 80.0
+forecast: latest previous modal price for the same district, market, variety and grade
+route_policy: highest previous gross price among reachable eligible markets; ties
+  prefer nearer
+weight: one decision per village and observed home reporting day; repeated routes
+  are dependent
+assumptions_sha256: ebb97df80f837b9229bc252bad2ce3b38b8e70787e8c3479f1358b95ef80e217

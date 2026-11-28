@@ -196,3 +196,9 @@ intervals and the B1 switch, and freeze prospective comparators under the [v4 pr
 Both farmer and café flows now open storage cases. Research-only and withheld windows cannot be reserved,
 and the mock warehouse reservation and pledge draft require different approvals. The backend passed 221 tests.
 The [work log](../work.md) records the handoff, verification and deferred field checks.
+
+### 28 November · Warehouse rates and crop price evidence
+
+The Store tab, API and CLI now quote FY 2026–27 CWC monthly rent for wheat, maize and non-basmati paddy at five Karnataka facilities. Entering a 50 kg non-basmati paddy bag returned ₹19.18/q/month at Tumkur in the running app. The Kannada and English flows, the 360-pixel layout, 238 backend tests, four frontend tests, lint and the frontend build passed. [Public sources and scope](../reports/data/f17_public_cost_evidence.md)
+
+The development price baseline scored 4,567 onion, 2,231 potato and 2,956 beans observations. Fourteen villages supported a two-market beans comparison. Its gross margin available for extra costs averaged ₹607.44/q per simulated switch. The route cache and local costs cannot establish net gains for the three crops. The 112 weekly storage predictions are awaiting future observed prices. [Crop results](../reports/backtest/20261128T090221Z_crop_evidence/summary.json) · [Weekly scoring record](../reports/storage/live/2026-11-23.scores.json)

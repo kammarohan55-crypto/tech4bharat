@@ -1,0 +1,86 @@
+{
+  "settings": {
+    "start": "2023-01-01",
+    "end": "2025-11-30",
+    "lookback_days": 7,
+    "radius_km": 80.0,
+    "forecast": "latest previous modal price for the same district, market, variety and grade",
+    "route_policy": "highest previous gross price among reachable eligible markets; ties prefer nearer",
+    "weight": "one decision per village and observed home reporting day; repeated routes are dependent"
+  },
+  "crops": {
+    "Onion": {
+      "eligible_markets": 4,
+      "price_baseline": {
+        "reported_days_across_series": 4649,
+        "paired": 4567,
+        "series_scored": 16,
+        "mae_inr_q": 110.82,
+        "median_abs_error_inr_q": 10.0,
+        "wape_pct": 6.24
+      },
+      "routes": {
+        "eligible_mandis_with_cached_routes": [],
+        "villages_no_reachable_market": 60,
+        "villages_one_reachable_market": 0,
+        "villages_multiple_reachable_markets": 0,
+        "net_gain_inr_q": null
+      }
+    },
+    "Potato": {
+      "eligible_markets": 3,
+      "price_baseline": {
+        "reported_days_across_series": 2291,
+        "paired": 2231,
+        "series_scored": 6,
+        "mae_inr_q": 97.88,
+        "median_abs_error_inr_q": 0.0,
+        "wape_pct": 4.85
+      },
+      "routes": {
+        "eligible_mandis_with_cached_routes": [],
+        "villages_no_reachable_market": 60,
+        "villages_one_reachable_market": 0,
+        "villages_multiple_reachable_markets": 0,
+        "net_gain_inr_q": null
+      }
+    },
+    "Beans": {
+      "eligible_markets": 6,
+      "price_baseline": {
+        "reported_days_across_series": 2983,
+        "paired": 2956,
+        "series_scored": 9,
+        "mae_inr_q": 593.2,
+        "median_abs_error_inr_q": 400.0,
+        "wape_pct": 11.96
+      },
+      "routes": {
+        "eligible_mandis_with_cached_routes": [
+          "Binny Mill (F&V), Bangalore",
+          "Kolar"
+        ],
+        "villages_no_reachable_market": 11,
+        "villages_one_reachable_market": 35,
+        "villages_multiple_reachable_markets": 14,
+        "net_gain_inr_q": null,
+        "variety": "Beans (Whole)",
+        "grade": "FAQ",
+        "villages_by_home_market": {
+          "Kolar": 12,
+          "Binny Mill (F&V), Bangalore": 2
+        },
+        "first_decision": "2023-01-01",
+        "last_decision": "2025-07-01",
+        "distinct_decision_days": 802,
+        "home_decisions": 4436,
+        "switch_attempts": 5484,
+        "failed_trips": 1308,
+        "unresolved_at_period_end": 0,
+        "mean_break_even_extra_cost_per_scored_switch_inr_q": 607.44,
+        "median_break_even_extra_cost_per_scored_switch_inr_q": 500.0,
+        "positive_gross_difference_switches": 3674
+      }
+    }
+  }
+}

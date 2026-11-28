@@ -1,0 +1,6 @@
+{
+  "data\\processed\\prices_daily_s3b.parquet": "cf9c156abd1c6f8f04bbc7fdba7066832e17e62753db5b134a56c00cd3b783c3",
+  "data\\interim\\distances.parquet": "69d64d30024f7d5891d8d2ddc5a0346e6d0ab0278b6c60e871f79440cde14470",
+  "reports\\data\\coverage_2026-11-14.csv": "aadfc05ddd4be71e51d3b4cd2c6863f3f6d461ced35cc00517d3fd5e6107daad",
+  "backend\\maaru\\backtest\\crop_evidence.py": "b4f86ad0e554a2125445633726886fe13068bb9c22ffb848f1d0d9a6a5a0f963"
+}

@@ -28,6 +28,13 @@
 - A final consent audit covered both case types. Direct sell and storage requests reject storage details supplied before approval; a regression test exercises both paths.
 - Verified the bundle in a separate repository seeded with the original `e898f25` branch. It fast-forwarded successfully, and the recovered release and B1 files matched their recorded SHA-256 values. The final consent fix is commit `a63e6f1`.
 
+## Public costs and crop validation follow-up · 28 November 2026
+
+- Added the FY 2026–27 CWC rent lookup to Store in Kannada and English, the API and the CLI. The official circular covers five named Karnataka facilities and bag-weight bands for wheat, maize and non-basmati paddy. For a 50 kg paddy bag the live interface showed ₹19.18/q/month at Tumkur and ₹27.04/q/month at BNG-I/APMC/Yeshwanthpur. Checked all 40 configured tariff cells against Annex II. [Evidence and sources](reports/data/f17_public_cost_evidence.md)
+- Ran the development backtest for onion, potato and beans in commit `56af3b7`. Audited the walk-forward price lookup and independently reproduced the beans route result. Fourteen villages had two eligible markets within 80 km. The mean gross price difference across 5,484 simulated switches was ₹607.44/q. The matched series ended on 1 July 2025. The route cache had no qualifying onion or potato markets. Current farm-level net gains still require the deferred cost evidence. [Full run](reports/backtest/20261128T090221Z_crop_evidence/summary.json)
+- Passed 238 backend tests, four frontend tests, backend lint, configuration validation and the production frontend build. The 17 new regression cases cover calendar gaps, same-day leakage, failed trips at the study cutoff, facility selection, bag-weight limits, tariff expiry and API validation. Replayed the Kannada lookup in Edge, switched to English with the same 50 kg entry and verified the entire result at 360 CSS pixels.
+- Rechecked the active Monday 08:00 India-time schedule and ran the scorer. The pilot still has 112 pending windows. The earliest possible live score is 25 January 2027. GitHub returned HTTP 403 for the signed-in account's F17 push. The updated code bundle is the delivery path until repository write access is available.
+
 ## Transfer from the original F17 checkout
 
 The local handoff contains two files alongside the repository folder. `F17-handoff.bundle` carries the commits since `e898f25`. `F17-weekly-data-2026-11-28.zip` contains the two restored prediction Parquets, the dated daily KMV data, weekly index and feature cache, source record, and 54 raw KMV reports. All 60 ZIP entries were read back and matched against their recorded fingerprints. The recipient also needs the original private data handoff and pinned forecasting models.
