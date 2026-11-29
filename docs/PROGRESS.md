@@ -221,7 +221,7 @@ The local F17 site rotates requests across three independently configured Gemini
   - the CWC office diary was labelled as a KSWC directory;
   - voice and photo errors and the case consent question now appear in Kannada;
   - the Evidence page headings are now in Kannada.
-- **Policy study:** the base week was the news week itself, which already includes days after the announcement. It now uses the last full week before the news. Rerun: [`20261129T173254+0530_policy_studies`](../reports/storage/20261129T173254+0530_policy_studies/results.json). The onion excess change flips from −0.062 to +0.119 log points, so these single-event comparisons stay descriptive only.
+- **Policy study:** the base week was the news week itself, which already includes days after the announcement. It now uses the last full week before the news. Rerun: [`20261129T181158+0530_policy_studies`](../reports/storage/20261129T181158+0530_policy_studies/results.json). The onion excess change flips from −0.062 to +0.119 log points, so these single-event comparisons stay descriptive only.
 - **Tests:** backend 266 passed, ruff clean; frontend 6 passed, tsc clean, production build OK.
 - **Open (owner's call):** the 1-day price-age rule leaves the café sale advice empty on most days in the Kolar pilot area. On 29 Nov the newest Kolar and Chintamani tomato prices were 3–4 days old.
 
