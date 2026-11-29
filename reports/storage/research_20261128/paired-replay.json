@@ -1,0 +1,160 @@
+{
+  "release": "20261128T063718Z_release",
+  "code_sha256": "3b492ff15ad5c5cba839d07e906b04a4aea914512cde874fd1d73141a954c971",
+  "results": [
+    {
+      "crop": "arecanut",
+      "windows": 6,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "7771eb3a7dcca530d4940443fd1108c5a0f72af7ad2a3cc8f3215248c38198ad"
+    },
+    {
+      "crop": "bengal_gram",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "a9fe8dd2e49b196e04adb4d3deff114b3018ef6b90d9eb841c73c634aca9f414"
+    },
+    {
+      "crop": "black_gram",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "d18b2f9580132c49d3b60e14ac53c144cbf5e99e214e47b20dd80c4b8c19f5a1"
+    },
+    {
+      "crop": "copra",
+      "windows": 6,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 1,
+      "rerun_input_sha256": "cfd7933c25195262a3dbc46bc5d6e0505da6aa9613f86002cac91d453b16c366"
+    },
+    {
+      "crop": "cotton",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "3338f38f70d6d91c8945e91b1abe2eefaaf0833782ef3e864ca678e58bb5d36b"
+    },
+    {
+      "crop": "dry_chillies",
+      "windows": 6,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 1,
+      "rerun_input_sha256": "f22773a0ad30299e93981b7179beaf23b90a7ec085c8cd01b4606267d6e26258"
+    },
+    {
+      "crop": "green_gram",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "1ae7f452515c3fdc9c2e549a4c8518b37189e00794af514aad40ed16735028ca"
+    },
+    {
+      "crop": "groundnut",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "2ee1dd1ffaf836d89f68aa97b619d26f0f3321f3f2b794ee0d74492d4a04ca1d"
+    },
+    {
+      "crop": "horse_gram",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "4231b69bc0f2e14927b8ac8256af46b5e694f29f273667404dba0271e1ce3ff5"
+    },
+    {
+      "crop": "jowar",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "828ac01ea915cbc4576699da64f470e4e7f88ff4e3bbaf3ce28e63d57dae9a66"
+    },
+    {
+      "crop": "maize",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "8f4e5e8d0ef5c9b2494069594d95eada74e87fbe86c63e2c54c7cc37447481c5"
+    },
+    {
+      "crop": "onion",
+      "windows": 4,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "5ed76b4b4f08c43c37c3cef120979469bbc36f73cc2b9dff9cf05159ef2b6fb0"
+    },
+    {
+      "crop": "paddy",
+      "windows": 5,
+      "same_feature_bytes": false,
+      "max_quantile_difference_inr_q": 30,
+      "rerun_input_sha256": "3bdc13d906f026d162c90804764fa2151022dce5872d62ce0dbe59645d3fe3b2"
+    },
+    {
+      "crop": "potato",
+      "windows": 4,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "740c71221ea0814509d76f12bfd6bd7f0d785bf8a6dca14e36fffd1daa1df476"
+    },
+    {
+      "crop": "ragi",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "e1d7400abb19d0ed964d2f7e8462946dfb8f0270dbcffd8dcb7b0215b4e78cf2"
+    },
+    {
+      "crop": "safflower",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "a427ee539cd8fa062e7e7888bff4157da03d0ac0f49a35fc0deefe634ee1c1be"
+    },
+    {
+      "crop": "sesamum",
+      "windows": 0,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": null
+    },
+    {
+      "crop": "soyabean",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "e33479a72b3d4e7b5996fcbd78eebde0c98d6d5aaa97b387aa346ee45fec7139"
+    },
+    {
+      "crop": "sunflower",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "60db0ccbad4cd031ea876b1077aa321efc4d5b8b5e0fb98f0174c3a02edfaf22"
+    },
+    {
+      "crop": "tur",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "8b8e349039b06e0c28c572c6f9a9b1927b8042d625d28f5e049c0c13fffbb4e4"
+    },
+    {
+      "crop": "turmeric",
+      "windows": 0,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": null
+    },
+    {
+      "crop": "wheat",
+      "windows": 5,
+      "same_feature_bytes": true,
+      "max_quantile_difference_inr_q": 0,
+      "rerun_input_sha256": "a74d9340244f9ed294f0166f2fcedf6568b1bd0f21c4af1ed930f438ccb2863a"
+    }
+  ]
+}

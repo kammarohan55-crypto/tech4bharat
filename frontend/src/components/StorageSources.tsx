@@ -5,7 +5,7 @@ import type { T } from "../i18n/useLang";
 type Link = { en: string; kn: string; url: string };
 export type PolicyEvent = Link & { id: string; announced: string; active_guard: boolean };
 type Directory = { checked: string; entries: Link[] };
-export type GrainStocks = { grain: "rice" | "wheat"; as_of: string; lakh_tonnes: number; url: string };
+export type GrainStocks = { grain: "rice" | "wheat"; as_of: string; lakh_tonnes: number; url: string; observed_at: string; published_at: string | null };
 
 export function StorageSources({ events, stocks, lang, t }: { events: PolicyEvent[]; stocks?: GrainStocks | null; lang: Lang; t: T }) {
   const [open, setOpen] = useState(false);
@@ -26,6 +26,8 @@ export function StorageSources({ events, stocks, lang, t }: { events: PolicyEven
       <a className="inline-block min-h-11 py-2 underline" href={stocks.url}>
         {t(stocks.grain === "rice" ? "storagePublicRice" : "storagePublicWheat")} · {stocks.as_of} · {stocks.lakh_tonnes.toLocaleString(lang === "kn" ? "kn-IN" : "en-IN")} {t("storageLakhTonnes")}
       </a>
+      <span className="block text-xs">{t("storageChecked")} {stocks.observed_at} · {stocks.published_at
+        ? `${t("storagePublished")} ${stocks.published_at}` : t("storagePublicationUnknown")}</span>
     </p>}
     {events.length > 0 && <details className="mt-3 rounded-xl bg-stone-50 p-3 text-sm" open={events.some(e => e.active_guard) || undefined}>
       <summary className="min-h-11 cursor-pointer font-semibold">{t("storageNotices")}</summary>

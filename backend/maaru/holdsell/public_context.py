@@ -10,7 +10,7 @@ import yaml
 
 from maaru.config import REPO_ROOT
 from maaru.holdsell import DEV_END, PROCESSED
-from maaru.holdsell.targets import MIN_WINDOW_WEEKS, WINDOW_WEEKS
+from maaru.holdsell.targets import WINDOW_WEEKS
 
 IST = ZoneInfo("Asia/Kolkata")
 CONFIG = REPO_ROOT / "config/storage_public.yaml"
@@ -52,14 +52,20 @@ def central_pool(crop):
         return None
     history = json.loads(path.read_text("utf-8"))
     row = history["records"][-1]
-    return {"grain": grain, "as_of": row["as_of"], "lakh_tonnes": row[grain],
-            "url": history["quarterly_source"]}
+    return {
+        "grain": grain,
+        "as_of": row["as_of"],
+        "lakh_tonnes": row[grain],
+        "observed_at": history["observed_at"],
+        "published_at": history["historical_published_at"],
+        "url": history["quarterly_source"],
+    }
 
 
 def change(index, monday):
     base = index.get(monday - pd.Timedelta(weeks=1), np.nan)
     observed = index.reindex(pd.date_range(monday, periods=WINDOW_WEEKS, freq="W-MON")).dropna()
-    if len(observed) < MIN_WINDOW_WEEKS or not np.isfinite(base):
+    if len(observed) != WINDOW_WEEKS or not np.isfinite(base):
         return None
     return float(observed.median() - base)
 

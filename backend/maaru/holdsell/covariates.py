@@ -186,6 +186,7 @@ def paired_report(archives, outcomes):
             raise ValueError("Duplicate first-observed outcome")
         matched[key] = outcome
     groups = defaultdict(list)
+    seen = set()
     pending = pilots = eligible = 0
     for run in archives:
         for w in run["windows"]:
@@ -196,6 +197,10 @@ def paired_report(archives, outcomes):
             if issued.isoformat() >= w["start"] or run["week"] < "2026-12-01":
                 raise ValueError("Forecast missed its prospective cutoff")
             eligible += 1
+            issue_key = (run["week"], run["crop"], w["h"])
+            if issue_key in seen:
+                raise ValueError("Duplicate prospective crop, horizon and issue week")
+            seen.add(issue_key)
             key = (run["release"], run["week"], run["crop"], w["h"])
             row = matched.get(key)
             if row is None:
@@ -208,20 +213,22 @@ def paired_report(archives, outcomes):
                 groups[(run["crop"], w["h"], model)].append((plain, cov))
     slices = []
     for (crop, h, model), pairs in sorted(groups.items()):
+        slice_result = {
+            "crop": crop,
+            "h": h,
+            "model": model,
+            "paired_issues": len(pairs),
+            "reached_52_issues": len(pairs) >= 52,
+        }
+        slices.append(slice_result)
+        if len(pairs) < 52:
+            continue
         averages = {
             arm: {k: float(np.mean([p[i][k] for p in pairs])) for k in pairs[0][i]}
             for i, arm in enumerate(("plain", "covariates"))
         }
-        slices.append(
-            {
-                "crop": crop,
-                "h": h,
-                "model": model,
-                "paired_issues": len(pairs),
-                "reached_52_issues": len(pairs) >= 52,
-                **averages,
-                "pinball_change": averages["covariates"]["pinball"] - averages["plain"]["pinball"],
-            }
+        slice_result.update(
+            averages, pinball_change=averages["covariates"]["pinball"] - averages["plain"]["pinball"]
         )
     return {"pilot_windows": pilots, "prospective_windows": eligible, "pending": pending, "slices": slices}
 

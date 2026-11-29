@@ -75,7 +75,22 @@ def test_paired_scores_match_release_and_keep_pilot_separate():
     report = covariates.paired_report([run, {**run, "prospective": False}], [outcome])
     assert (report["pilot_windows"], report["prospective_windows"], report["pending"]) == (1, 1, 0)
     assert len(report["slices"]) == 2
-    assert all(s["paired_issues"] == 1 and s["pinball_change"] < 0 for s in report["slices"])
+    assert all(s["paired_issues"] == 1 and "pinball_change" not in s for s in report["slices"])
+    many_runs, many_outcomes = [], []
+    for stamp in pd.date_range(run["week"], periods=52, freq="W-MON"):
+        week = stamp.date().isoformat()
+        win = {**w, "start": (stamp + pd.Timedelta(weeks=4)).date().isoformat()}
+        many_runs.append(
+            {**run, "week": week, "release": week, "recorded_at": week + "T10:00:00+05:30", "windows": [win]}
+        )
+        many_outcomes.append({**outcome, "release": week, "week": week})
+    early = covariates.paired_report(many_runs, many_outcomes[:-1])
+    assert early["pending"] == 1
+    assert all(s["paired_issues"] == 51 and "plain" not in s for s in early["slices"])
+    mature = covariates.paired_report(many_runs, many_outcomes)
+    assert all(s["paired_issues"] == 52 and s["pinball_change"] < 0 for s in mature["slices"])
+    with pytest.raises(ValueError, match="Duplicate prospective"):
+        covariates.paired_report([run, {**run, "release": "reissued"}], [outcome])
     assert covariates.paired_report([run], [{**outcome, "release": "b"}])["pending"] == 1
     with pytest.raises(ValueError, match="Duplicate"):
         covariates.paired_report([run], [outcome, outcome])
@@ -104,7 +119,7 @@ def test_event_study_excludes_later_years_and_sparse_windows():
     assert original["prior_years"] == 5
     df.loc[df.week >= "2024-01-01", "log_index"] = 999
     assert result(df) == original
-    df.loc[df.week.between("2023-06-05", "2023-06-26"), "log_index"] = np.nan
+    df.loc[df.week == "2023-06-12", "log_index"] = np.nan
     assert result(df)["actual_log_change"] is None
 
 
@@ -119,3 +134,6 @@ def test_api_rejects_mixed_release_and_incomplete_market_choice(monkeypatch):
     assert client.get("/storage/market", params={"crop": "paddy", "market": "SIRSI"}).status_code == 422
     contacts = client.get("/storage/contacts").json()["entries"]
     assert len(contacts) >= 4 and all(c["url"].startswith("https://") and c["kn"] for c in contacts)
+    stocks = public_context.central_pool("paddy")
+    assert stocks["observed_at"] > stocks["as_of"] and stocks["published_at"] is None
+    assert public_context.central_pool("arecanut") is None

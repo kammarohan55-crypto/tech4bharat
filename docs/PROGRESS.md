@@ -206,3 +206,5 @@ The development price baseline scored 4,567 onion, 2,231 potato and 2,956 beans 
 ### 28 November · Market and variety research, public sources and judging materials
 
 The running Store view shows exact-market forecasts and exact-variety indices, curated policy notices, government contacts and dated grain stocks. The separate paired Chronos-2 and TimesFM pilot covers 101 windows and the scheduled weekly workflow includes prospective scoring. The [work log](../work.md) records checks in both languages, the public-source reconciliation, the older V1/V2 interval limitation, the clean development replay and the judging materials. Market aliases, command-area sign-off, field costs and live outcome maturity remain open.
+
+On 29 November the final audit verified the 52-week comparison gate, full four-week policy windows, historical source dates and the bilingual Store interface. Both historical LightGBM specifications and the seeded shuffle passed their independent development checks. The [paired replay](../reports/storage/research_20261128/README.md) quantifies the paddy pilot's changed arrivals inputs.
