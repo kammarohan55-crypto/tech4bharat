@@ -14,13 +14,12 @@ import json
 from typing import Literal
 
 import cv2
-import httpx
 import numpy as np
 import yaml
 from pydantic import BaseModel
 
 from maaru.config import REPO_ROOT, settings
-from maaru.redact import redact
+from maaru.provider_keys import gemini_text, provider_post
 
 _BASE = yaml.safe_load((REPO_ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))["gemini"][
     "base_url"
@@ -118,8 +117,8 @@ def prepare(bgr: np.ndarray, max_side: int = 768) -> bytes:
 
 def _call(jpeg: bytes) -> str:
     s = settings()
-    if not s.gemini_api_key or not s.llm_model:
-        raise VisionError("GEMINI_API_KEY / LLM_MODEL not set in .env")
+    if not s.llm_model:
+        raise VisionError("LLM_MODEL not set in .env")
     body = {
         "contents": [
             {
@@ -135,19 +134,9 @@ def _call(jpeg: bytes) -> str:
             "temperature": 0,
         },
     }
-    key = s.gemini_api_key.get_secret_value()
-    try:
-        r = httpx.post(
-            f"{_BASE}/models/{s.llm_model}:generateContent",
-            json=body,
-            timeout=90,
-            headers={"x-goog-api-key": key, "User-Agent": s.http_user_agent or "maaru"},
-        )
-    except httpx.HTTPError as exc:
-        raise VisionError(f"vision request failed: {type(exc).__name__}") from None
-    if r.status_code >= 400:
-        raise VisionError(f"vision HTTP {r.status_code}: {redact(r.text, [key])[:200]}")
-    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    url = f"{_BASE}/models/{s.llm_model}:generateContent"
+    r = provider_post(s, "gemini", s.llm_model, url, VisionError, json=body, timeout=90)
+    return gemini_text(r, VisionError)
 
 
 def inspect(bgr: np.ndarray, call=_call) -> Inspection:

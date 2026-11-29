@@ -447,10 +447,11 @@ async def intake_audio(
     if len(audio) > 5_000_000:
         raise HTTPException(413, "audio too large (keep it under 30 seconds)")
     try:
-        heard = stt(audio, file.filename or "audio.wav", file.content_type or "audio/wav")
+        heard = await run_in_threadpool(stt, audio, file.filename or "audio.wav", file.content_type or "audio/wav")
     except SpeechError as exc:
         raise HTTPException(503, str(exc)) from None
-    return {"transcript": heard["transcript"], **_intake(heard["transcript"], lang)}
+    intake = await run_in_threadpool(_intake, heard["transcript"], lang)
+    return {"transcript": heard["transcript"], **intake}
 
 
 @app.post("/speech/tts")
@@ -459,6 +460,7 @@ def speech_tts(body: TextIn) -> dict:
 
     from maaru.speech.sarvam import SpeechError, tts
 
+    _require_consent(body.consent, "readback")
     try:
         wav = tts(body.text[:500], "kn-IN" if body.lang == "kn" else "en-IN")
     except SpeechError as exc:

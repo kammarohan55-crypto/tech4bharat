@@ -185,6 +185,25 @@ One server: security headers (CSP, no framing), per-client limits on speech/LLM/
 live-price refresh, add-to-home-screen manifest. **Windows note:** Smart App Control blocks newer, little-used
 native DLLs; `backend/pyproject.toml` pins widely used releases that load (D63).
 
+The server reads six optional credential slots from [.env.example](.env.example), three Gemini
+projects and three Sarvam accounts. Put their values in the private root `.env` and restart the
+server. One key still works on its own. Each provider rotates across the configured accounts.
+An account-specific rejection can use another account. A service outage pauses calls to the affected
+service. Prices and published storage advice remain available while the AI services recover.
+Gemini measures quota per project and Sarvam per account. [Gemini limits](https://ai.google.dev/gemini-api/docs/rate-limits) · [Sarvam limits](https://docs.sarvam.ai/api/getting-started/pricing)
+
+On Windows, after building the frontend, run the following in PowerShell from the project directory
+to serve at `http://127.0.0.1:8080` while signed in. Release port 8080 first if a manual server is using it.
+The launcher restarts the web worker after an exit. A sign-in trigger and a one-minute
+Windows task trigger keep one launcher running while the computer is awake and the user is signed in.
+
+```powershell
+.\backend\scripts\install-web-task.ps1
+Start-ScheduledTask -TaskName 'Maaru-Mitra F17 website'
+```
+
+To stop hosting, disable the task and then stop it with `Stop-ScheduledTask`.
+
 ## Data provenance
 
 | Evidence used by the app | How to trace it |

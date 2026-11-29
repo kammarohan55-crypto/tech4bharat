@@ -12,6 +12,7 @@ with a status and, where it's a fact about the world, a source and a year. This 
 from __future__ import annotations
 
 import os
+import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -25,6 +26,8 @@ from pydantic import BaseModel, ConfigDict, SecretStr, ValidationError, model_va
 REPO_ROOT = Path(os.environ.get("MAARU_ROOT", Path(__file__).resolve().parents[2]))
 ASSUMPTIONS_PATH = REPO_ROOT / "config" / "assumptions.yaml"
 ENV_PATH = REPO_ROOT / ".env"
+Provider = Literal["gemini", "sarvam"]
+_NUMBERED_KEY = re.compile(r"(gemini|sarvam)_api_key_([1-9][0-9]*)")
 
 Status = Literal["sourced", "sourced_stale", "field_pending", "to_verify", "design", "definition"]
 Treatment = Literal["break_even", "excluded_cancels_in_comparison"]
@@ -48,8 +51,10 @@ class Settings(BaseModel):
     data_gov_in_history_resource_id: str | None = None
     llm_provider: str | None = None
     gemini_api_key: SecretStr | None = None
+    gemini_extra_keys: tuple[SecretStr, ...] = ()
     llm_model: str | None = None
     sarvam_api_key: SecretStr | None = None
+    sarvam_extra_keys: tuple[SecretStr, ...] = ()
     sarvam_stt_model: str | None = None
     sarvam_tts_model: str | None = None
     sarvam_tts_speaker: str | None = None
@@ -61,17 +66,24 @@ class Settings(BaseModel):
     sentry_environment: str | None = None
     sentry_traces_sample_rate: float | None = None
 
+    def provider_keys(self, provider: Provider) -> tuple[SecretStr, ...]:
+        primary = getattr(self, f"{provider}_api_key")
+        extras = getattr(self, f"{provider}_extra_keys")
+        return tuple(dict.fromkeys(k for k in (primary, *extras) if k and k.get_secret_value()))
+
     def secret_presence(self) -> dict[str, bool]:
         """Which secrets are set (booleans only; never the values)."""
         return {
-            name: bool(getattr(self, name) and getattr(self, name).get_secret_value())
-            for name in (
-                "data_gov_in_api_key",
-                "gemini_api_key",
-                "sarvam_api_key",
-                "google_maps_api_key",
-                "ceda_api_key",
-            )
+            "gemini_api_key": bool(self.provider_keys("gemini")),
+            "sarvam_api_key": bool(self.provider_keys("sarvam")),
+            **{
+                name: bool(getattr(self, name) and getattr(self, name).get_secret_value())
+                for name in (
+                    "data_gov_in_api_key",
+                    "google_maps_api_key",
+                    "ceda_api_key",
+                )
+            },
         }
 
 
@@ -81,13 +93,21 @@ def load_settings(env_path: Path | None = None) -> Settings:
     path = env_path or ENV_PATH
     if path.exists():
         raw.update({k.lower(): v for k, v in dotenv_values(path).items()})
-    for field in Settings.model_fields:
-        if field.upper() in os.environ:
-            raw[field] = os.environ[field.upper()]
+    for name, value in os.environ.items():
+        field = name.lower()
+        if field in Settings.model_fields or _NUMBERED_KEY.fullmatch(field):
+            raw[field] = value
     cleaned = {
         k: (v.strip() if isinstance(v, str) else v) for k, v in raw.items() if k in Settings.model_fields
     }
     cleaned = {k: v for k, v in cleaned.items() if v not in ("", None)}
+    for provider in ("gemini", "sarvam"):
+        slots = sorted(
+            (int(match[2]), value.strip())
+            for k, value in raw.items()
+            if (match := _NUMBERED_KEY.fullmatch(k)) and match[1] == provider and value and value.strip()
+        )
+        cleaned[f"{provider}_extra_keys"] = tuple(value for _, value in slots)
     return Settings(**cleaned)
 
 

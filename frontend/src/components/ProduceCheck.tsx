@@ -55,6 +55,7 @@ export function ProduceCheck({ t, lang }: { t: T; lang: Lang }) {
     fd.append("consent", String(consent));
     try {
       const r = await fetch("/api/quality/inspect", { method: "POST", body: fd });
+      if (r.status === 503) throw new Error(t("inspectUnavailable"));
       if (!r.ok) throw new Error((await r.json()).detail ?? r.statusText);
       setOut(await r.json());
     } catch (e) {

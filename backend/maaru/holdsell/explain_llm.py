@@ -36,10 +36,10 @@ from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
-import httpx
 import yaml
 
 from maaru.config import REPO_ROOT, settings
+from maaru.provider_keys import gemini_text, provider_post
 from maaru.redact import redact
 
 log = logging.getLogger(__name__)
@@ -426,9 +426,8 @@ class ExplainError(RuntimeError):
 
 def _gemini(prompt: str) -> str:
     s = settings()
-    if not s.gemini_api_key or not s.llm_model:
-        raise ExplainError("GEMINI_API_KEY / LLM_MODEL not set in .env")
-    key = s.gemini_api_key.get_secret_value()
+    if not s.llm_model:
+        raise ExplainError("LLM_MODEL not set in .env")
     base = yaml.safe_load((REPO_ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))["gemini"][
         "base_url"
     ]
@@ -441,18 +440,9 @@ def _gemini(prompt: str) -> str:
             "maxOutputTokens": MAX_OUTPUT_TOKENS,  # a looping answer ends fast (and fails the JSON check)
         },
     }
-    headers = {"x-goog-api-key": key, "User-Agent": s.http_user_agent or "maaru"}
-    try:
-        r = httpx.post(f"{base}/models/{s.llm_model}:generateContent", headers=headers, json=body, timeout=60)
-    except httpx.HTTPError as exc:
-        raise ExplainError(f"LLM request failed: {type(exc).__name__}") from None
-    if r.status_code >= 400:
-        raise ExplainError(f"LLM HTTP {r.status_code}: {redact(r.text, [key])[:200]}")
-    try:
-        parts = r.json()["candidates"][0]["content"]["parts"]
-        return "".join(p["text"] for p in parts if "text" in p and not p.get("thought"))
-    except (KeyError, IndexError, TypeError, ValueError):
-        raise ExplainError("LLM response had no text") from None
+    url = f"{base}/models/{s.llm_model}:generateContent"
+    r = provider_post(s, "gemini", s.llm_model, url, ExplainError, json=body, timeout=60)
+    return gemini_text(r, ExplainError)
 
 
 def build_prompt(f: dict) -> str:
@@ -519,6 +509,9 @@ def explain(
             )
         try:
             raw = call(p)
+        except ExplainError as exc:
+            log.warning("explain: %s", exc)
+            return None
         except Exception as exc:  # noqa: BLE001 - timeout, HTTP error, no key...: try again, then templates
             log.warning("explain: LLM call failed: %s", redact(str(exc))[:200])
             failed_call = True

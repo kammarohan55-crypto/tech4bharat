@@ -50,6 +50,7 @@ def _scrub(obj, secrets: list[str], key: str = ""):
 def _secrets() -> list[str]:
     s = settings()
     vals = [getattr(s, f) for f in type(s).model_fields]
+    vals.extend((*s.gemini_extra_keys, *s.sarvam_extra_keys))
     return [v.get_secret_value() for v in vals if hasattr(v, "get_secret_value") and v.get_secret_value()]
 
 

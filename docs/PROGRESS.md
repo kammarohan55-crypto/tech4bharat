@@ -208,3 +208,7 @@ The development price baseline scored 4,567 onion, 2,231 potato and 2,956 beans 
 The running Store view shows exact-market forecasts and exact-variety indices, curated policy notices, government contacts and dated grain stocks. The separate paired Chronos-2 and TimesFM pilot covers 101 windows and the scheduled weekly workflow includes prospective scoring. The [work log](../work.md) records checks in both languages, the public-source reconciliation, the older V1/V2 interval limitation, the clean development replay and the judging materials. Market aliases, command-area sign-off, field costs and live outcome maturity remain open.
 
 On 29 November the final audit verified the 52-week comparison gate, full four-week policy windows, historical source dates and the bilingual Store interface. Both historical LightGBM specifications and the seeded shuffle passed their independent development checks. The [paired replay](../reports/storage/research_20261128/README.md) quantifies the paddy pilot's changed arrivals inputs.
+
+### 29 November · Gemini and Sarvam availability
+
+The local F17 site rotates requests across three independently configured Gemini projects and three Sarvam accounts. All six passed a short live request. The local production server recovered from a simulated worker crash in an isolated drill. The [work log](../work.md) records the checks and the [production setup](../README.md#run-it-in-production) covers teammate installation.

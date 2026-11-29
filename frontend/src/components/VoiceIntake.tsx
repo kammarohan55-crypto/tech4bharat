@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { Lang } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
+import { createSpeechAudio } from "../speechAudio";
 import { MicIcon } from "./Icons";
 
 // Voice intake (F8): record -> WAV -> POST /intake/audio (Sarvam STT -> Gemini slots -> template read-back)
@@ -39,21 +40,30 @@ export function VoiceIntake({ t, lang }: { t: T; lang: Lang }) {
   const [consent, setConsent] = useState(false);
   const rec = useRef<MediaRecorder | null>(null);
 
-  const speak = (text: string) =>
-    fetch("/api/speech/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang }) })
-      .then((r) => r.json())
-      .then((d) => d.audio_wav_b64 && new Audio("data:audio/wav;base64," + d.audio_wav_b64).play())
-      .catch(() => undefined);
+  const [speechAudio] = useState(createSpeechAudio);
+  const speak = async (text: string) => {
+    setErr("");
+    try {
+      await new Audio(await speechAudio(text, lang, consent)).play();
+    } catch {
+      setErr(t("playbackUnavailable"));
+    }
+  };
 
   const handle = (p: Promise<Response>) => {
     setState("working");
+    setOut(null);
     setErr("");
-    p.then(async (r) => (r.ok ? r.json() : Promise.reject((await r.json()).detail ?? r.status)))
+    p.then(async (r) => {
+      if (r.status === 503) throw new Error(t("intakeUnavailable"));
+      if (!r.ok) throw new Error((await r.json()).detail ?? r.statusText);
+      return r.json();
+    })
       .then((d: Out) => {
         setOut(d);
         speak(d.readback);
       })
-      .catch((e) => setErr(String(e)))
+      .catch((e) => setErr(e instanceof Error ? e.message : String(e)))
       .finally(() => setState("idle"));
   };
 

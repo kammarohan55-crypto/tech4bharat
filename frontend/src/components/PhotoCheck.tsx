@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { Lang } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
+import { createSpeechAudio } from "../speechAudio";
 
 // Tomato photo check (F15): POST /quality/photo -> validated MobileNetV2 ripeness band + USDA colour stage,
 // and days until fully red at the village's forecast temperature (measured table, Sun et al. 2022).
@@ -59,18 +60,15 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
 
   const d = out?.days_to_red;
   const sentence = out?.say ? out.say[lang] : "";
+  const [speechAudio] = useState(createSpeechAudio);
 
   const listen = async () => {
+    setErr(null);
     try {
-      const r = await fetch("/api/speech/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: sentence, lang }),
-      });
-      if (!r.ok) throw new Error((await r.json()).detail ?? r.statusText);
-      await new Audio(`data:audio/wav;base64,${(await r.json()).audio_wav_b64}`).play();
-    } catch (e) {
-      setErr(String((e as Error).message));
+      // The button explicitly asks to send this result to Sarvam for read-aloud.
+      await new Audio(await speechAudio(sentence, lang, true)).play();
+    } catch {
+      setErr(t("playbackUnavailable"));
     }
   };
 

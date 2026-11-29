@@ -10,13 +10,12 @@ from __future__ import annotations
 import json
 from typing import Literal
 
-import httpx
 import yaml
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from maaru.config import REPO_ROOT, settings
 from maaru.data.crops import advisory_crop_names
-from maaru.redact import redact
+from maaru.provider_keys import gemini_text, provider_post
 
 _BASE = yaml.safe_load((REPO_ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))["gemini"][
     "base_url"
@@ -72,8 +71,8 @@ class SlotError(RuntimeError):
 
 def _call(text: str) -> str:
     s = settings()
-    if not s.gemini_api_key or not s.llm_model:
-        raise SlotError("GEMINI_API_KEY / LLM_MODEL not set in .env")
+    if not s.llm_model:
+        raise SlotError("LLM_MODEL not set in .env")
     body = {
         "contents": [{"parts": [{"text": PROMPT + text}]}],
         "generationConfig": {
@@ -83,19 +82,8 @@ def _call(text: str) -> str:
         },
     }
     url = f"{_BASE}/models/{s.llm_model}:generateContent"
-    headers = {
-        "x-goog-api-key": s.gemini_api_key.get_secret_value(),
-        "User-Agent": s.http_user_agent or "maaru",
-    }
-    try:
-        r = httpx.post(url, headers=headers, json=body, timeout=60)
-    except httpx.HTTPError as exc:
-        raise SlotError(f"LLM request failed: {type(exc).__name__}") from None
-    if r.status_code >= 400:
-        raise SlotError(
-            f"LLM HTTP {r.status_code}: {redact(r.text, [s.gemini_api_key.get_secret_value()])[:200]}"
-        )
-    return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    r = provider_post(s, "gemini", s.llm_model, url, SlotError, json=body, timeout=60)
+    return gemini_text(r, SlotError)
 
 
 def extract(text: str, call=_call) -> Slots:
