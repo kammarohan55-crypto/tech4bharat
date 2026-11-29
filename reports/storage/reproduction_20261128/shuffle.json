@@ -1,0 +1,14 @@
+{
+  "seed": 20261126,
+  "drawn_cutoffs": 131,
+  "nonempty_scored_folds": 129,
+  "raw_rows": 60229,
+  "scored_rows": 59287,
+  "crop_horizon_slices": 117,
+  "shuffle_mae_mean_across_slices": 0.13157902369439242,
+  "refit_b0_mae_mean_across_slices": 0.1309953419187296,
+  "b0_mae_max_abs_diff_from_archive": 9.71445146547012e-17,
+  "threshold_0_98_times_b0": 0.128375435080355,
+  "shuffle_ok": true,
+  "matches_archived_pass": true
+}

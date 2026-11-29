@@ -1,0 +1,34 @@
+{
+  "cutoff": "2015-01-05",
+  "latest_input_week": "2014-12-29",
+  "model_sha256": {
+    "data/raw/models/chronos-2/29ec3766d36d6f73f0696f85560a422f50e8498c/config.json": "ef1143bfdc9c0376d9a056eefca46cb4b1ec3d0ffacd541ff56feb40fb708031",
+    "data/raw/models/chronos-2/29ec3766d36d6f73f0696f85560a422f50e8498c/README.md": "c7b29bc88f5bc3ebc6e7213b6353be80090d671fefa4aa74ed20498838c16558",
+    "data/raw/models/chronos-2/29ec3766d36d6f73f0696f85560a422f50e8498c/model.safetensors": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+    "data/raw/models/timesfm-2.5/1d952420fba87f3c6dee4f240de0f1a0fbc790e3/config.json": "cd3315b760d5cc7e278d7afdf41b897031ced888fc6c115bd9b3ac0ea2c47408",
+    "data/raw/models/timesfm-2.5/1d952420fba87f3c6dee4f240de0f1a0fbc790e3/README.md": "4c3f16633a3d8b9324904bf004429aced2ee009b84e64effb59a902520cc7f2e",
+    "data/raw/models/timesfm-2.5/1d952420fba87f3c6dee4f240de0f1a0fbc790e3/model.safetensors": "2f776efe6245e42b24bc4153ffdf61810140210e4bd3b01fb21f7aa779ab6ce8"
+  },
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "chronos-forecasting": "2.3.2",
+    "statsforecast": "2.1.1"
+  },
+  "folds": {
+    "ets": {
+      "rows": 117,
+      "quantiles": 585,
+      "max_abs_difference": 0.0
+    },
+    "chronos2": {
+      "rows": 117,
+      "quantiles": 585,
+      "max_abs_difference": 9.5367431640625e-07
+    },
+    "timesfm": {
+      "rows": 117,
+      "quantiles": 585,
+      "max_abs_difference": 1.9073486328125e-06
+    }
+  }
+}

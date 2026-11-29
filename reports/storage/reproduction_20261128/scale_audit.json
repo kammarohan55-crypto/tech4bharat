@@ -1,0 +1,14 @@
+{
+  "same_protocol_fallback_applied_with_data_cut_at_issue": true,
+  "affected_scored_rows_per_lightgbm_candidate": 413,
+  "affected_first_monday_rows_per_candidate": 139,
+  "first_example": {
+    "crop": "sesamum",
+    "issue": "2015-04-13",
+    "h": 1,
+    "full_fold": 0.03683144212413805,
+    "through_issue": 0.03661908482806879,
+    "first_monday": false
+  },
+  "max_abs_relative_scale_change": 0.24092353252452803
+}
