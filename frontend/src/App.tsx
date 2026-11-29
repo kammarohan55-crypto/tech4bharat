@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { BoxIcon, ChartIcon, HandIcon, MicIcon, PriceTagIcon, ScaleIcon, ShieldIcon, SproutIcon, UsersIcon } from "./components/Icons";
-import { CaseConsole } from "./components/CaseConsole";
+import { BoxIcon, ChartIcon, HandIcon, MicIcon, PriceTagIcon, ScaleIcon, ShieldIcon, SproutIcon } from "./components/Icons";
 import { EvidenceView } from "./components/EvidenceView";
 import { PhotoCheck } from "./components/PhotoCheck";
 import { PricesView } from "./components/PricesView";
-import { ProduceCheck } from "./components/ProduceCheck";
 import { RouteMap } from "./components/RouteMap";
+import { SellAdvisor } from "./components/SellAdvisor";
+import { StorageHelp } from "./components/Phones";
 import { VoiceIntake } from "./components/VoiceIntake";
 import { SchemesView } from "./components/SchemesView";
 import { StatusCard } from "./components/StatusCard";
@@ -13,7 +13,7 @@ import { StorageAdvisor } from "./components/StorageAdvisor";
 import type { Lang } from "./i18n/strings";
 import { useLang, type T } from "./i18n/useLang";
 
-type Tab = "farmer" | "prices" | "store" | "schemes" | "cafe" | "evidence";
+type Tab = "farmer" | "prices" | "store" | "schemes" | "evidence";
 
 function Header({ t, toggle }: { t: T; toggle: () => void }) {
   return (
@@ -66,9 +66,10 @@ function FarmerView({ t, lang, openStore }: { t: T; lang: Lang; openStore: () =>
   return (
     <div className="space-y-4">
       <VoiceIntake t={t} lang={lang} />
+      <SellAdvisor t={t} lang={lang} />
       <button className="min-h-12 w-full rounded-2xl bg-leaf-900 px-4 text-white" onClick={openStore}>{t("openStorageCase")}</button>
       <PhotoCheck t={t} lang={lang} />
-      <ProduceCheck t={t} lang={lang} />
+      <StorageHelp t={t} lang={lang} />
 
       <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
         <ol className="space-y-4">
@@ -93,12 +94,11 @@ function BottomNav({ tab, setTab, t }: { tab: Tab; setTab: (t: Tab) => void; t: 
     { id: "prices", label: t("tabPrices"), icon: <PriceTagIcon className="h-6 w-6" /> },
     { id: "store", label: t("tabStore"), icon: <BoxIcon className="h-6 w-6" /> },
     { id: "schemes", label: t("tabSchemes"), icon: <ShieldIcon className="h-6 w-6" /> },
-    { id: "cafe", label: t("tabCafe"), icon: <UsersIcon className="h-6 w-6" /> },
     { id: "evidence", label: t("tabEvidence"), icon: <ChartIcon className="h-6 w-6" /> },
   ];
   return (
     <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-      <div className="mx-auto grid max-w-md grid-cols-6">
+      <div className="mx-auto grid max-w-md grid-cols-5">
         {items.map((it) => {
           const active = it.id === tab;
           return (
@@ -133,7 +133,6 @@ export default function App() {
         {tab === "prices" && <RouteMap t={t} lang={lang} />}
         {tab === "store" && <StorageAdvisor t={t} lang={lang} />}
         {tab === "schemes" && <SchemesView t={t} lang={lang} />}
-        {tab === "cafe" && <CaseConsole t={t} lang={lang} openStore={() => setTab("store")} />}
         {tab === "evidence" && <EvidenceView t={t} />}
         <p className="px-2 pt-2 text-center text-xs text-stone-600">{t("principle")}</p>
       </main>

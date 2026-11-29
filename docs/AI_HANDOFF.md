@@ -196,7 +196,7 @@ docs/                       SPEC, BUILD_PLAN, DATA_SOURCES, DECISIONS (D1–D81)
 | F5 | Decision engine + headline backtest | Done | Tomato, development period 2023–2025-07: +₹152/q vs home mandi [118, 192]; bad outcomes 25.6% → 2.6% (README, D56/D60) |
 | F6 | Debt-aware selling, credit, storage/pledge (mock actions) | Done (MOCK) | `agent/credit.py`, `integrations/mocks.py` |
 | F7 | Agent workflow with approval gates | Done | `agent/graph.py`, SQLite checkpointer, audit log |
-| F8 | Kannada voice (Sarvam STT/TTS + Gemini slots), PWA, café console | Done | D58; **real-phone voice test still open** |
+| F8 | Kannada voice (Sarvam STT/TTS + Gemini slots), PWA; the café console was removed on 29 Nov 2026 (D84) and its sell comparison moved to the Farmer tab | Done | D58; **real-phone voice test still open** |
 | F9 | Evidence page | Done | Headline numbers from `reports/` |
 | F10 | Crowding-aware advice | Adoption sensitivity only | Console spreading / feedback not built |
 | F11 | Trip pooling | **Not built** (T2) | |

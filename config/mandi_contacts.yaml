@@ -43,6 +43,31 @@ mandis:
     source_date: "2025-03-27"  # "Last Updated" on the page
     checked: "2026-11-29"
 
+  - market: "Yadgir"  # live board: "Yadgir APMC"
+    en: "Yadgir APMC office (Secretary)"
+    kn: "ಯಾದಗಿರಿ ಎಪಿಎಂಸಿ ಕಚೇರಿ (ಕಾರ್ಯದರ್ಶಿ)"
+    phone: "08473251382"
+    display: "08473-251382"
+    source: "https://yadgir.nic.in/en/contact-directory-2/"
+    source_en: "Yadgir district official website, contact directory"
+    source_kn: "ಯಾದಗಿರಿ ಜಿಲ್ಲೆಯ ಅಧಿಕೃತ ಜಾಲತಾಣ, ಸಂಪರ್ಕ ಪಟ್ಟಿ"
+    source_date: "2026-11-20"  # "Last Updated" on the page
+    checked: "2026-11-29"
+  - market: "Shorapur"
+    en: "Shorapur APMC office (Secretary)"
+    kn: "ಶೋರಾಪುರ ಎಪಿಎಂಸಿ ಕಚೇರಿ (ಕಾರ್ಯದರ್ಶಿ)"
+    phone: "08443256060"
+    display: "08443-256060"
+    source: "https://yadgir.nic.in/en/contact-directory-2/"
+    source_en: "Yadgir district official website, contact directory"
+    source_kn: "ಯಾದಗಿರಿ ಜಿಲ್ಲೆಯ ಅಧಿಕೃತ ಜಾಲತಾಣ, ಸಂಪರ್ಕ ಪಟ್ಟಿ"
+    source_date: "2026-11-20"
+    checked: "2026-11-29"
+
+# Scan of all 31 district *.nic.in sites (search "APMC" + their directory/officer pages), 29 Nov 2026: only the
+# three APMC offices above publish an office landline. Shahapur APMC is printed as 08749-243341, which does not
+# match Shahapur's STD code 08479 on the Horticulture list, so it is left out as a likely typo. Mobiles printed
+# next to a named officer are not used (golden rule 7). bidar.nic.in and vijayapura.nic.in failed TLS checks.
 # Looked for and NOT added (29 Nov 2026), so nobody re-adds them from the same weak sources:
 # - Chintamani, Chikkaballapur and other Chikkaballapur-district APMCs: chikkaballapur.nic.in has an expired
 #   TLS certificate; numbers seen only in search snippets / third-party sites are not used.

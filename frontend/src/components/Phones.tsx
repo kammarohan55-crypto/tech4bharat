@@ -10,7 +10,7 @@ export type Contact = {
   en: string; kn: string; phone: string; display: string; source: string; source_en: string; source_kn: string;
   source_date: string | null; checked: string; key?: string;
 };
-type Contacts = { checked: string; helplines: (Contact & { id: string })[]; mandis: Record<string, Contact>; lookup: Record<string, string> };
+type Contacts = { checked: string; helplines: (Contact & { id: string })[]; mandis: Record<string, Contact>; lookup: Record<string, string>; storage_help?: StorageHelpData | null };
 
 // Same rule as backend maaru.contacts.market_key: "Kolar APMC" / "KOLAR" -> "kolar"
 export const marketKey = (name: string) => name.toLowerCase().replace(/\bapmc\b|\(f&v\)/g, "").replace(/[^a-z]/g, "");
@@ -78,6 +78,54 @@ export function Helplines({ lang, t }: { lang: Lang; t: T }) {
           <a href={c.lookup.agmarknet_market_profile} target="_blank" rel="noreferrer" className="underline">{t("phoneLookup")}</a>
         </p>
       )}
+    </section>
+  );
+}
+
+type StorageHelpData = {
+  source: string; source_en: string; source_kn: string; source_date: string | null; checked: string;
+  districts: { district_en: string; district_kn: string; offices: { kn: string; en: string; place_kn: string; phone: string; display: string }[] }[];
+};
+
+// Horticulture Department district/taluk offices (official list, S27): who to call about storing and handling a
+// harvest. The farmer picks a district; the choice is remembered on this phone only.
+export function StorageHelp({ lang, t }: { lang: Lang; t: T }) {
+  const c = useContacts();
+  const [district, setDistrict] = useState(() => localStorage.getItem("maaru.district") ?? "");
+  const h = c?.storage_help;
+  const kcc = c?.helplines.find((x) => x.id === "kisan_call_centre");
+  if (!c) return null;
+  const pick = h?.districts.find((d) => d.district_en === district);
+  return (
+    <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
+      <h3 className="font-semibold text-leaf-900">{t("storeHelpTitle")}</h3>
+      <p className="mt-1 text-sm text-stone-600">{t("storeHelpSub")}</p>
+      {h && (
+        <>
+          <label className="mt-2 block text-sm text-stone-700">
+            {t("storeHelpDistrict")}
+            <select value={district} onChange={(e) => { setDistrict(e.target.value); localStorage.setItem("maaru.district", e.target.value); }}
+              className="mt-1 block min-h-11 w-full rounded-xl border border-stone-300 px-3">
+              <option value="">{t("storeHelpPick")}</option>
+              {h.districts.map((d) => <option key={d.district_en} value={d.district_en}>{lang === "kn" ? d.district_kn : d.district_en}</option>)}
+            </select>
+          </label>
+          {pick?.offices.map((o) => (
+            <a key={o.kn + o.phone} href={`tel:${o.phone}`} className="mt-2 flex min-h-11 items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-leaf-900 ring-1 ring-leaf-700">
+              <PhoneIcon className="h-5 w-5 shrink-0" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate">{lang === "kn" ? o.kn : `${o.en}, ${o.place_kn}`}</span>
+              </span>
+              <span className="shrink-0 tabular-nums">{o.display}</span>
+            </a>
+          ))}
+          <p className="mt-2 text-[11px] text-stone-600">
+            {t("phoneSource")}: <a href={h.source} target="_blank" rel="noreferrer" className="underline">{lang === "kn" ? h.source_kn : h.source_en}</a>
+            {h.source_date && <> · {t("phonePageDate")} {h.source_date}</>} · {t("phoneChecked")} {h.checked}
+          </p>
+        </>
+      )}
+      {kcc && <CallLink c={kcc} lang={lang} t={t} />}
     </section>
   );
 }

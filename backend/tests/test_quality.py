@@ -50,9 +50,9 @@ def test_photo_endpoint_rejects_non_images_and_oversize():
 
     c = TestClient(app)
     bad = {"file": ("x.jpg", b"not an image", "image/jpeg")}
-    assert c.post("/quality/photo", files=bad).status_code == 400
+    assert c.post("/quality/check", files=bad).status_code == 400
     big = b"0" * (MAX_PHOTO_BYTES + 1)
-    assert c.post("/quality/photo", files={"file": ("x.jpg", big, "image/jpeg")}).status_code == 413
+    assert c.post("/quality/check", files={"file": ("x.jpg", big, "image/jpeg")}).status_code == 413
 
 
 @pytest.mark.skipif(not ripeness.MODEL_PATH.exists(), reason="MobileNetV2 ONNX not downloaded")

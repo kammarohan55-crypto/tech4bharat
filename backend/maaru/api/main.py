@@ -505,19 +505,47 @@ def speech_tts(body: TextIn) -> dict:
 MAX_PHOTO_BYTES = 8 * 1024 * 1024
 
 
-@app.post("/quality/photo")
-async def quality_photo(file: UploadFile = File(...), village_id: str | None = Form(None)) -> dict:
-    """F15: ripeness (validated MobileNetV2 band + USDA colour stage) and days until fully red at the village's
-    forecast temperature. The photo is decoded in memory and discarded; no EXIF (location) is read or stored."""
-    from maaru.quality import ripeness, shelf
+@app.post("/quality/check")
+async def quality_check(
+    file: UploadFile = File(...), consent: bool = Form(False), village_id: str | None = Form(None)
+) -> dict:
+    """One photo check for every crop (D84, maaru.quality.check). With consent the prebuilt vision model
+    (Gemini) reads the visible condition of any produce and names what it saw; code turns that into advice.
+    Tomato also gets the on-server colour stage and days until fully red. Without consent the photo never
+    leaves the server and only the tomato check runs. The photo is decoded in memory and never stored."""
+    from maaru.quality import check, ripeness, vision
 
     body = await file.read(MAX_PHOTO_BYTES + 1)
     if len(body) > MAX_PHOTO_BYTES:
         raise HTTPException(413, "photo larger than 8 MB")
     try:
-        bgr = ripeness.decode(body)
+        bgr = ripeness.decode(body, max_side=1024)
     except ValueError as exc:
         raise HTTPException(400, "not an image") from exc
+    out: dict = {"consent": consent, "inspection": None, "advice": None, "ai_error": None, "produce": None}
+    if consent:
+        try:
+            ins = await run_in_threadpool(vision.inspect, bgr)
+        except vision.VisionError:
+            out["ai_error"] = "unavailable"  # never guess: the farmer can retry or use the tomato check
+        else:
+            seen = ins.model_dump()
+            seen["evidence_en"] = check.clean_evidence(ins.evidence_en)
+            seen["evidence_kn"] = check.clean_evidence(ins.evidence_kn)
+            out["inspection"], out["advice"] = seen, vision.advice(ins)
+            out["produce"] = ins.produce if ins.is_produce and ins.photo_ok else None
+    run_tomato = (not consent) or out["produce"] == "tomato"
+    out["tomato"] = await _tomato_ripening(bgr, village_id) if run_tomato else None
+    out["keeping"] = check.keeping(out["produce"])
+    out["reliability"] = check.reliability(out["produce"] or ("tomato" if not consent else None))
+    return out
+
+
+async def _tomato_ripening(bgr, village_id: str | None) -> dict:
+    """F15: validated MobileNetV2 band + USDA colour stage, and days until fully red at the village's forecast
+    temperature (measured table, Sun et al. 2022). Never guesses a temperature."""
+    from maaru.quality import ripeness, shelf
+
     out = {"crop": "Tomato", **(await run_in_threadpool(ripeness.assess, bgr))}
     if out.get("stage") is None:
         return out
@@ -563,50 +591,6 @@ def _photo_sentences(o: dict) -> dict:
         + ("Sell today." if o["hold"] == "sell_today" else "You can wait a little for a better price.")
     )
     return {"kn": kn, "en": en}
-
-
-@app.post("/quality/inspect")
-async def quality_inspect(file: UploadFile = File(...), consent: bool = Form(False)) -> dict:
-    """F16: any produce. A prebuilt vision model (Gemini) fills a strict visible-condition form; code maps it
-    to advice. Needs consent (the photo goes to Google); resized + re-encoded (no EXIF) and never stored."""
-    from maaru.quality import vision
-
-    _require_consent(consent, "photo")
-    body = await file.read(MAX_PHOTO_BYTES + 1)
-    if len(body) > MAX_PHOTO_BYTES:
-        raise HTTPException(413, "photo larger than 8 MB")
-    from maaru.quality.ripeness import decode
-
-    try:
-        bgr = decode(body, max_side=1024)
-    except ValueError as exc:
-        raise HTTPException(400, "not an image") from exc
-    try:
-        ins = await run_in_threadpool(vision.inspect, bgr)
-    except vision.VisionError as exc:
-        raise HTTPException(503, str(exc)) from None
-    return {
-        "inspection": ins.model_dump(),
-        "advice": vision.advice(ins),
-        "reliability": _vision_reliability(),
-    }
-
-
-def _vision_reliability() -> dict | None:
-    q = REPO_ROOT / "reports" / "quality"
-    latest = q / "LATEST_VISION"
-    if not latest.exists():
-        return None
-    import json
-
-    m = json.loads(
-        (q / latest.read_text(encoding="utf-8").strip() / "metrics.json").read_text(encoding="utf-8")
-    )
-    return {
-        "run": m["run_id"],
-        "tomato": m["tomato_vs_hand_labels"]["gemini"],
-        "spot_check": m["commons_spot_check"],
-    }
 
 
 # ---- F17 Hold-or-Sell (store vs sell) --------------------------------------------------------------

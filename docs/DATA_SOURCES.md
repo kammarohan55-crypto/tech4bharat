@@ -118,6 +118,7 @@ Plain `offset` paging over a large S3b query is **not reliable**. A full Karnata
 | S25 | NOAA PSL DMI (HadISST) | Indian Ocean Dipole | Month + 2 months + 14 days |
 | S6 | **Open-Meteo archive (ERA5)**, one point per district (median of its market coordinates) | Daily rainfall 1981 → 2026-11-20 for 31 districts (519,560 rows) | 20 s between requests (provider limit); date + 6 days; trailing 20-year normals |
 | S26 | **Chronos-2** (amazon/chronos-2, Apache-2.0), revision 29ec376, sha256 verified | Challenger forecaster, scored only on lockbox windows (D71) | Weights in `data/raw/models/chronos-2/` |
+| S27 | **Department of Horticulture, Karnataka: district and taluk offices** ([Kannada page](https://horticulturedir.karnataka.gov.in/4/district-offices/kn), page dated 24 Nov 2026, read 29 Nov 2026) | Office phones farmers can call about storing and handling produce (D84) | `python -m maaru.cli contacts import-horticulture`; raw HTML in `data/raw/contacts/` with a manifest entry; generated `config/contacts_horticulture.yaml` |
 | S1 | India Data Portal arrivals (already downloaded) | 244,200 Karnataka arrival rows for all storable crops, 2021 → 2026-05 | `arrivals_storage_s1.parquet`; trade date + 1 day (reconstructed) |
 
 ### F17 v3 storage limits and losses (researched 27 Nov 2026; protocol v3 §7)
@@ -189,4 +190,7 @@ states both the loss and the storage period it covers.
   - Agmarknet 2.0 market profiles (`/viewmarketprofileinputpublic`) list per-market offices, but sit behind a captcha. A person can look a number up there and add it with its date. Code must not try.
 - **Cost hints** come from `backend/maaru/costs/known.py`, a read-only view of `config/assumptions.yaml`.
   - New entry: `credit.kcc_interest_annual_pct` = 7%, or 4% with prompt repayment ([PIB, 28 May 2025](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131989), FY 2025-26). This is a crop-loan rate; pledge-loan rates stay to_verify.
+- **29 Nov 2026 (D84):**
+  - Horticulture offices (S27): 138 kept and 8 malformed numbers dropped. The English page lists offices in a different order and differs by a digit for some (e.g. Belagavi 0831-2432559 vs 0831-2431559), so only the Kannada page is used.
+  - Mandi offices: Yadgir and Shorapur APMC from [yadgir.nic.in](https://yadgir.nic.in/en/contact-directory-2/) (dated 20 Nov 2026). The scan of 31 district sites found no other APMC office landlines.
 

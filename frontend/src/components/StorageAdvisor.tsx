@@ -6,6 +6,7 @@ import { WarehouseRates } from "./WarehouseRates";
 import { MarketOutlook } from "./MarketOutlook";
 import { StorageSources, type GrainStocks, type PolicyEvent } from "./StorageSources";
 import { KnownHint, useKnown } from "./KnownHint";
+import { StorageHelp } from "./Phones";
 
 // F17 Store or sell: every number comes from /api/storage/* (published weekly release + deterministic
 // decision code). Slices that did not pass the pre-registered gates are shown as research only.
@@ -484,6 +485,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
           <p className="mt-2 text-[11px] text-stone-600">{t("storeAssociation")}</p>
         </section>
       )}
+      <StorageHelp t={t} lang={lang} />
     </div>
   );
 }

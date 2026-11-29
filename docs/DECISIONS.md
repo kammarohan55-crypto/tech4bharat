@@ -135,6 +135,18 @@
   - Store tab: the latest Karnataka market price with its week; CWC 2026-27 rent per warehouse, with a farmer rebate note; ICAR onion and published potato loss rates; KCC interest of 7%, or 4% if repaid on time (PIB 2025-26), plus "enter zero if no loan".
 - **Phones:** call buttons use only numbers printed on an official page, each shown with that page and dates (`config/mandi_contacts.yaml`). A mandi without one gets the free market-price helpline 1800-425-1552. Numbers from search snippets, third-party sites or captcha-gated pages are never added by code.
 - **Tabs:** the café and Evidence tabs now state their purpose. | `backend/maaru/costs/net.py`, `costs/known.py`, `contacts.py`, `config/mandi_contacts.yaml`, tests `test_farmer_costs.py` |
+| D84 | **One farmer app with no café page; one photo check for every crop; official storage-help phones (29 Nov 2026).**
+- **Café page removed** at the owner's request. Its "where to sell today" comparison (consent → options with the farmer's own costs → farmer decides → MOCK booking) moved to the Farmer tab; the agent API is unchanged.
+- **Photo check:** the separate tomato and any-crop checks became one (`POST /quality/check`; `/quality/photo` and `/quality/inspect` were removed).
+  - With consent, Gemini fills the visible-condition form for any crop and names up to three things it SAW (Kannada and English). Phrases with digits are dropped.
+  - Advice comes from the fixed rules in `vision.advice`. Tomato also gets the on-server colour stage and the measured days-to-red table.
+  - Without consent, the photo never leaves the server and only the tomato check runs.
+  - How long a crop keeps comes only from sourced config (onion and potato today), and is hidden when the photo shows a defect.
+  - Accuracy is shown from the measured run: tomato 87% (Gemini) and 80% (on-server); onion, potato, beans and brinjal spot-checked 11/15; other crops "not measured".
+  - "No defects: you can store and wait for a better price" no longer promises a price.
+- **Storage help:** 138 Horticulture Department district and taluk offices (27 districts) imported from the department's official page (S27, page dated 24 Nov 2026) by `contacts import-horticulture`. Rows with malformed numbers are dropped (8), never repaired; no personal names are kept.
+- **Mandi offices:** Yadgir and Shorapur APMC added from yadgir.nic.in. A scan of all 31 district sites found no other APMC office landlines. Shahapur was left out as a likely typo.
+- **TLS:** some `*.karnataka.gov.in` servers omit their intermediate certificate. Verification stays on; the public GlobalSign intermediate in `config/certs/` completes the chain. | `backend/maaru/quality/check.py`, `contacts_import.py`, `contacts.py`, `config/contacts_horticulture.yaml`, `config/mandi_contacts.yaml`, tests `test_vision.py`, `test_contacts_import.py` |
 
 ### 28 November · F17 research extensions
 

@@ -4,8 +4,8 @@ import type { T } from "../i18n/useLang";
 import { KnownHint, useKnown } from "./KnownHint";
 import { HelplineCall, MandiCall } from "./Phones";
 
-// Café advisor console: runs one case through the agent (POST /cases, /cases/{id}/resume).
-// Every number shown comes from the API; bookings are MOCK and badged.
+// Where to sell today (Farmer tab): runs one case through the agent (POST /cases, /cases/{id}/resume) with the
+// farmer's consent and approval gates. Every number shown comes from the API; bookings are MOCK and badged.
 
 type Opt = { mandi: string; net_per_quintal: number; net_per_crate: number | null; road_km: number; price_date: string; labels: string[] };
 type Wait =
@@ -23,7 +23,7 @@ const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { maximumFractionDi
 const btn = "rounded-xl px-3.5 py-2 text-sm font-semibold transition active:scale-95 disabled:opacity-50";
 const card = "rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100";
 
-export function CaseConsole({ t, lang, openStore }: { t: T; lang: Lang; openStore: () => void }) {
+export function SellAdvisor({ t, lang }: { t: T; lang: Lang }) {
   const [crops, setCrops] = useState<{ name: string; kn: string }[]>([]);
   const [form, setForm] = useState({ crop: "Tomato", crates: 0, village_name: "", commission: "", crate_hire: "", hamali: "", transit_loss: "", owes_trader: false, tr_basis: "", tr_amount: "", tr_crates: "", tr_both: "" });
   // D83: every cost is the farmer's own number. Blank = left out and named in the advice; nothing is filled in.
@@ -64,11 +64,10 @@ export function CaseConsole({ t, lang, openStore }: { t: T; lang: Lang; openStor
   return (
     <div className="space-y-4">
       <section className={card}>
-        <h2 className="text-xl font-bold text-leaf-900">{t("cafeTitle")}</h2>
-        <p className="mt-1 text-sm text-stone-600">{t("cafePurpose")}</p>
+        <h2 className="text-lg font-semibold text-leaf-900">{t("sellTitle")}</h2>
+        <p className="mt-1 text-sm text-stone-600">{t("sellSub")}</p>
         {!c && (
           <div className="mt-3 space-y-3 text-sm">
-            <button className={`${btn} min-h-11 w-full bg-leaf-900 text-white`} onClick={openStore}>{t("openStorageCase")}</button>
             <div className="flex flex-wrap gap-2">
               {crops.map((cr) => (
                 <button

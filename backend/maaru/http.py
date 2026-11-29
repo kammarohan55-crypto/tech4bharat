@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import ssl
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -59,6 +60,7 @@ class PoliteClient:
         timeout: float = 60.0,
         transport: httpx.BaseTransport | None = None,
         sleep=time.sleep,
+        extra_ca: Path | None = None,
     ):
         ua = user_agent or settings().http_user_agent
         if not ua:
@@ -70,7 +72,18 @@ class PoliteClient:
         self.max_retries = max_retries
         self._sleep = sleep
         self._last_hit: dict[str, float] = {}
-        self._client = httpx.Client(headers={"User-Agent": ua}, timeout=timeout, transport=transport)
+        verify: ssl.SSLContext | bool = True
+        if extra_ca is not None:
+            # Some Karnataka government servers omit their intermediate certificate. Verification stays ON:
+            # the public intermediate (config/certs/, from the CA's own download address) only completes the
+            # chain up to a root that certifi already trusts.
+            import certifi
+
+            verify = ssl.create_default_context(cafile=certifi.where())
+            verify.load_verify_locations(cafile=str(extra_ca))
+        self._client = httpx.Client(
+            headers={"User-Agent": ua}, timeout=timeout, transport=transport, verify=verify
+        )
 
     def close(self) -> None:
         self._client.close()

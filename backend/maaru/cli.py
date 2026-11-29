@@ -448,6 +448,18 @@ def hold_tariff(warehouse: str, crop: str, bag_kg: float, on: str | None = typer
         raise typer.BadParameter(str(exc)) from None
 
 
+contacts_app = typer.Typer(help="Official phone numbers shown to farmers (D84)")
+app.add_typer(contacts_app, name="contacts")
+
+
+@contacts_app.command("import-horticulture")
+def contacts_import_horticulture() -> None:
+    """Fetch the Horticulture Department office list (S27) into config/contacts_horticulture.yaml."""
+    from maaru.contacts_import import import_horticulture
+
+    typer.echo(import_horticulture())
+
+
 @hold_app.command("event-studies")
 def hold_event_studies() -> None:
     """Compare dated policy news to earlier seasonal price changes in the development period."""

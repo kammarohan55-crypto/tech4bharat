@@ -27,8 +27,7 @@ LIMITS = {
     "/intake/audio": 6,
     "/intake/text": 20,
     "/speech/tts": 20,
-    "/quality/photo": 12,
-    "/quality/inspect": 8,
+    "/quality/check": 8,
     "/storage/advice": 30,
     "/prices/refresh": 2,
 }

@@ -237,3 +237,15 @@ The local F17 site rotates requests across three independently configured Gemini
   - Call buttons appear on the price board and café results. Unverified mandis point to the helpline.
 - **Tests:** backend 273 passed, ruff clean; frontend 6 passed, tsc clean, build OK. Browser test at 360 px in Kannada and English.
 
+### 29 November · One farmer app, one photo check, storage-help phones (D84)
+
+- **Café page removed.** "Where to sell today" now sits in the Farmer tab. Bottom bar: Farmer, Prices, Store, Schemes, Evidence.
+- **One photo check for every crop.** Real Gemini calls on this machine:
+  - onion: "fresh red onions", "no visible defects", keeps up to 4 months with about 14.3% loss a month;
+  - sprouting potato: "visible sprouts on potato", do not store;
+  - tomato: unripe, with the on-server stage green.
+  - Without consent, Gemini is never called (a test fails if it is).
+- **Storage help:** 138 official Horticulture Department offices in 27 districts, plus Yadgir and Shorapur APMC.
+- **Cleanup:** removed the café console, the separate any-crop component, the two old photo endpoints and 22 unused strings.
+- **Tests:** backend 279 passed, ruff clean; frontend 6 passed, tsc clean, build OK. Browser check at 360 px in Kannada, no console errors.
+

@@ -15,11 +15,11 @@ def test_api_mounted_with_security_headers():
 
 
 def test_rate_limit_on_costly_endpoint(monkeypatch):
-    monkeypatch.setitem(prod.LIMITS, "/quality/photo", 2)
+    monkeypatch.setitem(prod.LIMITS, "/quality/check", 2)
     prod._hits.clear()
     c = TestClient(prod.app)
     bad = {"file": ("x.jpg", b"not an image", "image/jpeg")}
-    codes = [c.post("/api/quality/photo", files=bad).status_code for _ in range(3)]
+    codes = [c.post("/api/quality/check", files=bad).status_code for _ in range(3)]
     assert codes == [400, 400, 429]
 
 

@@ -66,6 +66,8 @@ class Inspection(BaseModel):
     defects: list[Literal[tuple(DEFECTS)]] = []  # type: ignore[valid-type]
     share_affected: Literal["none", "under_5_percent", "5_to_20_percent", "over_20_percent"] = "none"
     confidence: Literal["high", "medium", "low"] = "low"
+    evidence_en: list[str] = []  # what the model SAW; phrases with digits are dropped (check.clean_evidence)
+    evidence_kn: list[str] = []
 
 
 SCHEMA = {
@@ -84,6 +86,8 @@ SCHEMA = {
             "enum": ["none", "under_5_percent", "5_to_20_percent", "over_20_percent"],
         },
         "confidence": {"type": "STRING", "enum": ["high", "medium", "low"]},
+        "evidence_en": {"type": "ARRAY", "items": {"type": "STRING"}, "maxItems": 3},
+        "evidence_kn": {"type": "ARRAY", "items": {"type": "STRING"}, "maxItems": 3},
     },
     "required": ["photo_ok", "is_produce", "ripeness", "defects", "share_affected", "confidence"],
 }
@@ -96,7 +100,10 @@ PROMPT = (
     "(unripe=green, partly_ripe=colour turning, ripe=fully coloured, overripe=very "
     "soft/wrinkled/leaking); for onion, potato, beans and other vegetables use not_applicable. "
     "defects: list every visible defect, empty list if none. share_affected: rough share of the "
-    "visible produce that shows any defect. Do NOT give prices, weights, shelf life or advice."
+    "visible produce that shows any defect. evidence_en: up to three short English phrases naming what you "
+    "SEE in this photo that supports your answers (for example 'dark soft patch near the stem', 'green "
+    "shoots at the top'); evidence_kn: the same phrases in simple Kannada. Do NOT write any numbers. "
+    "Do NOT give prices, weights, shelf life or advice."
 )
 
 
@@ -139,7 +146,8 @@ def _call(jpeg: bytes) -> str:
     return gemini_text(r, VisionError)
 
 
-def inspect(bgr: np.ndarray, call=_call) -> Inspection:
+def inspect(bgr: np.ndarray, call=None) -> Inspection:
+    call = call or _call  # looked up at call time, so tests can replace the network call
     jpeg = prepare(bgr)
     try:  # temperature 0: a retry would return the same answer, so refuse instead
         return Inspection.model_validate(json.loads(call(jpeg)))

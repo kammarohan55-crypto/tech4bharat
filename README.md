@@ -11,7 +11,7 @@ Agentic AI.
 ## What we measured (real data, honest)
 
 On the F17 branch, the Store tab publishes weekly Karnataka price outlooks. The 28 November pilot includes
-22 crops and 112 research-only sale windows. The farmer and café views can open a consent-based storage case.
+22 crops and 112 research-only sale windows. The Farmer and Store tabs can open a consent-based storage case.
 The first window closes on 24 January 2027. See the [weekly score record](reports/storage/live/2026-11-23.scores.json)
 and the [handoff and verification log](work.md).
 
@@ -134,10 +134,9 @@ score. 15 photos is a spot check, not a validation.
 
 | Tab | What |
 |---|---|
-| ರೈತರು / Farmer | **Tomato photo check** (ripeness, days to full red, listen/share) · **any-produce photo check** · Consent first → speak in Kannada → Sarvam STT → Gemini fills a strict JSON form → template read-back spoken by Sarvam TTS |
+| ರೈತರು / Farmer | Speak in Kannada (consent first → Sarvam STT → Gemini fills a strict JSON form → read-back by Sarvam TTS) · **Where to sell today**: consent → nearby mandis' latest prices minus the farmer's own costs → farmer decides → MOCK booking · **One photo check for every crop** (Gemini names what it sees; tomato also gets the on-server ripeness stage and days to full red; keeping time only from sourced figures; measured accuracy shown) · **Call about storage**: official Horticulture Department offices by district |
 | ಬೆಲೆಗಳು / Prices | Live prices (auto-refreshed hourly from data.gov.in) at 150 Karnataka mandis for 118 crops (data.gov.in), same-day same-variety comparison; road route + transport-cost range + nearest bus stand on a map |
 | ಯೋಜನೆಗಳು / Schemes | 17 verified official links (PM-KISAN, KCC, crop insurance, e-NAM, warehouse loans, scholarships, Karnataka services) |
-| ಕೆಫೆ / Café | Café advisor runs a case: consent → options (live price × road distance × cost model) → farmer decides → MOCK booking |
 | ಪುರಾವೆ / Evidence | The numbers above, read only from `reports/` |
 
 ## Architecture

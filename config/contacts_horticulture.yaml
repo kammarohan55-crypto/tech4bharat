@@ -1,0 +1,1000 @@
+# Generated from the official Horticulture Department page; see maaru/contacts_import.py.
+generated_by: python -m maaru.cli contacts import-horticulture (do not edit by hand)
+source: https://horticulturedir.karnataka.gov.in/4/district-offices/kn
+source_en: 'Department of Horticulture, Karnataka: district and taluk offices'
+source_kn: 'ತೋಟಗಾರಿಕೆ ಇಲಾಖೆ, ಕರ್ನಾಟಕ: ಜಿಲ್ಲಾ ಮತ್ತು ತಾಲೂಕು ಕಚೇರಿಗಳು'
+source_date: '2026-11-24'
+checked: '2026-11-29'
+raw_file: data/raw/contacts/horticulture_district_offices_kn_2026-11-29.html
+dropped_malformed:
+- district: Bagalkot
+  office_kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಹುನಗುಂದ a
+  as_printed: 085351-260469
+- district: Chikkaballapur
+  office_kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಶಿಡ್ಲಘಟ್ಟ
+  as_printed: 08156-21072
+- district: Dakshina Kannada
+  office_kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಮಂಗಳೂರು
+  as_printed: 08257-2444298
+- district: Dakshina Kannada
+  office_kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಮಂಗಳೂರು
+  as_printed: 0824-243615
+- district: Hassan
+  office_kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ.) ಬೇಲೂರು
+  as_printed: 08177-22070
+- district: Kodagu
+  office_kn: ರಾಜ್ಯವಲಯ ಉಪ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಕೊಡಗು
+  as_printed: 08272-2296402
+- district: Kodagu
+  office_kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಮಡಿಕೇರಿ
+  as_printed: 08272-2978655
+- district: Uttara Kannada
+  office_kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಸಿದ್ದಾಪುರ
+  as_printed: 0839-298013
+offices:
+- district_en: Bagalkot
+  district_kn: ಬಾಗಲಕೋಟೆ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಬಾದಾಮಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬಾದಾಮಿ
+  phone: 08354223358
+  display: 08354-223358
+- district_en: Bagalkot
+  district_kn: ಬಾಗಲಕೋಟೆ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಬೀಳಗಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬೀಳಗಿ
+  phone: 08425275653
+  display: 08425-275653
+- district_en: Ballari
+  district_kn: ಬಳ್ಳಾರಿ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ), ಬಳ್ಳಾರಿ.
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬಳ್ಳಾರಿ
+  phone: 08392278179
+  display: 08392-278179
+- district_en: Ballari
+  district_kn: ಬಳ್ಳಾರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಬಳ್ಳಾರಿ.
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬಳ್ಳಾರಿ
+  phone: 08392278177
+  display: 08392-278177
+- district_en: Ballari
+  district_kn: ಬಳ್ಳಾರಿ
+  kn: ರಾಜ್ಯ ವಲಯ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು
+  en: Director of Horticulture (State sector)
+  place_kn: ರಾಜ್ಯ ವಲಯ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು
+  phone: 08392278588
+  display: 08392-278588
+- district_en: Ballari
+  district_kn: ಬಳ್ಳಾರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿಪಂ), ಸಿರುಗುಪ್ಪ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಸಿರುಗುಪ್ಪ
+  phone: 08396222066
+  display: 08396-222066
+- district_en: Ballari
+  district_kn: ಬಳ್ಳಾರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿಪಂ), ಸಂಡೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಸಂಡೂರು
+  phone: 08395260389
+  display: 08395-260389
+- district_en: Bengaluru Rural
+  district_kn: ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ), ದೇವನಹಳ್ಳಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ದೇವನಹಳ್ಳಿ
+  phone: 08027681204
+  display: 080-27681204
+- district_en: Bengaluru Urban
+  district_kn: ಬೆಂಗಳೂರು ನಗರ ಜಿಲ್ಲೆ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಬೆಂಗಳೂರು ಉತ್ತರ ತಾಲ್ಲೂಕು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬೆಂಗಳೂರು ಉತ್ತರ ತಾಲ್ಲೂಕು
+  phone: 08028486144
+  display: 080-28486144
+- district_en: Belagavi
+  district_kn: ಬೆಳಗಾವಿ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಬೆಳಗಾವಿ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬೆಳಗಾವಿ
+  phone: 08312407296
+  display: 0831-2407296
+- district_en: Belagavi
+  district_kn: ಬೆಳಗಾವಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಬೆಳಗಾವಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬೆಳಗಾವಿ
+  phone: 08312432559
+  display: 0831-2432559
+- district_en: Belagavi
+  district_kn: ಬೆಳಗಾವಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಗೋಕಾಕ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಗೋಕಾಕ
+  phone: 08332229382
+  display: 08332-229382
+- district_en: Belagavi
+  district_kn: ಬೆಳಗಾವಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಖಾನಾಪೂರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಖಾನಾಪೂರ
+  phone: 08336223387
+  display: 08336-223387
+- district_en: Belagavi
+  district_kn: ಬೆಳಗಾವಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಸವದತ್ತಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಸವದತ್ತಿ
+  phone: 08330222838
+  display: 08330-222838
+- district_en: Belagavi
+  district_kn: ಬೆಳಗಾವಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಅಥಣಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಅಥಣಿ
+  phone: 08289295599
+  display: 08289-295599
+- district_en: Belagavi
+  district_kn: ಬೆಳಗಾವಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ರಾಮದುರ್ಗ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ರಾಮದುರ್ಗ
+  phone: 08335241512
+  display: 08335-241512
+- district_en: Belagavi
+  district_kn: ಬೆಳಗಾವಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಹುಕ್ಕೇರಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹುಕ್ಕೇರಿ
+  phone: 08333265915
+  display: 08333-265915
+- district_en: Belagavi
+  district_kn: ಬೆಳಗಾವಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಚಿಕ್ಕೋಡಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿಕ್ಕೋಡಿ
+  phone: 08338274943
+  display: 08338-274943
+- district_en: Belagavi
+  district_kn: ಬೆಳಗಾವಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಬೈಲಹೊಂಗಲ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬೈಲಹೊಂಗಲ
+  phone: 08288295353
+  display: 08288-295353
+- district_en: Bidar
+  district_kn: ಬೀದರ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ) ಬೀದರ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬೀದರ
+  phone: 08482233139
+  display: 08482-233139
+- district_en: Bidar
+  district_kn: ಬೀದರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ) ಬೀದರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬೀದರ
+  phone: 08482225470
+  display: 08482-225470
+- district_en: Bidar
+  district_kn: ಬೀದರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ) ಬೀದರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬೀದರ
+  phone: 08482225568
+  display: 08482-225568
+- district_en: Bidar
+  district_kn: ಬೀದರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ) ಹುಮನಾಬಾದ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹುಮನಾಬಾದ
+  phone: 08483271798
+  display: 08483-271798
+- district_en: Bidar
+  district_kn: ಬೀದರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ) ಬಸವಕಲ್ಯಾಣ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬಸವಕಲ್ಯಾಣ
+  phone: 08481251755
+  display: 08481-251755
+- district_en: Bidar
+  district_kn: ಬೀದರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ) ಔರಾದ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಔರಾದ
+  phone: 08485295208
+  display: 08485-295208
+- district_en: Bidar
+  district_kn: ಬೀದರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ) ಭಾಲ್ಕಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಭಾಲ್ಕಿ
+  phone: 08484245070
+  display: 08484-245070
+- district_en: Chamarajanagar
+  district_kn: ಚಾಮರಾಜನಗರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಚಾಮರಾಜನಗರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಾಮರಾಜನಗರ
+  phone: 08226223049
+  display: 08226-223049
+- district_en: Chamarajanagar
+  district_kn: ಚಾಮರಾಜನಗರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಗುಂಡ್ಲುಪೇಟೆ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಗುಂಡ್ಲುಪೇಟೆ
+  phone: 08229297062
+  display: 08229-297062
+- district_en: Chamarajanagar
+  district_kn: ಚಾಮರಾಜನಗರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಕೊಳ್ಳೇಗಾಲ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಕೊಳ್ಳೇಗಾಲ
+  phone: 08224295449
+  display: 08224-295449
+- district_en: Chamarajanagar
+  district_kn: ಚಾಮರಾಜನಗರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಯಳಂದೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಯಳಂದೂರು
+  phone: 08226240600
+  display: 08226-240600
+- district_en: Chikkamagaluru
+  district_kn: ಚಿಕ್ಕಮಗಳೂರು
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರ ಕಛೆರಿ (ಜಿ.ಪಂ) ಚಿಕ್ಕಮಗಳೂರು
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿಕ್ಕಮಗಳೂರು
+  phone: 08262229164
+  display: 08262-229164
+- district_en: Chikkamagaluru
+  district_kn: ಚಿಕ್ಕಮಗಳೂರು
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರ ಕಛೆರಿ (ಜಿ.ಪಂ) ಚಿಕ್ಕಮಗಳೂರು
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿಕ್ಕಮಗಳೂರು
+  phone: 08263220790
+  display: 08263-220790
+- district_en: Chikkamagaluru
+  district_kn: ಚಿಕ್ಕಮಗಳೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಚಿಕ್ಕಮಗಳೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿಕ್ಕಮಗಳೂರು
+  phone: 08262295822
+  display: 08262-295822
+- district_en: Chikkamagaluru
+  district_kn: ಚಿಕ್ಕಮಗಳೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಕಡೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಕಡೂರು
+  phone: 08267221693
+  display: 08267-221693
+- district_en: Chikkaballapur
+  district_kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  phone: 08156295301
+  display: 08156-295301
+- district_en: Chikkaballapur
+  district_kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  phone: 08156272217
+  display: 08156-272217
+- district_en: Chikkaballapur
+  district_kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  phone: 08156272217
+  display: 08156-272217
+- district_en: Chikkaballapur
+  district_kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಚಿಂತಾಮಣಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿಂತಾಮಣಿ
+  phone: 08156272217
+  display: 08156-272217
+- district_en: Chikkaballapur
+  district_kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಗೌರಿಬಿದನೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಗೌರಿಬಿದನೂರು
+  phone: 08155284086
+  display: 08155-284086
+- district_en: Chikkaballapur
+  district_kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಬಾಗೇಪಲ್ಲಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬಾಗೇಪಲ್ಲಿ
+  phone: 08150282994
+  display: 08150-282994
+- district_en: Chikkaballapur
+  district_kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಗುಡಿಬಂಡೆ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಗುಡಿಬಂಡೆ
+  phone: 08156261072
+  display: 08156-261072
+- district_en: Chitradurga
+  district_kn: ಚಿತ್ರದುರ್ಗ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು, (ಜಿಪಂ) ಕಛೇರಿ, ಚಿತ್ರದುರ್ಗ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿತ್ರದುರ್ಗ
+  phone: 08194230141
+  display: 08194-230141
+- district_en: Chitradurga
+  district_kn: ಚಿತ್ರದುರ್ಗ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು, (ಜಿಪಂ) ಕಛೇರಿ, ಚಿತ್ರದುರ್ಗ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿತ್ರದುರ್ಗ
+  phone: 08194230895
+  display: 08194-230895
+- district_en: Chitradurga
+  district_kn: ಚಿತ್ರದುರ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿಪಂ) ಕಛೇರಿ, ಚಿತ್ರದುರ್ಗ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿತ್ರದುರ್ಗ
+  phone: 08194231480
+  display: 08194-231480
+- district_en: Chitradurga
+  district_kn: ಚಿತ್ರದುರ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿಪಂ) ಕಛೇರಿ, ಚಳ್ಳಕೆರೆ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಳ್ಳಕೆರೆ
+  phone: 08195250432
+  display: 08195-250432
+- district_en: Chitradurga
+  district_kn: ಚಿತ್ರದುರ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿಪಂ) ಕಛೇರಿ, ಹಿರಿಯೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹಿರಿಯೂರು
+  phone: 08193260305
+  display: 08193-260305
+- district_en: Chitradurga
+  district_kn: ಚಿತ್ರದುರ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿಪಂ) ಕಛೇರಿ, ಹೊಳಲ್ಕೆರೆ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹೊಳಲ್ಕೆರೆ
+  phone: 08191276370
+  display: 08191-276370
+- district_en: Chitradurga
+  district_kn: ಚಿತ್ರದುರ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿಪಂ) ಕಛೇರಿ, ಹೊಸದುರ್ಗ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹೊಸದುರ್ಗ
+  phone: 08197230790
+  display: 08197-230790
+- district_en: Chitradurga
+  district_kn: ಚಿತ್ರದುರ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿಪಂ) ಕಛೇರಿ, ಮೊಳಕಾಲ್ಮೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮೊಳಕಾಲ್ಮೂರು
+  phone: 08198229080
+  display: 08198-229080
+- district_en: Dakshina Kannada
+  district_kn: ದಕ್ಷಿಣ ಕನ್ನಡ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಮಂಗಳೂರು
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮಂಗಳೂರು
+  phone: 08242423615
+  display: 0824-2423615
+- district_en: Dakshina Kannada
+  district_kn: ದಕ್ಷಿಣ ಕನ್ನಡ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಪುತ್ತೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಪುತ್ತೂರು
+  phone: 08251230905
+  display: 08251-230905
+- district_en: Dakshina Kannada
+  district_kn: ದಕ್ಷಿಣ ಕನ್ನಡ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಸುಳ್ಯ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಸುಳ್ಯ
+  phone: 08257232020
+  display: 08257-232020
+- district_en: Dakshina Kannada
+  district_kn: ದಕ್ಷಿಣ ಕನ್ನಡ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಬೆಳ್ತಂಗಡಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬೆಳ್ತಂಗಡಿ
+  phone: 08256232148
+  display: 08256-232148
+- district_en: Davanagere
+  district_kn: ದಾವಣಗೆರೆ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ದಾವಣಗೆರೆ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ದಾವಣಗೆರೆ
+  phone: 08192297090
+  display: 08192-297090
+- district_en: Davanagere
+  district_kn: ದಾವಣಗೆರೆ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ದಾವಣಗೆರೆ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ದಾವಣಗೆರೆ
+  phone: 08192230049
+  display: 08192-230049
+- district_en: Davanagere
+  district_kn: ದಾವಣಗೆರೆ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ದಾವಣಗೆರೆ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ದಾವಣಗೆರೆ
+  phone: 08192297091
+  display: 08192-297091
+- district_en: Davanagere
+  district_kn: ದಾವಣಗೆರೆ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಚನ್ನಗಿರಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚನ್ನಗಿರಿ
+  phone: 08189221870
+  display: 08189-221870
+- district_en: Davanagere
+  district_kn: ದಾವಣಗೆರೆ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಹೊನ್ನಾಳಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹೊನ್ನಾಳಿ
+  phone: 08188295022
+  display: 08188-295022
+- district_en: Davanagere
+  district_kn: ದಾವಣಗೆರೆ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಹರಿಹರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹರಿಹರ
+  phone: 08192242803
+  display: 08192-242803
+- district_en: Davanagere
+  district_kn: ದಾವಣಗೆರೆ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಜಗಳೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಜಗಳೂರು
+  phone: 08196227389
+  display: 08196-227389
+- district_en: Dharwad
+  district_kn: ಧಾರವಾಡ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಧಾರವಾಡ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಧಾರವಾಡ
+  phone: 08362377136
+  display: 0836-2377136
+- district_en: Dharwad
+  district_kn: ಧಾರವಾಡ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಧಾರವಾಡ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಧಾರವಾಡ
+  phone: 08362744376
+  display: 0836-2744376
+- district_en: Dharwad
+  district_kn: ಧಾರವಾಡ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಹುಬ್ಬಳ್ಳಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹುಬ್ಬಳ್ಳಿ
+  phone: 08362377136
+  display: 0836-2377136
+- district_en: Gadag
+  district_kn: ಗದಗ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ.) ಗದಗ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಗದಗ
+  phone: 08372295116
+  display: 08372-295116
+- district_en: Gadag
+  district_kn: ಗದಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ.) ಗದಗ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಗದಗ
+  phone: 08372295113
+  display: 08372-295113
+- district_en: Gadag
+  district_kn: ಗದಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ.) ಮುಂಡರಗಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮುಂಡರಗಿ
+  phone: 08371295029
+  display: 08371-295029
+- district_en: Gadag
+  district_kn: ಗದಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ನರಗುಂದ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ನರಗುಂದ
+  phone: 08377295260
+  display: 08377-295260
+- district_en: Gadag
+  district_kn: ಗದಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ರೋಣ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ರೋಣ
+  phone: 08487295240
+  display: 08487-295240
+- district_en: Gadag
+  district_kn: ಗದಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ.) ಶಿರಹಟ್ಟಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಶಿರಹಟ್ಟಿ
+  phone: 08381267050
+  display: 08381-267050
+- district_en: Hassan
+  district_kn: ಹಾಸನ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ.) ಹಾಸನ.
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹಾಸನ
+  phone: 08172269995
+  display: 08172-269995
+- district_en: Hassan
+  district_kn: ಹಾಸನ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ(ಜಿ.ಪಂ.) ಅರಕಲಗೂಡು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಅರಕಲಗೂಡು
+  phone: 08175221491
+  display: 08175-221491
+- district_en: Hassan
+  district_kn: ಹಾಸನ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ(ಜಿ.ಪಂ.) ಅರಸೀಕೆರೆ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಅರಸೀಕೆರೆ
+  phone: 08174231808
+  display: 08174-231808
+- district_en: Hassan
+  district_kn: ಹಾಸನ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ.) ಹಾಸನ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹಾಸನ
+  phone: 08172262390
+  display: 08172-262390
+- district_en: Hassan
+  district_kn: ಹಾಸನ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ.) ಹೊಳೆನರಸೀಪುರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹೊಳೆನರಸೀಪುರ
+  phone: 08175272970
+  display: 08175-272970
+- district_en: Haveri
+  district_kn: ಹಾವೇರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಹಾವೇರಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹಾವೇರಿ
+  phone: 08375233365
+  display: 08375-233365
+- district_en: Haveri
+  district_kn: ಹಾವೇರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಹಾವೇರಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹಾವೇರಿ
+  phone: 08375233682
+  display: 08375-233682
+- district_en: Haveri
+  district_kn: ಹಾವೇರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಬ್ಯಾಡಗಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬ್ಯಾಡಗಿ
+  phone: 08375228782
+  display: 08375-228782
+- district_en: Haveri
+  district_kn: ಹಾವೇರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಹಾನಗಲ್
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹಾನಗಲ್
+  phone: 08379262572
+  display: 08379-262572
+- district_en: Haveri
+  district_kn: ಹಾವೇರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಹಿರೇಕೆರೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹಿರೇಕೆರೂರು
+  phone: 08376282667
+  display: 08376-282667
+- district_en: Haveri
+  district_kn: ಹಾವೇರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ರಾಣೇಬೆನ್ನೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ರಾಣೇಬೆನ್ನೂರು
+  phone: 08373268326
+  display: 08373-268326
+- district_en: Haveri
+  district_kn: ಹಾವೇರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಸವಣೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಸವಣೂರು
+  phone: 08378241546
+  display: 08378-241546
+- district_en: Haveri
+  district_kn: ಹಾವೇರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಶಿಗ್ಗಾಂವ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಶಿಗ್ಗಾಂವ
+  phone: 08378255531
+  display: 08378-255531
+- district_en: Kalaburagi
+  district_kn: ಕಲಬುರಗಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಅಫಜಲಪೂರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಅಫಜಲಪೂರ
+  phone: 08470283542
+  display: 08470-283542
+- district_en: Kalaburagi
+  district_kn: ಕಲಬುರಗಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಚಿತ್ತಾಪೂರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿತ್ತಾಪೂರ
+  phone: 08474236446
+  display: 08474-236446
+- district_en: Kodagu
+  district_kn: ಕೊಡಗು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಸೋಮವಾರಪೇಟೆ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಸೋಮವಾರಪೇಟೆ
+  phone: 08762281364
+  display: 08762-281364
+- district_en: Kodagu
+  district_kn: ಕೊಡಗು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಪೊನ್ನಂಪೇಟೆ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಪೊನ್ನಂಪೇಟೆ
+  phone: 08274249637
+  display: 08274-249637
+- district_en: Kolar
+  district_kn: ಕೋಲಾರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಪಂ) ಕೋಲಾರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಕೋಲಾರ
+  phone: 08152224033
+  display: 08152-224033
+- district_en: Kolar
+  district_kn: ಕೋಲಾರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಪಂ) ಬಂಗಾರಪೇಟೆ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಬಂಗಾರಪೇಟೆ
+  phone: 08153254050
+  display: 08153-254050
+- district_en: Kolar
+  district_kn: ಕೋಲಾರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಪಂ) ಮುಳಬಾಗಿಲು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮುಳಬಾಗಿಲು
+  phone: 08159295169
+  display: 08159-295169
+- district_en: Kolar
+  district_kn: ಕೋಲಾರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಪಂ) ಮಾಲೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮಾಲೂರು
+  phone: 08151233962
+  display: 08151-233962
+- district_en: Mandya
+  district_kn: ಮಂಡ್ಯ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಮಂಡ್ಯ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮಂಡ್ಯ
+  phone: 08232220115
+  display: 08232-220115
+- district_en: Mandya
+  district_kn: ಮಂಡ್ಯ
+  kn: ಹಿ.ಸ.ತೋ.ನಿ. (ಜಿಪಂ) ಮದ್ದೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮದ್ದೂರು
+  phone: 08232233450
+  display: 08232-233450
+- district_en: Mandya
+  district_kn: ಮಂಡ್ಯ
+  kn: ಹಿ.ಸ.ತೋ.ನಿ (ಜಿಪಂ) ಮಳವಳ್ಳಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮಳವಳ್ಳಿ
+  phone: 08321242301
+  display: 08321-242301
+- district_en: Mandya
+  district_kn: ಮಂಡ್ಯ
+  kn: ಹಿ.ಸ.ತೋ.ನಿ.(ಜಿಪಂ) ಮಂಡ್ಯ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮಂಡ್ಯ
+  phone: 08232225735
+  display: 08232-225735
+- district_en: Mandya
+  district_kn: ಮಂಡ್ಯ
+  kn: ಹಿ.ಸ.ತೋ.ನಿ (ಜಿಪಂ) ಪಾಂಡವಪುರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಪಾಂಡವಪುರ
+  phone: 08236255055
+  display: 08236-255055
+- district_en: Mandya
+  district_kn: ಮಂಡ್ಯ
+  kn: ಹಿ.ಸ.ತೋ.ನಿ (ಜಿಪಂ) ಶ್ರೀರಂಗಪಟ್ಟಣ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಶ್ರೀರಂಗಪಟ್ಟಣ
+  phone: 08236253205
+  display: 08236-253205
+- district_en: Mysuru
+  district_kn: ಮೈಸೂರು
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರ ಕಛೇರಿ, ಕರ್ಜನ್ ಪಾರ್ಕ್, ಮೈಸೂರು
+  en: Joint Director of Horticulture
+  place_kn: ಮೈಸೂರು
+  phone: 08227297068
+  display: 08227-297068
+- district_en: Mysuru
+  district_kn: ಮೈಸೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ್) ನಂಜನಗೂಡು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ನಂಜನಗೂಡು
+  phone: 08221226201
+  display: 08221-226201
+- district_en: Mysuru
+  district_kn: ಮೈಸೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ತಿ.ನರಸೀಪುರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ತಿ.ನರಸೀಪುರ
+  phone: 08227297068
+  display: 08227-297068
+- district_en: Mysuru
+  district_kn: ಮೈಸೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಹುಣಸೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹುಣಸೂರು
+  phone: 08222252447
+  display: 08222-252447
+- district_en: Mysuru
+  district_kn: ಮೈಸೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಮೈಸೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮೈಸೂರು
+  phone: 08212430450
+  display: 0821-2430450
+- district_en: Mysuru
+  district_kn: ಮೈಸೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಕೆ.ಆರ್.ನಗರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಕೆ.ಆರ್.ನಗರ
+  phone: 08223262791
+  display: 08223-262791
+- district_en: Mysuru
+  district_kn: ಮೈಸೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಹೆಚ್.ಡಿ.ಕೋಟೆ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹೆಚ್.ಡಿ.ಕೋಟೆ
+  phone: 08228255261
+  display: 08228-255261
+- district_en: Mysuru
+  district_kn: ಮೈಸೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ್) ಪಿರಿಯಾಪಟ್ಟಣ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಪಿರಿಯಾಪಟ್ಟಣ
+  phone: 08223273535
+  display: 08223-273535
+- district_en: Ramanagara
+  district_kn: ರಾಮನಗರ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರು (ಜಿಪಂ) ರಾಮನಗರ ಕಛೇರಿ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ರಾಮನಗರ ಕಛೇರಿ
+  phone: 08029911618
+  display: 080-29911618
+- district_en: Ramanagara
+  district_kn: ರಾಮನಗರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ್) ರಾಮನಗರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ರಾಮನಗರ
+  phone: 08027275396
+  display: 080-27275396
+- district_en: Ramanagara
+  district_kn: ರಾಮನಗರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ್) ಕನಕಪುರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಕನಕಪುರ
+  phone: 08075504296
+  display: 080-75504296
+- district_en: Ramanagara
+  district_kn: ರಾಮನಗರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ್) ಮಾಗಡಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮಾಗಡಿ
+  phone: 08027275620
+  display: 080-27275620
+- district_en: Ramanagara
+  district_kn: ರಾಮನಗರ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಲ್ಲಾ ಪಂಚಾಯತ್) ಚನ್ನಪಟ್ಟಣ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚನ್ನಪಟ್ಟಣ
+  phone: 08029783194
+  display: 080-29783194
+- district_en: Shivamogga
+  district_kn: ಶಿವಮೊಗ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಶಿವಮೊಗ್ಗ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಶಿವಮೊಗ್ಗ
+  phone: 08182295425
+  display: 08182-295425
+- district_en: Shivamogga
+  district_kn: ಶಿವಮೊಗ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಸಾಗರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಸಾಗರ
+  phone: 08183295124
+  display: 08183-295124
+- district_en: Shivamogga
+  district_kn: ಶಿವಮೊಗ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಭದ್ರಾವತಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಭದ್ರಾವತಿ
+  phone: 08280295029
+  display: 08280-295029
+- district_en: Shivamogga
+  district_kn: ಶಿವಮೊಗ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಸೊರಬ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಸೊರಬ
+  phone: 08184295112
+  display: 08184-295112
+- district_en: Shivamogga
+  district_kn: ಶಿವಮೊಗ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ಶಿಕಾರಿಪುರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಶಿಕಾರಿಪುರ
+  phone: 08187223544
+  display: 08187-223544
+- district_en: Shivamogga
+  district_kn: ಶಿವಮೊಗ್ಗ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ತೀರ್ಥಹಳ್ಳಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ತೀರ್ಥಹಳ್ಳಿ
+  phone: 08181228151
+  display: 08181-228151
+- district_en: Tumakuru
+  district_kn: ತುಮಕೂರು
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ), ತುಮಕೂರು.
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ತುಮಕೂರು
+  phone: 08162278647
+  display: 0816-2278647
+- district_en: Tumakuru
+  district_kn: ತುಮಕೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ತಿಪಟೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ತಿಪಟೂರು
+  phone: 08134251424
+  display: 08134-251424
+- district_en: Tumakuru
+  district_kn: ತುಮಕೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿ.ಪಂ) ಕೊರಟಗೆರೆ.
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಕೊರಟಗೆರೆ
+  phone: 08138232920
+  display: 08138-232920
+- district_en: Tumakuru
+  district_kn: ತುಮಕೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿ.ಪಂ) ತುರುವೇಕೆರೆ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ತುರುವೇಕೆರೆ
+  phone: 08139288350
+  display: 08139-288350
+- district_en: Tumakuru
+  district_kn: ತುಮಕೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಪಂ) ಗುಬ್ಬಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಗುಬ್ಬಿ
+  phone: 08131222659
+  display: 08131-222659
+- district_en: Tumakuru
+  district_kn: ತುಮಕೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು (ಜಿಪಂ) ಶಿರಾ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಶಿರಾ
+  phone: 08135295530
+  display: 08135-295530
+- district_en: Tumakuru
+  district_kn: ತುಮಕೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಚಿಕ್ಕನಾಯಕನಹಳ್ಳಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಚಿಕ್ಕನಾಯಕನಹಳ್ಳಿ
+  phone: 08133267457
+  display: 08133-267457
+- district_en: Tumakuru
+  district_kn: ತುಮಕೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಮಧುಗಿರಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮಧುಗಿರಿ
+  phone: 08137282417
+  display: 08137-282417
+- district_en: Tumakuru
+  district_kn: ತುಮಕೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ತುಮಕೂರು
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ತುಮಕೂರು
+  phone: 08162279705
+  display: 0816-2279705
+- district_en: Tumakuru
+  district_kn: ತುಮಕೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಪಾವಗಡ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಪಾವಗಡ
+  phone: 08136244064
+  display: 08136-244064
+- district_en: Tumakuru
+  district_kn: ತುಮಕೂರು
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಕುಣಿಗಲ್
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಕುಣಿಗಲ್
+  phone: 08132221981
+  display: 08132-221981
+- district_en: Udupi
+  district_kn: ಉಡುಪಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿ.ಪಂ) ಕಛೇರಿ, ಉಡುಪಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಉಡುಪಿ
+  phone: 08202522837
+  display: 0820-2522837
+- district_en: Udupi
+  district_kn: ಉಡುಪಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿ.ಪಂ) ಕಛೇರಿ, ಕಾರ್ಕಳ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಕಾರ್ಕಳ
+  phone: 08258298288
+  display: 08258-298288
+- district_en: Uttara Kannada
+  district_kn: ಉತ್ತರ ಕನ್ನಡ
+  kn: ತೋಟಗಾರಿಕೆ ಜಂಟಿನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಉ.ಕ. ಶಿರಸಿ
+  en: Joint Director of Horticulture (Zilla Panchayat)
+  place_kn: ಉ.ಕ. ಶಿರಸಿ
+  phone: 08382227103
+  display: 08382-227103
+- district_en: Uttara Kannada
+  district_kn: ಉತ್ತರ ಕನ್ನಡ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಕಾರವಾರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಕಾರವಾರ
+  phone: 08382226602
+  display: 08382-226602
+- district_en: Uttara Kannada
+  district_kn: ಉತ್ತರ ಕನ್ನಡ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಅಂಕೋಲಾ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಅಂಕೋಲಾ
+  phone: 08388231156
+  display: 08388-231156
+- district_en: Uttara Kannada
+  district_kn: ಉತ್ತರ ಕನ್ನಡ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಕುಮಟ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಕುಮಟ
+  phone: 08308231156
+  display: 08308-231156
+- district_en: Uttara Kannada
+  district_kn: ಉತ್ತರ ಕನ್ನಡ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಹೊನ್ನಾವರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಹೊನ್ನಾವರ
+  phone: 08387221065
+  display: 08387-221065
+- district_en: Uttara Kannada
+  district_kn: ಉತ್ತರ ಕನ್ನಡ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ.) ಮುಂಡಗೋಡ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಮುಂಡಗೋಡ
+  phone: 08301222687
+  display: 08301-222687
+- district_en: Uttara Kannada
+  district_kn: ಉತ್ತರ ಕನ್ನಡ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರ ಕಛೇರಿ (ಜಿ.ಪಂ) ಜೋಯಿಡಾ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಜೋಯಿಡಾ
+  phone: 08383282747
+  display: 08383-282747
+- district_en: Yadgir
+  district_kn: ಯಾದಗಿರಿ
+  kn: ರಾಜ್ಯ ವಲಯ ಉಪ ನಿರ್ದೇಶಕರು ಯಾದಗಿರಿ
+  en: Deputy Director of Horticulture (State sector)
+  place_kn: ರಾಜ್ಯ ವಲಯ ಉಪ ನಿರ್ದೇಶಕರು ಯಾದಗಿರಿ
+  phone: 08473253749
+  display: 08473-253749
+- district_en: Yadgir
+  district_kn: ಯಾದಗಿರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿ.ಪಂ) ಯಾದಗಿರಿ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಯಾದಗಿರಿ
+  phone: 08473253221
+  display: 08473-253221
+- district_en: Yadgir
+  district_kn: ಯಾದಗಿರಿ
+  kn: ಹಿರಿಯ ಸಹಾಯಕ ತೋಟಗಾರಿಕೆ ನಿರ್ದೇಶಕರು, (ಜಿ.ಪಂ) ಶಹಾಪುರ
+  en: Senior Assistant Director of Horticulture (Zilla Panchayat)
+  place_kn: ಶಹಾಪುರ
+  phone: 08479243387
+  display: 08479-243387
