@@ -140,9 +140,13 @@ trader_credit:
 
 credit:
   kcc_interest_annual_pct:
-    value: null
-    status: to_verify
-    note: "Effective KCC rate for small/marginal farmers after interest subvention and prompt-repayment incentive (D25). Cite the current RBI KCC master circular and the Modified Interest Subvention Scheme notice (S14)."
+    value: 7
+    unit: pct_per_year
+    prompt_repayment_pct: 4
+    status: sourced
+    source: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131989
+    year: "FY 2025-26 (PIB release 28 May 2025, read 29 Nov 2026)"
+    note: "PIB: short-term KCC loans up to Rs 3 lakh 'at a subsidized interest rate of 7%'; prompt repayment incentive of up to 3% 'effectively reducing their interest rate on KCC loans to 4%'. A crop-loan rate: a storage (pledge) loan may differ (pledge_loan.interest_rate_annual_pct stays to_verify). Shown to the farmer as a hint only (D83); continuation for FY 2026-27 not yet confirmed."
 
 storage:
   cwc_bag_tariff_fy2026_27:

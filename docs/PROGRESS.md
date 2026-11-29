@@ -225,3 +225,15 @@ The local F17 site rotates requests across three independently configured Gemini
 - **Tests:** backend 266 passed, ruff clean; frontend 6 passed, tsc clean, production build OK.
 - **Open (owner's call):** the 1-day price-age rule leaves the café sale advice empty on most days in the Kolar pilot area. On 29 Nov the newest Kolar and Chintamani tomato prices were 3–4 days old.
 
+### 29 November · Farmer-entered costs with cited hints, official phone numbers (D83)
+
+- **Café:**
+  - Commission is now any percent; crate hire, hamali and loss on the way are optional.
+  - Blank costs are left out and named in the advice.
+  - Hand check on the 25 Nov Chickkaballapura price: ₹2,150 − 8% − ₹5 per crate × 6.67 crates = ₹1,944.67, which is what the app gives.
+- **Hints:** every field shows the cited official figure or "no official figure", with a **Use** button. In the browser test, the CWC Tumkur rate for a 50 kg paddy bag filled rent with ₹19.18 per quintal per month, which matches 959 paise per bag.
+- **Phones:**
+  - Market price helpline 1800-425-1552, Kisan Call Centre, and Kolar APMC 08152-222217, each with its source and dates.
+  - Call buttons appear on the price board and café results. Unverified mandis point to the helpline.
+- **Tests:** backend 273 passed, ruff clean; frontend 6 passed, tsc clean, build OK. Browser test at 360 px in Kannada and English.
+

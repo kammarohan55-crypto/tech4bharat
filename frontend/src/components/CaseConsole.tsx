@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Lang } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
+import { KnownHint, useKnown } from "./KnownHint";
+import { HelplineCall, MandiCall } from "./Phones";
 
 // Café advisor console: runs one case through the agent (POST /cases, /cases/{id}/resume).
 // Every number shown comes from the API; bookings are MOCK and badged.
@@ -23,7 +25,10 @@ const card = "rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100";
 
 export function CaseConsole({ t, lang, openStore }: { t: T; lang: Lang; openStore: () => void }) {
   const [crops, setCrops] = useState<{ name: string; kn: string }[]>([]);
-  const [form, setForm] = useState<{ crop: string; crates: number; village_name: string; commission_pct: number | null; owes_trader: boolean; tr_basis: string; tr_amount: string; tr_crates: string; tr_both: string }>({ crop: "Tomato", crates: 0, village_name: "", commission_pct: null, owes_trader: false, tr_basis: "", tr_amount: "", tr_crates: "", tr_both: "" });
+  const [form, setForm] = useState({ crop: "Tomato", crates: 0, village_name: "", commission: "", crate_hire: "", hamali: "", transit_loss: "", owes_trader: false, tr_basis: "", tr_amount: "", tr_crates: "", tr_both: "" });
+  // D83: every cost is the farmer's own number. Blank = left out and named in the advice; nothing is filled in.
+  const num = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ? null : Number(s));
+  const known = useKnown("sell");
   // The farmer's own vehicle charge (D82). Empty = transport is left out and the advice says so; nothing is assumed.
   const transport = () => {
     const amount = Number(form.tr_amount);
@@ -60,6 +65,7 @@ export function CaseConsole({ t, lang, openStore }: { t: T; lang: Lang; openStor
     <div className="space-y-4">
       <section className={card}>
         <h2 className="text-xl font-bold text-leaf-900">{t("cafeTitle")}</h2>
+        <p className="mt-1 text-sm text-stone-600">{t("cafePurpose")}</p>
         {!c && (
           <div className="mt-3 space-y-3 text-sm">
             <button className={`${btn} min-h-11 w-full bg-leaf-900 text-white`} onClick={openStore}>{t("openStorageCase")}</button>
@@ -93,20 +99,25 @@ export function CaseConsole({ t, lang, openStore }: { t: T; lang: Lang; openStor
               />
             </label>
             <label className="block">
-              {t("commissionAssumed")}
-              <select
-                value={form.commission_pct ?? ""}
-                onChange={(e) => setForm({ ...form, commission_pct: e.target.value === "" ? null : Number(e.target.value) })}
-                className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2"
-              >
-                <option value="">—</option>
-                {[0, 5, 10].map((v) => (
-                  <option key={v} value={v}>
-                    {v}%
-                  </option>
-                ))}
-              </select>
+              {t("commissionYours")}
+              <input inputMode="decimal" value={form.commission} onChange={(e) => setForm({ ...form, commission: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2" />
             </label>
+            <KnownHint h={known.commission_pct} lang={lang} t={t} />
+            <fieldset className="space-y-2 rounded-xl border border-stone-200 p-3">
+              <legend className="px-1 text-sm">{t("otherCostsTitle")}</legend>
+              <p className="text-xs text-stone-600">{t("otherCostsHelp")}</p>
+              {([["crate_hire", "crateHireField", "crate_hire"], ["hamali", "hamaliField", "hamali"], ["transit_loss", "transitLossField", "transit_loss_pct"]] as const).map(([k, label, hint]) => (
+                <div key={k}>
+                  <label className="block text-sm">
+                    {t(label)}
+                    <input inputMode="decimal" value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })}
+                      className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2" />
+                  </label>
+                  <div className="mt-1"><KnownHint h={known[hint]} lang={lang} t={t} onUse={(v) => setForm((f) => ({ ...f, [k]: String(v) }))} /></div>
+                </div>
+              ))}
+            </fieldset>
             <fieldset className="rounded-xl border border-stone-200 p-3">
               <legend className="px-1 text-sm">{t("trTitle")}</legend>
               <p className="text-xs text-stone-600">{t("trHelp")}</p>
@@ -152,8 +163,11 @@ export function CaseConsole({ t, lang, openStore }: { t: T; lang: Lang; openStor
               {t("owesTrader")}
             </label>
             <button
-              disabled={busy || !form.village_name || !form.crates || form.commission_pct === null || trIncomplete}
-              onClick={() => call("/api/cases", { crop: form.crop, crates: form.crates, commission_pct: form.commission_pct, transport: transport(), lang })}
+              disabled={busy || !form.village_name || !form.crates || trIncomplete}
+              onClick={() => call("/api/cases", {
+                crop: form.crop, crates: form.crates, commission_pct: num(form.commission), transport: transport(), lang,
+                sell_costs: { crate_hire: num(form.crate_hire), hamali: num(form.hamali), transit_loss_pct: num(form.transit_loss) },
+              })}
               className={`${btn} w-full bg-leaf-900 text-white`}
             >
               {t("start")}
@@ -216,11 +230,13 @@ export function CaseConsole({ t, lang, openStore }: { t: T; lang: Lang; openStor
                 </div>
               </div>
               <p className="mt-2 text-[11px] text-stone-600">{o.labels.join(" · ")}</p>
+              <MandiCall market={o.mandi} lang={lang} t={t} />
               <button disabled={busy} onClick={() => resume({ mandi: o.mandi })} className={`${btn} mt-2 w-full bg-leaf-900 text-white`}>
                 {t("choose")}
               </button>
             </div>
           ))}
+          <HelplineCall lang={lang} t={t} />
           <button disabled={busy} onClick={() => resume({ mandi: null })} className={`${btn} w-full ring-1 ring-stone-300`}>
             {t("decideLater")}
           </button>

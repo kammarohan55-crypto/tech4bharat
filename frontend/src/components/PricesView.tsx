@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Lang } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
+import { Helplines, MandiCall } from "./Phones";
 
 // Every number on this screen comes from the API (GET /prices/live), which reads raw data.gov.in
 // responses saved on disk. Nothing here is computed except display formatting and bar widths.
@@ -274,10 +275,12 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
                   {ageLabel(r, t)} · {r.source === "S3" ? t("liveToday") : t("dailyReport")}
                 </span>
               </div>
+              <MandiCall market={r.market} lang={lang} t={t} />
             </li>
           ))}
         </ul>
       )}
+      <Helplines lang={lang} t={t} />
     </div>
   );
 }

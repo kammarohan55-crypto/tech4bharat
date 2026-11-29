@@ -79,10 +79,14 @@ def farmer_transport_per_crate(transport: dict | None, crop: str, road_km: float
 def options_for(
     crop: str,
     village: dict,
-    commission_pct: float,
+    commission_pct: float | None = None,
     today: date | None = None,
     transport: dict | None = None,
+    costs: dict | None = None,
 ) -> dict:
+    """`commission_pct` and `costs` (crate_hire, hamali, transit_loss_pct) are the farmer's own numbers (D83).
+    Anything not entered is left out and named in the advice; no grid value or old figure is applied."""
+    costs = costs or {}
     mandis = [
         m
         for m in yaml.safe_load((REPO_ROOT / "config" / "mandis.yaml").read_text(encoding="utf-8"))["mandis"]
@@ -113,7 +117,11 @@ def options_for(
 
     cov = pd.read_csv(sorted((REPO_ROOT / "reports" / "data").glob("coverage_*.csv"))[-1])
     eligible = set(cov[(cov["commodity"] == crop) & cov["eligible"]]["market"])
-    base = Scenario(commission_pct=commission_pct, live=True)
+    base = Scenario(commission_pct=commission_pct, live=True, transit_loss_pct=costs.get("transit_loss_pct"),
+                    crate_hire_per_crate=costs.get("crate_hire"), hamali_per_crate=costs.get("hamali"))
+    entered = {"commission": commission_pct is not None, "crate_hire": costs.get("crate_hire") is not None,
+               "hamali": costs.get("hamali") is not None, "transit_loss": costs.get("transit_loss_pct") is not None,
+               "transport": bool(transport)}
     opts, skipped = [], []
     for m in mandis:
         km = dist.get(m["market"])
@@ -153,28 +161,42 @@ def options_for(
     if not transport and best and home and best is not home and None not in (best["net_per_crate"], home["net_per_crate"]):
         be = round(best["net_per_crate"] - home["net_per_crate"], 2)
     out = {"crop": crop, "village": village["name"], "fetched_at": ref.fetched_at, "options": opts[:3], "home": home,
-           "compared": {"variety": variety, "grade": grade}, "commission_assumed_pct": commission_pct,
+           "compared": {"variety": variety, "grade": grade}, "commission_pct": commission_pct, "entered": entered,
            "transport_entered": bool(transport), "extra_transport_break_even_per_crate": be,
             "skipped": skipped, "basis": "latest real mandi prices (no forecast range yet)"}  # fmt: skip
     return json.loads(dumps(out))  # plain JSON types only (the case checkpointer can't store numpy numbers)
 
 
+_LEFT_OUT = {  # D83: every cost the farmer did not enter is named in the advice, in their language
+    "commission": ("commission", "ಕಮಿಷನ್"),
+    "crate_hire": ("crate hire", "ಕ್ರೇಟ್ ಬಾಡಿಗೆ"),
+    "hamali": ("loading charge (hamali)", "ಹಮಾಲಿ"),
+    "transit_loss": ("loss on the way", "ದಾರಿಯಲ್ಲಿ ಆಗುವ ನಷ್ಟ"),
+    "transport": ("transport", "ವಾಹನ ಖರ್ಚು"),
+}
+
+
 def _caveat(o: dict, lang: str) -> str:
-    c = o.get("commission_assumed_pct")
-    t = o.get("transport_entered", True)
+    entered = o.get("entered") or {"transport": o.get("transport_entered", True)}
+    kn = lang == "kn"
+    out = [_LEFT_OUT[k][1 if kn else 0] for k in _LEFT_OUT if not entered.get(k, True)]
+    if not out:
+        return ""
     be = o.get("extra_transport_break_even_per_crate")
     best, home = (o.get("options") or [{}])[0].get("mandi"), (o.get("home") or {}).get("mandi")
-    if lang == "kn":
-        tr = "" if t else "; ವಾಹನ ಖರ್ಚು ಸೇರಿಸಿಲ್ಲ, ದೂರದ ಮಂಡಿಗೆ ಹೆಚ್ಚು ಖರ್ಚಾಗುತ್ತದೆ"
-        if not t and be is not None:
-            tr += f"; {best} ಗೆ ಹೋಗುವ ವಾಹನ ಖರ್ಚು {home} ಗಿಂತ ಒಂದು ಕ್ರೇಟ್‌ಗೆ ₹{be} ಗಿಂತ ಕಡಿಮೆ ಹೆಚ್ಚಿದ್ದರೆ ಮಾತ್ರ ಅದು ಲಾಭ"
-        tr += "" if t else "; ನಿಮ್ಮ ವಾಹನ ಖರ್ಚು ಹಾಕಿ"
-        return f" (ಹಮಾಲಿ ಮತ್ತು ಸಾಗಣೆ ನಷ್ಟ ಕಳೆಯುವ ಮೊದಲು; ಕಮಿಷನ್ {c}% ಊಹೆ, ಇನ್ನೂ ತಿಳಿದಿಲ್ಲ{tr})"
-    tr = "" if t else "; transport NOT included, and farther mandis cost more to reach"
-    if not t and be is not None:
-        tr += f"; {best} is better only if its trip costs less than ₹{be} per crate more than the trip to {home}"
-    tr += "" if t else "; enter your vehicle charge"
-    return f" (before hamali and transit loss; commission {c}% assumed, not yet known{tr})"
+    if kn:
+        s = f" (ಇದರಲ್ಲಿ ಸೇರಿಸಿಲ್ಲ: {', '.join(out)}"
+        if not entered.get("transport", True):
+            s += "; ದೂರದ ಮಂಡಿಗೆ ವಾಹನ ಖರ್ಚು ಹೆಚ್ಚು"
+            if be is not None:
+                s += f"; {best} ಗೆ ಹೋಗುವ ವಾಹನ ಖರ್ಚು {home} ಗಿಂತ ಒಂದು ಕ್ರೇಟ್‌ಗೆ ₹{be} ಗಿಂತ ಕಡಿಮೆ ಹೆಚ್ಚಿದ್ದರೆ ಮಾತ್ರ ಅದು ಲಾಭ"
+        return s + "; ನಿಮ್ಮ ಖರ್ಚುಗಳನ್ನು ಹಾಕಿದರೆ ಲೆಕ್ಕ ನಿಖರವಾಗುತ್ತದೆ)"
+    s = f" (not included: {', '.join(out)}"
+    if not entered.get("transport", True):
+        s += "; farther mandis cost more to reach"
+        if be is not None:
+            s += f"; {best} is better only if its trip costs less than ₹{be} per crate more than the trip to {home}"
+    return s + "; enter your own costs for a truer figure)"
 
 
 def explain(o: dict, lang: str = "en") -> str:

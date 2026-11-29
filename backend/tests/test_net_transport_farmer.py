@@ -53,7 +53,7 @@ def test_without_transport_the_advice_states_the_break_even_trip_cost():
          "commission_assumed_pct": 5, "transport_entered": False,
          "extra_transport_break_even_per_crate": 68.97}
     en, kn = explain(o, "en"), explain(o, "kn")
-    assert "transport NOT included" in en and "₹68.97 per crate more than the trip to Near" in en
-    assert "₹68.97" in kn and "ವಾಹನ ಖರ್ಚು ಸೇರಿಸಿಲ್ಲ" in kn
+    assert "not included: transport" in en and "₹68.97 per crate more than the trip to Near" in en
+    assert "₹68.97" in kn and "ಸೇರಿಸಿಲ್ಲ: ವಾಹನ ಖರ್ಚು" in kn
     o["transport_entered"], o["extra_transport_break_even_per_crate"] = True, None
     assert "transport" not in explain(o, "en").split("You decide")[0].split("(")[-1]

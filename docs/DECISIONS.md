@@ -126,6 +126,15 @@
 - **Selling (café case):** order is the farmer's entered vehicle cost (per crate, per quintal, or per km × road km × one or both ways ÷ crates per trip; no default for the return trip) > current field quotes (D61) > nothing. With nothing entered, transport is **left out and labelled** "before transport (not entered)". The sentence then gives the per-crate trip cost that would cancel the farther mandi's lead, computed by code from the two net prices. The stale 2015-16 band rates × multiplier stay **only in the research backtest**; `/cases` now refuses `transport_multiplier`.
 - **Storing (Store tab and store case):** the farmer says where they will store. At home, the extra trip is 0. In a warehouse, the trip and loading cost is the farmer's (`move_cost`); without it the cost is missing and gains are withheld. Transport to the mandi at sale is excluded and labelled, because it is the same now or later.
 - **Why:** no current official farm-to-mandi tariff exists (D61), and a guessed rate can flip which mandi wins. | `backend/maaru/costs/net.py`, `agent/options.py`, `holdsell/advice.py`, tests `test_net_transport_farmer.py`, `test_holdsell_decide.py::test_warehouse_trip_is_never_assumed`, `test_agent.py::test_live_sell_case_never_uses_the_stale_transport_bands` |
+| D83 | **Every money input is the farmer's own number; known figures are cited hints; official phone numbers only (29 Nov 2026). Extends D82.**
+- **Selling (café):**
+  - Commission is any value from 0 to 30%; the old 0/5/10 comparison list is gone. Crate hire, hamali and loss on the way are optional fields.
+  - Nothing is applied unless the farmer enters it, including the 2015-16 ₹2 crate hire. The advice sentence names every cost that was left out, in Kannada or English.
+  - The research backtest keeps its grid and stale values unchanged.
+- **Hints:** beside each field the app shows what is officially known (value, source link, date, an "old figure" flag), or "no official figure". A **Use** button copies the value; nothing is filled in silently.
+  - Store tab: the latest Karnataka market price with its week; CWC 2026-27 rent per warehouse, with a farmer rebate note; ICAR onion and published potato loss rates; KCC interest of 7%, or 4% if repaid on time (PIB 2025-26), plus "enter zero if no loan".
+- **Phones:** call buttons use only numbers printed on an official page, each shown with that page and dates (`config/mandi_contacts.yaml`). A mandi without one gets the free market-price helpline 1800-425-1552. Numbers from search snippets, third-party sites or captcha-gated pages are never added by code.
+- **Tabs:** the café and Evidence tabs now state their purpose. | `backend/maaru/costs/net.py`, `costs/known.py`, `contacts.py`, `config/mandi_contacts.yaml`, tests `test_farmer_costs.py` |
 
 ### 28 November · F17 research extensions
 

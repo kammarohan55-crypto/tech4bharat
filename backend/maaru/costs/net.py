@@ -25,11 +25,13 @@ from maaru.data.crops import load_crops
 @dataclass(frozen=True)
 class Scenario:
     transport_multiplier: float | None = None  # backtest only: scales the stale band rates
-    commission_pct: float | None = None  # sensitivity value for the null commission assumption
-    transit_loss_pct: float | None = None  # None -> excluded (break-even mode), labelled
+    commission_pct: float | None = None  # backtest: grid sensitivity value; live: farmer's own % (D83)
+    transit_loss_pct: float | None = None  # None -> excluded (break-even), labelled; live: farmer's %
     transport_per_crate: float | None = None  # the farmer's own cost to THIS mandi, Rs/crate (D82)
     transport_label: str | None = None  # how the farmer stated it, e.g. "your Rs 18/km, one way"
     live: bool = False  # live farmer advice: never fall back to the stale band rates
+    crate_hire_per_crate: float | None = None  # live: the farmer's own crate hire (0 = own crates) (D83)
+    hamali_per_crate: float | None = None  # live: the farmer's own loading/unloading charge (D83)
 
 
 @dataclass
@@ -93,14 +95,30 @@ def net_per_quintal(
 
     comm_path = "mandi_charges.commission_agent_pct_of_gross"
     comm_grid = _entry(comm_path).sensitivity
-    if _entry(comm_path).is_null and scenario.commission_pct is not None and comm_grid:
+    for name, v in (
+        ("commission_pct", scenario.commission_pct),
+        ("transit_loss_pct", scenario.transit_loss_pct),
+        ("crate_hire_per_crate", scenario.crate_hire_per_crate),
+        ("hamali_per_crate", scenario.hamali_per_crate),
+    ):
+        if v is not None and v < 0:
+            raise ValueError(f"{name} must be >= 0")
+    if scenario.live:  # D83: the farmer's own number, or left out and labelled; never the grid or a default
+        if scenario.commission_pct is None:
+            commission = 0.0
+            labels.append("before commission (not entered)")
+        else:
+            commission = gross * float(scenario.commission_pct) / 100
+            labels.append(f"commission: your {scenario.commission_pct:g}%")
+    elif _entry(comm_path).is_null and scenario.commission_pct is not None and comm_grid:
         if scenario.commission_pct not in comm_grid:
             raise ValueError(f"commission_pct must be one of {comm_grid} (declared grid)")
-    if _entry(comm_path).is_null:
-        comm = note(get_assumption(comm_path, sensitivity=scenario.commission_pct))
-    else:
-        comm = note(get_assumption(comm_path))
-    commission = gross * float(comm.value) / 100
+    if not scenario.live:
+        if _entry(comm_path).is_null:
+            comm = note(get_assumption(comm_path, sensitivity=scenario.commission_pct))
+        else:
+            comm = note(get_assumption(comm_path))
+        commission = gross * float(comm.value) / 100
 
     if crop != "Tomato":
         # Only tomato has sourced per-crate transport and crate weight; other crops need their own
@@ -109,12 +127,18 @@ def net_per_quintal(
 
     band = transport_band(road_km)
     tl_path = "transit_loss.tomato_pct_of_gross_by_band"
-    if not _entry(tl_path).is_null:
+    if scenario.live and scenario.transit_loss_pct is not None:
+        transit = gross * float(scenario.transit_loss_pct) / 100
+        labels.append(f"transit loss: your {scenario.transit_loss_pct:g}%")
+    elif not _entry(tl_path).is_null:
         r = note(
             get_assumption(tl_path)
         )  # real field value: always used (dict keyed by band max_km, or one value)
         pct = r.value[band["max_km"]] if isinstance(r.value, dict) else float(r.value)
         transit = gross * float(pct) / 100
+    elif scenario.live:
+        transit = 0.0
+        labels.append("before transit loss (not entered)")
     elif scenario.transit_loss_pct is None:
         get_assumption(tl_path, allow_treatment=True)  # raises if the treatment is removed
         transit = 0.0
@@ -145,8 +169,19 @@ def net_per_quintal(
         labels.append(f"transport × {scenario.transport_multiplier:g} on band rates ({bands_year})")
         note(get_assumption("transport.per_crate_bands_inr"))
         per_crate_transport = (band["low"] + band["high"]) / 2 * scenario.transport_multiplier  # midpoint
-    crate_hire = float(note(get_assumption("handling.crate_hire_inr_per_crate")).value)
-    if _entry("handling.hamali_inr_per_crate").is_null:
+    if scenario.live:  # D83: the 2015-16 Rs 2 is a hint shown to the farmer, never applied silently
+        if scenario.crate_hire_per_crate is None:
+            crate_hire = 0.0
+            labels.append("before crate hire (not entered)")
+        else:
+            crate_hire = float(scenario.crate_hire_per_crate)
+            labels.append(f"crate hire: your Rs {scenario.crate_hire_per_crate:g}/crate")
+    else:
+        crate_hire = float(note(get_assumption("handling.crate_hire_inr_per_crate")).value)
+    if scenario.live and scenario.hamali_per_crate is not None:
+        hamali = float(scenario.hamali_per_crate)
+        labels.append(f"hamali: your Rs {scenario.hamali_per_crate:g}/crate")
+    elif _entry("handling.hamali_inr_per_crate").is_null:
         get_assumption(
             "handling.hamali_inr_per_crate", allow_treatment=True
         )  # raises if the treatment is removed

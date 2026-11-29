@@ -44,6 +44,7 @@ export function EvidenceView({ t }: { t: T }) {
           {ev.status === "citable" ? t("evCitable") : t("evDraft")}
         </span>
         <h2 className="mt-2 text-xl font-bold text-leaf-900">{t("evidenceHeadline")}</h2>
+        <p className="mt-1 text-sm text-stone-600">{t("evidencePurpose")}</p>
         <p className="text-xs text-stone-600">
           {ev.headline.period?.join(" → ")} · {ev.lockbox}
         </p>

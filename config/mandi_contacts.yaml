@@ -1,0 +1,52 @@
+# Phone numbers a farmer can call from the app (D83). Golden rules 1 and 8 apply:
+# - only numbers printed on an official government page go here, each with that page and the date we checked it;
+# - never a number from a search snippet, a third-party site or memory;
+# - a mandi with no verified number gets the helpline instead, never a guess.
+# To add one: open the official page (district *.nic.in "Officers" page, or the Agmarknet market profile at
+# https://agmarknet.gov.in/viewmarketprofileinputpublic, which a person must open because it has a captcha),
+# copy the office number, and record the page, the page's own date and the day you checked it.
+# Office designations only: no personal names (golden rule 7).
+
+checked: "2026-11-29"
+
+helplines:
+  - id: market_price_helpline
+    en: "Agricultural Marketing Department: market price helpline (free call)"
+    kn: "ಕೃಷಿ ಮಾರಾಟ ಇಲಾಖೆ: ಮಾರುಕಟ್ಟೆ ದರ ಸಹಾಯವಾಣಿ (ಉಚಿತ ಕರೆ)"
+    phone: "18004251552"
+    display: "1800-425-1552"
+    source: "https://krishimaratavahini.karnataka.gov.in/68/toll-free-no:-1800-425-1552-to-disseminate-the-market-information-to-farmers-and-public./kn"
+    source_en: "Krishi Marata Vahini (Karnataka Agricultural Marketing Department)"
+    source_kn: "ಕೃಷಿ ಮಾರಾಟ ವಾಹಿನಿ (ಕೃಷಿ ಮಾರಾಟ ಇಲಾಖೆ)"
+    source_date: null  # the page carries no date
+    checked: "2026-11-29"
+  - id: kisan_call_centre
+    en: "Kisan Call Centre: farming questions (free call)"
+    kn: "ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್: ಕೃಷಿ ಪ್ರಶ್ನೆಗಳು (ಉಚಿತ ಕರೆ)"
+    phone: "18001801551"
+    display: "1800-180-1551"
+    source: "https://mkisan.gov.in/Alpha/images/Detailed%20Writeup%20on%20mKisan.pdf"
+    source_en: "mKisan, Government of India"
+    source_kn: "ಎಂ-ಕಿಸಾನ್, ಭಾರತ ಸರ್ಕಾರ"
+    source_date: null
+    checked: "2026-11-28"  # already in config/storage_public.yaml, checked by the F17 work
+
+mandis:
+  - market: "Kolar"  # name as in config/mandis.yaml and the live price board ("Kolar APMC")
+    en: "Kolar APMC office (Assistant Director / Secretary)"
+    kn: "ಕೋಲಾರ ಎಪಿಎಂಸಿ ಕಚೇರಿ (ಸಹಾಯಕ ನಿರ್ದೇಶಕರು / ಕಾರ್ಯದರ್ಶಿ)"
+    phone: "08152222217"
+    display: "08152-222217"
+    source: "https://kolar.nic.in/en/officers/"
+    source_en: "Kolar district official website, Officers page"
+    source_kn: "ಕೋಲಾರ ಜಿಲ್ಲೆಯ ಅಧಿಕೃತ ಜಾಲತಾಣ, ಅಧಿಕಾರಿಗಳ ಪುಟ"
+    source_date: "2025-03-27"  # "Last Updated" on the page
+    checked: "2026-11-29"
+
+# Looked for and NOT added (29 Nov 2026), so nobody re-adds them from the same weak sources:
+# - Chintamani, Chikkaballapur and other Chikkaballapur-district APMCs: chikkaballapur.nic.in has an expired
+#   TLS certificate; numbers seen only in search snippets / third-party sites are not used.
+# - Bangarpet, Malur, Mulbagal, Srinivasapur: listed on Agmarknet market profiles, which are behind a captcha.
+# - The department's district office list (adddseclist.pdf, 31 Oct 2024) has names and posts but no phones.
+lookup:
+  agmarknet_market_profile: "https://agmarknet.gov.in/viewmarketprofileinputpublic"

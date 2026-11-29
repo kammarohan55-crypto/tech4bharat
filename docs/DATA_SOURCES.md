@@ -175,3 +175,18 @@ states both the loss and the storage period it covers.
   driage; seen only in search snippets of state warehousing guidelines, not read in full) is for milled rice, not
   paddy. The 21 crops with `field_pending` losses keep the v2 grid. Their best source
   is warehouse weight-in / weight-out records with months stored (KSWC/CWC, field visits).
+
+## Farmer phone numbers and cost hints (D83, verified 29 Nov 2026)
+
+- **Phone numbers** live in `config/mandi_contacts.yaml`. Each entry has an official https page, the page's own date and the day it was checked. No personal names are stored. Verified so far:
+  - the Agricultural Marketing Department's free market-price helpline, 1800-425-1552 ([KMV page](https://krishimaratavahini.karnataka.gov.in/68/toll-free-no:-1800-425-1552-to-disseminate-the-market-information-to-farmers-and-public./kn), undated);
+  - the Kisan Call Centre, 1800-180-1551;
+  - the Kolar APMC office, 08152-222217 ([kolar.nic.in Officers](https://kolar.nic.in/en/officers/), "Last Updated: 27.03.2025").
+- **Sources tried that did not work:**
+  - The department's district office list (`adddseclist.pdf`, 31 Oct 2024) has names and posts but no phones. It was downloaded with approval, found unusable and deleted.
+  - chikkaballapur.nic.in has an expired TLS certificate, so it was not used.
+  - The old krishimaratavahini.kar.nic.in portal no longer resolves.
+  - Agmarknet 2.0 market profiles (`/viewmarketprofileinputpublic`) list per-market offices, but sit behind a captcha. A person can look a number up there and add it with its date. Code must not try.
+- **Cost hints** come from `backend/maaru/costs/known.py`, a read-only view of `config/assumptions.yaml`.
+  - New entry: `credit.kcc_interest_annual_pct` = 7%, or 4% with prompt repayment ([PIB, 28 May 2025](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131989), FY 2025-26). This is a crop-loan rate; pledge-loan rates stay to_verify.
+

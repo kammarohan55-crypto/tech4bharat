@@ -217,13 +217,22 @@ class TransportIn(BaseModel):
         return self
 
 
+class SellCostsIn(BaseModel):
+    """The farmer's own selling costs (D83). Each is optional: not entered -> left out and named in the advice."""
+
+    crate_hire: float | None = PField(None, ge=0, le=1000)  # Rs per crate; 0 = own crates
+    hamali: float | None = PField(None, ge=0, le=1000)  # Rs per crate, loading/unloading
+    transit_loss_pct: float | None = PField(None, ge=0, le=100)  # % of the sale lost on the way
+
+
 class CaseIn(BaseModel):
     crop: str
     crates: int | None = None
     transport: TransportIn | None = None
+    sell_costs: SellCostsIn | None = None
     intent: Literal["sell", "store"] = "sell"  # "store" -> F17 store-or-sell branch for storable crops
     storage: StorageCostsIn | None = None
-    commission_pct: float | None = None
+    commission_pct: float | None = PField(None, ge=0, le=30)  # the farmer's own %; None -> left out (D83)
     transport_multiplier: float | None = None  # research backtest only; rejected here (D82)
     lang: str = "en"
     # village_name and owes_trader are personal: they arrive only with the consent answer (resume payload)
@@ -246,12 +255,10 @@ def start_case(body: CaseIn) -> dict:
     import uuid
 
     from maaru.agent.graph import GRAPH
-    from maaru.config import assumptions
 
-    comm_grid = assumptions().entries["mandi_charges.commission_agent_pct_of_gross"].sensitivity
     if body.storage is not None or (
         body.intent == "store"
-        and any(v is not None for v in (body.crates, body.commission_pct, body.transport))
+        and any(v is not None for v in (body.crates, body.commission_pct, body.transport, body.sell_costs))
     ):
         raise HTTPException(422, "Send storage inputs only with the consent answer")
     if body.transport_multiplier is not None:
@@ -260,10 +267,6 @@ def start_case(body: CaseIn) -> dict:
         raise HTTPException(422, "transport_multiplier is research-only; send transport (your cost) or omit it")
     if body.intent == "sell" and body.crates is None:
         raise HTTPException(422, "Sell cases require crates")
-    if body.intent == "sell" and body.commission_pct not in comm_grid:
-        raise HTTPException(
-            422, f"commission_pct must be one of {comm_grid} (not observed yet; a sensitivity value)"
-        )
     cfg = {"configurable": {"thread_id": f"case-{uuid.uuid4().hex[:10]}"}}
     GRAPH.invoke({**body.model_dump(), "case_id": cfg["configurable"]["thread_id"]}, cfg)
     return _graph_out(cfg)
@@ -652,6 +655,22 @@ def storage_crops_list() -> dict:
             if c.get("advise")
         ],
     }
+
+
+@app.get("/costs/known")
+def costs_known(flow: Literal["sell", "store"], crop: str | None = None) -> dict:
+    """What is officially known about each cost the farmer can enter, with source and date (D83)."""
+    from maaru.costs.known import known_costs
+
+    return known_costs(flow, crop)
+
+
+@app.get("/contacts")
+def phone_contacts() -> dict:
+    """Official phone numbers: helplines and mandi offices, each with its source page and checked date (D83)."""
+    from maaru.contacts import contacts
+
+    return contacts()
 
 
 @app.get("/storage/contacts")

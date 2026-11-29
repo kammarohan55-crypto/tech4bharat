@@ -5,6 +5,7 @@ import { StorageCase } from "./StorageCase";
 import { WarehouseRates } from "./WarehouseRates";
 import { MarketOutlook } from "./MarketOutlook";
 import { StorageSources, type GrainStocks, type PolicyEvent } from "./StorageSources";
+import { KnownHint, useKnown } from "./KnownHint";
 
 // F17 Store or sell: every number comes from /api/storage/* (published weekly release + deterministic
 // decision code). Slices that did not pass the pre-registered gates are shown as research only.
@@ -174,6 +175,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
     loss_months: "", interest: "", interest_basis: "per_year", store_place: "", move_cost: "", move_unit: "quintal",
   });
   const [adv, setAdv] = useState<Advice | null>(null);
+  const known = useKnown("store", crop || undefined); // D83: cited figures shown beside each field, never auto-filled
   const [askErr, setAskErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -334,6 +336,15 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
           <div className="mt-2 grid grid-cols-2 items-end gap-2">
             {field("offer", t("storeOffer"))}
             {pick("offer_unit", UNITS, "storePerUnit")}
+            <div className="col-span-2 -mt-1 rounded-lg bg-leaf-50 px-2.5 py-1.5 text-[11px] text-stone-700">
+              {t("knownOffer")} {dayOf(o.base_week, lang)}: <b>{inr(o.base_price)} {t("perQuintalShort")}</b> · {t("knownOfferSrc")}
+              <span className="mt-1 flex">
+                <button type="button" onClick={() => setForm((f) => ({ ...f, offer: String(Math.round(o.base_price)), offer_unit: "quintal" }))}
+                  className="min-h-9 rounded-lg bg-white px-2.5 text-[11px] font-semibold text-leaf-900 ring-1 ring-leaf-700">
+                  {t("useThis")} {inr(o.base_price)}
+                </button>
+              </span>
+            </div>
             {field("quantity", t("storeQuantity"))}
             {pick("quantity_unit", UNITS, "storeUnit")}
             {usesBag && field("bag_kg", t("storeBagKg"))}
@@ -342,24 +353,35 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
             {pick("rent_unit", UNITS, "storePerUnit")}
             {pick("rent_period", [["month", "perMonth"], ["year", "perYear"], ["one_time", "oneTime"]], "storeRentPeriod")}
             {form.rent_period === "one_time" ? field("rent_months", t("storeMonthsStored")) : <span />}
+            <div className="col-span-2 -mt-1 text-[11px] text-stone-600">
+              <p>{t(known.rent?.lookup === "cwc" ? "knownRentCwc" : "knownRentNone")}</p>
+              {known.rent?.farmer_rebate_pct != null && (
+                <p>{t("knownRebate")} {known.rent.farmer_rebate_pct}% ({known.rent.farmer_rebate_dated}).</p>
+              )}
+              <WarehouseRates key={`tariffs-${crop}`} crop={crop} t={t}
+                onUse={(v) => setForm((f) => ({ ...f, rent: v.toFixed(2), rent_unit: "quintal", rent_period: "month" }))} />
+            </div>
             {field("loss", t("storeLoss"))}
             {pick("loss_basis", [["per_month", "perMonth"], ["total", "lossTotal"]], "storeLossBasis")}
             {form.loss_basis === "total" && field("loss_months", t("storeMonthsStored"))}
             {form.loss_basis === "total" && <span />}
+            <KnownHint h={known.loss} lang={lang} t={t} onUse={(v) => setForm((f) => ({ ...f, loss: String(v), loss_basis: "per_month" }))} />
             {field("interest", t("storeInterest"))}
             {pick("interest_basis", [["per_year", "perYear"], ["per_month", "perMonth"]], "storeInterestBasis")}
+            <KnownHint h={known.interest} lang={lang} t={t} onUse={(v) => setForm((f) => ({ ...f, interest: String(v), interest_basis: "per_year" }))} />
+            <p className="col-span-2 -mt-1 text-[11px] text-stone-600">{t("knownNoneLoan")}</p>
             {pick("store_place", [["", "storePlaceAsk"], ["home", "storePlaceHome"], ["warehouse", "storePlaceWarehouse"]], "storePlace")}
             {form.store_place === "warehouse" ? field("move_cost", t("storeMoveCost")) : <span />}
             {form.store_place === "warehouse" && pick("move_unit", UNITS, "storePerUnit")}
             {form.store_place === "warehouse" && <span />}
             {field("commission", t("storeCommission"))}
             {field("cash", t("storeCashDays"))}
+            <KnownHint h={known.commission} lang={lang} t={t} />
           </div>
           <button onClick={ask} disabled={busy} className="mt-3 min-h-12 w-full rounded-2xl bg-leaf-900 font-semibold text-white disabled:opacity-70">
             {busy ? t("storeWorking") : t("storeAsk")}
           </button>
           {askErr && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{askErr}</p>}
-          <WarehouseRates key={`tariffs-${crop}`} crop={crop} t={t} />
           <StorageCase key={crop} crop={crop} t={t} lang={lang} inputs={inputs} />
           {adv && (
             <div ref={resultRef} className="mt-3 space-y-2 scroll-mt-4" aria-live="polite">

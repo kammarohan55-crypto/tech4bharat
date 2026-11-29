@@ -36,6 +36,7 @@ class Case(TypedDict, total=False):
     village_name: str
     commission_pct: float
     transport: dict | None  # the farmer's own vehicle charge (D82); None = not included, labelled
+    sell_costs: dict | None  # the farmer's own crate hire / hamali / transit loss (D83); None = left out, named
     lang: str
     owes_trader: bool | None
     consent: bool
@@ -91,7 +92,8 @@ def locate_node(s: Case) -> Case:
 
 
 def decide_node(s: Case) -> Case:
-    o = options_for(s["crop"], s["village"], s["commission_pct"], transport=s.get("transport"))
+    o = options_for(s["crop"], s["village"], s.get("commission_pct"), transport=s.get("transport"),
+                    costs=s.get("sell_costs"))
     if s.get("owes_trader"):
         from maaru.agent.credit import credit_options
 
