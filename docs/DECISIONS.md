@@ -122,6 +122,10 @@
 - **Rule (a):** 0 holds.
 - **Rule (b):** positive for 16/22 crops (dry chillies +37%, onion +8%; one year).
 - **Outcome:** no slice is enabled, because development gates failed and the lockbox only switches off. Any change now (for example LightGBM alone, or enabling the seasonal rule) is a new version, and needs a fresh live record. | `reports/storage/20261127T111722Z_lockbox/`, protocol v3 |
+| D82 | **Transport is the farmer's own number, never assumed (29 Nov 2026). Narrows D61 for live advice.**
+- **Selling (café case):** order is the farmer's entered vehicle cost (per crate, per quintal, or per km × road km × one or both ways ÷ crates per trip; no default for the return trip) > current field quotes (D61) > nothing. With nothing entered, transport is **left out and labelled** "before transport (not entered)". The sentence then gives the per-crate trip cost that would cancel the farther mandi's lead, computed by code from the two net prices. The stale 2015-16 band rates × multiplier stay **only in the research backtest**; `/cases` now refuses `transport_multiplier`.
+- **Storing (Store tab and store case):** the farmer says where they will store. At home, the extra trip is 0. In a warehouse, the trip and loading cost is the farmer's (`move_cost`); without it the cost is missing and gains are withheld. Transport to the mandi at sale is excluded and labelled, because it is the same now or later.
+- **Why:** no current official farm-to-mandi tariff exists (D61), and a guessed rate can flip which mandi wins. | `backend/maaru/costs/net.py`, `agent/options.py`, `holdsell/advice.py`, tests `test_net_transport_farmer.py`, `test_holdsell_decide.py::test_warehouse_trip_is_never_assumed`, `test_agent.py::test_live_sell_case_never_uses_the_stale_transport_bands` |
 
 ### 28 November · F17 research extensions
 

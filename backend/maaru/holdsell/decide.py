@@ -168,6 +168,6 @@ def decide(
         "net_now": net_now(ref, c),
         "chosen": best,
         "windows": rows,
-        "excluded_costs": ["transport", "hamali (equal now and later at the same mandi)"],
+        "excluded_costs": ["transport and hamali to the mandi when you sell (the same now or later)"],
         "cost_labels": list(c.labels),
     }

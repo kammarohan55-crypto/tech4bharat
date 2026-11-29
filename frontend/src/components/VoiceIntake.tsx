@@ -32,6 +32,9 @@ async function toWav(blob: Blob): Promise<Blob> {
   return new Blob([view], { type: "audio/wav" });
 }
 
+// An error message already in the farmer's language (anything else, e.g. a network error, gets a generic one).
+class Shown extends Error {}
+
 export function VoiceIntake({ t, lang }: { t: T; lang: Lang }) {
   const [state, setState] = useState<"idle" | "recording" | "working">("idle");
   const [out, setOut] = useState<Out | null>(null);
@@ -55,15 +58,16 @@ export function VoiceIntake({ t, lang }: { t: T; lang: Lang }) {
     setOut(null);
     setErr("");
     p.then(async (r) => {
-      if (r.status === 503) throw new Error(t("intakeUnavailable"));
-      if (!r.ok) throw new Error((await r.json()).detail ?? r.statusText);
+      if (r.status === 503) throw new Shown(t("intakeUnavailable"));
+      if (r.status === 413) throw new Shown(t("intakeTooLong"));
+      if (!r.ok) throw new Shown(t("intakeFailed"));
       return r.json();
     })
       .then((d: Out) => {
         setOut(d);
         speak(d.readback);
       })
-      .catch((e) => setErr(e instanceof Error ? e.message : String(e)))
+      .catch((e) => setErr(e instanceof Shown ? e.message : t("intakeFailed")))
       .finally(() => setState("idle"));
   };
 

@@ -90,6 +90,9 @@ def advise(
     loss_months: float | None = None,
     interest_pct: float | None = None,
     interest_basis: str = "per_month",
+    store_place: str | None = None,
+    move_cost: float | None = None,
+    move_unit: U.Unit = "quintal",
 ) -> dict:
     """`out` = outlook(crop). Raises ValueError for inputs that cannot be converted (bag without bag_kg)."""
     one_time = rent is not None and rent_period == "one_time"
@@ -107,7 +110,19 @@ def advise(
     intr = U.interest_per_month(interest_pct, interest_basis) if interest_pct is not None else None  # type: ignore[arg-type]
     qty_q = U.to_quintals(quantity, quantity_unit, bag_kg) if quantity is not None else None
 
+    # D82: storing in a warehouse means an extra trip and loading/unloading that selling now does not; at home
+    # there is no extra trip. Not stated -> unknown (gains withheld), never assumed to be zero.
+    move_q = None
+    if store_place == "home":
+        move_q = 0.0
+    elif store_place == "warehouse" and move_cost is not None:
+        move_q = U.price_per_quintal(move_cost, move_unit, bag_kg)
+    fixed += move_q or 0.0
     given = {"commission": commission_pct, "rent": rent_m, "loss": loss, "interest": intr}
+    if store_place is None:
+        given["store_place"] = None
+    elif store_place == "warehouse":
+        given["store_transport"] = move_q
     missing = [k for k, v in given.items() if v is None]
     costs = Costs(
         commission=(commission_pct or 0) / 100,
@@ -168,6 +183,8 @@ def advise(
         "one_time_charge_per_q": fixed if one_time else None,
         "loss_per_month": loss,
         "interest_per_month": intr,
+        "store_place": store_place,
+        "move_cost_per_q": move_q,
         "missing_costs": missing,
         **res,
         "issued_at": out["issued_at"],

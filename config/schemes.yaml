@@ -64,8 +64,8 @@ schemes:
     name_kn: ಪಿಎಂ ಕಿಸಾನ್ ಮಾನ್-ಧನ್ ಯೋಜನೆ (ಪಿಂಚಣಿ)
     summary_en: A voluntary pension scheme for small and marginal farmers for old age.
     summary_kn: ಸಣ್ಣ ಮತ್ತು ಅತಿ ಸಣ್ಣ ರೈತರಿಗೆ ವೃದ್ಧಾಪ್ಯಕ್ಕಾಗಿ ಸ್ವಯಂಪ್ರೇರಿತ ಪಿಂಚಣಿ ಯೋಜನೆ.
-    url: https://maandhan.in/
-    unverified_note: "2026-11-07: maandhan.in is a Government of India (Ministry of Labour) site but its home page no longer mentions the Kisan pension; myscheme /schemes/pm-kmy is a 404. Hidden until a human confirms the scheme is open."
+    url: https://pmkmy.gov.in/scheme/pmkmy
+    unverified_note: "2026-11-29: scheme is active (PIB factsheet Sep 2026: 24,96,252 enrolments to 6 Feb 2026; enrol free at a Common Service Centre). But the official portal pmkmy.gov.in fails with an invalid TLS certificate (ERR_CERT_COMMON_NAME_INVALID) and maandhan.in/scheme/pmkmy returns 404, so no safe official link exists today. Hidden until one does."
 
   - id: enam
     category: selling

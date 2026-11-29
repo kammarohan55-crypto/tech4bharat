@@ -23,7 +23,16 @@ const card = "rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100";
 
 export function CaseConsole({ t, lang, openStore }: { t: T; lang: Lang; openStore: () => void }) {
   const [crops, setCrops] = useState<{ name: string; kn: string }[]>([]);
-  const [form, setForm] = useState<{ crop: string; crates: number; village_name: string; commission_pct: number | null; transport_multiplier: number; owes_trader: boolean }>({ crop: "Tomato", crates: 0, village_name: "", commission_pct: null, transport_multiplier: 1, owes_trader: false });
+  const [form, setForm] = useState<{ crop: string; crates: number; village_name: string; commission_pct: number | null; owes_trader: boolean; tr_basis: string; tr_amount: string; tr_crates: string; tr_both: string }>({ crop: "Tomato", crates: 0, village_name: "", commission_pct: null, owes_trader: false, tr_basis: "", tr_amount: "", tr_crates: "", tr_both: "" });
+  // The farmer's own vehicle charge (D82). Empty = transport is left out and the advice says so; nothing is assumed.
+  const transport = () => {
+    const amount = Number(form.tr_amount);
+    if (!form.tr_basis || !(amount > 0)) return null;
+    if (form.tr_basis !== "per_km") return { amount, basis: form.tr_basis };
+    if (!(Number(form.tr_crates) > 0) || !form.tr_both) return null;
+    return { amount, basis: "per_km", crates_per_trip: Math.round(Number(form.tr_crates)), both_ways: form.tr_both === "both" };
+  };
+  const trIncomplete = form.tr_basis !== "" && transport() === null;
   const [c, setC] = useState<CaseOut | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -98,13 +107,53 @@ export function CaseConsole({ t, lang, openStore }: { t: T; lang: Lang; openStor
                 ))}
               </select>
             </label>
+            <fieldset className="rounded-xl border border-stone-200 p-3">
+              <legend className="px-1 text-sm">{t("trTitle")}</legend>
+              <p className="text-xs text-stone-600">{t("trHelp")}</p>
+              <label className="mt-2 block text-sm">
+                {t("trBasis")}
+                <select value={form.tr_basis} onChange={(e) => setForm({ ...form, tr_basis: e.target.value })}
+                  className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2">
+                  <option value="">{t("trNotKnown")}</option>
+                  <option value="per_crate">{t("trPerCrate")}</option>
+                  <option value="per_quintal">{t("trPerQuintal")}</option>
+                  <option value="per_km">{t("trPerKm")}</option>
+                </select>
+              </label>
+              {form.tr_basis && (
+                <label className="mt-2 block text-sm">
+                  {t("trAmount")}
+                  <input inputMode="decimal" value={form.tr_amount} onChange={(e) => setForm({ ...form, tr_amount: e.target.value })}
+                    className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2" />
+                </label>
+              )}
+              {form.tr_basis === "per_km" && (
+                <div className="mt-2 grid grid-cols-2 items-end gap-2">
+                  <label className="block text-sm">
+                    {t("trCratesPerTrip")}
+                    <input inputMode="numeric" value={form.tr_crates} onChange={(e) => setForm({ ...form, tr_crates: e.target.value })}
+                      className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2" />
+                  </label>
+                  <label className="block text-sm">
+                    {t("trLegs")}
+                    <select value={form.tr_both} onChange={(e) => setForm({ ...form, tr_both: e.target.value })}
+                      className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2">
+                      <option value="">—</option>
+                      <option value="one">{t("trOneWay")}</option>
+                      <option value="both">{t("trBothWays")}</option>
+                    </select>
+                  </label>
+                </div>
+              )}
+              {trIncomplete && <p className="mt-2 text-xs text-amber-800">{t("trIncomplete")}</p>}
+            </fieldset>
             <label className="flex min-h-11 cursor-pointer items-center gap-3 py-1">
               <input type="checkbox" className="h-6 w-6 shrink-0 accent-current" checked={form.owes_trader} onChange={(e) => setForm({ ...form, owes_trader: e.target.checked })} />
               {t("owesTrader")}
             </label>
             <button
-              disabled={busy || !form.village_name || !form.crates || form.commission_pct === null}
-              onClick={() => call("/api/cases", { crop: form.crop, crates: form.crates, commission_pct: form.commission_pct, transport_multiplier: form.transport_multiplier, lang })}
+              disabled={busy || !form.village_name || !form.crates || form.commission_pct === null || trIncomplete}
+              onClick={() => call("/api/cases", { crop: form.crop, crates: form.crates, commission_pct: form.commission_pct, transport: transport(), lang })}
               className={`${btn} w-full bg-leaf-900 text-white`}
             >
               {t("start")}
@@ -116,7 +165,7 @@ export function CaseConsole({ t, lang, openStore }: { t: T; lang: Lang; openStor
 
       {w?.gate === "consent" && (
         <section className={card}>
-          <p className="text-sm text-stone-700">{w.ask}</p>
+          <p className="text-sm text-stone-700">{t("caseConsent")}</p>
           <div className="mt-3 flex gap-2">
             <button disabled={busy} onClick={() => resume({ consent: true, village_name: form.village_name, owes_trader: form.owes_trader })} className={`${btn} bg-leaf-900 text-white`}>
               {t("yes")}

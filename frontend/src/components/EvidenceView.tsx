@@ -40,7 +40,9 @@ export function EvidenceView({ t }: { t: T }) {
   return (
     <div className="space-y-4">
       <section className={box}>
-        <span className="rounded-full bg-turmeric-100 px-2 py-0.5 text-[11px] font-medium">{ev.status}</span>
+        <span className="rounded-full bg-turmeric-100 px-2 py-0.5 text-[11px] font-medium">
+          {ev.status === "citable" ? t("evCitable") : t("evDraft")}
+        </span>
         <h2 className="mt-2 text-xl font-bold text-leaf-900">{t("evidenceHeadline")}</h2>
         <p className="text-xs text-stone-600">
           {ev.headline.period?.join(" → ")} · {ev.lockbox}
@@ -49,11 +51,11 @@ export function EvidenceView({ t }: { t: T }) {
           <table className="w-full min-w-[320px] text-left text-xs">
             <thead className="text-stone-600">
               <tr>
-                <th className="py-1">Transport ×</th>
-                <th>MM − home (mean, 95% CI)</th>
-                <th>Bad outcomes: price board / MM</th>
-                <th>MM − price board</th>
-                <th>Failed trips MM / board</th>
+                <th className="py-1">{t("evTransportX")}</th>
+                <th>{t("evMmVsHome")} (95% CI)</th>
+                <th>{t("evBadOutcomes")}</th>
+                <th>{t("evMmVsBoard")}</th>
+                <th>{t("evFailedTrips")}</th>
               </tr>
             </thead>
             <tbody>
@@ -84,10 +86,10 @@ export function EvidenceView({ t }: { t: T }) {
         <table className="w-full text-left text-xs">
           <thead className="text-stone-600">
             <tr>
-              <th className="py-1">Days ahead</th>
-              <th>Forecast error</th>
-              <th>"Tomorrow = today"</th>
-              <th>Range coverage</th>
+              <th className="py-1">{t("evDaysAhead")}</th>
+              <th>{t("evForecastError")}</th>
+              <th>{t("evPersistence")}</th>
+              <th>{t("evRangeCoverage")}</th>
             </tr>
           </thead>
           <tbody>
@@ -103,7 +105,7 @@ export function EvidenceView({ t }: { t: T }) {
         </table>
         {ev.glut && (
           <p className="mt-2 text-xs">
-            Glut warning AUC {ev.glut.auc} · Brier {ev.glut.brier} (base-rate {ev.glut.brier_climatology})
+            {t("evGlut")} AUC {ev.glut.auc} · Brier {ev.glut.brier} ({t("evBaseRate")} {ev.glut.brier_climatology})
           </p>
         )}
         <p className="mt-2 text-xs text-stone-600">

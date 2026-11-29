@@ -1,0 +1,46 @@
+[
+  {
+    "event": "tur_urad_stock_limits_2023",
+    "crop": "tur",
+    "direct": true,
+    "source": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1929525",
+    "first_week": "2023-06-05",
+    "prior_years": 21,
+    "actual_log_change": 0.08776153077069004,
+    "seasonal_log_change": -0.014078329840806703,
+    "excess_log_change": 0.10183986061149675
+  },
+  {
+    "event": "tur_urad_stock_limits_2023",
+    "crop": "black_gram",
+    "direct": true,
+    "source": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1929525",
+    "first_week": "2023-06-05",
+    "prior_years": 19,
+    "actual_log_change": 0.035598847259210586,
+    "seasonal_log_change": -0.008259161802449455,
+    "excess_log_change": 0.04385800906166004
+  },
+  {
+    "event": "white_rice_export_2023",
+    "crop": "paddy",
+    "direct": false,
+    "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1941139",
+    "first_week": "2023-07-24",
+    "prior_years": 21,
+    "actual_log_change": 0.05159532911771869,
+    "seasonal_log_change": 0.008751532033834053,
+    "excess_log_change": 0.04284379708388464
+  },
+  {
+    "event": "onion_export_duty_2025",
+    "crop": "onion",
+    "direct": true,
+    "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2114060",
+    "first_week": "2025-03-24",
+    "prior_years": 22,
+    "actual_log_change": 0.05146857008748551,
+    "seasonal_log_change": -0.06732347403226191,
+    "excess_log_change": 0.11879204411974742
+  }
+]

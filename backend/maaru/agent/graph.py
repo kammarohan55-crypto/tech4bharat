@@ -35,7 +35,7 @@ class Case(TypedDict, total=False):
     crates: int
     village_name: str
     commission_pct: float
-    transport_multiplier: float
+    transport: dict | None  # the farmer's own vehicle charge (D82); None = not included, labelled
     lang: str
     owes_trader: bool | None
     consent: bool
@@ -91,7 +91,7 @@ def locate_node(s: Case) -> Case:
 
 
 def decide_node(s: Case) -> Case:
-    o = options_for(s["crop"], s["village"], s["commission_pct"], s["transport_multiplier"])
+    o = options_for(s["crop"], s["village"], s["commission_pct"], transport=s.get("transport"))
     if s.get("owes_trader"):
         from maaru.agent.credit import credit_options
 
@@ -200,8 +200,11 @@ def _storage_still_available(s: Case) -> bool:
         current = outlook(previous["crop"])
     except NoRelease:
         return False
-    return (current["issued_at"] == previous["issued_at"] and not current.get("guards")
-            and current["slices"].get(str(s["storage_choice"]["h"])) == "enabled")
+    return (
+        current["issued_at"] == previous["issued_at"]
+        and not current.get("guards")
+        and current["slices"].get(str(s["storage_choice"]["h"])) == "enabled"
+    )
 
 
 def storage_act_node(s: Case) -> Case:
@@ -212,8 +215,13 @@ def storage_act_node(s: Case) -> Case:
     if not _storage_still_available(s):
         return {"status": "ended: storage outlook changed"}
     ans = interrupt(
-        {"gate": "money", "kind": "warehouse_reservation", "quantity_q": qty, "crop": adv["crop"],
-         "ask": f"Reserve warehouse space for {qty:g} quintals of {adv['crop']}? (MOCK)"}
+        {
+            "gate": "money",
+            "kind": "warehouse_reservation",
+            "quantity_q": qty,
+            "crop": adv["crop"],
+            "ask": f"Reserve warehouse space for {qty:g} quintals of {adv['crop']}? (MOCK)",
+        }
     )
     approvals = s.get("approvals", []) + [
         {"gate": "money", "action": "warehouse_reservation", "approved": ans.get("approve") is True}
@@ -240,8 +248,14 @@ def storage_pledge_node(s: Case) -> Case:
     adv = s["storage_advice"]
     if not _storage_still_available(s):
         return {"status": "ended: storage outlook changed"}
-    ans = interrupt({"gate": "money", "kind": "pledge_loan_draft", "crop": adv["crop"],
-                     "ask": f"Draft a pledge loan on the stored {adv['crop']}? (MOCK, nothing is submitted)"})
+    ans = interrupt(
+        {
+            "gate": "money",
+            "kind": "pledge_loan_draft",
+            "crop": adv["crop"],
+            "ask": f"Draft a pledge loan on the stored {adv['crop']}? (MOCK, nothing is submitted)",
+        }
+    )
     ok = ans.get("approve") is True
     approvals = s["approvals"] + [{"gate": "money", "action": "pledge_loan_draft", "approved": ok}]
     actions = list(s["actions"])
@@ -266,7 +280,16 @@ def build_graph(checkpointer=None):
         g.add_node(name, fn)
     g.add_node("storage_pledge", storage_pledge_node)
     g.add_edge(START, "consent")
-    g.add_conditional_edges("consent", lambda s: END if not s.get("consent") else "storage" if s.get("intent") == "store" and not s.get("village_name") else "locate")
+    g.add_conditional_edges(
+        "consent",
+        lambda s: (
+            END
+            if not s.get("consent")
+            else "storage"
+            if s.get("intent") == "store" and not s.get("village_name")
+            else "locate"
+        ),
+    )
     g.add_conditional_edges(
         "locate",
         lambda s: END if not s.get("village") else "storage" if s.get("intent") == "store" else "decide",

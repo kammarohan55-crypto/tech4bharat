@@ -119,6 +119,9 @@ def test_event_study_excludes_later_years_and_sparse_windows():
     assert original["prior_years"] == 5
     df.loc[df.week >= "2024-01-01", "log_index"] = 999
     assert result(df) == original
+    # tur notification: Fri 2 Jun 2023, 21:14 IST. Its week (Mon 29 May) holds post-news days: never the base.
+    df.loc[df.week == "2023-05-29", "log_index"] = 999
+    assert result(df) == original
     df.loc[df.week == "2023-06-12", "log_index"] = np.nan
     assert result(df)["actual_log_change"] is None
 

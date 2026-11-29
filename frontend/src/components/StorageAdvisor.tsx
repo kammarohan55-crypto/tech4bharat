@@ -57,8 +57,8 @@ const DRV: Record<string, [StringKey, string][]> = {
   water: [["drvWater", "storage_pct"]], rain: [["drvRain", "sw_dep_pct"]], msp: [["drvMsp", "vs_msp_pct"]],
   price: [["drvPrice", "vs_52w_pct"], ["drvPrice13", "vs_13w_pct"]], arrivals: [["drvArrivals", "arrivals_4w_pct"]],
 };
-const COST_FIELD: Record<string, "commission" | "rent" | "loss" | "interest"> = { commission: "commission", rent: "rent", loss: "loss", interest: "interest" };
-const COST_NAME: Record<string, StringKey> = { commission: "costCommission", rent: "costRent", loss: "costLoss", interest: "costInterest" };
+const COST_FIELD: Record<string, "commission" | "rent" | "loss" | "interest" | "store_place" | "move_cost"> = { commission: "commission", rent: "rent", loss: "loss", interest: "interest", store_place: "store_place", store_transport: "move_cost" };
+const COST_NAME: Record<string, StringKey> = { commission: "costCommission", rent: "costRent", loss: "costLoss", interest: "costInterest", store_place: "costStorePlace", store_transport: "costStoreTransport" };
 
 // Driver card from API values + kn/en templates (no LLM text). Returns null when a family that should carry a
 // number has none, so a card never states a direction without the evidence behind it.
@@ -171,7 +171,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
   const [form, setForm] = useState({
     offer: "", offer_unit: "quintal", quantity: "", quantity_unit: "quintal", bag_kg: "", cash: "", commission: "",
     rent: "", rent_unit: "quintal", rent_period: "month", rent_months: "", loss: "", loss_basis: "per_month",
-    loss_months: "", interest: "", interest_basis: "per_year",
+    loss_months: "", interest: "", interest_basis: "per_year", store_place: "", move_cost: "", move_unit: "quintal",
   });
   const [adv, setAdv] = useState<Advice | null>(null);
   const [askErr, setAskErr] = useState<string | null>(null);
@@ -219,6 +219,8 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
       rent: num(form.rent), rent_unit: form.rent_unit, rent_period: form.rent_period, rent_months: num(form.rent_months),
       loss_pct: num(form.loss), loss_basis: form.loss_basis, loss_months: num(form.loss_months),
       interest_pct: num(form.interest), interest_basis: form.interest_basis,
+      store_place: form.store_place || null, move_cost: form.store_place === "warehouse" ? num(form.move_cost) : null,
+      move_unit: form.move_unit,
     };
   };
   const ask = async () => {
@@ -346,6 +348,10 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
             {form.loss_basis === "total" && <span />}
             {field("interest", t("storeInterest"))}
             {pick("interest_basis", [["per_year", "perYear"], ["per_month", "perMonth"]], "storeInterestBasis")}
+            {pick("store_place", [["", "storePlaceAsk"], ["home", "storePlaceHome"], ["warehouse", "storePlaceWarehouse"]], "storePlace")}
+            {form.store_place === "warehouse" ? field("move_cost", t("storeMoveCost")) : <span />}
+            {form.store_place === "warehouse" && pick("move_unit", UNITS, "storePerUnit")}
+            {form.store_place === "warehouse" && <span />}
             {field("commission", t("storeCommission"))}
             {field("cash", t("storeCashDays"))}
           </div>
@@ -373,6 +379,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
                   </li>
                 ))}
               </ul>
+              <p className="text-[11px] text-stone-600">{t("storeExcludedSell")}</p>
               <p className="text-[11px] text-stone-600">{t("storePrototype")}</p>
             </div>
           )}

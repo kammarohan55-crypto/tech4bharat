@@ -212,3 +212,16 @@ On 29 November the final audit verified the 52-week comparison gate, full four-w
 ### 29 November · Gemini and Sarvam availability
 
 The local F17 site rotates requests across three independently configured Gemini projects and three Sarvam accounts. All six passed a short live request. The local production server recovered from a simulated worker crash in an isolated drill. The [work log](../work.md) records the checks and the [production setup](../README.md#run-it-in-production) covers teammate installation.
+
+### 29 November · Review of the continued branch, farmer-entered transport (D82)
+
+- **Data from the two ZIPs:** they were extracted into subfolders, so the app could not see 220 files. The files were copied into place. Verified: 13,485 files match their recorded hashes, 0 mismatches. The 27 Nov predictions were kept as `*.orig-27nov.parquet`.
+- **Transport (D82):** selling and warehouse storage now use only the farmer's own cost. Unknown means left out and labelled, never guessed. A browser test at 360 px, in Kannada and English, found and fixed a server check that still demanded the old multiplier.
+- **Smaller fixes:**
+  - the CWC office diary was labelled as a KSWC directory;
+  - voice and photo errors and the case consent question now appear in Kannada;
+  - the Evidence page headings are now in Kannada.
+- **Policy study:** the base week was the news week itself, which already includes days after the announcement. It now uses the last full week before the news. Rerun: [`20261129T173254+0530_policy_studies`](../reports/storage/20261129T173254+0530_policy_studies/results.json). The onion excess change flips from −0.062 to +0.119 log points, so these single-event comparisons stay descriptive only.
+- **Tests:** backend 266 passed, ruff clean; frontend 6 passed, tsc clean, production build OK.
+- **Open (owner's call):** the 1-day price-age rule leaves the café sale advice empty on most days in the Kolar pilot area. On 29 Nov the newest Kolar and Chintamani tomato prices were 3–4 days old.
+

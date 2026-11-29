@@ -6,7 +6,10 @@ Every input comes from config/assumptions.yaml via `get_assumption`. Unknown val
   ("before hamali", "before transit loss") so it can't be shown as a full net; once field data fills
   them, the real values are always deducted;
 * a null with neither (onion transport, storage, solo transport) makes the function refuse.
-The transport multiplier must be one of the declared grid values (transport.multiplier_sensitivity).
+Transport, in order (D82): the farmer's own entered cost > current field quotes (D61) > in live advice
+(`live=True`) nothing: transport is EXCLUDED and labelled "before transport (not entered)". Only the
+research backtest uses the stale band rates, scaled by a multiplier on the declared grid
+(transport.multiplier_sensitivity).
 Unit conversions happen only in maaru.costs.units.
 """
 
@@ -21,9 +24,12 @@ from maaru.data.crops import load_crops
 
 @dataclass(frozen=True)
 class Scenario:
-    transport_multiplier: float
+    transport_multiplier: float | None = None  # backtest only: scales the stale band rates
     commission_pct: float | None = None  # sensitivity value for the null commission assumption
     transit_loss_pct: float | None = None  # None -> excluded (break-even mode), labelled
+    transport_per_crate: float | None = None  # the farmer's own cost to THIS mandi, Rs/crate (D82)
+    transport_label: str | None = None  # how the farmer stated it, e.g. "your Rs 18/km, one way"
+    live: bool = False  # live farmer advice: never fall back to the stale band rates
 
 
 @dataclass
@@ -81,7 +87,7 @@ def net_per_quintal(
         return r
 
     grid = get_assumption("transport.multiplier_sensitivity").value
-    if scenario.transport_multiplier not in grid:
+    if scenario.transport_multiplier is not None and scenario.transport_multiplier not in grid:
         raise ValueError(f"transport_multiplier must be one of {grid} (declared grid)")
     bands_year = _entry("transport.per_crate_bands_inr").year
 
@@ -122,10 +128,20 @@ def net_per_quintal(
     if crate_label and crate_label not in labels:
         labels.append(crate_label)
     fq = field_transport(road_km, crop)
-    if fq:  # current real quotes win; the multiplier grid only scales the stale bands
+    if scenario.transport_per_crate is not None:  # the farmer's own cost always wins (D82)
+        if scenario.transport_per_crate < 0:
+            raise ValueError("transport_per_crate must be >= 0")
+        per_crate_transport = float(scenario.transport_per_crate)
+        labels.append(scenario.transport_label or "transport: your cost")
+    elif fq:  # current real quotes; the multiplier grid only scales the stale bands
         per_crate_transport = fq["median"]
         labels.append(fq["label"])
+    elif scenario.live:  # live advice never uses the stale rates: leave transport out, say so
+        per_crate_transport = 0.0
+        labels.append("before transport (not entered)")
     else:
+        if scenario.transport_multiplier is None:
+            raise ValueError("transport_multiplier is required for the stale band rates (backtest)")
         labels.append(f"transport × {scenario.transport_multiplier:g} on band rates ({bands_year})")
         note(get_assumption("transport.per_crate_bands_inr"))
         per_crate_transport = (band["low"] + band["high"]) / 2 * scenario.transport_multiplier  # midpoint

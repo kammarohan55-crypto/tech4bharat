@@ -21,6 +21,9 @@ type Out = {
 };
 type Village = { village_id: string; name: string; name_kn: string | null; kind?: string };
 
+// An error message already in the farmer's language (anything else, e.g. a network error, gets a generic one).
+class Shown extends Error {}
+
 export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
   const [q, setQ] = useState("");
   const [hits, setHits] = useState<Village[]>([]);
@@ -49,10 +52,12 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
     if (village) fd.append("village_id", village.village_id);
     try {
       const r = await fetch("/api/quality/photo", { method: "POST", body: fd });
-      if (!r.ok) throw new Error((await r.json()).detail ?? r.statusText);
+      if (r.status === 413) throw new Shown(t("photoTooBig"));
+      if (r.status === 400) throw new Shown(t("photoNotImage"));
+      if (!r.ok) throw new Shown(t("photoFailed"));
       setOut(await r.json());
     } catch (e) {
-      setErr(String((e as Error).message));
+      setErr(e instanceof Shown ? e.message : t("photoFailed"));
     } finally {
       setBusy(false);
     }

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import difflib
 import json
+from dataclasses import replace
 from datetime import date
 
 import yaml
@@ -39,7 +40,10 @@ def match_village(name: str) -> dict:
     if len(exact) == 1:
         return {"match": exact[0], "candidates": []}
     if exact:  # same name in several places: towns first, then let the farmer pick
-        return {"match": None, "candidates": sorted(exact, key=lambda v: v["kind"] not in ("town", "city"))[:3]}
+        return {
+            "match": None,
+            "candidates": sorted(exact, key=lambda v: v["kind"] not in ("town", "city"))[:3],
+        }
     starts = [v for v in vs if v["name"].lower().startswith(q.lower())]
     close = difflib.get_close_matches(q, [v["name"] for v in vs], n=3, cutoff=0.75)
     cands = sorted(starts, key=lambda v: (v["kind"] not in ("town", "city"), len(v["name"])))[:3]
@@ -47,8 +51,37 @@ def match_village(name: str) -> dict:
     return {"match": None, "candidates": cands}
 
 
+def farmer_transport_per_crate(transport: dict | None, crop: str, road_km: float) -> tuple[float, str] | None:
+    """The farmer's own transport cost for a mandi `road_km` away, in Rs/crate (D82), or None if not entered.
+    per_crate / per_quintal: the same charge to every mandi, as the farmer stated it.
+    per_km: rate x road km (x 2 if the farmer said the vehicle is paid both ways) / crates per trip."""
+    if not transport:
+        return None
+    from maaru.costs.units import crates_per_quintal
+
+    amt, basis = float(transport["amount"]), transport["basis"]
+    if basis == "per_crate":
+        return amt, f"transport: your Rs {amt:g}/crate"
+    if basis == "per_quintal":
+        cpq, _ = crates_per_quintal(crop)
+        return amt / cpq, f"transport: your Rs {amt:g}/quintal"
+    if basis == "per_km":
+        legs = 2 if transport["both_ways"] else 1
+        per_crate = amt * road_km * legs / int(transport["crates_per_trip"])
+        way = "both ways" if legs == 2 else "one way"
+        return (
+            per_crate,
+            f"transport: your Rs {amt:g}/km, {way}, {int(transport['crates_per_trip'])} crates/trip",
+        )
+    raise ValueError(f"unknown transport basis {basis!r}")
+
+
 def options_for(
-    crop: str, village: dict, commission_pct: float, transport_multiplier: float, today: date | None = None
+    crop: str,
+    village: dict,
+    commission_pct: float,
+    today: date | None = None,
+    transport: dict | None = None,
 ) -> dict:
     mandis = [
         m
@@ -80,7 +113,7 @@ def options_for(
 
     cov = pd.read_csv(sorted((REPO_ROOT / "reports" / "data").glob("coverage_*.csv"))[-1])
     eligible = set(cov[(cov["commodity"] == crop) & cov["eligible"]]["market"])
-    sc = Scenario(transport_multiplier=transport_multiplier, commission_pct=commission_pct)
+    base = Scenario(commission_pct=commission_pct, live=True)
     opts, skipped = [], []
     for m in mandis:
         km = dist.get(m["market"])
@@ -104,6 +137,8 @@ def options_for(
                 }
             )
             continue
+        ft = farmer_transport_per_crate(transport, crop, km)
+        sc = base if ft is None else replace(base, transport_per_crate=ft[0], transport_label=ft[1])
         res = net_per_quintal(crop, r["modal_price"], km, sc)
         per_crate = inr_per_crate(res.net_per_quintal, crop)
         opts.append({"mandi": m["market"], "live_market_name": r["market"], "name_matched": True, "road_km": km,
@@ -112,17 +147,34 @@ def options_for(
                      "components": res.components, "labels": res.labels, "source": r["source"]})  # fmt: skip
     opts.sort(key=lambda o: (-o["net_per_quintal"], o["road_km"]))  # tie -> nearer mandi first
     home = min(opts, key=lambda o: o["road_km"]) if opts else None
+    # D82: with no vehicle cost entered, the farther mandi's lead is before transport. Say how much MORE per crate
+    # its trip may cost than the trip to the nearest mandi before the lead is gone. Computed here; templates copy it.
+    best, be = (opts[0] if opts else None), None
+    if not transport and best and home and best is not home and None not in (best["net_per_crate"], home["net_per_crate"]):
+        be = round(best["net_per_crate"] - home["net_per_crate"], 2)
     out = {"crop": crop, "village": village["name"], "fetched_at": ref.fetched_at, "options": opts[:3], "home": home,
            "compared": {"variety": variety, "grade": grade}, "commission_assumed_pct": commission_pct,
+           "transport_entered": bool(transport), "extra_transport_break_even_per_crate": be,
             "skipped": skipped, "basis": "latest real mandi prices (no forecast range yet)"}  # fmt: skip
     return json.loads(dumps(out))  # plain JSON types only (the case checkpointer can't store numpy numbers)
 
 
 def _caveat(o: dict, lang: str) -> str:
     c = o.get("commission_assumed_pct")
+    t = o.get("transport_entered", True)
+    be = o.get("extra_transport_break_even_per_crate")
+    best, home = (o.get("options") or [{}])[0].get("mandi"), (o.get("home") or {}).get("mandi")
     if lang == "kn":
-        return f" (ಹಮಾಲಿ ಮತ್ತು ಸಾಗಣೆ ನಷ್ಟ ಕಳೆಯುವ ಮೊದಲು; ಕಮಿಷನ್ {c}% ಊಹೆ, ಇನ್ನೂ ತಿಳಿದಿಲ್ಲ)"
-    return f" (before hamali and transit loss; commission {c}% assumed, not yet known)"
+        tr = "" if t else "; ವಾಹನ ಖರ್ಚು ಸೇರಿಸಿಲ್ಲ, ದೂರದ ಮಂಡಿಗೆ ಹೆಚ್ಚು ಖರ್ಚಾಗುತ್ತದೆ"
+        if not t and be is not None:
+            tr += f"; {best} ಗೆ ಹೋಗುವ ವಾಹನ ಖರ್ಚು {home} ಗಿಂತ ಒಂದು ಕ್ರೇಟ್‌ಗೆ ₹{be} ಗಿಂತ ಕಡಿಮೆ ಹೆಚ್ಚಿದ್ದರೆ ಮಾತ್ರ ಅದು ಲಾಭ"
+        tr += "" if t else "; ನಿಮ್ಮ ವಾಹನ ಖರ್ಚು ಹಾಕಿ"
+        return f" (ಹಮಾಲಿ ಮತ್ತು ಸಾಗಣೆ ನಷ್ಟ ಕಳೆಯುವ ಮೊದಲು; ಕಮಿಷನ್ {c}% ಊಹೆ, ಇನ್ನೂ ತಿಳಿದಿಲ್ಲ{tr})"
+    tr = "" if t else "; transport NOT included, and farther mandis cost more to reach"
+    if not t and be is not None:
+        tr += f"; {best} is better only if its trip costs less than ₹{be} per crate more than the trip to {home}"
+    tr += "" if t else "; enter your vehicle charge"
+    return f" (before hamali and transit loss; commission {c}% assumed, not yet known{tr})"
 
 
 def explain(o: dict, lang: str = "en") -> str:

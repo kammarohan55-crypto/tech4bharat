@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-07T11:15:43+00:00",
+  "checked_at": "2026-11-29T11:48:20+00:00",
   "passed": 17,
   "total": 19,
   "results": [
@@ -43,11 +43,12 @@
     },
     {
       "id": "pm_kmy",
-      "url": "https://maandhan.in/",
-      "status": 200,
-      "final_url": "https://maandhan.in/",
-      "title": "Maandhan",
+      "url": "https://pmkmy.gov.in/scheme/pmkmy",
+      "status": null,
+      "final_url": null,
+      "title": null,
       "official_host": false,
+      "error": "ConnectError",
       "ok": false
     },
     {
@@ -137,7 +138,7 @@
       "url": "https://raitamitra.karnataka.gov.in/",
       "status": 200,
       "final_url": "https://raitamitra.karnataka.gov.in/",
-      "title": "\u0c95\u0cc3\u0cb7\u0cbf \u0c87\u0cb2\u0cbe\u0c96\u0cc6 - Index",
+      "title": "\u0cae\u0cc1\u0c96\u0caa\u0cc1\u0c9f | \u0c95\u0cc3\u0cb7\u0cbf \u0c87\u0cb2\u0cbe\u0c96\u0cc6 | \u0c95\u0cb0\u0ccd\u0ca8\u0cbe\u0c9f\u0c95 \u0cb8\u0cb0\u0ccd\u0c95\u0cbe\u0cb0",
       "official_host": true,
       "ok": true
     },

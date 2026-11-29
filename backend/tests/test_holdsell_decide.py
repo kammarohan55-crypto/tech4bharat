@@ -127,8 +127,14 @@ def test_calibration_uses_only_matured_past_outcomes_and_fixes_coverage():
 
 def test_one_time_charge_is_paid_in_full_for_short_holds_and_blocks_longer_ones():
     # Rs 60/q one-time for 6 months: a 1-month hold still pays all 60 (not 60/6)
-    c = Costs(commission=0.0, loss_per_month=0.0, rent_per_month=0.0, interest_per_month=0.0,
-              fixed_per_q=60.0, paid_months=6)
+    c = Costs(
+        commission=0.0,
+        loss_per_month=0.0,
+        rent_per_month=0.0,
+        interest_per_month=0.0,
+        fixed_per_q=60.0,
+        paid_months=6,
+    )
     assert gain(2430, 2400, 1, c) == pytest.approx(-30.0)
     w = [
         {"h": 1, "days_to_window": 30, "p10": 2430, "p50": 2500, "p90": 2600},
@@ -180,7 +186,14 @@ def test_advice_withholds_gains_when_a_cost_is_missing(tmp_path, monkeypatch):
 
     _fake_release(tmp_path, monkeypatch)
     c = TestClient(app)
-    full = {"crop": "paddy", "commission_pct": 0, "rent": 10, "loss_pct": 0, "interest_pct": 0}
+    full = {
+        "crop": "paddy",
+        "commission_pct": 0,
+        "rent": 10,
+        "loss_pct": 0,
+        "interest_pct": 0,
+        "store_place": "home",
+    }
     full["quantity"] = 20
     ok = c.post("/storage/advice", json=full).json()
     assert ok["state"] == "HOLD" and ok["windows"][0]["gain_p10_total"] == pytest.approx(3800.0)
@@ -198,7 +211,14 @@ def test_offer_gets_the_forecast_change_not_index_rupees(monkeypatch):
 
     _fake_release(None, monkeypatch)  # index 2400 -> P10 2600 (+8.33%)
     c = TestClient(app)
-    full = {"crop": "paddy", "commission_pct": 0, "rent": 0, "loss_pct": 0, "interest_pct": 0}
+    full = {
+        "crop": "paddy",
+        "commission_pct": 0,
+        "rent": 0,
+        "loss_pct": 0,
+        "interest_pct": 0,
+        "store_place": "home",
+    }
     r = c.post("/storage/advice", json={**full, "offer": 1200}).json()  # a mandi/grade at half the index
     assert r["windows"][0]["p10"] == pytest.approx(1300.0)  # 1200 x 2600/2400, not the index's Rs 2600
     assert r["windows"][0]["gain_p10"] == pytest.approx(100.0)
@@ -250,3 +270,21 @@ def test_walk_forward_trains_only_on_labels_matured_before_each_fold():
 
     E.walk_forward(rows, spy, end="2017-06-30")
     assert seen and all(tmax < tmin for tmax, tmin in seen)
+
+
+def test_warehouse_trip_is_never_assumed(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from maaru.api.main import app
+
+    _fake_release(None, monkeypatch)
+    c = TestClient(app)
+    base = {"crop": "paddy", "commission_pct": 0, "rent": 10, "loss_pct": 0, "interest_pct": 0}
+    unknown = c.post("/storage/advice", json=base).json()  # place not stated -> unknown, gains withheld
+    assert "store_place" in unknown["missing_costs"] and unknown["windows"][0]["gain_p10"] is None
+    wh = c.post("/storage/advice", json={**base, "store_place": "warehouse"}).json()
+    assert "store_transport" in wh["missing_costs"] and wh["state"] == "NEEDS_COSTS"
+    paid = c.post("/storage/advice", json={**base, "store_place": "warehouse", "move_cost": 40}).json()
+    home = c.post("/storage/advice", json={**base, "store_place": "home"}).json()
+    assert paid["missing_costs"] == [] and home["missing_costs"] == []
+    assert paid["windows"][0]["gain_p10"] == pytest.approx(home["windows"][0]["gain_p10"] - 40)

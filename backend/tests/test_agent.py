@@ -56,7 +56,6 @@ def start():
             "crop": "Tomato",
             "crates": 50,
             "commission_pct": 5,
-            "transport_multiplier": 1.0,
         },
         cfg,
     )
@@ -181,7 +180,6 @@ def test_case_survives_restart(tmp_path):
     assert G.GRAPH.get_state(cfg).next  # moved on to the money gate
 
 
-
 # ---- F17 store-or-sell branch (release below is a TEST FIXTURE) ----
 REL = {
     "issued_at": "2026-11-26T00:00:00+00:00",
@@ -191,15 +189,36 @@ REL = {
             "slices": {"1": "enabled", "3": "research"},
             "guards": [],
             "windows": [
-                {"h": 1, "days_to_window": 30, "window_start": "2026-12-28", "window_end": "2027-01-24",
-                 "p10": 2600.0, "p50": 2700.0, "p90": 2800.0},
-                {"h": 3, "days_to_window": 92, "window_start": "2027-03-01", "window_end": "2027-03-28",
-                 "p10": 2500.0, "p50": 2800.0, "p90": 3000.0},
+                {
+                    "h": 1,
+                    "days_to_window": 30,
+                    "window_start": "2026-12-28",
+                    "window_end": "2027-01-24",
+                    "p10": 2600.0,
+                    "p50": 2700.0,
+                    "p90": 2800.0,
+                },
+                {
+                    "h": 3,
+                    "days_to_window": 92,
+                    "window_start": "2027-03-01",
+                    "window_end": "2027-03-28",
+                    "p10": 2500.0,
+                    "p50": 2800.0,
+                    "p90": 3000.0,
+                },
             ],
         }
     },
 }
-COSTS = {"commission_pct": 0, "rent": 10, "loss_pct": 0, "interest_pct": 0, "quantity": 20}
+COSTS = {
+    "commission_pct": 0,
+    "rent": 10,
+    "loss_pct": 0,
+    "interest_pct": 0,
+    "quantity": 20,
+    "store_place": "home",
+}
 
 
 def start_store(storage, monkeypatch):
@@ -210,8 +229,14 @@ def start_store(storage, monkeypatch):
     monkeypatch.setattr(advice, "release", lambda: json.loads(json.dumps(REL)))
     cfg = {"configurable": {"thread_id": f"s-{uuid.uuid4().hex[:6]}"}}
     G.GRAPH.invoke(
-        {"case_id": cfg["configurable"]["thread_id"], "crop": "Paddy(Dhan)(Common)", "crates": 0,
-         "commission_pct": 5, "transport_multiplier": 1.0, "intent": "store", "storage": storage},
+        {
+            "case_id": cfg["configurable"]["thread_id"],
+            "crop": "Paddy(Dhan)(Common)",
+            "crates": 0,
+            "commission_pct": 5,
+            "intent": "store",
+            "storage": storage,
+        },
         cfg,
     )
     G.GRAPH.invoke(Command(resume={"consent": True, "village_name": "FixtureHalli"}), cfg)
@@ -270,11 +295,22 @@ def test_storage_http_case_sends_costs_only_after_consent(monkeypatch):
 
     monkeypatch.setattr(advice, "release", lambda: REL)
     client = TestClient(app)
-    assert client.post("/cases", json={"intent": "store", "crop": "paddy", "storage": COSTS}).status_code == 422
-    assert client.post("/cases", json={
-        "crop": "Tomato", "intent": "sell", "crates": 2, "commission_pct": 5,
-        "transport_multiplier": 1, "storage": COSTS,
-    }).status_code == 422
+    assert (
+        client.post("/cases", json={"intent": "store", "crop": "paddy", "storage": COSTS}).status_code == 422
+    )
+    assert (
+        client.post(
+            "/cases",
+            json={
+                "crop": "Tomato",
+                "intent": "sell",
+                "crates": 2,
+                "commission_pct": 5,
+                "storage": COSTS,
+            },
+        ).status_code
+        == 422
+    )
     case = client.post("/cases", json={"intent": "store", "crop": "paddy", "lang": "kn"}).json()
     assert case["waiting_for"]["gate"] == "consent" and not case["state"].get("storage")
     url = f"/cases/{case['case_id']}/resume"
@@ -320,6 +356,25 @@ def test_http_retry_does_not_approve_next_financial_action(monkeypatch):
     pledge = client.post(url, json=approved).json()
     assert pledge["waiting_for"]["kind"] == "pledge_loan_draft"
     retry = client.post(url, json=approved).json()
-    assert retry["waiting_for"] == pledge["waiting_for"] and retry["state"]["actions"] == pledge["state"]["actions"]
+    assert (
+        retry["waiting_for"] == pledge["waiting_for"]
+        and retry["state"]["actions"] == pledge["state"]["actions"]
+    )
     done = client.post(url, json={"gate_id": pledge["waiting_for"]["gate_id"], "approve": False}).json()
     assert [a["kind"] for a in done["state"]["actions"]] == ["warehouse_booking"]
+
+
+def test_live_sell_case_never_uses_the_stale_transport_bands():
+    """D82: the café form sends no multiplier. Without a vehicle cost the advice says transport is left out;
+    an old-style multiplier is refused instead of being silently applied."""
+    from fastapi.testclient import TestClient
+
+    from maaru.api.main import app
+
+    client = TestClient(app)
+    base = {"crop": "Tomato", "intent": "sell", "crates": 20, "commission_pct": 5, "lang": "en"}
+    assert client.post("/cases", json={**base, "transport_multiplier": 1}).status_code == 422
+    bad = {"amount": 18, "basis": "per_km", "crates_per_trip": 100}  # one way or both ways not said
+    assert client.post("/cases", json={**base, "transport": bad}).status_code == 422
+    case = client.post("/cases", json=base)
+    assert case.status_code == 200 and case.json()["waiting_for"]["gate"] == "consent"

@@ -63,7 +63,10 @@ def central_pool(crop):
 
 
 def change(index, monday):
-    base = index.get(monday - pd.Timedelta(weeks=1), np.nan)
+    # Base = the last full week BEFORE the news week (monday - 2 weeks). The news week (monday - 1 week)
+    # already holds post-announcement days, so using it would hide part of the reaction. Prior years use
+    # the same offset, so the seasonal comparison is like for like.
+    base = index.get(monday - pd.Timedelta(weeks=2), np.nan)
     observed = index.reindex(pd.date_range(monday, periods=WINDOW_WEEKS, freq="W-MON")).dropna()
     if len(observed) != WINDOW_WEEKS or not np.isfinite(base):
         return None

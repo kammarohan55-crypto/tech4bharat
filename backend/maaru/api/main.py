@@ -166,7 +166,7 @@ def schemes_directory() -> dict:
 
 from typing import Literal  # noqa: E402
 
-from pydantic import BaseModel  # noqa: E402
+from pydantic import BaseModel, model_validator  # noqa: E402
 from pydantic import Field as PField  # noqa: E402
 
 from maaru.integrations.mocks import MOCKS  # noqa: E402
@@ -196,15 +196,35 @@ class StorageCostsIn(BaseModel):
     loss_months: float | None = PField(None, gt=0)
     interest_pct: float | None = PField(None, ge=0)
     interest_basis: Literal["per_month", "per_year"] = "per_month"
+    store_place: Literal["home", "warehouse"] | None = None  # D82: warehouse -> extra trip and loading
+    move_cost: float | None = PField(None, ge=0)  # transport + loading to the store and back, farmer's own
+    move_unit: UnitIn = "quintal"
+
+
+class TransportIn(BaseModel):
+    """The farmer's own vehicle charge (D82). Not personal data. per_km needs crates per trip and whether the
+    vehicle is paid one way or both ways (no default: we never assume a return trip)."""
+
+    amount: float = PField(gt=0, le=100000)
+    basis: Literal["per_crate", "per_quintal", "per_km"]
+    crates_per_trip: int | None = PField(None, gt=0, le=10000)
+    both_ways: bool | None = None
+
+    @model_validator(mode="after")
+    def _per_km_needs_load(self):
+        if self.basis == "per_km" and (self.crates_per_trip is None or self.both_ways is None):
+            raise ValueError("per_km needs crates_per_trip and both_ways")
+        return self
 
 
 class CaseIn(BaseModel):
     crop: str
     crates: int | None = None
+    transport: TransportIn | None = None
     intent: Literal["sell", "store"] = "sell"  # "store" -> F17 store-or-sell branch for storable crops
     storage: StorageCostsIn | None = None
     commission_pct: float | None = None
-    transport_multiplier: float | None = None
+    transport_multiplier: float | None = None  # research backtest only; rejected here (D82)
     lang: str = "en"
     # village_name and owes_trader are personal: they arrive only with the consent answer (resume payload)
 
@@ -231,11 +251,15 @@ def start_case(body: CaseIn) -> dict:
     comm_grid = assumptions().entries["mandi_charges.commission_agent_pct_of_gross"].sensitivity
     if body.storage is not None or (
         body.intent == "store"
-        and any(v is not None for v in (body.crates, body.commission_pct, body.transport_multiplier))
+        and any(v is not None for v in (body.crates, body.commission_pct, body.transport))
     ):
         raise HTTPException(422, "Send storage inputs only with the consent answer")
-    if body.intent == "sell" and (body.crates is None or body.transport_multiplier is None):
-        raise HTTPException(422, "Sell cases require crates and transport_multiplier")
+    if body.transport_multiplier is not None:
+        # D82: live advice never scales the stale 2015-16 transport bands. Send the farmer's own vehicle cost
+        # (`transport`) or leave it out: the advice then says transport is not included.
+        raise HTTPException(422, "transport_multiplier is research-only; send transport (your cost) or omit it")
+    if body.intent == "sell" and body.crates is None:
+        raise HTTPException(422, "Sell cases require crates")
     if body.intent == "sell" and body.commission_pct not in comm_grid:
         raise HTTPException(
             422, f"commission_pct must be one of {comm_grid} (not observed yet; a sensitivity value)"
@@ -271,7 +295,11 @@ def _resume_case(case_id: str, answer: dict) -> dict:
         if gate.value["gate"] == "money" and answer.get("gate_id") != gate.id:
             raise HTTPException(422, "Approve the displayed money step using its gate_id")
     if "storage" in answer:
-        if snap.next != ("consent",) or snap.values.get("intent") != "store" or answer.get("consent") is not True:
+        if (
+            snap.next != ("consent",)
+            or snap.values.get("intent") != "store"
+            or answer.get("consent") is not True
+        ):
             raise HTTPException(422, "Storage inputs require the storage consent step")
         from pydantic import ValidationError
 
@@ -366,7 +394,8 @@ def evidence_summary() -> dict:
     val = sorted((rep / "data").glob("validation_*.json"))
     v = load(val[-1]) if val else {}
     head = [
-        s for s in (mm or {}).get("scenarios", [])
+        s
+        for s in (mm or {}).get("scenarios", [])
         if s.get("commission_pct") in (5, "5", "5.0") and s.get("risk_tolerance") in (0, "0", "0.0")
     ]
     return {
@@ -447,7 +476,9 @@ async def intake_audio(
     if len(audio) > 5_000_000:
         raise HTTPException(413, "audio too large (keep it under 30 seconds)")
     try:
-        heard = await run_in_threadpool(stt, audio, file.filename or "audio.wav", file.content_type or "audio/wav")
+        heard = await run_in_threadpool(
+            stt, audio, file.filename or "audio.wav", file.content_type or "audio/wav"
+        )
     except SpeechError as exc:
         raise HTTPException(503, str(exc)) from None
     intake = await run_in_threadpool(_intake, heard["transcript"], lang)
@@ -631,8 +662,9 @@ def storage_contacts() -> dict:
 
 
 @app.get("/storage/market")
-def storage_market(crop: str, market: str | None = None, variety: str | None = None,
-                   release: str | None = None) -> dict:
+def storage_market(
+    crop: str, market: str | None = None, variety: str | None = None, release: str | None = None
+) -> dict:
     from maaru.holdsell import market as markets
     from maaru.holdsell.advice import NoRelease
 
