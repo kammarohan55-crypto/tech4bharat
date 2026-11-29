@@ -149283,15 +149283,279 @@
       "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '21/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=859"
     },
     {
+      "path": "data/raw/s3/live_2026-11-28T074342Z/karnataka_sorted_commodity_keyword_offset_0000000.json",
+      "source_id": "S3",
+      "url_or_page": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=1000&filters%5Bstate.keyword%5D=Karnataka&sort%5Bcommodity.keyword%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T07:43:42+00:00",
+      "downloaded_by": "code",
+      "sha256": "6ae531c44a14850cec31363bb562de23585a7e00d2ee2c7bfd30742a56654858",
+      "bytes": 23202,
+      "rows": 53,
+      "notes": "filters={'state.keyword': 'Karnataka'} sort={'commodity.keyword': 'asc'} offset=0 total_reported=53"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T074342Z/karnataka_27_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=27%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T07:43:43+00:00",
+      "downloaded_by": "code",
+      "sha256": "6d4d4e90a1cefcd2df1c8a12c435779ce771ed6d2a57bb7a200fd9c922ff2d3a",
+      "bytes": 23346,
+      "rows": 48,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '27/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=48"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T074342Z/karnataka_26_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=26%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T07:43:45+00:00",
+      "downloaded_by": "code",
+      "sha256": "fb563a69e39bb3bb2ad8902698d3ffe15cbb161362445c76241dc48ce22f367b",
+      "bytes": 210588,
+      "rows": 502,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '26/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=502"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T074342Z/karnataka_25_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=25%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T07:43:46+00:00",
+      "downloaded_by": "code",
+      "sha256": "4ac80663d520a1fb055b96f9e1ecc5c73242d78dbebd74fe9219c502e41b6d32",
+      "bytes": 325092,
+      "rows": 779,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '25/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=779"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T074342Z/karnataka_24_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=24%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T07:43:47+00:00",
+      "downloaded_by": "code",
+      "sha256": "f39ae6d06f2436db8f51950f65a11b7d256f9e5612a2d737de395e5f3d699148",
+      "bytes": 340331,
+      "rows": 815,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '24/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=815"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T074342Z/karnataka_23_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=23%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T07:43:49+00:00",
+      "downloaded_by": "code",
+      "sha256": "00b11b0f75c9d5887ba8875d8329ebb1922a4e51f87966487a15b6576a01c6c8",
+      "bytes": 392978,
+      "rows": 942,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '23/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=942"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T074342Z/karnataka_22_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=22%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T07:43:50+00:00",
+      "downloaded_by": "code",
+      "sha256": "0fa8b33dfec4d7b8348c7f9283d6974f18607d016dd212171a1b8d0ee3ae025e",
+      "bytes": 125238,
+      "rows": 296,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '22/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=296"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T074342Z/karnataka_21_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=21%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T07:43:51+00:00",
+      "downloaded_by": "code",
+      "sha256": "db6539e84da643c4f98305fa681d05a8c4374ac4136dc525dcdb7814ce9ec449",
+      "bytes": 358682,
+      "rows": 859,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '21/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=859"
+    },
+    {
+      "path": "data/raw/s3/live_2026-11-28T090131Z/karnataka_sorted_commodity_keyword_offset_0000000.json",
+      "source_id": "S3",
+      "url_or_page": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=1000&filters%5Bstate.keyword%5D=Karnataka&sort%5Bcommodity.keyword%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T09:01:32+00:00",
+      "downloaded_by": "code",
+      "sha256": "24c78c6f5a6ae56a43a66986398efc46cec5f698019e731dacd48beda3be3afe",
+      "bytes": 26659,
+      "rows": 62,
+      "notes": "filters={'state.keyword': 'Karnataka'} sort={'commodity.keyword': 'asc'} offset=0 total_reported=62"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T090131Z/karnataka_27_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=27%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T09:01:33+00:00",
+      "downloaded_by": "code",
+      "sha256": "6d4d4e90a1cefcd2df1c8a12c435779ce771ed6d2a57bb7a200fd9c922ff2d3a",
+      "bytes": 23346,
+      "rows": 48,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '27/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=48"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T090131Z/karnataka_26_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=26%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T09:01:35+00:00",
+      "downloaded_by": "code",
+      "sha256": "02561b558d26a1cf7ad42ae8428f2d9f65ae67346cce1e1d259307074565a0e8",
+      "bytes": 210588,
+      "rows": 502,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '26/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=502"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T090131Z/karnataka_25_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=25%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T09:01:37+00:00",
+      "downloaded_by": "code",
+      "sha256": "4ac80663d520a1fb055b96f9e1ecc5c73242d78dbebd74fe9219c502e41b6d32",
+      "bytes": 325092,
+      "rows": 779,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '25/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=779"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T090131Z/karnataka_24_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=24%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T09:01:38+00:00",
+      "downloaded_by": "code",
+      "sha256": "d2711c5041f08b47c9de0dbfd86b253633d0314509cb3e8bb70f0367bfe233c6",
+      "bytes": 340331,
+      "rows": 815,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '24/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=815"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T090131Z/karnataka_23_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=23%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T09:01:40+00:00",
+      "downloaded_by": "code",
+      "sha256": "7bb313d78b52486e0596bfa966b86ac1bced13401daec2b0578cbc3622cf2fb1",
+      "bytes": 392978,
+      "rows": 942,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '23/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=942"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T090131Z/karnataka_22_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=22%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T09:01:41+00:00",
+      "downloaded_by": "code",
+      "sha256": "7ec820a57a093bb6be4670c2e1f550a9db235691e372c51271e842b92a4ab37e",
+      "bytes": 125238,
+      "rows": 296,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '22/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=296"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T090131Z/karnataka_21_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=21%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T09:01:42+00:00",
+      "downloaded_by": "code",
+      "sha256": "58d2f40e907bd6e22c8a4ba7c78e6ce824f9d8f163597f6ec18a94b0169e4a03",
+      "bytes": 358682,
+      "rows": 859,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '21/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=859"
+    },
+    {
+      "path": "data/raw/s3/live_2026-11-28T134322Z/karnataka_sorted_commodity_keyword_offset_0000000.json",
+      "source_id": "S3",
+      "url_or_page": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=1000&filters%5Bstate.keyword%5D=Karnataka&sort%5Bcommodity.keyword%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T13:43:24+00:00",
+      "downloaded_by": "code",
+      "sha256": "b1891128f4761f7326edd1365ffa54f94b0a077296d1c953d007bb9cb97b9ced",
+      "bytes": 60592,
+      "rows": 152,
+      "notes": "filters={'state.keyword': 'Karnataka'} sort={'commodity.keyword': 'asc'} offset=0 total_reported=152"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T134322Z/karnataka_27_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=27%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T13:43:24+00:00",
+      "downloaded_by": "code",
+      "sha256": "6d4d4e90a1cefcd2df1c8a12c435779ce771ed6d2a57bb7a200fd9c922ff2d3a",
+      "bytes": 23346,
+      "rows": 48,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '27/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=48"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T134322Z/karnataka_26_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=26%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T13:43:26+00:00",
+      "downloaded_by": "code",
+      "sha256": "02561b558d26a1cf7ad42ae8428f2d9f65ae67346cce1e1d259307074565a0e8",
+      "bytes": 210588,
+      "rows": 502,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '26/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=502"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T134322Z/karnataka_25_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=25%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T13:43:27+00:00",
+      "downloaded_by": "code",
+      "sha256": "8a0198b8ef1ca700ceb4e50f5dd4702b8c910b459e65aa74a7fc73acd40a156a",
+      "bytes": 325092,
+      "rows": 779,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '25/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=779"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T134322Z/karnataka_24_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=24%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T13:43:28+00:00",
+      "downloaded_by": "code",
+      "sha256": "144576077c9b43291e6874a718396de8feaff7dfd428b12cca7a26ef1952c2ef",
+      "bytes": 340331,
+      "rows": 815,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '24/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=815"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T134322Z/karnataka_23_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=23%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T13:43:29+00:00",
+      "downloaded_by": "code",
+      "sha256": "7bb313d78b52486e0596bfa966b86ac1bced13401daec2b0578cbc3622cf2fb1",
+      "bytes": 392978,
+      "rows": 942,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '23/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=942"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T134322Z/karnataka_22_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=22%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T13:43:30+00:00",
+      "downloaded_by": "code",
+      "sha256": "c1a2b1dbc4fd9fe4373743000ae41132e3c1a97bf4f556fac67bcc791174dc19",
+      "bytes": 125238,
+      "rows": 296,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '22/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=296"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T134322Z/karnataka_21_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=21%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T13:43:33+00:00",
+      "downloaded_by": "code",
+      "sha256": "db6539e84da643c4f98305fa681d05a8c4374ac4136dc525dcdb7814ce9ec449",
+      "bytes": 358682,
+      "rows": 859,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '21/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=859"
+    },
+    {
       "path": "data/raw/des_apy/2026-11-28/crop_production.csv",
       "source_id": "DES-APY",
       "url_or_page": "https://raw.githubusercontent.com/ankitaS11/Crop-Yield-Prediction-in-India-using-ML/master/crop_production.csv",
       "downloaded_at": "2026-11-28T13:12:54+00:00",
       "downloaded_by": "code",
       "sha256": "5b2637058ca4aff2ef7c0e0f2f391bca712300d082693b585f489871fd91d520",
-      "notes": "Mirror used only for validation against the authenticated OGD API.",
       "bytes": 15316741,
-      "rows": 246091
+      "rows": 246091,
+      "notes": "Mirror used only for validation against the authenticated OGD API."
     },
     {
       "path": "data/raw/des_apy/2026-11-28/ogd_karnataka_rice_0000.json",
@@ -149300,9 +149564,9 @@
       "downloaded_at": "2026-11-28T13:28:01+00:00",
       "downloaded_by": "code",
       "sha256": "ecdd8b68261a3ae647bb0fb65a6464c37ae394a6ba4e8027f290ebaff1e03a09",
-      "notes": "Official DES OGD records for Karnataka Rice. Offset 0.",
       "bytes": 254297,
-      "rows": 1000
+      "rows": 1000,
+      "notes": "Official DES OGD records for Karnataka Rice. Offset 0."
     },
     {
       "path": "data/raw/des_apy/2026-11-28/ogd_karnataka_rice_1000.json",
@@ -149311,9 +149575,9 @@
       "downloaded_at": "2026-11-28T13:28:01+00:00",
       "downloaded_by": "code",
       "sha256": "52e15f20f68f55728239fa87788535a1e192c944156ee4da2869caddbccfe2b5",
-      "notes": "Official DES OGD records for Karnataka Rice. Offset 1000.",
       "bytes": 50983,
-      "rows": 195
+      "rows": 195,
+      "notes": "Official DES OGD records for Karnataka Rice. Offset 1000."
     },
     {
       "path": "data/raw/fci/2026-11-28/dfpd_2026_01_quarterly.pdf",
@@ -149322,9 +149586,9 @@
       "downloaded_at": "2026-11-28T13:12:45+00:00",
       "downloaded_by": "code",
       "sha256": "1ca4934cfae1d796fe7d3b22e69d8a83d001ad93e7beb347627c544af8469401",
-      "notes": "DFPD quarterly wheat and rice actuals and norms in lakh tonnes.",
       "bytes": 135650,
-      "rows": 25
+      "rows": 25,
+      "notes": "DFPD quarterly wheat and rice actuals and norms in lakh tonnes."
     },
     {
       "path": "data/raw/fci/2026-11-28/fci_stock_listing.html",
@@ -149333,9 +149597,9 @@
       "downloaded_at": "2026-11-28T13:12:46+00:00",
       "downloaded_by": "code",
       "sha256": "2c0bbc76451dc489f1acee8b4e7e358b6a3256649cb40f2a840f84e773a524b2",
-      "notes": "HTML snapshot of a paginated stock register, including Karnataka.",
       "bytes": 214761,
-      "rows": 10
+      "rows": 10,
+      "notes": "HTML snapshot of a paginated stock register, including Karnataka."
     },
     {
       "path": "data/raw/fci/2026-11-28/foodgrain_sep2022.pdf",
@@ -149344,9 +149608,9 @@
       "downloaded_at": "2026-11-28T13:27:13+00:00",
       "downloaded_by": "code",
       "sha256": "15c57bb3ac3d77fcbf5072d79e09e1291a84b023f4f48075746a113ce8e1fad6",
-      "notes": "Original September 2022 bulletin. Monthly central pool table.",
       "bytes": 8001069,
-      "rows": 46
+      "rows": 46,
+      "notes": "Original September 2022 bulletin. Monthly central pool table."
     },
     {
       "path": "data/raw/fci/2026-11-28/foodgrain_may2023.pdf",
@@ -149355,9 +149619,9 @@
       "downloaded_at": "2026-11-28T13:29:02+00:00",
       "downloaded_by": "code",
       "sha256": "be22555f60660931c4c8319180118fabee2e942a5fd46c361250c3401501fba0",
-      "notes": "Original May 2023 bulletin. Monthly central pool table.",
       "bytes": 8154524,
-      "rows": 42
+      "rows": 42,
+      "notes": "Original May 2023 bulletin. Monthly central pool table."
     },
     {
       "path": "data/raw/fci/2026-11-28/foodgrain_may2024.pdf",
@@ -149366,9 +149630,449 @@
       "downloaded_at": "2026-11-28T13:29:49+00:00",
       "downloaded_by": "code",
       "sha256": "83ce5a212af5579d5e4f2f811eb2bb153e6cdcf23103b46041de7bd478dcc626",
-      "notes": "Original May 2024 bulletin. Monthly central pool table.",
       "bytes": 8104940,
-      "rows": 42
+      "rows": 42,
+      "notes": "Original May 2024 bulletin. Monthly central pool table."
+    },
+    {
+      "path": "data/raw/s3/live_2026-11-28T144337Z/karnataka_sorted_commodity_keyword_offset_0000000.json",
+      "source_id": "S3",
+      "url_or_page": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=1000&filters%5Bstate.keyword%5D=Karnataka&sort%5Bcommodity.keyword%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T14:43:38+00:00",
+      "downloaded_by": "code",
+      "sha256": "b1891128f4761f7326edd1365ffa54f94b0a077296d1c953d007bb9cb97b9ced",
+      "bytes": 60592,
+      "rows": 152,
+      "notes": "filters={'state.keyword': 'Karnataka'} sort={'commodity.keyword': 'asc'} offset=0 total_reported=152"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T144337Z/karnataka_27_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=27%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T14:43:39+00:00",
+      "downloaded_by": "code",
+      "sha256": "6d4d4e90a1cefcd2df1c8a12c435779ce771ed6d2a57bb7a200fd9c922ff2d3a",
+      "bytes": 23346,
+      "rows": 48,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '27/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=48"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T144337Z/karnataka_26_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=26%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T14:43:40+00:00",
+      "downloaded_by": "code",
+      "sha256": "02561b558d26a1cf7ad42ae8428f2d9f65ae67346cce1e1d259307074565a0e8",
+      "bytes": 210588,
+      "rows": 502,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '26/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=502"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T144337Z/karnataka_25_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=25%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T14:43:41+00:00",
+      "downloaded_by": "code",
+      "sha256": "2bfb072b6f579649d47f72a9b87c6ac41ca44d3f9230212e577a9e953a51ae21",
+      "bytes": 325092,
+      "rows": 779,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '25/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=779"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T144337Z/karnataka_24_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=24%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T14:43:42+00:00",
+      "downloaded_by": "code",
+      "sha256": "946c270f85b126d6136ea2be9072f44900e540bdc0bcc42584a5c216de6fb9bd",
+      "bytes": 340331,
+      "rows": 815,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '24/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=815"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T144337Z/karnataka_23_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=23%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T14:43:43+00:00",
+      "downloaded_by": "code",
+      "sha256": "5afef11747a031761cedc841cfcd7fbabf60f3e1402dbeaa3fee7f0381838a4f",
+      "bytes": 392978,
+      "rows": 942,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '23/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=942"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T144337Z/karnataka_22_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=22%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T14:43:44+00:00",
+      "downloaded_by": "code",
+      "sha256": "c1a2b1dbc4fd9fe4373743000ae41132e3c1a97bf4f556fac67bcc791174dc19",
+      "bytes": 125238,
+      "rows": 296,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '22/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=296"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T144337Z/karnataka_21_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=21%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T14:43:45+00:00",
+      "downloaded_by": "code",
+      "sha256": "8f3ee0ad9ffaf44711f590ccd4b83bccc5cf02fe03f771e872bcd1a45f5fdf0c",
+      "bytes": 358682,
+      "rows": 859,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '21/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=859"
+    },
+    {
+      "path": "data/raw/s3/live_2026-11-28T175443Z/karnataka_sorted_commodity_keyword_offset_0000000.json",
+      "source_id": "S3",
+      "url_or_page": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=1000&filters%5Bstate.keyword%5D=Karnataka&sort%5Bcommodity.keyword%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T17:54:44+00:00",
+      "downloaded_by": "code",
+      "sha256": "b1891128f4761f7326edd1365ffa54f94b0a077296d1c953d007bb9cb97b9ced",
+      "bytes": 60592,
+      "rows": 152,
+      "notes": "filters={'state.keyword': 'Karnataka'} sort={'commodity.keyword': 'asc'} offset=0 total_reported=152"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T175443Z/karnataka_27_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=27%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T17:54:45+00:00",
+      "downloaded_by": "code",
+      "sha256": "6d4d4e90a1cefcd2df1c8a12c435779ce771ed6d2a57bb7a200fd9c922ff2d3a",
+      "bytes": 23346,
+      "rows": 48,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '27/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=48"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T175443Z/karnataka_26_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=26%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T17:54:46+00:00",
+      "downloaded_by": "code",
+      "sha256": "4e8803921336b1a181327d26dbf41f62b6daad6695325f455ab931bece54e402",
+      "bytes": 210588,
+      "rows": 502,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '26/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=502"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T175443Z/karnataka_25_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=25%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T17:54:47+00:00",
+      "downloaded_by": "code",
+      "sha256": "4ac80663d520a1fb055b96f9e1ecc5c73242d78dbebd74fe9219c502e41b6d32",
+      "bytes": 325092,
+      "rows": 779,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '25/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=779"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T175443Z/karnataka_24_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=24%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T17:54:49+00:00",
+      "downloaded_by": "code",
+      "sha256": "18f1bddd1feac9f8c4057e3b127b9a6aa676de2c83f1832c6f090de8968e199d",
+      "bytes": 340331,
+      "rows": 815,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '24/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=815"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T175443Z/karnataka_23_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=23%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T17:54:50+00:00",
+      "downloaded_by": "code",
+      "sha256": "00b11b0f75c9d5887ba8875d8329ebb1922a4e51f87966487a15b6576a01c6c8",
+      "bytes": 392978,
+      "rows": 942,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '23/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=942"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T175443Z/karnataka_22_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=22%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T17:54:51+00:00",
+      "downloaded_by": "code",
+      "sha256": "0fa8b33dfec4d7b8348c7f9283d6974f18607d016dd212171a1b8d0ee3ae025e",
+      "bytes": 125238,
+      "rows": 296,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '22/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=296"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T175443Z/karnataka_21_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=21%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T17:54:52+00:00",
+      "downloaded_by": "code",
+      "sha256": "58d2f40e907bd6e22c8a4ba7c78e6ce824f9d8f163597f6ec18a94b0169e4a03",
+      "bytes": 358682,
+      "rows": 859,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '21/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=859"
+    },
+    {
+      "path": "data/raw/s3/live_2026-11-28T192338Z/karnataka_sorted_commodity_keyword_offset_0000000.json",
+      "source_id": "S3",
+      "url_or_page": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=1000&filters%5Bstate.keyword%5D=Karnataka&sort%5Bcommodity.keyword%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T19:23:39+00:00",
+      "downloaded_by": "code",
+      "sha256": "b1891128f4761f7326edd1365ffa54f94b0a077296d1c953d007bb9cb97b9ced",
+      "bytes": 60592,
+      "rows": 152,
+      "notes": "filters={'state.keyword': 'Karnataka'} sort={'commodity.keyword': 'asc'} offset=0 total_reported=152"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T192338Z/karnataka_28_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=28%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T19:23:40+00:00",
+      "downloaded_by": "code",
+      "sha256": "1f138f922da79d5737201d8725a015a5942ee8578887c7394f712c3f1b11adce",
+      "bytes": 3317,
+      "rows": 0,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '28/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=0"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T192338Z/karnataka_27_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=27%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T19:23:41+00:00",
+      "downloaded_by": "code",
+      "sha256": "6d4d4e90a1cefcd2df1c8a12c435779ce771ed6d2a57bb7a200fd9c922ff2d3a",
+      "bytes": 23346,
+      "rows": 48,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '27/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=48"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T192338Z/karnataka_26_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=26%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T19:23:42+00:00",
+      "downloaded_by": "code",
+      "sha256": "ff825bdf9824026ba8f85d578e749c683fcd322fde80405eb1aa011ecbeeedd3",
+      "bytes": 210588,
+      "rows": 502,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '26/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=502"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T192338Z/karnataka_25_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=25%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T19:23:44+00:00",
+      "downloaded_by": "code",
+      "sha256": "b0a3e0a56cf7ce945fbff6b1c10f0ab977533c1291044991797fa399e1409dbd",
+      "bytes": 325092,
+      "rows": 779,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '25/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=779"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T192338Z/karnataka_24_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=24%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T19:23:45+00:00",
+      "downloaded_by": "code",
+      "sha256": "144576077c9b43291e6874a718396de8feaff7dfd428b12cca7a26ef1952c2ef",
+      "bytes": 340331,
+      "rows": 815,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '24/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=815"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T192338Z/karnataka_23_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=23%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T19:23:47+00:00",
+      "downloaded_by": "code",
+      "sha256": "000690f6b6b751e8767275fabc9c0979b0b9c02d639e12dd8dc7d3c58cc2390e",
+      "bytes": 392978,
+      "rows": 942,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '23/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=942"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-28T192338Z/karnataka_22_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=22%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-28T19:23:48+00:00",
+      "downloaded_by": "code",
+      "sha256": "d42beaec572da3b5168ba044b0371b06a4d98f526759aab31c87e11375547bc8",
+      "bytes": 125238,
+      "rows": 296,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '22/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=296"
+    },
+    {
+      "path": "data/raw/s3/live_2026-11-29T050310Z/karnataka_sorted_commodity_keyword_offset_0000000.json",
+      "source_id": "S3",
+      "url_or_page": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=1000&filters%5Bstate.keyword%5D=Karnataka&sort%5Bcommodity.keyword%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:03:11+00:00",
+      "downloaded_by": "code",
+      "sha256": "026d1e616d4d6bffa5741061938bff38eb65ab73528f63984204aafe235f3861",
+      "bytes": 64775,
+      "rows": 163,
+      "notes": "filters={'state.keyword': 'Karnataka'} sort={'commodity.keyword': 'asc'} offset=0 total_reported=163"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T050310Z/karnataka_28_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=28%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:03:12+00:00",
+      "downloaded_by": "code",
+      "sha256": "8a7aec2076ef93001939f52522f903d9cb91bb271c97c1709f8c5cd89f4d0a47",
+      "bytes": 65284,
+      "rows": 150,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '28/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=150"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T050310Z/karnataka_27_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=27%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:03:13+00:00",
+      "downloaded_by": "code",
+      "sha256": "6105028395612acf055e09b60c7a8e4c0d37517cbb7549446a4d37a1ada636f6",
+      "bytes": 32828,
+      "rows": 71,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '27/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=71"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T050310Z/karnataka_26_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=26%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:03:14+00:00",
+      "downloaded_by": "code",
+      "sha256": "d631e85eb9524ac38383ff3886b558916249a00c0b2947f47d9c00f4659145da",
+      "bytes": 220234,
+      "rows": 526,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '26/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=526"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T050310Z/karnataka_25_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=25%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:03:15+00:00",
+      "downloaded_by": "code",
+      "sha256": "d56d2215e2d6def391f1ff828c300c2f12635943ec15211308fce718e306944a",
+      "bytes": 332379,
+      "rows": 797,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '25/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=797"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T050310Z/karnataka_24_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=24%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:03:16+00:00",
+      "downloaded_by": "code",
+      "sha256": "889ccece2e30946ac6542c58e50a3a1a145074fa926f07e760ea199ab33a612d",
+      "bytes": 341990,
+      "rows": 819,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '24/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=819"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T050310Z/karnataka_23_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=23%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:03:18+00:00",
+      "downloaded_by": "code",
+      "sha256": "f9095d7057fbc3859a8f7a1feb6b91f92e6920459911cbaad77df66f5ab461bd",
+      "bytes": 395473,
+      "rows": 948,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '23/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=948"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T050310Z/karnataka_22_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=22%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:03:19+00:00",
+      "downloaded_by": "code",
+      "sha256": "4e7fad32e81f1702f3d675c44a8d48b1356e63b8750c6070ac583c601df25b44",
+      "bytes": 126078,
+      "rows": 298,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '22/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=298"
+    },
+    {
+      "path": "data/raw/s3/live_2026-11-29T053414Z/karnataka_sorted_commodity_keyword_offset_0000000.json",
+      "source_id": "S3",
+      "url_or_page": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=1000&filters%5Bstate.keyword%5D=Karnataka&sort%5Bcommodity.keyword%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:34:16+00:00",
+      "downloaded_by": "code",
+      "sha256": "026d1e616d4d6bffa5741061938bff38eb65ab73528f63984204aafe235f3861",
+      "bytes": 64775,
+      "rows": 163,
+      "notes": "filters={'state.keyword': 'Karnataka'} sort={'commodity.keyword': 'asc'} offset=0 total_reported=163"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T053414Z/karnataka_28_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=28%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:34:17+00:00",
+      "downloaded_by": "code",
+      "sha256": "fa90541f537815b4cbd8dd9e522d17cde338bdbfed0cc8fc2b4420d7e94164d2",
+      "bytes": 65284,
+      "rows": 150,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '28/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=150"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T053414Z/karnataka_27_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=27%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:34:18+00:00",
+      "downloaded_by": "code",
+      "sha256": "05151543ffebeae59d27e32f79e6f46dc98d2fb611770022445e2af8db9dd186",
+      "bytes": 32828,
+      "rows": 71,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '27/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=71"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T053414Z/karnataka_26_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=26%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:34:19+00:00",
+      "downloaded_by": "code",
+      "sha256": "d631e85eb9524ac38383ff3886b558916249a00c0b2947f47d9c00f4659145da",
+      "bytes": 220234,
+      "rows": 526,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '26/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=526"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T053414Z/karnataka_25_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=25%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:34:20+00:00",
+      "downloaded_by": "code",
+      "sha256": "54646a3dd3fca953960ee100d22021fb9330cb68c1a76191a5f27bcfc9e46c44",
+      "bytes": 332379,
+      "rows": 797,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '25/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=797"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T053414Z/karnataka_24_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=24%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:34:21+00:00",
+      "downloaded_by": "code",
+      "sha256": "d79d733f68a596b0bf5d327b6238d1d3d65dfd78afb3e7ce45ec10baaa2be4f4",
+      "bytes": 341990,
+      "rows": 819,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '24/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=819"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T053414Z/karnataka_23_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=23%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:34:24+00:00",
+      "downloaded_by": "code",
+      "sha256": "6c6fca72b8c52f462c9d387ee604d35d9aa8b423473c63a4dd800d638006c0f2",
+      "bytes": 395473,
+      "rows": 948,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '23/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=948"
+    },
+    {
+      "path": "data/raw/s3b/live_2026-11-29T053414Z/karnataka_22_11_2026_sorted_commodity_offset_0000000.json",
+      "source_id": "S3b",
+      "url_or_page": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24?format=json&limit=1000&filters%5BState%5D=Karnataka&filters%5BArrival_Date%5D=22%2F11%2F2026&sort%5BCommodity%5D=asc&offset=0",
+      "downloaded_at": "2026-11-29T05:34:25+00:00",
+      "downloaded_by": "code",
+      "sha256": "4e7fad32e81f1702f3d675c44a8d48b1356e63b8750c6070ac583c601df25b44",
+      "bytes": 126078,
+      "rows": 298,
+      "notes": "filters={'State': 'Karnataka', 'Arrival_Date': '22/11/2026'} sort={'Commodity': 'asc'} offset=0 total_reported=298"
     }
   ]
 }

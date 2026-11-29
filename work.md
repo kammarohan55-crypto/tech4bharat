@@ -76,3 +76,7 @@ Extract the ZIP into the clone's root, preserving the `data/` and `reports/` pat
 - Intake, photo inspection and forecast explanations share Gemini rotation. Transcription and read-aloud share Sarvam rotation. Each service skips a limited account, respects retry delays and returns a localized error during an outage. A farmer can still use prices and published storage advice. Replaying a readback reuses the audio in memory.
 - Ran 260 backend tests and six frontend tests, backend lint and the production frontend build. Regression tests exercised concurrent requests, account failover, delayed recovery, provider outages, credential redaction and read-aloud consent.
 - Installed the local Windows sign-in task. In an isolated drill, forcibly ending a healthy worker brought up a new worker that passed the health check. Stopping its supervisor released the port. Verified the installed production task on loopback and checked the homepage, built JavaScript, prices, storage and API health. Hosting requires an awake PC and a signed-in user.
+
+## 29 November · Separate GitHub handoff branch
+
+Prepared `f17-completed-work` from local F17 commit `dcee013`. The branch includes the forecast and website changes, submission materials, and the six blank AI credential slots in `.env.example`. Verified the SHA-256 fingerprints of all 64 additional price-data manifest entries against the local files. The data archive and filled `.env` are transferred privately.
