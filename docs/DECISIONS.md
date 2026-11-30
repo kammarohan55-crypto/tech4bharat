@@ -171,6 +171,15 @@
   - the agent no longer mentions a café;
   - the bus-stand note and Evidence notes are in Kannada;
   - every control is at least 44 px tall. | `backend/maaru/agent/compare.py`, `agent/options.py`, `provider_keys.py::gemini_generate`, `config/mandi_names.yaml`, tests `test_compare.py`, `test_gemini_fallback.py` |
+| D87 | **More crops in "where to sell"; no village box in the photo check; verified loan rates (30 Nov 2026).**
+- **More crops:** "Where to sell" keeps the four main crop buttons and adds a "More crops" drop-down: 29 vegetables, 12 fruits and 7 grains and pulses, each with its Kannada name (`config/sell_crops.yaml`). The list was chosen from the 70 commodities reported at pilot-area mandis that week: farm produce sold raw and priced per quintal. Livestock, processed goods, coconut (often quoted per 1000 nuts) and loose flowers are left out. Every name was checked against the live feed.
+  - The D32 reporting record exists only for the four main crops; for the rest it is unknown and shown as nothing, never as "irregular".
+  - The result names the variety compared, because prices differ a lot by variety (e.g. banana Yelakki).
+- **Photo check:** no "your village (for temperature)" box. Days until fully red use the village chosen in "Where to sell", if any, and are otherwise left out.
+  - The tomato message no longer hints at a better price ("it keeps a few more days; you can choose the day you sell").
+- **Loan rates:**
+  - `pledge_loan.interest_rate_annual_pct` = 7% from NABARD's Interest Subvention Scheme page: concessional credit for up to six months after harvest against e-NWRs for small and marginal farmers with KCC, in WDRA-accredited warehouses. The page does not say whether the 4% prompt-repayment rate applies to these loans, so the farmer is told to ask the bank.
+  - `credit_options` now shows the sourced KCC 7% / 4% and the pledge-loan 7% instead of "not yet verified". | `config/sell_crops.yaml`, `backend/maaru/agent/compare.py::sell_crops`, `agent/credit.py`, tests `test_compare.py`, `test_agent.py::test_credit_options_show_only_sourced_numbers_and_verified_links` |
 
 ### 28 November · F17 research extensions
 

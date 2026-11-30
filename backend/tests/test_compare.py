@@ -56,7 +56,7 @@ def test_api_validates_and_needs_a_known_village():
     c = TestClient(app)
     base = {"crop": "Onion", "village_id": "no-such-village", "quantity": 10, "unit": "quintal"}
     assert c.post("/sell/compare", json=base).status_code == 404
-    assert c.post("/sell/compare", json={**base, "crop": "Mango"}).status_code == 422
+    assert c.post("/sell/compare", json={**base, "crop": "Cow"}).status_code in (404, 422)  # not produce
     assert c.post("/sell/compare", json={**base, "quantity": 0}).status_code == 422
 
 
@@ -79,3 +79,19 @@ def test_renamed_feed_names_match_their_mandi():
     out = rank(rows, dist, set(), list(dist), 1.0, None, 80.0, 1, alias_map(), {"Mulabagilu": "ಮುಳಬಾಗಿಲು"})
     assert [o["mandi"] for o in out["options"]] == ["Mulabagilu"]
     assert out["options"][0]["mandi_kn"] == "ಮುಳಬಾಗಿಲು"
+
+
+def test_more_crops_list_has_kannada_names_and_no_livestock_or_processed_goods():
+    from maaru.agent.compare import allowed_crops, sell_crops
+
+    s = sell_crops()
+    assert [c["name"] for c in s["main"]] == ["Tomato", "Onion", "Potato", "Beans"]
+    more = [c for g in s["more"] for c in g["crops"]]
+    assert all(c["kn"] for c in more) and len({c["name"] for c in more}) == len(more)
+    assert not {"Cow", "Calf", "Rice", "Coconut", "Gur(Jaggery)"} & allowed_crops()
+
+
+def test_unknown_reporting_record_is_not_called_irregular():
+    rows = [_row("Kolar APMC", 3000)]
+    out = rank(rows, {"Kolar": 26.0}, None, ["Kolar"], 1.0, None, 80.0, 1)
+    assert out["options"][0]["irregular"] is None

@@ -150,8 +150,10 @@ def test_credit_options_show_only_sourced_numbers_and_verified_links():
         c["trader_credit"]["monthly_cost_at_least_pct"] == 8.0
         and "lower bound" in c["trader_credit"]["label"]
     )
-    assert c["kcc"]["rate"] is None and "not yet verified" in c["kcc"]["why_no_rate"]  # never a guessed rate
-    assert c["pledge_loan"]["guarantee_cover_pct"] == 85 and c["pledge_loan"]["rate"] is None
+    # rates only as sourced (D87): KCC 7%, 4% if repaid on time (PIB); warehouse-receipt loan 7% (NABARD)
+    assert c["kcc"]["rate"] == 7 and c["kcc"]["on_time_rate"] == 4 and c["kcc"]["rate_source"].startswith("https://")
+    assert c["pledge_loan"]["guarantee_cover_pct"] == 85 and c["pledge_loan"]["rate"] == 7
+    assert c["pledge_loan"]["on_time_rate"] is None  # 4% for warehouse-receipt loans is not confirmed: ask the bank
     assert "pledge_loan" not in credit_options("Tomato")  # tomato is not storable
 
 

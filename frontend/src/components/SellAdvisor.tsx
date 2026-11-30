@@ -11,13 +11,14 @@ import { HelplineCall, MandiCall } from "./Phones";
 type Village = { village_id: string; name: string; name_kn: string | null; kind?: string };
 type Opt = {
   mandi: string; mandi_kn?: string | null; road_km: number; price_date: string; days_old: number; modal_price: number; gross_total: number;
-  in_hand_total: number | null; irregular: boolean; hire_low: number; hire_high: number;
+  in_hand_total: number | null; irregular: boolean | null; hire_low: number; hire_high: number;
 };
 type Out = {
   crop: string; quantity: number; unit: string; quantity_q: number; extra_cost: number | null; options: Opt[];
   nearest: string | null; best: string | null; break_even_total: number | null; max_km: number;
   latest: { mandi: string; mandi_kn?: string | null; road_km: number; modal_price: number; price_date: string; days_old: number; variety: string }[];
   skipped: { mandi: string; reason: string }[];
+  compared?: { variety: string | null; grade: string | null };
 };
 export type Prefill = { crop?: string | null; quantity?: number | null; unit?: string | null; village?: string | null; run: boolean; nonce: number };
 
@@ -28,8 +29,12 @@ const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
 const field = "mt-1 block min-h-12 w-full rounded-xl border border-stone-300 bg-cream px-3 text-base";
 
-export function SellAdvisor({ t, lang, prefill }: { t: T; lang: Lang; prefill?: Prefill | null }) {
+type CropList = { main: { name: string; kn: string }[]; more: { group: string; crops: { name: string; kn: string }[] }[] };
+const GROUP_KEY: Record<string, StringKey> = { vegetables: "groupVeg", fruits: "groupFruit", grains_and_pulses: "groupGrain" };
+
+export function SellAdvisor({ t, lang, prefill, onVillage }: { t: T; lang: Lang; prefill?: Prefill | null; onVillage?: (v: { village_id: string; name: string } | null) => void }) {
   const [crop, setCrop] = useState("Tomato");
+  const [list, setList] = useState<CropList | null>(null);
   const [quantity, setQuantity] = useState("");
   const [unit, setUnit] = useState("crates");
   const [kgBag, setKgBag] = useState("");
@@ -41,6 +46,10 @@ export function SellAdvisor({ t, lang, prefill }: { t: T; lang: Lang; prefill?: 
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const known = useKnown("sell");
+  useEffect(() => {
+    fetch("/api/sell/crops").then((r) => (r.ok ? r.json() : null)).then((d) => d && setList(d)).catch(() => undefined);
+  }, []);
+  useEffect(() => onVillage?.(village), [village, onVillage]);
   const top = useRef<HTMLElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const num = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ? null : Number(s));
@@ -133,6 +142,20 @@ export function SellAdvisor({ t, lang, prefill }: { t: T; lang: Lang; prefill?: 
           </button>
         ))}
       </div>
+      {list && (
+        <label className="mt-2 block text-sm text-stone-700">
+          {t("moreCrops")}
+          <select value={CROPS.some(([k]) => k === crop) ? "" : crop} onChange={(e) => e.target.value && pickCrop(e.target.value)}
+            className={`mt-1 block min-h-12 w-full rounded-xl border px-3 text-base ${CROPS.some(([k]) => k === crop) ? "border-stone-300 bg-cream" : "border-tomato-500 bg-white font-semibold"}`}>
+            <option value="">{t("moreCropsPick")}</option>
+            {list.more.map((g) => (
+              <optgroup key={g.group} label={t(GROUP_KEY[g.group] ?? "groupVeg")}>
+                {g.crops.map((c) => <option key={c.name} value={c.name}>{lang === "kn" ? `${c.kn} · ${c.name}` : `${c.name} · ${c.kn}`}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+      )}
 
       <div className="mt-3 grid grid-cols-[1fr_auto] items-end gap-2">
         <label className="block text-sm text-stone-700">
@@ -194,6 +217,7 @@ export function SellAdvisor({ t, lang, prefill }: { t: T; lang: Lang; prefill?: 
           {out.options.length > 0 ? (
             <>
               <p className="text-sm font-semibold text-leaf-900">{fill(t("sellResultHead"), { qty: `${out.quantity} ${unitLabel(out.unit)}` })}</p>
+              {out.compared?.variety && <p className="-mt-1 text-xs text-stone-600">{t("comparedVariety")}: {[out.compared.variety, out.compared.grade].filter(Boolean).join(" · ")}</p>}
               {out.options.map((o) => (
                 <div key={o.mandi} className={`rounded-2xl p-4 ring-1 ${o.mandi === out.best ? "bg-leaf-50 ring-leaf-700" : "bg-white ring-stone-200"}`}>
                   <div className="flex items-start justify-between gap-2">

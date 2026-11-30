@@ -1,0 +1,58 @@
+# Crops a farmer can compare in "Where to sell today" (D87). `name` must be the commodity name exactly as in the
+# data.gov.in price feeds (S3/S3b). Chosen 30 Nov 2026 from the 70 commodities reported at the pilot-area mandis
+# in the previous 7 days, keeping farm produce sold raw and priced per quintal.
+# Left out on purpose: livestock (Calf, Cow), processed goods (dal, rice, jaggery, tamarind seed), and goods whose
+# feed price is not reliably per quintal (coconut is often quoted per 1000 nuts; loose flowers per kg).
+# Tomato, onion, potato and beans are the main buttons (config/crops.yaml); everything here is "More crops".
+groups:
+  vegetables:
+    - {name: Brinjal, kn: ಬದನೆಕಾಯಿ}
+    - {name: Carrot, kn: ಗಜ್ಜರಿ}
+    - {name: Green Chilli, kn: ಹಸಿ ಮೆಣಸಿನಕಾಯಿ}
+    - {name: Capsicum, kn: ದಪ್ಪ ಮೆಣಸಿನಕಾಯಿ}
+    - {name: Beetroot, kn: ಬೀಟ್‌ರೂಟ್}
+    - {name: Cucumbar(Kheera), kn: ಸೌತೆಕಾಯಿ}
+    - {name: Knool Khol, kn: ನವಿಲುಕೋಸು}
+    - {name: Ridgeguard(Tori), kn: ಹೀರೇಕಾಯಿ}
+    - {name: Cauliflower, kn: ಹೂಕೋಸು}
+    - {name: Cabbage, kn: ಎಲೆಕೋಸು}
+    - {name: Ladies Finger, kn: ಬೆಂಡೆಕಾಯಿ}
+    - {name: Raddish, kn: ಮೂಲಂಗಿ}
+    - {name: Bitter gourd, kn: ಹಾಗಲಕಾಯಿ}
+    - {name: Bottle gourd, kn: ಸೋರೆಕಾಯಿ}
+    - {name: Snakeguard, kn: ಪಡವಲಕಾಯಿ}
+    - {name: Drumstick, kn: ನುಗ್ಗೆಕಾಯಿ}
+    - {name: Thondekai, kn: ತೊಂಡೆಕಾಯಿ}
+    - {name: Seemebadnekai, kn: ಸೀಮೆಬದನೆಕಾಯಿ}
+    - {name: Sweet Pumpkin, kn: ಸಿಹಿ ಕುಂಬಳಕಾಯಿ}
+    - {name: White Pumpkin, kn: ಬೂದು ಕುಂಬಳಕಾಯಿ}
+    - {name: Chapparad Avare, kn: ಚಪ್ಪರದ ಅವರೆಕಾಯಿ}
+    - {name: Green Avare(W), kn: ಅವರೆಕಾಯಿ}
+    - {name: Thogrikai, kn: ತೊಗರಿಕಾಯಿ}
+    - {name: Alsandikai, kn: ಅಲಸಂದೆಕಾಯಿ}
+    - {name: Peas Wet, kn: ಹಸಿ ಬಟಾಣಿ}
+    - {name: Ginger(Green), kn: ಹಸಿ ಶುಂಠಿ}
+    - {name: Garlic, kn: ಬೆಳ್ಳುಳ್ಳಿ}
+    - {name: Sweet Potato, kn: ಗೆಣಸು}
+    - {name: Elephant Yam(Suran)/Amorphophallus, kn: ಸುವರ್ಣಗಡ್ಡೆ}
+  fruits:
+    - {name: Banana, kn: ಬಾಳೆಹಣ್ಣು}
+    - {name: Banana - Green, kn: ಬಾಳೆಕಾಯಿ}
+    - {name: Grapes, kn: ದ್ರಾಕ್ಷಿ}
+    - {name: Lime, kn: ನಿಂಬೆಹಣ್ಣು}
+    - {name: Papaya, kn: ಪಪ್ಪಾಯಿ}
+    - {name: Pomegranate, kn: ದಾಳಿಂಬೆ}
+    - {name: Guava, kn: ಸೀಬೆಹಣ್ಣು}
+    - {name: Water Melon, kn: ಕಲ್ಲಂಗಡಿ}
+    - {name: Karbuja(Musk Melon), kn: ಕರಬೂಜ}
+    - {name: Chikoos(Sapota), kn: ಸಪೋಟ}
+    - {name: Seetapal, kn: ಸೀತಾಫಲ}
+    - {name: Mango, kn: ಮಾವು}
+  grains_and_pulses:
+    - {name: Ragi(Finger Millet), kn: ರಾಗಿ}
+    - {name: Maize, kn: ಮೆಕ್ಕೆಜೋಳ}
+    - {name: Paddy(Common), kn: ಭತ್ತ}
+    - {name: Bengal Gram(Gram)(Whole), kn: ಕಡಲೆ}
+    - {name: Kulthi(Horse Gram), kn: ಹುರುಳಿ}
+    - {name: Red gram/Arhar/Tur(whole), kn: ತೊಗರಿ}
+    - {name: Groundnut, kn: ಶೇಂಗಾ}

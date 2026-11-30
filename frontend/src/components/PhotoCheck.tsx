@@ -33,7 +33,6 @@ type Out = {
   consent: boolean; inspection: Inspection | null; advice: { code: string } | null; ai_error: string | null;
   produce: string | null; tomato: Tomato | null; keeping: Keeping | null; reliability: Reliability | null;
 };
-type Village = { village_id: string; name: string; name_kn: string | null; kind?: string };
 
 const ADVICE: Record<string, StringKey> = {
   retake: "advRetake", sort_and_sell_now: "advSortSellNow", sell_soon_do_not_store: "advSellSoonNoStore",
@@ -53,24 +52,14 @@ const FORM: Record<string, StringKey> = { ventilated_shed: "formShed", cold_stor
 const pct = (a: Acc) => (a.accuracy_when_answered == null ? "–" : `${Math.round(a.accuracy_when_answered * 100)}%`);
 class Shown extends Error {}
 
-export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
+export function PhotoCheck({ t, lang, villageId }: { t: T; lang: Lang; villageId?: string | null }) {
   const name = (s: string) => (lang === "kn" ? (KN[s] ?? s) : s.replace(/_/g, " "));
   const [consent, setConsent] = useState(false);
-  const [q, setQ] = useState("");
-  const [hits, setHits] = useState<Village[]>([]);
-  const [village, setVillage] = useState<Village | null>(null);
   const [out, setOut] = useState<Out | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const file = useRef<HTMLInputElement>(null);
   const [speechAudio] = useState(createSpeechAudio);
-
-  const search = (v: string) => {
-    setQ(v);
-    setVillage(null);
-    if (v.trim().length < 2) return setHits([]);
-    fetch(`/api/map/villages?q=${encodeURIComponent(v)}`).then((r) => r.json()).then((d) => setHits(d.villages ?? [])).catch(() => setHits([]));
-  };
 
   const send = async (f: File) => {
     setBusy(true);
@@ -79,7 +68,7 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
     const fd = new FormData();
     fd.append("file", f);
     fd.append("consent", String(consent));
-    if (village) fd.append("village_id", village.village_id);
+    if (villageId) fd.append("village_id", villageId);
     try {
       const r = await fetch("/api/quality/check", { method: "POST", body: fd });
       if (r.status === 413) throw new Shown(t("photoTooBig"));
@@ -122,21 +111,6 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
         <input type="checkbox" className="mt-0.5 h-6 w-6 shrink-0" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         {t("checkConsent")}
       </label>
-      <label className="mt-2 block text-sm text-stone-700">
-        {t("photoVillage")}
-        <input value={village ? village.name : q} onChange={(e) => search(e.target.value)} className="mt-1 block min-h-11 w-full rounded-xl border border-stone-300 px-3" />
-      </label>
-      {!village && hits.length > 0 && (
-        <ul className="mt-1 max-h-40 overflow-auto rounded-xl ring-1 ring-stone-200">
-          {hits.map((v) => (
-            <li key={v.village_id}>
-              <button onClick={() => { setVillage(v); setHits([]); }} className="min-h-11 w-full px-3 text-left text-sm hover:bg-leaf-50">
-                {v.name}{v.name_kn ? ` · ${v.name_kn}` : ""}{v.kind && v.kind !== "village" ? ` (${v.kind})` : ""}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
       <input ref={file} type="file" accept="image/*" capture="environment" className="hidden"
         onChange={(e) => { const f = e.target.files?.[0]; if (f) send(f); e.target.value = ""; }} />
       <button disabled={busy || !consent} onClick={() => file.current?.click()}
@@ -190,9 +164,7 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
                   </p>
                   <ul className="mt-2 list-disc pl-4 text-[11px] text-stone-600">{d.labels.map((l) => <li key={l}>{l}</li>)}</ul>
                 </>
-              ) : (
-                <p className="mt-2 text-xs text-stone-600">{t("checkPickVillage")}</p>
-              )}
+              ) : null}
               {sentence && (
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   <button onClick={listen} className="min-h-11 rounded-xl bg-white font-semibold text-leaf-900 ring-1 ring-leaf-200">{t("photoListen")}</button>

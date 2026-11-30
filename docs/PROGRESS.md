@@ -284,3 +284,10 @@ The local F17 site rotates requests across three independently configured Gemini
 - **Gemini fallback** for 503 overloads.
 - **Tests:** backend 290 passed, ruff clean; frontend 6 passed, build OK. Browser walk-through at 360 px in Kannada and English.
 
+### 30 November · More crops to compare, simpler photo check, verified loan rates (D87)
+
+- **"Where to sell" adds "More crops":** 48 crops in Kannada and English. Real results from Kolar: brinjal 300 kg → Bengaluru ₹8,700, Bangarpet ₹6,600, break-even ₹2,100; banana (Elakki Bale) Bengaluru ₹4,500/q; green chilli Bengaluru ₹4,500/q; ragi no fresh price (last Bangarpet ₹3,200, 26 Nov).
+- **Photo check:** consent and photo only. With Kolar chosen above, a real tomato photo gave the pink stage and 3–3.5 days to fully red at 21.2 °C.
+- **Loan rates:** KCC 7% / 4% (PIB) and the warehouse-receipt pledge loan 7% (NABARD) are now sourced.
+- **Tests:** backend 292 passed, ruff clean; frontend 6 passed, build OK.
+

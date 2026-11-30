@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import type { Prefill } from "./components/SellAdvisor";
 import { BoxIcon, ChartIcon, HandIcon, MicIcon, PriceTagIcon, ScaleIcon, ShieldIcon, SproutIcon } from "./components/Icons";
 import { EvidenceView } from "./components/EvidenceView";
@@ -64,12 +64,14 @@ function Step({ icon, title, sub, n }: { icon: React.ReactNode; title: string; s
 
 function FarmerView({ t, lang, openStore }: { t: T; lang: Lang; openStore: () => void }) {
   const [prefill, setPrefill] = useState<Prefill | null>(null);
+  const [villageId, setVillageId] = useState<string | null>(null);
+  const onVillage = useCallback((v: { village_id: string } | null) => setVillageId(v?.village_id ?? null), []);
   return (
     <div className="space-y-4">
       <VoiceIntake t={t} lang={lang} onUse={(s, run) => setPrefill({ crop: s.crop, quantity: s.quantity, unit: s.unit, village: s.village, run, nonce: Date.now() })} />
-      <SellAdvisor t={t} lang={lang} prefill={prefill} />
+      <SellAdvisor t={t} lang={lang} prefill={prefill} onVillage={onVillage} />
       <button className="min-h-12 w-full rounded-2xl bg-leaf-900 px-4 text-white" onClick={openStore}>{t("openStorageCase")}</button>
-      <PhotoCheck t={t} lang={lang} />
+      <PhotoCheck t={t} lang={lang} villageId={villageId} />
       <StorageHelp t={t} lang={lang} />
 
       <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">

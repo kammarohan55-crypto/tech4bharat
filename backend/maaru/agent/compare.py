@@ -23,7 +23,26 @@ import yaml
 
 from maaru.config import REPO_ROOT, AssumptionMissing, get_assumption
 
-CROPS = ("Tomato", "Onion", "Potato", "Beans")  # config/crops.yaml advisory crops
+CROPS = ("Tomato", "Onion", "Potato", "Beans")  # main buttons: config/crops.yaml advisory crops
+
+
+def sell_crops() -> dict:
+    """Main crops (buttons) and "More crops" (config/sell_crops.yaml, D87), with Kannada names."""
+    from maaru.data.crops import load_crops
+
+    main = [{"name": c["name"], "kn": c["kn"]} for c in load_crops()["advisory_crops"] if c["name"] in CROPS]
+    cfg = yaml.safe_load((REPO_ROOT / "config" / "sell_crops.yaml").read_text(encoding="utf-8"))["groups"]
+    more = [
+        {"group": g, "crops": [{"name": c["name"], "kn": c["kn"]} for c in items]} for g, items in cfg.items()
+    ]
+    return {"main": main, "more": more}
+
+
+def allowed_crops() -> set[str]:
+    s = sell_crops()
+    return {c["name"] for c in s["main"]} | {c["name"] for g in s["more"] for c in g["crops"]}
+
+
 UNITS = ("crates", "bags", "quintal", "kg")
 
 
@@ -60,7 +79,7 @@ def _key(name: str, aliases: dict[str, str] | None = None) -> str:
 def rank(
     rows: list[dict],
     dist: dict[str, float],
-    eligible: set[str],
+    eligible: set[str] | None,
     mandis: list[str],
     quantity_q: float,
     extra_cost: float | None,
@@ -99,7 +118,7 @@ def rank(
             "in_hand_total": None if extra_cost is None else round(gross - extra_cost),
             # D86: a fresh real price counts even where reporting is irregular (D32 is for the backtest);
             # the farmer sees the flag and a call button to confirm before going
-            "irregular": m not in eligible,
+            "irregular": None if eligible is None else m not in eligible,  # None: no reporting record
             "hire_low": h["per_trip_low"], "hire_high": h["per_trip_high"], "source": r.get("source"),
         })  # fmt: skip
     opts.sort(key=lambda o: (-o["gross_total"], o["road_km"]))  # same costs everywhere -> rank by gross
@@ -135,8 +154,8 @@ def compare(
     extra_cost: float | None = None,
     today=None,
 ) -> dict:
-    if crop not in CROPS:
-        raise ValueError(f"crop must be one of {CROPS}")
+    if crop not in allowed_crops():
+        raise ValueError("crop is not in the where-to-sell list (config/sell_crops.yaml)")
     import pandas as pd
 
     from maaru.agent.options import alias_map, mandi_names
@@ -153,7 +172,12 @@ def compare(
     df, _ = live.load_refresh(ref)
     board = live.board(df, crop, today=today)
     cov = pd.read_csv(sorted((REPO_ROOT / "reports" / "data").glob("coverage_*.csv"))[-1])
-    eligible = set(cov[(cov["commodity"] == crop) & cov["eligible"]]["market"])
+    # D32 reporting record exists only for the main crops; for the rest it is unknown, never "irregular"
+    eligible = (
+        set(cov[(cov["commodity"] == crop) & cov["eligible"]]["market"])
+        if crop in set(cov["commodity"])
+        else None
+    )
     out = rank(
         board["rows"],
         dist,

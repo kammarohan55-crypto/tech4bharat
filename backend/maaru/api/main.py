@@ -253,12 +253,19 @@ def _graph_out(cfg) -> dict:
 class CompareIn(BaseModel):
     """Where to sell today (D86). Nothing is stored, so no consent gate: the answer is computed and returned."""
 
-    crop: Literal["Tomato", "Onion", "Potato", "Beans"]
+    crop: str = PField(min_length=2, max_length=80)  # checked against /sell/crops (config/sell_crops.yaml)
     village_id: str
     quantity: float = PField(gt=0, le=100000)
     unit: Literal["crates", "bags", "quintal", "kg"]
     kg_per_bag: float | None = PField(None, gt=0, le=200)
     extra_cost: float | None = PField(None, ge=0, le=10_000_000)  # the farmer's own total for this trip
+
+
+@app.get("/sell/crops")
+def sell_crop_list() -> dict:
+    from maaru.agent.compare import sell_crops
+
+    return sell_crops()
 
 
 @app.post("/sell/compare")
@@ -623,12 +630,12 @@ def _photo_sentences(o: dict) -> dict:
     kn = (
         f"ನಿಮ್ಮ ಟೊಮೆಟೊ {o['stage_kn']} ಹಂತದಲ್ಲಿದೆ. ಸುಮಾರು {temp} ಡಿಗ್ರಿ ತಾಪಮಾನದಲ್ಲಿ {lo} ರಿಂದ {hi} "
         "ದಿನಗಳಲ್ಲಿ ಪೂರ್ಣ ಕೆಂಪಾಗುತ್ತದೆ. "
-        + ("ಇಂದೇ ಮಾರಾಟ ಮಾಡಿ." if o["hold"] == "sell_today" else "ಸ್ವಲ್ಪ ಕಾಯಬಹುದು, ಉತ್ತಮ ಬೆಲೆಯ ದಿನ ನೋಡಿ.")
+        + ("ಇಂದೇ ಮಾರಾಟ ಮಾಡಿ." if o["hold"] == "sell_today" else "ಇನ್ನೂ ಕೆಲವು ದಿನ ಉಳಿಯುತ್ತದೆ; ಯಾವ ದಿನ ಮಾರಬೇಕು ಎಂದು ನೀವು ಆರಿಸಬಹುದು.")
     )
     en = (
         f"Your tomatoes are at the {stage} stage. At about {temp} degrees they turn fully red in {lo} to {hi} "
         "days. "
-        + ("Sell today." if o["hold"] == "sell_today" else "You can wait a little for a better price.")
+        + ("Sell today." if o["hold"] == "sell_today" else "It keeps a few more days; you can choose the day you sell.")
     )
     return {"kn": kn, "en": en}
 

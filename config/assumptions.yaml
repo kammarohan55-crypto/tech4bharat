@@ -231,9 +231,12 @@ pledge_loan:
     year: "2024 (PIB release 16 Dec 2024)"
     note: "PIB: '0.4% p.a. for farmers'. Part of the pledge-loan cost shown in the F6 credit comparison."
   interest_rate_annual_pct:
-    value: null
-    status: to_verify
-    note: "Check whether post-harvest loans against e-NWR get the Kisan Credit Card interest subvention for small/marginal farmers, and the current bank rate. Cite the RBI/NABARD circular (S14)."
+    value: 7
+    unit: pct_per_year
+    status: sourced
+    source: https://www.nabard.org/content1.aspx?id=602&catid=23&mid=23
+    year: "NABARD Interest Subvention Scheme page (claims listed for FY 2025-26), read 30 Nov 2026"
+    note: "NABARD: small and marginal farmers having KCC 'are eligible for concessional credit for a further period of up to six months post-harvest, against e-NWRs issued for produce stored in warehouses accredited by' WDRA; the concessional farmer rate is 7% p.a. (MISS). The page does not say whether the 3% prompt-repayment incentive (4% effective) applies to these warehouse-receipt loans, so the app says 7% and asks the farmer to check the 4% with the bank. Up to Rs 3 lakh (KCC limit; 5 lakh from 2025-26 per PIB)."
 
 picking:
   tomato_flex_days:
