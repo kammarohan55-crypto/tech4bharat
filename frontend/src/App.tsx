@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { Prefill } from "./components/SellAdvisor";
 import { BoxIcon, ChartIcon, HandIcon, MicIcon, PriceTagIcon, ScaleIcon, ShieldIcon, SproutIcon } from "./components/Icons";
 import { EvidenceView } from "./components/EvidenceView";
 import { PhotoCheck } from "./components/PhotoCheck";
@@ -62,10 +63,11 @@ function Step({ icon, title, sub, n }: { icon: React.ReactNode; title: string; s
 }
 
 function FarmerView({ t, lang, openStore }: { t: T; lang: Lang; openStore: () => void }) {
+  const [prefill, setPrefill] = useState<Prefill | null>(null);
   return (
     <div className="space-y-4">
-      <VoiceIntake t={t} lang={lang} />
-      <SellAdvisor t={t} lang={lang} />
+      <VoiceIntake t={t} lang={lang} onUse={(s, run) => setPrefill({ crop: s.crop, quantity: s.quantity, unit: s.unit, village: s.village, run, nonce: Date.now() })} />
+      <SellAdvisor t={t} lang={lang} prefill={prefill} />
       <button className="min-h-12 w-full rounded-2xl bg-leaf-900 px-4 text-white" onClick={openStore}>{t("openStorageCase")}</button>
       <PhotoCheck t={t} lang={lang} />
       <StorageHelp t={t} lang={lang} />

@@ -29,6 +29,7 @@ LIMITS = {
     "/speech/tts": 20,
     "/quality/check": 8,
     "/storage/advice": 30,
+    "/sell/compare": 30,
     "/prices/refresh": 2,
 }
 _hits: dict[tuple[str, str], deque] = defaultdict(deque)

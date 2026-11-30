@@ -134,7 +134,7 @@ score. 15 photos is a spot check, not a validation.
 
 | Tab | What |
 |---|---|
-| ರೈತರು / Farmer | Speak in Kannada (consent first → Sarvam STT → Gemini fills a strict JSON form → read-back by Sarvam TTS) · **Where to sell today**: consent → nearby mandis' latest prices minus the farmer's own costs → farmer decides → MOCK booking · **One photo check for every crop** (Gemini names what it sees; tomato also gets the on-server ripeness stage and days to full red; keeping time only from sourced figures; measured accuracy shown) · **Call about storage**: official Horticulture Department offices by district |
+| ರೈತರು / Farmer | Speak in Kannada (consent first → Sarvam STT → Gemini fills a strict JSON form → read-back by Sarvam TTS) · **Where to sell today** (tomato, onion, potato, beans): quantity + village (voice can fill it) → today's real prices at nearby mandis × quantity, minus one optional total cost, with a mini-truck estimate and a call button per mandi · **One photo check for every crop** (Gemini names what it sees; tomato also gets the on-server ripeness stage and days to full red; keeping time only from sourced figures; measured accuracy shown) · **Call about storage**: official Horticulture Department offices by district |
 | ಬೆಲೆಗಳು / Prices | Live prices (auto-refreshed hourly from data.gov.in) at 150 Karnataka mandis for 118 crops (data.gov.in), same-day same-variety comparison; road route + transport-cost range + nearest bus stand on a map |
 | ಯೋಜನೆಗಳು / Schemes | 17 verified official links (PM-KISAN, KCC, crop insurance, e-NAM, warehouse loans, scholarships, Karnataka services) |
 | ಪುರಾವೆ / Evidence | The numbers above, read only from `reports/` |

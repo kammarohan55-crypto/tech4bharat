@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { StringKey } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
 
 // Reads GET /evidence/summary (which reads only reports/). Every number is printed as the API returns it.
@@ -21,6 +22,18 @@ type Ev = {
   lockbox: string;
   limitations: string[];
 };
+
+// The backend's fixed research notes (api/main.py evidence_summary) -> the farmer's language; unknown text as is.
+const LIMIT: Record<string, StringKey> = {
+  "modal prices, not prices received": "evLim1",
+  "before hamali and transit loss": "evLim2",
+  "2015-16 transport rates x multiplier": "evLim3",
+  "commission assumed equal at all mandis": "evLim4",
+  "tomato only for rupee results": "evLim5",
+  "1-day forecast is not better than persistence": "evLim6",
+  "glut warning calibrated but no sharper than the base rate (levels only, not shown to farmers yet)": "evLim7",
+};
+const LOCKBOX_EN = "Dec 2025 – May 2026, not opened";
 
 const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 const pct = (x: number) => (x * 100).toFixed(1) + "%";
@@ -46,7 +59,7 @@ export function EvidenceView({ t }: { t: T }) {
         <h2 className="mt-2 text-xl font-bold text-leaf-900">{t("evidenceHeadline")}</h2>
         <p className="mt-1 text-sm text-stone-600">{t("evidencePurpose")}</p>
         <p className="text-xs text-stone-600">
-          {ev.headline.period?.join(" → ")} · {ev.lockbox}
+          {ev.headline.period?.join(" → ")} · {ev.lockbox === LOCKBOX_EN ? t("evLockbox") : ev.lockbox}
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[320px] text-left text-xs">
@@ -117,7 +130,7 @@ export function EvidenceView({ t }: { t: T }) {
       <section className={box}>
         <ul className="list-disc space-y-1 pl-4 text-xs text-stone-600">
           {ev.limitations.map((l) => (
-            <li key={l}>{l}</li>
+            <li key={l}>{LIMIT[l] ? t(LIMIT[l]) : l}</li>
           ))}
         </ul>
       </section>

@@ -71,7 +71,7 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
               setVillage(null);
             }}
             placeholder={t("searchVillage")}
-            className="w-full rounded-xl border border-stone-200 bg-cream px-3 py-2"
+            className="min-h-12 w-full rounded-xl border border-stone-200 bg-cream px-3 text-base"
           />
           {hits.length > 0 && (
             <ul className="absolute z-[1000] mt-1 max-h-48 w-full overflow-auto rounded-xl bg-white shadow-lg ring-1 ring-stone-200">
@@ -83,7 +83,7 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
                       setQ(v.name);
                       setHits([]);
                     }}
-                    className="w-full px-3 py-2 text-left hover:bg-leaf-50"
+                    className="min-h-12 w-full px-3 text-left hover:bg-leaf-50"
                   >
                     {lang === "kn" && v.name_kn ? v.name_kn : v.name}
                   </button>
@@ -92,7 +92,7 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
             </ul>
           )}
         </div>
-        <select value={mandi} onChange={(e) => setMandi(e.target.value)} className="rounded-xl border border-stone-200 bg-cream px-3 py-2">
+        <select value={mandi} onChange={(e) => setMandi(e.target.value)} className="min-h-12 rounded-xl border border-stone-200 bg-cream px-3 text-base">
           {mandis.map((m) => (
             <option key={m.market} value={m.market}>
               {m.market}
@@ -105,7 +105,7 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
           min={1}
           value={crates}
           onChange={(e) => setCrates(Number(e.target.value) || 1)}
-          className="rounded-xl border border-stone-200 bg-cream px-3 py-2"
+          className="min-h-12 rounded-xl border border-stone-200 bg-cream px-3 text-base"
           aria-label={t("crates")}
         />
       </div>
@@ -153,7 +153,7 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
           {rt.nearest_bus_stand && (
             <p className="text-xs text-stone-600">
               {t("nearestBus")}: {rt.nearest_bus_stand.name} ({rt.nearest_bus_stand.straight_km} {t("km")}) ·{" "}
-              <span className="text-stone-600">{rt.bus_stand_note}</span>
+              <span className="text-stone-600">{t("busStandNote")}</span>
             </p>
           )}
           <p className="text-[11px] text-stone-600">{t("busFareNote")}</p>

@@ -15,7 +15,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from maaru import __version__
-from maaru.config import REPO_ROOT, AssumptionsError, load_assumptions, load_settings
+from maaru.config import REPO_ROOT, AssumptionMissing, AssumptionsError, load_assumptions, load_settings
 from maaru.data import live
 from maaru.data.manifest import Manifest
 from maaru.data.ogd import OgdError
@@ -250,6 +250,33 @@ def _graph_out(cfg) -> dict:
     }
 
 
+class CompareIn(BaseModel):
+    """Where to sell today (D86). Nothing is stored, so no consent gate: the answer is computed and returned."""
+
+    crop: Literal["Tomato", "Onion", "Potato", "Beans"]
+    village_id: str
+    quantity: float = PField(gt=0, le=100000)
+    unit: Literal["crates", "bags", "quintal", "kg"]
+    kg_per_bag: float | None = PField(None, gt=0, le=200)
+    extra_cost: float | None = PField(None, ge=0, le=10_000_000)  # the farmer's own total for this trip
+
+
+@app.post("/sell/compare")
+def sell_compare(body: CompareIn) -> dict:
+    from maaru.agent.compare import compare
+    from maaru.geo.route import village_by_id
+
+    v = village_by_id(body.village_id)
+    if not v:
+        raise HTTPException(404, "unknown village")
+    try:
+        return compare(body.crop, v, body.quantity, body.unit, body.kg_per_bag, body.extra_cost)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
+    except AssumptionMissing as exc:
+        raise HTTPException(503, str(exc)) from None
+
+
 @app.post("/cases")
 def start_case(body: CaseIn) -> dict:
     import uuid
@@ -353,14 +380,24 @@ def map_mandis() -> dict:
 
 @app.get("/map/villages")
 def map_villages(q: str = Query(..., min_length=2)) -> dict:
+    import difflib
+
     from maaru.geo.osm import load_places
     from maaru.geo.route import VILLAGES_RAW
 
-    ql = q.strip().lower()
-    hits = [
-        v for v in load_places(VILLAGES_RAW) if ql in v["name"].lower() or q.strip() in (v["name_kn"] or "")
-    ]
-    return {"villages": hits[:10]}
+    vs, ql, qk = load_places(VILLAGES_RAW), q.strip().lower(), q.strip()
+    town = ("town", "city")
+
+    def score(v):
+        n = v["name"].lower()
+        exact = n == ql or (v["name_kn"] or "") == qk
+        return (not exact, not n.startswith(ql), v["kind"] not in town, len(n))
+
+    hits = [v for v in vs if ql in v["name"].lower() or qk in (v["name_kn"] or "")]
+    if not hits:  # near-miss spellings (Srinivasapura -> Srinivaspur): suggest, never auto-pick
+        close = set(difflib.get_close_matches(ql, [v["name"].lower() for v in vs], n=6, cutoff=0.75))
+        hits = [v for v in vs if v["name"].lower() in close]
+    return {"villages": sorted(hits, key=score)[:10]}
 
 
 @app.get("/map/route")

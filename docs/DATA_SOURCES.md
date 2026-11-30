@@ -196,4 +196,7 @@ states both the loss and the storage period it covers.
 - **30 Nov 2026 (D85), mini-truck hire:**
   - Sources: [LoadUnload pricing](https://loadunload.in/pricing) (van/mini-truck up to 1,500 kg: ₹260 base + ₹19/km, Bengaluru) and [BookMyTempo Tata Ace](https://www.bookmytempo.in/bangalore/tata-ace-chota-hathi) (₹255 base, ₹44–45/km). Both are private operators' published prices, not tariffs. BookMyTempo's own text ("more than 20km is Rs. 20 per km approximately") contradicts its table; the table is used.
   - Not used: Porter publishes only a starting fare (₹230) with no per-km rate. The mukundlogistic.com page did not load. An RBI working paper (WPS 08/2024) farm-level tomato cost figure was seen only in a search snippet, so it is not cited.
+- **30 Nov 2026 (D86):**
+  - Feed-name aliases in `config/mandi_names.yaml` were checked by district against the S3 live and S3b history market lists. Mulabagilu = "Mulbagal APMC" (Kolar). Gowribidanoor = "Gauribidanur APMC" (now Chikkaballapur). Doddaballa Pur = "Doddaballapur APMC" (Bengaluru Rural). Binny Mill (F&V), Bangalore = "Binny Mill (F&V), Bengaluru APMC" and "Binny Mill (FF&V) Bengaluru APMC". Channapatana = "Channapatna APMC" (Bengaluru South); Channarayapatna (Hassan) is a different market.
+  - Gemini models listed by the API that day included `gemini-3.5-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.5-flash` and `gemini-3.8-flash`. The 2.5 models were listed but returned 404.
 

@@ -1,266 +1,243 @@
-import { useState } from "react";
-import type { Lang } from "../i18n/strings";
+import { useEffect, useRef, useState } from "react";
+import type { Lang, StringKey } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
-import { KnownHint, useKnown } from "./KnownHint";
+import { useKnown } from "./KnownHint";
 import { HelplineCall, MandiCall } from "./Phones";
 
-// Where to sell today (Farmer tab): runs one case through the agent (POST /cases, /cases/{id}/resume) with the
-// farmer's consent and approval gates. Every number shown comes from the API; bookings are MOCK and badged.
+// Where to sell today (D86): POST /sell/compare. Crop, quantity and village; one optional total for the
+// farmer's own trip costs. Every number comes from the API (real mandi prices x quantity; published mini-truck
+// rates as a hint). Nothing is stored. Voice can fill the form (prefill from the voice card).
 
-type Opt = { mandi: string; net_per_quintal: number; net_per_crate: number | null; road_km: number; price_date: string; labels: string[] };
-type Wait =
-  | { gate: "consent"; ask: string }
-  | { gate: "pick_village"; candidates: string[] }
-  | { gate: "farmer_decides"; explanation: string; options: Opt[] }
-  | { gate: "money"; ask: string };
-type CaseOut = {
-  case_id: string;
-  waiting_for: Wait | null;
-  state: { status?: string; actions?: { mock: boolean; reference: string; kind: string }[] };
+type Village = { village_id: string; name: string; name_kn: string | null; kind?: string };
+type Opt = {
+  mandi: string; mandi_kn?: string | null; road_km: number; price_date: string; days_old: number; modal_price: number; gross_total: number;
+  in_hand_total: number | null; irregular: boolean; hire_low: number; hire_high: number;
 };
+type Out = {
+  crop: string; quantity: number; unit: string; quantity_q: number; extra_cost: number | null; options: Opt[];
+  nearest: string | null; best: string | null; break_even_total: number | null; max_km: number;
+  latest: { mandi: string; mandi_kn?: string | null; road_km: number; modal_price: number; price_date: string; days_old: number; variety: string }[];
+  skipped: { mandi: string; reason: string }[];
+};
+export type Prefill = { crop?: string | null; quantity?: number | null; unit?: string | null; village?: string | null; run: boolean; nonce: number };
 
-const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 0 });
-const btn = "rounded-xl px-3.5 py-2 text-sm font-semibold transition active:scale-95 disabled:opacity-50";
-const card = "rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100";
+const CROPS: [string, StringKey][] = [["Tomato", "cropTomato"], ["Onion", "cropOnion"], ["Potato", "cropPotato"], ["Beans", "cropBeans"]];
+const UNIT_KEY: Record<string, StringKey> = { crates: "unitCrates", bags: "unitBags", quintal: "unitQuintal", kg: "unitKg" };
+const unitsFor = (crop: string) => (crop === "Tomato" ? ["crates", "quintal", "kg"] : ["bags", "quintal", "kg"]);
+const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+const field = "mt-1 block min-h-12 w-full rounded-xl border border-stone-300 bg-cream px-3 text-base";
 
-export function SellAdvisor({ t, lang }: { t: T; lang: Lang }) {
-  const [form, setForm] = useState({ crop: "Tomato", crates: 0, village_name: "", commission: "", crate_hire: "", hamali: "", transit_loss: "", owes_trader: false, tr_basis: "", tr_amount: "", tr_crates: "", tr_both: "" });
-  // D83: every cost is the farmer's own number. Blank = left out and named in the advice; nothing is filled in.
-  const num = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ? null : Number(s));
-  const known = useKnown("sell");
-  // The farmer's own vehicle charge (D82). Empty = transport is left out and the advice says so; nothing is assumed.
-  const transport = () => {
-    const amount = Number(form.tr_amount);
-    if (!form.tr_basis || !(amount > 0)) return null;
-    if (form.tr_basis !== "per_km") return { amount, basis: form.tr_basis };
-    if (!(Number(form.tr_crates) > 0) || !form.tr_both) return null;
-    return { amount, basis: "per_km", crates_per_trip: Math.round(Number(form.tr_crates)), both_ways: form.tr_both === "both" };
-  };
-  const trIncomplete = form.tr_basis !== "" && transport() === null;
-  const [c, setC] = useState<CaseOut | null>(null);
-  const [err, setErr] = useState("");
+export function SellAdvisor({ t, lang, prefill }: { t: T; lang: Lang; prefill?: Prefill | null }) {
+  const [crop, setCrop] = useState("Tomato");
+  const [quantity, setQuantity] = useState("");
+  const [unit, setUnit] = useState("crates");
+  const [kgBag, setKgBag] = useState("");
+  const [extra, setExtra] = useState("");
+  const [q, setQ] = useState("");
+  const [hits, setHits] = useState<Village[]>([]);
+  const [village, setVillage] = useState<Village | null>(null);
+  const [out, setOut] = useState<Out | null>(null);
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const known = useKnown("sell");
+  const top = useRef<HTMLElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const num = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ? null : Number(s));
 
-  const call = (url: string, body: unknown) => {
-    setBusy(true);
-    setErr("");
-    fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-      .then(async (r) => (r.ok ? r.json() : Promise.reject((await r.json()).detail ?? r.status)))
-      .then(setC)
-      .catch((e) => setErr(String(e)))
-      .finally(() => setBusy(false));
+  const pickCrop = (c: string) => {
+    setCrop(c);
+    setOut(null);
+    if (!unitsFor(c).includes(unit)) setUnit(c === "Tomato" ? "crates" : "quintal");
   };
-  const resume = (answer: unknown) => c && call(`/api/cases/${c.case_id}/resume`, answer);
-  const w = c?.waiting_for;
+  const search = async (v: string): Promise<Village[]> => {
+    setQ(v);
+    setVillage(null);
+    if (v.trim().length < 2) {
+      setHits([]);
+      return [];
+    }
+    const d = await fetch(`/api/map/villages?q=${encodeURIComponent(v)}`).then((r) => r.json()).catch(() => ({ villages: [] }));
+    setHits(d.villages ?? []);
+    return d.villages ?? [];
+  };
+  const qtyOk = (num(quantity) ?? 0) > 0;
+  const missing: StringKey | null = !qtyOk ? "needQuantity" : unit === "bags" && !((num(kgBag) ?? 0) > 0) ? "needKgBag" : !village ? "needVillage" : null;
+
+  const run = async (v: Village | null = village, o: Partial<{ crop: string; quantity: string; unit: string }> = {}) => {
+    const c = o.crop ?? crop, qty = num(o.quantity ?? quantity), u = o.unit ?? unit;
+    if (!v || !qty) return;
+    setBusy(true);
+    setErr(null);
+    setOut(null);
+    try {
+      const r = await fetch("/api/sell/compare", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ crop: c, village_id: v.village_id, quantity: qty, unit: u, kg_per_bag: u === "bags" ? num(kgBag) : null, extra_cost: num(extra) }),
+      });
+      if (r.status === 503) throw new Error("sellNoPrices");
+      if (!r.ok) throw new Error("sellFailed");
+      setOut(await r.json());
+      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    } catch (e) {
+      setErr((e as Error).message === "sellNoPrices" ? t("sellNoPrices") : t("sellFailed"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // Voice filled the form: crop, quantity, unit, village. "Yes" also runs the comparison when nothing is missing.
+  useEffect(() => {
+    if (!prefill) return;
+    const c = CROPS.some(([k]) => k === prefill.crop) ? (prefill.crop as string) : crop;
+    const u0 = prefill.unit === "boxes" ? "crates" : prefill.unit === "quintals" ? "quintal" : prefill.unit ?? "";
+    const u = unitsFor(c).includes(u0) ? u0 : "";
+    setCrop(c);
+    setUnit(u || (c === "Tomato" ? "crates" : "quintal"));
+    const qty = u && prefill.quantity ? String(prefill.quantity) : "";
+    setQuantity(qty);
+    setOut(null);
+    top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    (async () => {
+      if (!prefill.village) return;
+      const vs = await search(prefill.village);
+      const exact = vs.filter((v) => v.name.toLowerCase() === prefill.village!.toLowerCase() || v.name_kn === prefill.village);
+      const towns = exact.filter((v) => v.kind === "town" || v.kind === "city");
+      const one = towns.length === 1 ? towns[0] : exact.length === 1 ? exact[0] : vs.length === 1 ? vs[0] : null;
+      if (one) {
+        setVillage(one);
+        setHits([]);
+        if (prefill.run && qty && u !== "bags") run(one, { crop: c, quantity: qty, unit: u });
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefill?.nonce]);
+
+  const hire = known.mini_truck_hire;
+  const unitLabel = (u: string) => t(UNIT_KEY[u] ?? "unitQuintal");
+  const mname = (o: { mandi: string; mandi_kn?: string | null }) => (lang === "kn" && o.mandi_kn ? o.mandi_kn : o.mandi);
+  const km = (n: number) => `${Math.round(n)} ${t("km")}`;
+  const nameOf = (m: string | null) => mname(out?.options.find((o) => o.mandi === m) ?? { mandi: m ?? "" });
+  const age = (d: number) => (d === 0 ? t("ageToday") : d === 1 ? t("ageYesterday") : fill(t("ageDays"), { n: String(d) }));
 
   return (
-    <div className="space-y-4">
-      <section className={card}>
-        <h2 className="text-lg font-semibold text-leaf-900">{t("sellTitle")}</h2>
-        <p className="mt-1 text-sm text-stone-600">{t("sellSub")}</p>
-        {!c && (
-          <div className="mt-3 space-y-3 text-sm">
-            <label className="block">
-              {t("crates")}
-              <input
-                type="number"
-                min={1}
-                value={form.crates || ""}
-                onChange={(e) => setForm({ ...form, crates: Number(e.target.value) })}
-                className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2"
-              />
-            </label>
-            <label className="block">
-              {t("village")}
-              <input
-                value={form.village_name}
-                onChange={(e) => setForm({ ...form, village_name: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2"
-              />
-            </label>
-            <label className="block">
-              {t("commissionYours")}
-              <input inputMode="decimal" value={form.commission} onChange={(e) => setForm({ ...form, commission: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2" />
-            </label>
-            <KnownHint h={known.commission_pct} lang={lang} t={t} />
-            <fieldset className="space-y-2 rounded-xl border border-stone-200 p-3">
-              <legend className="px-1 text-sm">{t("otherCostsTitle")}</legend>
-              <p className="text-xs text-stone-600">{t("otherCostsHelp")}</p>
-              {([["crate_hire", "crateHireField", "crate_hire"], ["hamali", "hamaliField", "hamali"], ["transit_loss", "transitLossField", "transit_loss_pct"]] as const).map(([k, label, hint]) => (
-                <div key={k}>
-                  <label className="block text-sm">
-                    {t(label)}
-                    <input inputMode="decimal" value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })}
-                      className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2" />
-                  </label>
-                  <div className="mt-1"><KnownHint h={known[hint]} lang={lang} t={t} onUse={(v) => setForm((f) => ({ ...f, [k]: String(v) }))} /></div>
+    <section ref={top} className="scroll-mt-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
+      <h2 className="text-lg font-semibold text-leaf-900">{t("sellTitle")}</h2>
+      <p className="mt-1 text-sm text-stone-600">{t("sellSub")}</p>
+
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("sellCrop")}>
+        {CROPS.map(([k, label]) => (
+          <button key={k} type="button" onClick={() => pickCrop(k)} aria-pressed={crop === k}
+            className={`min-h-11 rounded-full px-4 text-sm font-medium ring-1 ${crop === k ? "bg-tomato-500 text-white ring-tomato-500" : "bg-white text-stone-800 ring-stone-300"}`}>
+            {t(label)}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-3 grid grid-cols-[1fr_auto] items-end gap-2">
+        <label className="block text-sm text-stone-700">
+          {t("sellHowMuch")}
+          <input inputMode="decimal" value={quantity} onChange={(e) => setQuantity(e.target.value)} className={field} />
+        </label>
+        <select value={unit} onChange={(e) => setUnit(e.target.value)} aria-label={t("sellUnit")} className="min-h-12 rounded-xl border border-stone-300 bg-cream px-2 text-base">
+          {unitsFor(crop).map((u) => <option key={u} value={u}>{unitLabel(u)}</option>)}
+        </select>
+      </div>
+      {unit === "bags" && (
+        <label className="mt-2 block text-sm text-stone-700">
+          {t("sellKgBag")}
+          <input inputMode="decimal" value={kgBag} onChange={(e) => setKgBag(e.target.value)} className={field} />
+        </label>
+      )}
+
+      <label className="mt-3 block text-sm text-stone-700">
+        {t("sellVillage")}
+        <input value={village ? (lang === "kn" && village.name_kn ? village.name_kn : village.name) : q} onChange={(e) => search(e.target.value)}
+          placeholder={t("searchVillage")} className={field} />
+      </label>
+      {!village && hits.length > 0 && (
+        <ul className="mt-1 max-h-56 overflow-auto rounded-xl ring-1 ring-stone-200">
+          {hits.map((v) => (
+            <li key={v.village_id}>
+              <button type="button" onClick={() => { setVillage(v); setHits([]); }} className="min-h-12 w-full px-3 text-left text-base hover:bg-leaf-50">
+                {lang === "kn" && v.name_kn ? `${v.name_kn} · ${v.name}` : `${v.name}${v.name_kn ? ` · ${v.name_kn}` : ""}`}
+                {v.kind && v.kind !== "village" ? <span className="text-xs text-stone-600"> ({v.kind})</span> : null}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {!village && q.trim().length >= 2 && hits.length === 0 && <p className="mt-1 text-xs text-amber-800">{t("villageNoMatch")}</p>}
+
+      <label className="mt-3 block text-sm text-stone-700">
+        {t("sellExtra")}
+        <input inputMode="decimal" value={extra} onChange={(e) => setExtra(e.target.value)} className={field} />
+      </label>
+      <p className="mt-1 text-xs text-stone-600">{t("sellExtraHelp")}</p>
+      {hire && (
+        <p className="mt-1 rounded-lg bg-leaf-50 px-2.5 py-1.5 text-[11px] text-stone-700">
+          {t("hireBasis")} ₹{hire.per_km_low}–₹{hire.per_km_high}/km + ₹{hire.base_low}–₹{hire.base_high} ·{" "}
+          {hire.sources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noreferrer" className="underline">{s.operator}</a></span>)}
+          {" "}· {t("phoneChecked")} {hire.sources[0]?.checked}
+        </p>
+      )}
+
+      <button type="button" disabled={busy || missing !== null} onClick={() => run()}
+        className="mt-4 min-h-12 w-full rounded-2xl bg-leaf-900 px-4 text-base font-semibold text-white disabled:opacity-50">
+        {busy ? t("loading") : t("sellCompare")}
+      </button>
+      {missing && !busy && <p className="mt-1 text-center text-xs text-stone-600">{t(missing)}</p>}
+      {err && <p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{err}</p>}
+
+      {out && (
+        <div ref={resultRef} className="mt-4 scroll-mt-4 space-y-2.5" aria-live="polite">
+          {out.options.length > 0 ? (
+            <>
+              <p className="text-sm font-semibold text-leaf-900">{fill(t("sellResultHead"), { qty: `${out.quantity} ${unitLabel(out.unit)}` })}</p>
+              {out.options.map((o) => (
+                <div key={o.mandi} className={`rounded-2xl p-4 ring-1 ${o.mandi === out.best ? "bg-leaf-50 ring-leaf-700" : "bg-white ring-stone-200"}`}>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-leaf-900">{mname(o)}</p>
+                      <p className="text-xs text-stone-600">{km(o.road_km)} · {inr(o.modal_price)}{t("perQuintal")} · {age(o.days_old)}</p>
+                    </div>
+                    {o.mandi === out.best && <span className="shrink-0 rounded-full bg-leaf-700 px-2 py-0.5 text-[11px] font-semibold text-white">{t("bestToday")}</span>}
+                  </div>
+                  <p className="mt-2 text-2xl font-bold text-ink">{inr(o.in_hand_total ?? o.gross_total)}</p>
+                  <p className="text-xs text-stone-600">
+                    {o.in_hand_total != null ? fill(t("afterYourCosts"), { amount: inr(out.extra_cost ?? 0) }) : t("beforeYourCosts")}
+                  </p>
+                  <p className="mt-1 text-xs text-stone-700">{t("hireCardLine")} {inr(o.hire_low)}–{inr(o.hire_high)}</p>
+                  {o.irregular && <p className="mt-1 rounded-md bg-turmeric-100 px-2 py-1 text-xs text-amber-900">{t("irregularFlag")}</p>}
+                  <MandiCall market={o.mandi} lang={lang} t={t} />
                 </div>
               ))}
-            </fieldset>
-            <fieldset className="rounded-xl border border-stone-200 p-3">
-              <legend className="px-1 text-sm">{t("trTitle")}</legend>
-              <p className="text-xs text-stone-600">{t("trHelp")}</p>
-              <label className="mt-2 block text-sm">
-                {t("trBasis")}
-                <select value={form.tr_basis} onChange={(e) => setForm({ ...form, tr_basis: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2">
-                  <option value="">{t("trNotKnown")}</option>
-                  <option value="per_crate">{t("trPerCrate")}</option>
-                  <option value="per_quintal">{t("trPerQuintal")}</option>
-                  <option value="per_km">{t("trPerKm")}</option>
-                </select>
-              </label>
-              {form.tr_basis && (
-                <label className="mt-2 block text-sm">
-                  {t("trAmount")}
-                  <input inputMode="decimal" value={form.tr_amount} onChange={(e) => setForm({ ...form, tr_amount: e.target.value })}
-                    className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2" />
-                </label>
-              )}
-              {form.tr_basis === "per_km" && (
-                <div className="mt-2 grid grid-cols-2 items-end gap-2">
-                  <label className="block text-sm">
-                    {t("trCratesPerTrip")}
-                    <input inputMode="numeric" value={form.tr_crates} onChange={(e) => setForm({ ...form, tr_crates: e.target.value })}
-                      className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2" />
-                  </label>
-                  <label className="block text-sm">
-                    {t("trLegs")}
-                    <select value={form.tr_both} onChange={(e) => setForm({ ...form, tr_both: e.target.value })}
-                      className="mt-1 w-full rounded-xl border border-stone-200 bg-cream px-3 py-2">
-                      <option value="">—</option>
-                      <option value="one">{t("trOneWay")}</option>
-                      <option value="both">{t("trBothWays")}</option>
-                    </select>
-                  </label>
-                </div>
-              )}
-              {trIncomplete && <p className="mt-2 text-xs text-amber-800">{t("trIncomplete")}</p>}
-              {known.mini_truck_hire && (
-                <p className="mt-2 rounded-lg bg-leaf-50 px-2.5 py-1.5 text-[11px] text-stone-700">
-                  {t("hireBasis")} ₹{known.mini_truck_hire.per_km_low}–₹{known.mini_truck_hire.per_km_high}/km + ₹{known.mini_truck_hire.base_low}–₹{known.mini_truck_hire.base_high} ·{" "}
-                  {known.mini_truck_hire.sources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noreferrer" className="underline">{s.operator}</a></span>)}
-                  {" "}· {t("phoneChecked")} {known.mini_truck_hire.sources[0]?.checked}. {t("hireNote")}
+              {out.break_even_total != null && out.best && out.nearest && (
+                <p className="rounded-xl bg-stone-50 p-3 text-sm text-stone-800">
+                  {fill(t("breakEvenLine"), { best: nameOf(out.best), nearest: nameOf(out.nearest), amount: inr(out.break_even_total) })}
                 </p>
               )}
-            </fieldset>
-            <label className="flex min-h-11 cursor-pointer items-center gap-3 py-1">
-              <input type="checkbox" className="h-6 w-6 shrink-0 accent-current" checked={form.owes_trader} onChange={(e) => setForm({ ...form, owes_trader: e.target.checked })} />
-              {t("owesTrader")}
-            </label>
-            <button
-              disabled={busy || !form.village_name || !form.crates || trIncomplete}
-              onClick={() => call("/api/cases", {
-                crop: form.crop, crates: form.crates, commission_pct: num(form.commission), transport: transport(), lang,
-                sell_costs: { crate_hire: num(form.crate_hire), hamali: num(form.hamali), transit_loss_pct: num(form.transit_loss) },
-              })}
-              className={`${btn} w-full bg-leaf-900 text-white`}
-            >
-              {t("start")}
-            </button>
-          </div>
-        )}
-        {err && <p className="mt-3 rounded-xl bg-tomato-100 px-3 py-2 text-sm text-tomato-600">{err}</p>}
-      </section>
-
-      {w?.gate === "consent" && (
-        <section className={card}>
-          <p className="text-sm text-stone-700">{t("caseConsent")}</p>
-          <div className="mt-3 flex gap-2">
-            <button disabled={busy} onClick={() => resume({ consent: true, village_name: form.village_name, owes_trader: form.owes_trader })} className={`${btn} bg-leaf-900 text-white`}>
-              {t("yes")}
-            </button>
-            <button disabled={busy} onClick={() => resume({ consent: false })} className={`${btn} ring-1 ring-stone-300`}>
-              {t("no")}
-            </button>
-          </div>
-        </section>
-      )}
-
-      {w?.gate === "pick_village" && (
-        <section className={card}>
-          <p className="font-semibold text-leaf-900">{t("pickVillage")}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {w.candidates.map((v, i) => (
-              <button key={v} onClick={() => resume({ index: i })} className={`${btn} ring-1 ring-stone-300`}>
-                {v}
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {w?.gate === "farmer_decides" && (
-        <section className="space-y-2.5">
-          <p className="rounded-2xl bg-leaf-50 px-4 py-3 text-sm text-leaf-900">{w.explanation}</p>
-          {w.options.map((o) => (
-            <div key={o.mandi} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-100">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="font-semibold text-leaf-900">{o.mandi}</p>
-                  <p className="text-xs text-stone-600">
-                    {o.road_km} {t("km")} · {t("priceOf")} {o.price_date}
-                  </p>
+              <p className="text-[11px] text-stone-600">{t("youDecide")}</p>
+            </>
+          ) : (
+            <>
+              <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{t("noFreshHead")}</p>
+              {out.latest.map((l) => (
+                <div key={l.mandi} className="rounded-xl bg-white p-3 text-sm ring-1 ring-stone-200">
+                  <p className="font-semibold text-leaf-900">{mname(l)}</p>
+                  <p className="text-xs text-stone-600">{km(l.road_km)} · {inr(l.modal_price)}{t("perQuintal")} · {age(l.days_old)} ({l.price_date})</p>
+                  <MandiCall market={l.mandi} lang={lang} t={t} />
                 </div>
-                <div className="text-right">
-                  <p className="text-lg font-bold">
-                    {inr(o.net_per_quintal)}
-                    <span className="text-xs font-normal text-stone-600">{t("perQuintal")}</span>
-                  </p>
-                  {o.net_per_crate !== null && (
-                    <p className="text-xs text-stone-600">
-                      {inr(o.net_per_crate)}
-                      {t("perCrate")} {t("inHand")}
-                    </p>
-                  )}
-                </div>
-              </div>
-              <p className="mt-2 text-[11px] text-stone-600">{o.labels.join(" · ")}</p>
-              <MandiCall market={o.mandi} lang={lang} t={t} />
-              <button disabled={busy} onClick={() => resume({ mandi: o.mandi })} className={`${btn} mt-2 w-full bg-leaf-900 text-white`}>
-                {t("choose")}
-              </button>
-            </div>
-          ))}
+              ))}
+              {out.latest.length === 0 && <p className="text-sm text-stone-700">{fill(t("noMandiNear"), { km: String(out.max_km) })}</p>}
+            </>
+          )}
+          {out.skipped.length > 0 && out.options.length > 0 && (
+            <p className="text-[11px] text-stone-600">{fill(t("notComparedN"), { n: String(out.skipped.length) })}</p>
+          )}
           <HelplineCall lang={lang} t={t} />
-          <button disabled={busy} onClick={() => resume({ mandi: null })} className={`${btn} w-full ring-1 ring-stone-300`}>
-            {t("decideLater")}
-          </button>
-        </section>
+        </div>
       )}
-
-      {w?.gate === "money" && (
-        <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-turmeric-400">
-          <span className="rounded-full bg-turmeric-400 px-2 py-0.5 text-[11px] font-bold text-ink">{t("mock")}</span>
-          <p className="mt-2 text-sm text-stone-700">{w.ask}</p>
-          <div className="mt-3 flex gap-2">
-            <button disabled={busy} onClick={() => resume({ approve: true })} className={`${btn} bg-leaf-900 text-white`}>
-              {t("approve")}
-            </button>
-            <button disabled={busy} onClick={() => resume({ approve: false })} className={`${btn} ring-1 ring-stone-300`}>
-              {t("decline")}
-            </button>
-          </div>
-        </section>
-      )}
-
-      {c && !w && (
-        <section className={card}>
-          <p className="text-sm">
-            <b>{t("caseStatus")}:</b> {c.state.status}
-          </p>
-          {c.state.actions?.map((a) => (
-            <p key={a.reference} className="mt-2 text-sm">
-              <span className="mr-2 rounded-full bg-turmeric-400 px-2 py-0.5 text-[11px] font-bold">{t("mock")}</span>
-              {a.kind} · {a.reference}
-            </p>
-          ))}
-          <button onClick={() => setC(null)} className={`${btn} mt-3 ring-1 ring-stone-300`}>
-            {t("newCase")}
-          </button>
-        </section>
-      )}
-    </div>
+    </section>
   );
 }

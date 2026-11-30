@@ -155,6 +155,22 @@
   - The photo check asks one consent to upload (checked by Google Gemini, not stored), with no mention of a separate server check.
 - **Transport:** no official farm-to-mandi tariff exists (D61). The route card and the vehicle-cost hint now use two published Bengaluru operator rate cards for a Tata Ace-class mini truck: LoadUnload ₹260 + ₹19/km and BookMyTempo ₹255 + ₹44–45/km, read 30 Nov 2026. That is base + per-km × road km, one way, as a low–high range, labelled "not a government rate; village hire may differ; return trip, loading and waiting may be extra". Live advice still uses only the farmer's own cost (D82). The 2015-16 band rates stay in the research backtest only.
 - **Seen in testing:** `gemini-3.1-flash-lite` returned HTTP 503 (overloaded) on 4 of 6 calls. The app shows the honest "not available, try later" message, and the provider pool pauses for 15 s without replaying the farmer's data. A fallback model is the owner's decision. | `config/assumptions.yaml` (`transport.mini_truck_hire_rate_cards`), `backend/maaru/geo/route.py::hire_estimate`, test `test_farmer_costs.py::test_mini_truck_hire_estimate_is_the_published_rate_cards` |
+| D86 | **A simple "where to sell" for four crops; renamed mandis matched; Gemini fallback (30 Nov 2026).**
+- **Where to sell** (`POST /sell/compare`, `maaru.agent.compare`) covers tomato, onion, potato and beans.
+  - Inputs: quantity in the farmer's unit (crates only for tomato, where the crate weight is sourced; bags need the farmer's kg per bag, never assumed) and village (search with suggestions).
+  - In hand = modal price × quantity − ONE optional total the farmer enters for the trip. The separate commission, crate-hire, hamali, loss and per-km fields are gone.
+  - Each mandi shows its published mini-truck estimate (D85). A break-even line says how much more the trip to the best mandi may cost than to the nearest one.
+  - With no price from today or yesterday, nothing is recommended; the last prices and their dates are shown.
+  - Nothing is stored, so there is no consent gate. Voice fills it: "Yes, compare" runs it, "Fix it" fills the form for editing.
+- **D32 narrowed:** mandis without a regular reporting record are compared when they have a fresh like-for-like price, and flagged "call to confirm". Before this, a farmer in Srinivaspur was not shown the town's own ₹1,667 tomato price and was sent to Chintamani at ₹1,333. D32 still applies to the research backtest.
+- **Feed names:** five pilot APMCs are spelled differently in today's feed: Mulbagal, Gauribidanur, Doddaballapur, Binny Mill (FF&V) Bengaluru and Channapatna. They are now matched through hand-checked aliases in `config/mandi_names.yaml`, which also holds Kannada names. Their fresh prices had been silently skipped as "no fresh price".
+- **Gemini overload:** when `LLM_MODEL` answers 503, or is paused after a 503 we saw, `gemini-3.5-flash-lite` is tried once (`config/sources.yaml`). It was verified 30 Nov 2026: listed by the models API and 3/3 correct on the Kannada slot test, while `gemini-3.1-flash-lite` gave 4 of 6 503s. Timeouts are still never retried. This applies to voice/text slots and the photo check; the weekly explanation job is unchanged.
+- **Also fixed:**
+  - the price board shows fresh prices first and older ones under a heading;
+  - village search suggests close spellings;
+  - the agent no longer mentions a café;
+  - the bus-stand note and Evidence notes are in Kannada;
+  - every control is at least 44 px tall. | `backend/maaru/agent/compare.py`, `agent/options.py`, `provider_keys.py::gemini_generate`, `config/mandi_names.yaml`, tests `test_compare.py`, `test_gemini_fallback.py` |
 
 ### 28 November · F17 research extensions
 

@@ -57,7 +57,7 @@ export function SchemesView({ t, lang }: { t: T; lang: Lang }) {
             <button
               key={c.id || "all"}
               onClick={() => setCat(c.id)}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium ring-1 transition ${
+              className={`min-h-11 shrink-0 rounded-full px-3.5 text-sm font-medium ring-1 transition ${
                 cat === c.id ? "bg-leaf-900 text-white ring-leaf-900" : "bg-white text-stone-700 ring-stone-200"
               }`}
             >

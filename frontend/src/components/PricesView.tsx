@@ -106,6 +106,9 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
   const cropLabel = (c: Crop) => (lang === "kn" ? c.kn : c.name);
   const fetched = board?.fetched_at ? new Date(board.fetched_at).toLocaleString(lang === "kn" ? "kn-IN" : "en-IN") : "";
 
+  // Fresh first (today, yesterday, two days), then older prices: a week-old high price never tops the board.
+  const sorted = [...(board?.rows ?? [])].sort((a, b) => Number(a.days_old > 2) - Number(b.days_old > 2) || b.modal_price - a.modal_price);
+
   return (
     <div className="space-y-4">
       <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
@@ -117,7 +120,7 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
           <button
             onClick={refresh}
             disabled={refreshing}
-            className="shrink-0 rounded-full bg-leaf-900 px-3.5 py-1.5 text-sm font-semibold text-white transition active:scale-95 disabled:opacity-60"
+            className="min-h-11 shrink-0 rounded-full bg-leaf-900 px-4 text-sm font-semibold text-white transition active:scale-95 disabled:opacity-60"
           >
             {refreshing ? t("refreshing") : t("refresh")}
           </button>
@@ -131,7 +134,7 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
                 setCrop(c.name);
                 setDistrict("");
               }}
-              className={`rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition ${
+              className={`min-h-11 rounded-full px-4 text-sm font-medium ring-1 transition ${
                 crop === c.name ? "bg-tomato-500 text-white ring-tomato-500" : "bg-white text-stone-700 ring-stone-200"
               }`}
             >
@@ -149,7 +152,7 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
                 setDistrict("");
               }
             }}
-            className="rounded-xl border border-stone-200 bg-cream px-3 py-2 text-sm"
+            className="min-h-11 rounded-xl border border-stone-200 bg-cream px-3 text-sm"
             aria-label={t("moreCrops")}
           >
             <option value="">{t("moreCrops")}</option>
@@ -162,7 +165,7 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
           <select
             value={district}
             onChange={(e) => setDistrict(e.target.value)}
-            className="rounded-xl border border-stone-200 bg-cream px-3 py-2 text-sm"
+            className="min-h-11 rounded-xl border border-stone-200 bg-cream px-3 text-sm"
             aria-label={t("allDistricts")}
           >
             <option value="">{t("allDistricts")}</option>
@@ -233,8 +236,9 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
 
       {state === "ok" && (
         <ul className="space-y-2.5">
-          {board?.rows.map((r) => (
-            <li key={`${r.market}|${r.variety}|${r.grade}`} className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-100">
+          {sorted.map((r, i) => (
+            <li key={`${r.market}|${r.variety}|${r.grade}`} className={`rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-100 ${r.days_old > 2 ? "opacity-80" : ""}`}>
+              {r.days_old > 2 && (i === 0 || sorted[i - 1].days_old <= 2) && <p className="-mt-1 mb-2 text-xs font-semibold text-amber-800">{t("oldPricesHead")}</p>}
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="truncate font-semibold text-leaf-900">{r.market}</p>

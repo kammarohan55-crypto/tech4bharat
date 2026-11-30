@@ -43,7 +43,7 @@ export function WarehouseRates({ crop, t, onUse }: { crop: string; t: T; onUse?:
       <ul>{rates.map(r => <li key={r.warehouse} className="flex min-h-11 items-center justify-between gap-2">
         <span>{r.warehouse} · ₹{r.inr_per_quintal_month.toFixed(2)}</span>
         {onUse && <button type="button" onClick={() => onUse(r.inr_per_quintal_month)}
-          className="min-h-9 rounded-lg bg-white px-2.5 text-[11px] font-semibold text-leaf-900 ring-1 ring-leaf-700">{t("useThis")}</button>}
+          className="min-h-11 rounded-lg bg-white px-3 text-xs font-semibold text-leaf-900 ring-1 ring-leaf-700">{t("useThis")}</button>}
       </li>)}</ul>
       <a className="underline" href={rates[0].source} target="_blank" rel="noreferrer">{t("cwcSchedule")} · {rates[0].valid_through}</a>
     </div>}

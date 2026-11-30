@@ -341,7 +341,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
               {t("knownOffer")} {dayOf(o.base_week, lang)}: <b>{inr(o.base_price)} {t("perQuintalShort")}</b> · {t("knownOfferSrc")}
               <span className="mt-1 flex">
                 <button type="button" onClick={() => setForm((f) => ({ ...f, offer: String(Math.round(o.base_price)), offer_unit: "quintal" }))}
-                  className="min-h-9 rounded-lg bg-white px-2.5 text-[11px] font-semibold text-leaf-900 ring-1 ring-leaf-700">
+                  className="min-h-11 rounded-lg bg-white px-3 text-xs font-semibold text-leaf-900 ring-1 ring-leaf-700">
                   {t("useThis")} {inr(o.base_price)}
                 </button>
               </span>

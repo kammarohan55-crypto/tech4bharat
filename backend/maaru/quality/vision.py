@@ -19,7 +19,7 @@ import yaml
 from pydantic import BaseModel
 
 from maaru.config import REPO_ROOT, settings
-from maaru.provider_keys import gemini_text, provider_post
+from maaru.provider_keys import gemini_generate, gemini_text
 
 _BASE = yaml.safe_load((REPO_ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))["gemini"][
     "base_url"
@@ -124,8 +124,6 @@ def prepare(bgr: np.ndarray, max_side: int = 768) -> bytes:
 
 def _call(jpeg: bytes) -> str:
     s = settings()
-    if not s.llm_model:
-        raise VisionError("LLM_MODEL not set in .env")
     body = {
         "contents": [
             {
@@ -141,8 +139,7 @@ def _call(jpeg: bytes) -> str:
             "temperature": 0,
         },
     }
-    url = f"{_BASE}/models/{s.llm_model}:generateContent"
-    r = provider_post(s, "gemini", s.llm_model, url, VisionError, json=body, timeout=90)
+    r = gemini_generate(s, body, VisionError, timeout=90)  # D86: fallback model when overloaded
     return gemini_text(r, VisionError)
 
 

@@ -35,7 +35,7 @@ export function KnownHint({ h, lang, t, onUse, none = "knownNone" }: { h?: Hint;
     <a href={h.source} target="_blank" rel="noreferrer" className="underline">{src}{h.dated ? ` (${h.dated})` : ""}</a>
   ) : null;
   const use = (v: number) => onUse && (
-    <button type="button" onClick={() => onUse(v)} className="ml-1 min-h-9 rounded-lg bg-white px-2.5 text-[11px] font-semibold text-leaf-900 ring-1 ring-leaf-700">
+    <button type="button" onClick={() => onUse(v)} className="ml-1 min-h-11 rounded-lg bg-white px-3 text-xs font-semibold text-leaf-900 ring-1 ring-leaf-700">
       {t("useThis")} {fmt(v, h.unit, t)}
     </button>
   );

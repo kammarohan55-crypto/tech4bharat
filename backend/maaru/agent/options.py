@@ -34,6 +34,28 @@ def _key(name: str) -> str:
     return " ".join(w for w in s.split() if w != "apmc")
 
 
+def mandi_names() -> dict[str, dict]:
+    """config/mandi_names.yaml: Kannada name and hand-checked feed aliases per pilot mandi (D86)."""
+    p = REPO_ROOT / "config" / "mandi_names.yaml"
+    return yaml.safe_load(p.read_text(encoding="utf-8"))["mandis"] if p.exists() else {}
+
+
+def alias_map() -> dict[str, str]:
+    """name key -> config market, for the config name and every checked alias."""
+    out: dict[str, str] = {}
+    for market, e in mandi_names().items():
+        for n in [market, *(e.get("aliases") or [])]:
+            out[_key(n)] = market
+    return out
+
+
+def canonical(feed_name: str, aliases: dict[str, str] | None = None) -> str:
+    """The key a feed's market name matches on: the config market's key when it is a known alias."""
+    aliases = alias_map() if aliases is None else aliases
+    k = _key(feed_name)
+    return _key(aliases[k]) if k in aliases else k
+
+
 def match_village(name: str) -> dict:
     vs, q = load_places(VILLAGES_RAW), name.strip()
     exact = [v for v in vs if v["name"].lower() == q.lower() or (v["name_kn"] or "") == q]
@@ -104,24 +126,34 @@ def options_for(
     fresh = [r for r in board["rows"] if r["days_old"] <= max_age_live]
     from collections import Counter
 
+    aliases = alias_map()
     vg = Counter((r["variety"], r["grade"]) for r in fresh).most_common(1)
     variety, grade = vg[0][0] if vg else (None, None)
     by_key: dict = {}
     for r in sorted(
         (r for r in fresh if (r["variety"], r["grade"]) == (variety, grade)), key=lambda r: r["days_old"]
     ):
-        by_key.setdefault(_key(r["market"]), r)
+        by_key.setdefault(canonical(r["market"], aliases), r)
     max_km = float(get_assumption("decision_policy.max_km_to_consider").value)
     max_age = int(get_assumption("live_prices.max_price_age_days_for_advice").value)
     import pandas as pd
 
     cov = pd.read_csv(sorted((REPO_ROOT / "reports" / "data").glob("coverage_*.csv"))[-1])
     eligible = set(cov[(cov["commodity"] == crop) & cov["eligible"]]["market"])
-    base = Scenario(commission_pct=commission_pct, live=True, transit_loss_pct=costs.get("transit_loss_pct"),
-                    crate_hire_per_crate=costs.get("crate_hire"), hamali_per_crate=costs.get("hamali"))
-    entered = {"commission": commission_pct is not None, "crate_hire": costs.get("crate_hire") is not None,
-               "hamali": costs.get("hamali") is not None, "transit_loss": costs.get("transit_loss_pct") is not None,
-               "transport": bool(transport)}
+    base = Scenario(
+        commission_pct=commission_pct,
+        live=True,
+        transit_loss_pct=costs.get("transit_loss_pct"),
+        crate_hire_per_crate=costs.get("crate_hire"),
+        hamali_per_crate=costs.get("hamali"),
+    )
+    entered = {
+        "commission": commission_pct is not None,
+        "crate_hire": costs.get("crate_hire") is not None,
+        "hamali": costs.get("hamali") is not None,
+        "transit_loss": costs.get("transit_loss_pct") is not None,
+        "transport": bool(transport),
+    }
     opts, skipped = [], []
     for m in mandis:
         km = dist.get(m["market"])
@@ -158,7 +190,13 @@ def options_for(
     # D82: with no vehicle cost entered, the farther mandi's lead is before transport. Say how much MORE per crate
     # its trip may cost than the trip to the nearest mandi before the lead is gone. Computed here; templates copy it.
     best, be = (opts[0] if opts else None), None
-    if not transport and best and home and best is not home and None not in (best["net_per_crate"], home["net_per_crate"]):
+    if (
+        not transport
+        and best
+        and home
+        and best is not home
+        and None not in (best["net_per_crate"], home["net_per_crate"])
+    ):
         be = round(best["net_per_crate"] - home["net_per_crate"], 2)
     out = {"crop": crop, "village": village["name"], "fetched_at": ref.fetched_at, "options": opts[:3], "home": home,
            "compared": {"variety": variety, "grade": grade}, "commission_pct": commission_pct, "entered": entered,

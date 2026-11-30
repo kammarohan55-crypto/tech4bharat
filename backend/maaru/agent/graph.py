@@ -84,7 +84,7 @@ def locate_node(s: Case) -> Case:
     if village is None:
         if not m["candidates"]:
             audit(s["case_id"], "locate", "not_found")
-            return {"status": "ended: village not found (hand off to café operator)"}
+            return {"status": "ended: village not found"}
         ans = interrupt({"gate": "pick_village", "candidates": [c["name"] for c in m["candidates"]]})
         village = m["candidates"][int(ans["index"])]
     audit(s["case_id"], "locate", "matched", {"village_id": village["village_id"]})

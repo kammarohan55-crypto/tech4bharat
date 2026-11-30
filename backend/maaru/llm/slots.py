@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from maaru.config import REPO_ROOT, settings
 from maaru.data.crops import advisory_crop_names
-from maaru.provider_keys import gemini_text, provider_post
+from maaru.provider_keys import gemini_generate, gemini_text
 
 _BASE = yaml.safe_load((REPO_ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))["gemini"][
     "base_url"
@@ -71,8 +71,6 @@ class SlotError(RuntimeError):
 
 def _call(text: str) -> str:
     s = settings()
-    if not s.llm_model:
-        raise SlotError("LLM_MODEL not set in .env")
     body = {
         "contents": [{"parts": [{"text": PROMPT + text}]}],
         "generationConfig": {
@@ -81,8 +79,7 @@ def _call(text: str) -> str:
             "temperature": 0,
         },
     }
-    url = f"{_BASE}/models/{s.llm_model}:generateContent"
-    r = provider_post(s, "gemini", s.llm_model, url, SlotError, json=body, timeout=60)
+    r = gemini_generate(s, body, SlotError, timeout=60)  # D86: fallback model when overloaded
     return gemini_text(r, SlotError)
 
 

@@ -140,3 +140,41 @@ def provider_post(
             # Provider error bodies may contain credentials or user input.
             raise error(f"{provider} returned HTTP {status}")
     raise error(f"{provider} temporarily unavailable for this service")
+
+
+def gemini_generate(
+    s: Settings, body: dict, error: type[RuntimeError], timeout: float = 60
+) -> httpx.Response:
+    """generateContent on LLM_MODEL; if Google answers "overloaded" (HTTP 503), or the model is paused
+    after one, try the configured fallback model once (D86). A 503 means the request was not processed,
+    so this is not a replay of a billed request; timeouts and other errors are never retried (module rule
+    above)."""
+    import yaml
+
+    from maaru.config import REPO_ROOT
+
+    cfg = yaml.safe_load((REPO_ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))["gemini"]
+    if not s.llm_model:
+        raise error("LLM_MODEL not set in .env")
+    models = [s.llm_model]
+    if cfg.get("fallback_model") and cfg["fallback_model"] != s.llm_model:
+        models.append(cfg["fallback_model"])
+    for i, model in enumerate(models):
+        url = f"{cfg['base_url']}/models/{model}:generateContent"
+        try:
+            return provider_post(s, "gemini", model, url, error, json=body, timeout=timeout)
+        except error as exc:
+            msg = str(exc)
+            if "returned HTTP 503" in msg:
+                _OVERLOADED[model] = time.monotonic() + OUTAGE_PAUSE
+            # paused after a 503 we saw -> fallback; after a timeout -> stop (no replay of a billed call)
+            overloaded = "returned HTTP 503" in msg or (
+                "temporarily unavailable" in msg and _OVERLOADED.get(model, 0) > time.monotonic()
+            )
+            if not overloaded or i + 1 == len(models):
+                raise
+    raise error("gemini unavailable")  # pragma: no cover
+
+
+_OVERLOADED: dict[str, float] = {}  # model -> until when its pause is known to be an overload (HTTP 503)
+

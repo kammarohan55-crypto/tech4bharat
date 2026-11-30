@@ -267,3 +267,20 @@ The local F17 site rotates requests across three independently configured Gemini
   - inputs are 39–41 px tall, under the 44 px touch-target minimum.
 - **Tests:** backend 280 passed, ruff clean; frontend 6 passed, build OK.
 
+### 30 November · Simple where-to-sell for four crops, fixes from a farmer walk-through (D86)
+
+- **Where to sell:** crop buttons back (tomato, onion, potato, beans); quantity, village and one optional total cost. Real results on 30 Nov:
+  - From Srinivaspur, tomato 50 crates: Srinivasapur ₹1,667/q → ₹12,502; Bangarpet ₹11,250; Chintamani ₹9,998.
+  - From Kolar, tomato 40 crates: Binny Mill Bengaluru ₹2,200/q → ₹13,200, with a break-even of ₹4,200 over the nearest mandi (Bangarpet).
+  - Onion, 10 bags × 50 kg with ₹1,500 costs: Bangarpet → ₹21,000.
+- **Voice:** a typed Kannada sentence → "ಹೌದು, ಹೋಲಿಸಿ" → the form filled and compared automatically.
+- **Fixed:**
+  - five renamed APMCs whose fresh prices were skipped;
+  - the town's own mandi dropped as "irregular";
+  - a 7-day-old price topping the board;
+  - village misspellings leading to a dead end;
+  - English notes on Kannada screens;
+  - controls under 44 px on the Prices, Schemes and Store tabs.
+- **Gemini fallback** for 503 overloads.
+- **Tests:** backend 290 passed, ruff clean; frontend 6 passed, build OK. Browser walk-through at 360 px in Kannada and English.
+
