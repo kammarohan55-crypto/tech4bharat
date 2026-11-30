@@ -37,6 +37,15 @@ units:
     note: "Kolar crates are reported as 15 kg (Table 4). Confirm box weight in field interviews."
 
 transport:
+  mini_truck_hire_rate_cards:
+    status: sourced
+    source: https://loadunload.in/pricing
+    year: "Bengaluru operator rate cards, read 30 Nov 2026"
+    unit: inr
+    note: "Published prices of private goods-transport operators in Bengaluru for a mini truck (Tata Ace class). Not an official tariff: none exists for farm-to-mandi trips in Karnataka (D61). Rural hire may differ. Prices are one way; some operators also charge the return trip, loading, waiting and GST. Shown to farmers as a hint and route estimate only (D85); live advice uses only the farmer's own cost (D82). BookMyTempo's page also says 'more than 20km is Rs. 20 per km approximately', which contradicts its own table; the table is used."
+    value:
+      - {operator: LoadUnload, url: "https://loadunload.in/pricing", vehicle: "van / mini-truck up to 1,500 kg (Tata Ace class)", base_fare: 260, per_km_low: 19, per_km_high: 19, checked: "2026-11-30"}
+      - {operator: BookMyTempo, url: "https://www.bookmytempo.in/bangalore/tata-ace-chota-hathi", vehicle: "Tata Ace", base_fare: 255, per_km_low: 44, per_km_high: 45, checked: "2026-11-30"}
   per_crate_bands_inr:
     status: sourced_stale
     source: https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf

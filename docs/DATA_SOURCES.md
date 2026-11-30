@@ -193,4 +193,7 @@ states both the loss and the storage period it covers.
 - **29 Nov 2026 (D84):**
   - Horticulture offices (S27): 138 kept and 8 malformed numbers dropped. The English page lists offices in a different order and differs by a digit for some (e.g. Belagavi 0831-2432559 vs 0831-2431559), so only the Kannada page is used.
   - Mandi offices: Yadgir and Shorapur APMC from [yadgir.nic.in](https://yadgir.nic.in/en/contact-directory-2/) (dated 20 Nov 2026). The scan of 31 district sites found no other APMC office landlines.
+- **30 Nov 2026 (D85), mini-truck hire:**
+  - Sources: [LoadUnload pricing](https://loadunload.in/pricing) (van/mini-truck up to 1,500 kg: ₹260 base + ₹19/km, Bengaluru) and [BookMyTempo Tata Ace](https://www.bookmytempo.in/bangalore/tata-ace-chota-hathi) (₹255 base, ₹44–45/km). Both are private operators' published prices, not tariffs. BookMyTempo's own text ("more than 20km is Rs. 20 per km approximately") contradicts its table; the table is used.
+  - Not used: Porter publishes only a starting fare (₹230) with no per-km rate. The mukundlogistic.com page did not load. An RBI working paper (WPS 08/2024) farm-level tomato cost figure was seen only in a search snippet, so it is not cited.
 

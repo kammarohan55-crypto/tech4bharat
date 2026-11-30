@@ -8,7 +8,6 @@ import { SellAdvisor } from "./components/SellAdvisor";
 import { StorageHelp } from "./components/Phones";
 import { VoiceIntake } from "./components/VoiceIntake";
 import { SchemesView } from "./components/SchemesView";
-import { StatusCard } from "./components/StatusCard";
 import { StorageAdvisor } from "./components/StorageAdvisor";
 import type { Lang } from "./i18n/strings";
 import { useLang, type T } from "./i18n/useLang";
@@ -83,7 +82,6 @@ function FarmerView({ t, lang, openStore }: { t: T; lang: Lang; openStore: () =>
         </p>
       </section>
 
-      <StatusCard t={t} />
     </div>
   );
 }

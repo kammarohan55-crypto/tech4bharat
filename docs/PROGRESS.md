@@ -249,3 +249,21 @@ The local F17 site rotates requests across three independently configured Gemini
 - **Cleanup:** removed the café console, the separate any-crop component, the two old photo endpoints and 22 unused strings.
 - **Tests:** backend 279 passed, ruff clean; frontend 6 passed, tsc clean, build OK. Browser check at 360 px in Kannada, no console errors.
 
+### 30 November · Simpler farmer screens, cited transport estimate, farmer walk-through (D85)
+
+- **Farmer tab:**
+  - The voice mic shows first, with consent inside the card.
+  - No crop buttons, no system status card.
+  - The photo check has one upload consent.
+- **Route card:** Srinivaspur → Kolar is 26 km. Mini-truck hire is ₹754–1,425 one way, or ₹15–29 per crate for 50 crates. Hand check: 260 + 19 × 26 = 754 and 255 + 45 × 26 = 1,425. Sources and date are shown.
+- **Real tests:**
+  - photo: beans ("four fresh bean pods") and brinjal ("green brinjals", "some minor discolouration") were identified correctly;
+  - voice: Kannada speech, made by Sarvam TTS, was transcribed exactly, and the slots were tomato, 50 crates, village ಶ್ರೀನಿವಾಸಪುರ.
+  - Gemini 503 (overloaded) on 4 of 6 calls; the app shows the Kannada "not available" message.
+- **Found, not yet fixed (owner to choose):**
+  - voice does not fill the sell form;
+  - a misspelled village ends the case with an English message that mentions the removed café;
+  - the price board ranks a 7-day-old price first;
+  - inputs are 39–41 px tall, under the 44 px touch-target minimum.
+- **Tests:** backend 280 passed, ruff clean; frontend 6 passed, build OK.
+

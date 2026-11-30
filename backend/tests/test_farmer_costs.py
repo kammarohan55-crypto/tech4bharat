@@ -83,3 +83,16 @@ def test_contacts_are_official_and_matchable():
     assert market_key("Kolar APMC") == market_key("KOLAR") == "kolar" and "kolar" in d["mandis"]
     for e in [*d["helplines"], *d["mandis"].values()]:
         assert e["source"].startswith("https://") and e["checked"]
+
+
+def test_mini_truck_hire_estimate_is_the_published_rate_cards():
+    """D85: route estimate = base fare + per-km rate x road km (one way), low-high across the cited cards."""
+    from maaru.config import get_assumption
+    from maaru.geo.route import hire_estimate
+
+    cards = get_assumption("transport.mini_truck_hire_rate_cards").value
+    e = hire_estimate(26.0, 50)
+    assert e["per_trip_low"] == round(min(c["base_fare"] + c["per_km_low"] * 26 for c in cards))
+    assert e["per_trip_high"] == round(max(c["base_fare"] + c["per_km_high"] * 26 for c in cards))
+    assert e["per_crate_low"] == round(e["per_trip_low"] / 50, 1) and e["one_way"] is True
+    assert all(s["url"].startswith("https://") and s["checked"] for s in e["sources"])

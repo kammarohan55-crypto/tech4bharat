@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Lang } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
 import { KnownHint, useKnown } from "./KnownHint";
@@ -24,7 +24,6 @@ const btn = "rounded-xl px-3.5 py-2 text-sm font-semibold transition active:scal
 const card = "rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100";
 
 export function SellAdvisor({ t, lang }: { t: T; lang: Lang }) {
-  const [crops, setCrops] = useState<{ name: string; kn: string }[]>([]);
   const [form, setForm] = useState({ crop: "Tomato", crates: 0, village_name: "", commission: "", crate_hire: "", hamali: "", transit_loss: "", owes_trader: false, tr_basis: "", tr_amount: "", tr_crates: "", tr_both: "" });
   // D83: every cost is the farmer's own number. Blank = left out and named in the advice; nothing is filled in.
   const num = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ? null : Number(s));
@@ -41,13 +40,6 @@ export function SellAdvisor({ t, lang }: { t: T; lang: Lang }) {
   const [c, setC] = useState<CaseOut | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    fetch("/api/crops")
-      .then((r) => r.json())
-      .then((d) => setCrops(d.advisory_crops ?? []))
-      .catch(() => undefined);
-  }, []);
 
   const call = (url: string, body: unknown) => {
     setBusy(true);
@@ -68,17 +60,6 @@ export function SellAdvisor({ t, lang }: { t: T; lang: Lang }) {
         <p className="mt-1 text-sm text-stone-600">{t("sellSub")}</p>
         {!c && (
           <div className="mt-3 space-y-3 text-sm">
-            <div className="flex flex-wrap gap-2">
-              {crops.map((cr) => (
-                <button
-                  key={cr.name}
-                  onClick={() => setForm({ ...form, crop: cr.name })}
-                  className={`rounded-full px-3 py-1.5 ring-1 ${form.crop === cr.name ? "bg-tomato-500 text-white ring-tomato-500" : "ring-stone-200"}`}
-                >
-                  {lang === "kn" ? cr.kn : cr.name}
-                </button>
-              ))}
-            </div>
             <label className="block">
               {t("crates")}
               <input
@@ -156,6 +137,13 @@ export function SellAdvisor({ t, lang }: { t: T; lang: Lang }) {
                 </div>
               )}
               {trIncomplete && <p className="mt-2 text-xs text-amber-800">{t("trIncomplete")}</p>}
+              {known.mini_truck_hire && (
+                <p className="mt-2 rounded-lg bg-leaf-50 px-2.5 py-1.5 text-[11px] text-stone-700">
+                  {t("hireBasis")} ₹{known.mini_truck_hire.per_km_low}–₹{known.mini_truck_hire.per_km_high}/km + ₹{known.mini_truck_hire.base_low}–₹{known.mini_truck_hire.base_high} ·{" "}
+                  {known.mini_truck_hire.sources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noreferrer" className="underline">{s.operator}</a></span>)}
+                  {" "}· {t("phoneChecked")} {known.mini_truck_hire.sources[0]?.checked}. {t("hireNote")}
+                </p>
+              )}
             </fieldset>
             <label className="flex min-h-11 cursor-pointer items-center gap-3 py-1">
               <input type="checkbox" className="h-6 w-6 shrink-0 accent-current" checked={form.owes_trader} onChange={(e) => setForm({ ...form, owes_trader: e.target.checked })} />

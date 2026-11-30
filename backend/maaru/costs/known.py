@@ -84,7 +84,11 @@ def _hint(path: str, unit: str) -> dict[str, Any]:
 def known_costs(flow: str, crop: str | None = None) -> dict[str, Any]:
     """flow 'sell' (café sale) or 'store' (Store tab, `crop` = storage crop key)."""
     if flow == "sell":
-        return {"flow": "sell", "fields": {k: _hint(*v) for k, v in SELL.items()}}
+        from maaru.geo.route import hire_estimate
+
+        h = hire_estimate(0)
+        hire = {k: h[k] for k in ("per_km_low", "per_km_high", "base_low", "base_high", "sources")}
+        return {"flow": "sell", "fields": {k: _hint(*v) for k, v in SELL.items()}, "mini_truck_hire": hire}
     if flow != "store":
         raise ValueError("flow must be 'sell' or 'store'")
     fields = {k: _hint(*v) for k, v in STORE.items()}

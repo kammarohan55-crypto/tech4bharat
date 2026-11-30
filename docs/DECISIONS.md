@@ -147,6 +147,14 @@
 - **Storage help:** 138 Horticulture Department district and taluk offices (27 districts) imported from the department's official page (S27, page dated 24 Nov 2026) by `contacts import-horticulture`. Rows with malformed numbers are dropped (8), never repaired; no personal names are kept.
 - **Mandi offices:** Yadgir and Shorapur APMC added from yadgir.nic.in. A scan of all 31 district sites found no other APMC office landlines. Shahapur was left out as a likely typo.
 - **TLS:** some `*.karnataka.gov.in` servers omit their intermediate certificate. Verification stays on; the public GlobalSign intermediate in `config/certs/` completes the chain. | `backend/maaru/quality/check.py`, `contacts_import.py`, `contacts.py`, `config/contacts_horticulture.yaml`, `config/mandi_contacts.yaml`, tests `test_vision.py`, `test_contacts_import.py` |
+| D85 | **Simpler farmer screens; current mini-truck hire rates as a cited estimate (30 Nov 2026).**
+- **Farmer tab:**
+  - The voice card shows the mic from the start, with consent inside the card; the mic and Send stay off until it is ticked.
+  - The crop buttons are gone from "where to sell": only tomato has sourced crate and cost data.
+  - The developer "system status" card was removed.
+  - The photo check asks one consent to upload (checked by Google Gemini, not stored), with no mention of a separate server check.
+- **Transport:** no official farm-to-mandi tariff exists (D61). The route card and the vehicle-cost hint now use two published Bengaluru operator rate cards for a Tata Ace-class mini truck: LoadUnload ₹260 + ₹19/km and BookMyTempo ₹255 + ₹44–45/km, read 30 Nov 2026. That is base + per-km × road km, one way, as a low–high range, labelled "not a government rate; village hire may differ; return trip, loading and waiting may be extra". Live advice still uses only the farmer's own cost (D82). The 2015-16 band rates stay in the research backtest only.
+- **Seen in testing:** `gemini-3.1-flash-lite` returned HTTP 503 (overloaded) on 4 of 6 calls. The app shows the honest "not available, try later" message, and the provider pool pauses for 15 s without replaying the farmer's data. A fallback model is the owner's decision. | `config/assumptions.yaml` (`transport.mini_truck_hire_rate_cards`), `backend/maaru/geo/route.py::hire_estimate`, test `test_farmer_costs.py::test_mini_truck_hire_estimate_is_the_published_rate_cards` |
 
 ### 28 November · F17 research extensions
 

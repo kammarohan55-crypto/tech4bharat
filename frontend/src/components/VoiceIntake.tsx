@@ -96,22 +96,12 @@ export function VoiceIntake({ t, lang }: { t: T; lang: Lang }) {
     }
   };
 
-  if (!consent)
-    return (
-      <section className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-leaf-100">
-        <p className="text-sm text-stone-700">{t("voiceConsent")}</p>
-        <button onClick={() => setConsent(true)} className="mt-3 w-full rounded-xl bg-leaf-900 px-3.5 py-2 text-sm font-semibold text-white">
-          {t("iAgree")}
-        </button>
-      </section>
-    );
-
   return (
     <section className="rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-leaf-100">
       <div className={`relative mx-auto grid h-24 w-24 place-items-center rounded-full ${state === "recording" ? "mic-ring" : ""}`}>
         <button
           onClick={toggle}
-          disabled={state === "working"}
+          disabled={state === "working" || !consent}
           aria-label={t("micLabel")}
           className={`relative grid h-24 w-24 place-items-center rounded-full text-white shadow-lg transition active:scale-95 disabled:opacity-60 ${
             state === "recording" ? "bg-leaf-700 shadow-leaf-700/30" : "bg-gradient-to-br from-tomato-500 to-tomato-600 shadow-tomato-500/30"
@@ -124,6 +114,10 @@ export function VoiceIntake({ t, lang }: { t: T; lang: Lang }) {
         {state === "recording" ? t("tapToStop") : state === "working" ? t("listening") : t("micLabel")}
       </p>
       <p className="mt-1 text-sm text-stone-600">{t("askExample")}</p>
+      <label className={`mt-3 flex cursor-pointer items-start gap-3 rounded-xl p-2 text-left text-xs text-stone-700 ${consent ? "" : "bg-turmeric-100"}`}>
+        <input type="checkbox" className="mt-0.5 h-6 w-6 shrink-0" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+        {t("voiceConsent")}
+      </label>
       <div className="mt-3 flex gap-2">
         <input
           value={typed}
@@ -132,7 +126,7 @@ export function VoiceIntake({ t, lang }: { t: T; lang: Lang }) {
           className="min-w-0 flex-1 rounded-xl border border-stone-200 bg-cream px-3 py-2 text-sm"
         />
         <button
-          disabled={!typed.trim() || state !== "idle"}
+          disabled={!typed.trim() || state !== "idle" || !consent}
           onClick={() => handle(fetch("/api/intake/text", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: typed, lang, consent: true }) }))}
           className="rounded-xl bg-leaf-900 px-3 text-sm font-semibold text-white disabled:opacity-50"
         >

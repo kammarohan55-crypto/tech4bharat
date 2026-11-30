@@ -98,6 +98,22 @@ def transport_estimate(road_km: float, crates: int, crop: str = "Tomato") -> dic
                      f"{min(mults):g}–{max(mults):g}; no current field quotes for this distance yet")}  # fmt: skip
 
 
+def hire_estimate(road_km: float, crates: int | None = None) -> dict:
+    """Mini-truck hire for this trip from published operator rate cards (D85): base fare + per-km rate x road km,
+    one way, as a low-high range across the cards, with each card's source and date. Not an official tariff."""
+    e = get_assumption("transport.mini_truck_hire_rate_cards")
+    cards = e.value
+    lo = min(c["base_fare"] + c["per_km_low"] * road_km for c in cards)
+    hi = max(c["base_fare"] + c["per_km_high"] * road_km for c in cards)
+    out = {"per_trip_low": round(lo), "per_trip_high": round(hi), "one_way": True,
+           "per_km_low": min(c["per_km_low"] for c in cards), "per_km_high": max(c["per_km_high"] for c in cards),
+           "base_low": min(c["base_fare"] for c in cards), "base_high": max(c["base_fare"] for c in cards),
+           "sources": [{k: c[k] for k in ("operator", "url", "checked")} for c in cards]}  # fmt: skip
+    if crates:
+        out |= {"crates": crates, "per_crate_low": round(lo / crates, 1), "per_crate_high": round(hi / crates, 1)}
+    return out
+
+
 def route_view(village_id: str, mandi: str, crates: int, stands: list[dict]) -> dict:
     import yaml
 
@@ -110,7 +126,7 @@ def route_view(village_id: str, mandi: str, crates: int, stands: list[dict]) -> 
     near = min(stands, key=lambda s: haversine_km(v, s)) if stands else None
     return {"village": {k: v[k] for k in ("village_id", "name", "name_kn", "lat", "lon")},
             "mandi": {"market": m["market"], "lat": m["lat"], "lon": m["lon"], "coord_source": m["coord_source"]},
-            "route": rt, "transport": transport_estimate(rt["road_km"], crates),
+            "route": rt, "hire": hire_estimate(rt["road_km"], crates),
             "nearest_bus_stand": ({**near, "straight_km": round(haversine_km(v, near), 1)} if near else None),
             "bus_fare": "not shown: KSRTC fares are not open data, and buses don't carry produce crates",
             "bus_stand_note": "from OpenStreetMap; its bus-station coverage is incomplete, so a closer stand may exist"}  # fmt: skip

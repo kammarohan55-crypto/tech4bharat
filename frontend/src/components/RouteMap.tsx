@@ -4,14 +4,14 @@ import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip, useMap } from
 import type { Lang } from "../i18n/strings";
 import type { T } from "../i18n/useLang";
 
-// Route + transport cost (F14): every number comes from GET /map/route (OSRM road route, stale band-rate
+// Route + mini-truck hire estimate (F14, D85): every number comes from GET /map/route (OSRM road route, published operator rate cards
 // estimate shown as a range with its label, nearest OSM bus stand). Tiles © OpenStreetMap contributors.
 
 type Village = { village_id: string; name: string; name_kn: string | null; lat: number; lon: number };
 type Mandi = { market: string; lat: number; lon: number; eligible_tomato: boolean };
 type Route = {
   route: { geometry: { coordinates: [number, number][] }; road_km: number; minutes: number };
-  transport: { per_crate_low: number; per_crate_high: number; per_trip_low: number; per_trip_high: number; label: string; current?: boolean };
+  hire: { per_trip_low: number; per_trip_high: number; per_crate_low?: number; per_crate_high?: number; crates?: number; per_km_low: number; per_km_high: number; sources: { operator: string; url: string; checked: string }[] };
   nearest_bus_stand: { name: string; lat: number; lon: number; straight_km: number } | null;
   bus_fare: string;
   bus_stand_note: string;
@@ -142,14 +142,13 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
             {rt.route.road_km} {t("km")} · {rt.route.minutes} {t("minutes")}
           </p>
           <p>
-            {t("transportCost")}: <b>{inr(rt.transport.per_crate_low)}–{inr(rt.transport.per_crate_high)}</b>
-            {t("perCrate")} · <b>{inr(rt.transport.per_trip_low)}–{inr(rt.transport.per_trip_high)}</b> {t("perTrip")}
+            {t("hireEstimate")}: <b>{inr(rt.hire.per_trip_low)}–{inr(rt.hire.per_trip_high)}</b> {t("perTrip")}
+            {rt.hire.per_crate_low != null && <> · <b>{inr(rt.hire.per_crate_low)}–{inr(rt.hire.per_crate_high ?? 0)}</b>{t("perCrate")} ({rt.hire.crates} {t("crates")})</>}
           </p>
           <p className="text-[11px] text-stone-600">
-            <span className={`mr-1 rounded px-1.5 py-0.5 font-semibold ${rt.transport.current ? "bg-leaf-100 text-leaf-900" : "bg-amber-100 text-amber-900"}`}>
-              {t(rt.transport.current ? "rateCurrent" : "rateOld")}
-            </span>
-            {rt.transport.label}
+            {t("hireBasis")} ₹{rt.hire.per_km_low}–₹{rt.hire.per_km_high}/km ·{" "}
+            {rt.hire.sources.map((s, i) => <span key={s.url}>{i > 0 && ", "}<a href={s.url} target="_blank" rel="noreferrer" className="underline">{s.operator}</a></span>)}
+            {" "}· {t("phoneChecked")} {rt.hire.sources[0]?.checked}. {t("hireNote")}
           </p>
           {rt.nearest_bus_stand && (
             <p className="text-xs text-stone-600">

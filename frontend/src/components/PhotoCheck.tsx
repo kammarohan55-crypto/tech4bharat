@@ -139,9 +139,9 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
       )}
       <input ref={file} type="file" accept="image/*" capture="environment" className="hidden"
         onChange={(e) => { const f = e.target.files?.[0]; if (f) send(f); e.target.value = ""; }} />
-      <button disabled={busy} onClick={() => file.current?.click()}
+      <button disabled={busy || !consent} onClick={() => file.current?.click()}
         className="mt-3 min-h-12 w-full rounded-2xl bg-leaf-900 px-4 font-semibold text-white disabled:opacity-60">
-        {busy ? "…" : t(consent ? "checkButtonAny" : "checkButtonTomato")}
+        {busy ? "…" : t("checkButton")}
       </button>
       <p className="mt-2 text-[11px] text-stone-600">{t("photoPrivacy")}</p>
 
@@ -175,7 +175,6 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
             </div>
           )}
 
-          {!out.consent && <p className="text-[11px] text-stone-600">{t("checkTomatoOnly")}</p>}
           {tom && tom.stage === null && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{t("photoRetake")}</p>}
           {tom?.stage && (
             <div className="rounded-2xl bg-leaf-50 p-4">
@@ -233,8 +232,8 @@ export function PhotoCheck({ t, lang }: { t: T; lang: Lang }) {
           {rel && (ins?.is_produce || tom?.stage) && (
             <div className="rounded-2xl bg-stone-50 p-4 text-xs text-stone-700">
               <p className="font-semibold text-stone-600">{t("sureTitle")}</p>
-              {(out.produce === "tomato" || !out.consent) && (
-                <p className="mt-1">{t(out.consent ? "sureTomatoAi" : "sureTomatoServer")}: <b>{pct(out.consent ? rel.tomato_ai : rel.tomato_on_server)}</b> ({(out.consent ? rel.tomato_ai : rel.tomato_on_server).answered} {t("surePhotos")})</p>
+              {out.produce === "tomato" && (
+                <p className="mt-1">{t("sureTomatoAi")}: <b>{pct(rel.tomato_ai)}</b> ({rel.tomato_ai.answered} {t("surePhotos")})</p>
               )}
               {rel.level === "spot_checked" && <p className="mt-1">{t("sureSpot")}: <b>{rel.spot_check.advice_ok}/{rel.spot_check.n}</b></p>}
               {rel.level === "not_measured" && out.consent && <p className="mt-1">{t("sureNone")}</p>}

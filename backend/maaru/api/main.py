@@ -526,8 +526,11 @@ async def quality_check(
     if consent:
         try:
             ins = await run_in_threadpool(vision.inspect, bgr)
-        except vision.VisionError:
-            out["ai_error"] = "unavailable"  # never guess: the farmer can retry or use the tomato check
+        except vision.VisionError as exc:
+            import logging
+
+            logging.getLogger("maaru.quality").warning("photo check unavailable: %s", str(exc)[:200])
+            out["ai_error"] = "unavailable"  # never guess: the farmer can retry later
         else:
             seen = ins.model_dump()
             seen["evidence_en"] = check.clean_evidence(ins.evidence_en)
