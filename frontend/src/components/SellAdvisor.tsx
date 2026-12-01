@@ -12,13 +12,16 @@ type Village = { village_id: string; name: string; name_kn: string | null; kind?
 type Opt = {
   mandi: string; mandi_kn?: string | null; road_km: number; price_date: string; days_old: number; modal_price: number; gross_total: number;
   in_hand_total: number | null; irregular: boolean | null; hire_low: number; hire_high: number;
+  source?: string | null; arrivals_q?: number | null; govt?: Side | null; kmv?: Side | null;
 };
+type Side = { modal_price: number; price_date: string; days_old: number; variety: string; arrivals_q: number | null };
 type Out = {
   crop: string; quantity: number; unit: string; quantity_q: number; extra_cost: number | null; options: Opt[];
   nearest: string | null; best: string | null; break_even_total: number | null; max_km: number;
   latest: { mandi: string; mandi_kn?: string | null; road_km: number; modal_price: number; price_date: string; days_old: number; variety: string }[];
   skipped: { mandi: string; reason: string }[];
-  compared?: { variety: string | null; grade: string | null };
+  compared?: { variety: string | null; grade: string | null; kmv_variety?: string | null };
+  kmv?: { mapped: boolean; fetched_at: string | null; error: string | null };
 };
 export type Prefill = { crop?: string | null; quantity?: number | null; unit?: string | null; village?: string | null; run: boolean; nonce: number };
 
@@ -31,6 +34,22 @@ const field = "mt-1 block min-h-12 w-full rounded-xl border border-stone-300 bg-
 
 type CropList = { main: { name: string; kn: string }[]; more: { group: string; crops: { name: string; kn: string }[] }[] };
 const GROUP_KEY: Record<string, StringKey> = { vegetables: "groupVeg", fruits: "groupFruit", grains_and_pulses: "groupGrain" };
+
+// Which official source gave the price (D89): one line when data.gov.in and Krishi Marata Vahini agree, else the
+// source used (the fresher) and the other source's own figure and date.
+function SourceLine({ o, t, age }: { o: Opt; t: T; age: (d: number) => string }) {
+  const g = o.govt, k = o.kmv;
+  const agree = g && k && g.price_date === k.price_date && g.modal_price === k.modal_price;
+  const used = o.source === "S21" ? "srcKmvShort" : "srcGovtShort";
+  const other = o.source === "S21" ? g : k;
+  return (
+    <p className="mt-1 text-[11px] text-stone-600">
+      {agree ? t("srcBothAgree") : fill(t("priceFrom"), { src: t(used) })}
+      {!agree && other && <> · {t(o.source === "S21" ? "srcGovtShort" : "srcKmvShort")}: {inr(other.modal_price)} ({age(other.days_old)})</>}
+      {k?.arrivals_q != null && <> · {fill(t("arrivedQ"), { q: k.arrivals_q.toLocaleString("en-IN") })}</>}
+    </p>
+  );
+}
 
 export function SellAdvisor({ t, lang, prefill, onVillage }: { t: T; lang: Lang; prefill?: Prefill | null; onVillage?: (v: { village_id: string; name: string } | null) => void }) {
   const [crop, setCrop] = useState("Tomato");
@@ -217,7 +236,7 @@ export function SellAdvisor({ t, lang, prefill, onVillage }: { t: T; lang: Lang;
           {out.options.length > 0 ? (
             <>
               <p className="text-sm font-semibold text-leaf-900">{fill(t("sellResultHead"), { qty: `${out.quantity} ${unitLabel(out.unit)}` })}</p>
-              {out.compared?.variety && <p className="-mt-1 text-xs text-stone-600">{t("comparedVariety")}: {[out.compared.variety, out.compared.grade].filter(Boolean).join(" · ")}</p>}
+              {(out.compared?.variety || out.compared?.kmv_variety) && <p className="-mt-1 text-xs text-stone-600">{t("comparedVariety")}: {[out.compared.variety ?? out.compared.kmv_variety, out.compared.grade].filter(Boolean).join(" · ")}</p>}
               {out.options.map((o) => (
                 <div key={o.mandi} className={`rounded-2xl p-4 ring-1 ${o.mandi === out.best ? "bg-leaf-50 ring-leaf-700" : "bg-white ring-stone-200"}`}>
                   <div className="flex items-start justify-between gap-2">
@@ -231,6 +250,7 @@ export function SellAdvisor({ t, lang, prefill, onVillage }: { t: T; lang: Lang;
                   <p className="text-xs text-stone-600">
                     {o.in_hand_total != null ? fill(t("afterYourCosts"), { amount: inr(out.extra_cost ?? 0) }) : t("beforeYourCosts")}
                   </p>
+                  <SourceLine o={o} t={t} age={age} />
                   <p className="mt-1 text-xs text-stone-700">{t("hireCardLine")} {inr(o.hire_low)}–{inr(o.hire_high)}</p>
                   {o.irregular && <p className="mt-1 rounded-md bg-turmeric-100 px-2 py-1 text-xs text-amber-900">{t("irregularFlag")}</p>}
                   <MandiCall market={o.mandi} lang={lang} t={t} />
@@ -259,6 +279,8 @@ export function SellAdvisor({ t, lang, prefill, onVillage }: { t: T; lang: Lang;
           {out.skipped.length > 0 && out.options.length > 0 && (
             <p className="text-[11px] text-stone-600">{fill(t("notComparedN"), { n: String(out.skipped.length) })}</p>
           )}
+          {out.kmv?.mapped && out.kmv.error && <p className="text-[11px] text-stone-600">{t("kmvDown")}</p>}
+          <p className="text-[11px] text-stone-600">{t("sellSourcesNote")}</p>
           <HelplineCall lang={lang} t={t} />
         </div>
       )}

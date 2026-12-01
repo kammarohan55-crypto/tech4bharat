@@ -12,15 +12,19 @@
 
 advisory_crops:
   - name: Tomato
+    kmv: [TOMATO]   # Krishi Marata Vahini commodity name (D89)
     kn: ಟೊಮೆಟೊ
     storable: false
   - name: Onion
+    kmv: [ONION]   # Krishi Marata Vahini commodity name (D89)
     kn: ಈರುಳ್ಳಿ
     storable: true
   - name: Potato
+    kmv: [POTATO]   # Krishi Marata Vahini commodity name (D89)
     kn: ಆಲೂಗಡ್ಡೆ
     storable: true
   - name: Beans
+    kmv: [BEANS]   # Krishi Marata Vahini commodity name (D89)
     kn: ಹುರುಳಿಕಾಯಿ
     storable: false
 

@@ -291,3 +291,11 @@ The local F17 site rotates requests across three independently configured Gemini
 - **Loan rates:** KCC 7% / 4% (PIB) and the warehouse-receipt pledge loan 7% (NABARD) are now sourced.
 - **Tests:** backend 292 passed, ruff clean; frontend 6 passed, build OK.
 
+### 1 December · Simple Store tab, KMV beside data.gov.in, browser tests (D88, D89)
+
+- **Store tab, step 1 "Will the price go up?":** paddy reads "Latest Karnataka price: ₹3,245 a quintal (week of 16 Nov). In March: likely about the same, between ₹2,924 and ₹3,593", with three reasons (18 of 24 years higher by March, +3.5%; 33% above the MSP of ₹2,441; so about ₹3,204), the measured ±5% error, and "guide only".
+- **Store tab, step 2 "Is storing worth it for me?":** hand-checked: 10 quintals of paddy at CWC Tumkur (₹19.18 a quintal a month, 50 kg bags) on a 7% KCC loan: sell now ₹32,450; store until March likely ₹30,897 (bad case ₹28,097); interest about ₹568; trip and storage loss named as not included. Ragi at home on a 4% KCC loan: likely ₹249 more, bad case ₹2,831 less. Onion: no call this week (out-of-range guard); harvested now it keeps safely only until about January; ICAR loss 14.3% a month.
+- **Second price source:** KMV beside data.gov.in in "where to sell" and on the Prices tab. 50 crates of tomato from Srinivaspur: Bangarpet ₹11,250 (best), Chintamani ₹9,998, Srinivasapur ₹9,495, and Kolar ₹7,950, which appeared only thanks to KMV (30 Nov, 11,250 quintals arrived).
+- **Browser tests:** `npm --prefix frontend run e2e` (Playwright) checks every tab in Kannada and English at 360 px with no console errors, no horizontal scroll and no control under 44 px, plus the sell, store and prices flows. It found and fixed a Leaflet map error when leaving the Prices tab mid-zoom, and the 35 px language button.
+- **Tests:** backend 311 passed, ruff clean; frontend 6 passed, build OK; e2e 6 passed (twice in a row).
+

@@ -35,3 +35,7 @@ reports/**/predictions.csv
 
 # F17 store-or-sell runs: prediction tables are regenerated from code + data (scores, gates and releases are committed)
 reports/storage/**/*.parquet
+
+# Playwright end-to-end runs
+test-results/
+playwright-report/

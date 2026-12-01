@@ -26,7 +26,7 @@ function Header({ t, toggle }: { t: T; toggle: () => void }) {
         </span>
         <button
           onClick={toggle}
-          className="rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-leaf-900 shadow-sm transition active:scale-95"
+          className="min-h-11 rounded-full bg-white px-4 text-sm font-semibold text-leaf-900 shadow-sm transition active:scale-95"
         >
           {t("switchLang")}
         </button>

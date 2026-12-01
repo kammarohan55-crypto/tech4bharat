@@ -46,10 +46,10 @@ def _cells(row: str) -> list[str]:
 class Session:
     """One form session: the hidden ASP.NET fields and the commodity codes come from a single GET."""
 
-    def __init__(self, client=None):
+    def __init__(self, client=None, timeout: float = 300):
         self.url = sources()["kmv"]["date_wise_report"]
         self.client = client or ipv4_client(
-            min_interval=float(sources()["kmv"]["min_interval_s"]), timeout=300
+            min_interval=float(sources()["kmv"]["min_interval_s"]), timeout=timeout
         )
         page = self.client.get(self.url, use_cache=False).body.decode("utf-8", "ignore")
         self.hidden = dict(
@@ -63,7 +63,11 @@ class Session:
         if "__VIEWSTATE" not in self.hidden or not self.codes:
             raise KmvError("KMV form changed: no VIEWSTATE or commodity list (stop and ask)")
 
-    def month(self, commodity: str, year: int, month: int) -> bytes:
+    def month(
+        self, commodity: str, year: int, month: int, waits: tuple[int, ...] = RETRY_WAITS_S
+    ) -> bytes:
+        """One month's AllMarkets report page. `waits`: backoff between attempts (live use passes () for a
+        single attempt, so a slow KMV never holds up the farmer's screen)."""
         code = self.codes.get(commodity.upper())
         if code is None:
             raise KmvError(f"KMV has no commodity {commodity!r}")
@@ -77,7 +81,7 @@ class Session:
         }
         host = re.sub(r"^https?://([^/]+).*$", r"\1", self.url)
         last = ""
-        for wait in (*RETRY_WAITS_S, None):  # transient disconnects/5xx: bounded backoff, then stop
+        for wait in (*waits, None):  # transient disconnects/5xx: bounded backoff, then stop
             self.client._wait_turn(host)  # same politeness clock as GETs
             try:
                 r = self.client._client.post(self.url, data=form)

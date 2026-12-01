@@ -22,6 +22,8 @@ nwdp:   # S20 National Water Data Portal (CKAN), Karnataka reservoirs, daily 199
 kmv:    # S21 Krishi Marata Vahini (Karnataka APMC prices + arrivals), ASP.NET report form, research use
   date_wise_report: https://krama.karnataka.gov.in/reports/DateWiseReport   # verified 2026-11-26 (.aspx now 301-redirects here)
   min_interval_s: 2.0
+  live_cache_minutes: 180   # D89: today's KMV prices are re-read at most this often per commodity
+  live_timeout_s: 45        # one KMV page; slower means 'KMV not reachable now' (data.gov.in still shown)
 ceda:   # S22 CEDA Ashoka Agri Market Data API (key in .env as CEDA_API_KEY), non-commercial
   base_url: https://api.ceda.ashoka.edu.in/v1/   # verified 2026-11-26 (Swagger OAS 3.0 v1.0.0; key works)
   min_interval_s: 1.5   # our own politeness choice (no published limit found)

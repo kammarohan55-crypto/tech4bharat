@@ -1,19 +1,19 @@
 # Hand-checked names for the pilot mandis in config/mandis.yaml (which is generated; do not edit that file).
 # kn: the town's Kannada name, shown on Kannada screens.
 # aliases: other spellings of the SAME APMC seen in the price feeds (data.gov.in S3 live and S3b history),
-# checked by district on 30 Nov 2026 (D86). Without them, today's prices from these mandis never matched and
+# checked by district on 30 Nov 2026 (D86); Krishi Marata Vahini (S21) spellings checked on 1 Dec 2026 (D89). Without them, today's prices from these mandis never matched and
 # the advice skipped them as "no fresh price". Never add a different town that merely looks similar
 # (e.g. Channarayapatna in Hassan district is NOT Channapatna).
 mandis:
   Kolar: {kn: ಕೋಲಾರ}
   Chintamani: {kn: ಚಿಂತಾಮಣಿ}
   Mulabagilu: {kn: ಮುಳಬಾಗಿಲು, aliases: ["Mulbagal APMC"]}  # Kolar district
-  Chickkaballapura: {kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ}
-  Srinivasapur: {kn: ಶ್ರೀನಿವಾಸಪುರ}
+  Chickkaballapura: {kn: ಚಿಕ್ಕಬಳ್ಳಾಪುರ, aliases: ["Chikkaballapura"]}
+  Srinivasapur: {kn: ಶ್ರೀನಿವಾಸಪುರ, aliases: ["SRINIVASPUR"]}
   Bangarpet: {kn: ಬಂಗಾರಪೇಟೆ}
   Malur: {kn: ಮಾಲೂರು}
-  Gowribidanoor: {kn: ಗೌರಿಬಿದನೂರು, aliases: ["Gauribidanur APMC"]}  # now listed under Chikkaballapur district
+  Gowribidanoor: {kn: ಗೌರಿಬಿದನೂರು, aliases: ["Gauribidanur APMC", "GOWRIBIDNUR"]}  # now listed under Chikkaballapur district
   Doddaballa Pur: {kn: ದೊಡ್ಡಬಳ್ಳಾಪುರ, aliases: ["Doddaballapur APMC"]}  # Bengaluru Rural
-  "Binny Mill (F&V), Bangalore": {kn: ಬಿನ್ನಿ ಮಿಲ್ ಹಣ್ಣು-ತರಕಾರಿ ಮಾರುಕಟ್ಟೆ ಬೆಂಗಳೂರು, aliases: ["Binny Mill (F&V), Bengaluru APMC", "Binny Mill (FF&V) Bengaluru APMC"]}
+  "Binny Mill (F&V), Bangalore": {kn: ಬಿನ್ನಿ ಮಿಲ್ ಹಣ್ಣು-ತರಕಾರಿ ಮಾರುಕಟ್ಟೆ ಬೆಂಗಳೂರು, aliases: ["Binny Mill (F&V), Bengaluru APMC", "Binny Mill (FF&V) Bengaluru APMC", "BINNY MILL (F&V)"]}
   Channapatana: {kn: ಚನ್ನಪಟ್ಟಣ, aliases: ["Channapatna APMC"]}  # Bengaluru South
   Ramanagara: {kn: ರಾಮನಗರ}

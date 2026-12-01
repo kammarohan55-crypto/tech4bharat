@@ -107,7 +107,7 @@ Below, `python` means the backend venv's interpreter (`backend\.venv\Scripts\pyt
 - API: `python -m maaru.cli api serve --reload` (http://127.0.0.1:8000/health)
 - F17 store-or-sell (branch `f17-hold-or-sell`, rules in `docs/F17_PROTOCOL.md`): `python -m maaru.cli hold build` (prices → weekly index → features), `hold ceda` (S22 arrivals; needs `CEDA_API_KEY`), `hold kmv` (S21 KMV backfill + build), `hold baselines`, `hold release --model-run <reports/storage run>` (weekly outlook; API `/storage/*`, UI tab ಸಂಗ್ರಹ)
 - Contacts: `python -m maaru.cli contacts import-horticulture` (official Horticulture Department office phones, S27 → `config/contacts_horticulture.yaml`; mandi office numbers are hand-checked in `config/mandi_contacts.yaml`)
-- Frontend: `npm --prefix frontend install` once, then `npm --prefix frontend run dev` (http://localhost:5173, proxies `/api` to the backend) · tests: `npm --prefix frontend test` · build: `npm --prefix frontend run build`
+- Frontend: `npm --prefix frontend install` once, then `npm --prefix frontend run dev` (http://localhost:5173, proxies `/api` to the backend) · tests: `npm --prefix frontend test` · build: `npm --prefix frontend run build` · browser tests (360 px, Kannada and English, live data; starts the API if needed): `npm --prefix frontend run e2e` (set `PLAYWRIGHT_CHANNEL=chrome` to use the installed Chrome instead of downloading Playwright's Chromium)
 
 ## How to work in this repo
 

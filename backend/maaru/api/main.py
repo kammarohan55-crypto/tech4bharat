@@ -43,6 +43,13 @@ def _auto_refresh(stop: threading.Event) -> None:
             pass
         except Exception as exc:  # network/API trouble must not kill the server; the old board stays dated
             log.warning("live price refresh failed: %s", str(exc)[:200])
+        try:  # D89: read today's KMV prices for the main crops ahead of the farmer (cached, polite)
+            from maaru.agent.compare import CROPS
+            from maaru.data import kmv_live
+
+            kmv_live.warm(list(CROPS))
+        except Exception as exc:
+            log.warning("KMV warm-up failed: %s", str(exc)[:200])
         stop.wait(every)
 
 
@@ -137,6 +144,37 @@ def prices_live(commodity: str = Query(...), district: str | None = None) -> dic
         df[df["commodity"].str.lower() == commodity.lower()]["district"].dropna().unique()
     )
     return out
+
+
+@app.get("/prices/compare")
+def prices_compare(commodity: str = Query(..., min_length=2, max_length=80), district: str | None = None) -> dict:
+    """data.gov.in and Krishi Marata Vahini side by side, per mandi, each with its own date and source (D89)."""
+    from datetime import date
+
+    from maaru.data import kmv_live, markets
+
+    ref, df, stats = _current()
+    govt = live.board(df, commodity)
+    kmv = kmv_live.rows(commodity)
+    today = date.today()
+    return {
+        "commodity": commodity,
+        "rows": markets.side_by_side(govt["rows"], kmv["rows"], district),
+        "summary": govt["summary"],
+        "kmv_summary": markets.summary(kmv["rows"], today),
+        "fetched_at": ref.fetched_at,
+        "refresh_complete": ref.complete,
+        "rows_dropped_as_invalid": stats["dropped"],
+        "districts": sorted(
+            df[df["commodity"].str.lower() == commodity.lower()]["district"].dropna().unique()
+        ),
+        "kmv": {k: kmv[k] for k in ("mapped", "kmv_names", "fetched_at", "error")},
+        "sources": {
+            "govt": {"en": "data.gov.in (Agmarknet)", "kn": "ಸರ್ಕಾರಿ ದತ್ತಾಂಶ (data.gov.in / ಅಗ್‌ಮಾರ್ಕ್‌ನೆಟ್)",
+                     "url": "https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi"},
+            "kmv": {**kmv_live.SOURCE, "url": kmv_live.report_url()},
+        },  # fmt: skip
+    }
 
 
 @app.post("/prices/refresh")
@@ -767,5 +805,43 @@ def storage_advice(body: StorageAdviceIn) -> dict:
     out = storage_outlook(body.crop)
     try:
         return advise(out, **body.model_dump(exclude={"crop"}))
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
+
+
+@app.get("/storage/plain")
+def storage_plain(crop: str = Query(..., min_length=2, max_length=40), lang: Literal["kn", "en"] = "kn") -> dict:
+    """Will the price go up? A headline and three points built by code from the weekly release (D88)."""
+    from maaru.holdsell.plain import money_options, plain_outlook
+
+    return {**plain_outlook(storage_outlook(crop), lang), "money": money_options()}
+
+
+class PlanIn(BaseModel):
+    """The four simple Store questions (D88). Rates are never typed: the money choice picks a sourced rate."""
+
+    crop: str = PField(min_length=2, max_length=40)
+    quantity: float = PField(gt=0, le=100_000, allow_inf_nan=False)
+    unit: Literal["quintal", "kg", "bag"] = "quintal"
+    bag_kg: float | None = PField(default=None, gt=0, le=200, allow_inf_nan=False)
+    place: Literal["home", "cwc", "private"]
+    warehouse: str | None = PField(default=None, max_length=60)
+    rent: float | None = PField(default=None, ge=0, le=100_000, allow_inf_nan=False)
+    rent_unit: Literal["quintal", "bag"] = "quintal"
+    trip: float | None = PField(default=None, ge=0, le=10_000_000, allow_inf_nan=False)
+    money: Literal["own", "kcc_on_time", "kcc", "nwr"]
+    cash: Literal["month", "three", "six"]
+    loss_pct: float | None = PField(default=None, ge=0, lt=100, allow_inf_nan=False)
+    offer: float | None = PField(default=None, gt=0, le=1_000_000, allow_inf_nan=False)
+
+
+@app.post("/storage/plan")
+def storage_plan(body: PlanIn) -> dict:
+    """Is storing worth it for me? Sell-now money vs storing, after rent and interest (D88)."""
+    from maaru.holdsell.plain import simple_plan
+
+    out = storage_outlook(body.crop)
+    try:
+        return simple_plan(out, body.model_dump())
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from None

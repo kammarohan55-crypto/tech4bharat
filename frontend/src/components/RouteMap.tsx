@@ -20,7 +20,8 @@ type Route = {
 function Fit({ pts }: { pts: [number, number][] }) {
   const map = useMap();
   useEffect(() => {
-    if (pts.length) map.fitBounds(pts, { padding: [24, 24] });
+    // No animation: leaving the tab mid-zoom made Leaflet throw "_leaflet_pos" (found by the e2e suite).
+    if (pts.length) map.fitBounds(pts, { padding: [24, 24], animate: false });
   }, [map, pts]);
   return null;
 }

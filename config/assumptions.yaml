@@ -233,6 +233,7 @@ pledge_loan:
   interest_rate_annual_pct:
     value: 7
     unit: pct_per_year
+    max_months: 6   # NABARD: "a further period of up to six months post-harvest" (same page)
     status: sourced
     source: https://www.nabard.org/content1.aspx?id=602&catid=23&mid=23
     year: "NABARD Interest Subvention Scheme page (claims listed for FY 2025-26), read 30 Nov 2026"

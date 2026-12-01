@@ -1,0 +1,49 @@
+# Same APMC, two spellings: data.gov.in (S3/S3b, Agmarknet) on the left, Krishi Marata Vahini (S21) on the
+# right (D89). Used only to put the two official sources side by side, per mandi, on the Prices tab.
+# Each pair was checked on 1 Dec 2026: the same district in both sources (or a taluk that moved to a new
+# district) and the same town (spelling or old/new name). The pilot mandis' spellings are in
+# config/mandi_names.yaml. Never add a different town that merely looks similar: C.R.PATNA is Channarayapatna
+# (Hassan), not Channapatna; Soundati has no KMV pair in the names seen, so it is left out.
+pairs:
+  - ["Arasikere APMC", "ARSIKERE"]                        # Hassan
+  - ["Bailahongal APMC", "BAILHONGAL"]                    # Belagavi
+  - ["Basava Kalayana APMC", "BASAVAKALYANA"]             # Bidar
+  - ["Belgaum APMC", "BELAGAVI"]                          # Belagavi (old and new name)
+  - ["Belthangdi APMC", "BELTHANGADI"]                    # Dakshina Kannada
+  - ["Byadagi APMC", "BYADGI"]                            # Haveri
+  - ["Chamarajanagar APMC", "C.R.NAGAR"]                  # Chamarajanagar
+  - ["Channarayapatna APMC", "C.R.PATNA"]                 # Hassan
+  - ["Chincholi APMC", "CHINCOLI"]                        # Kalaburagi
+  - ["Chittapur APMC", "CHITTAPURA"]                      # Kalaburagi
+  - ["Davangere APMC", "DAVANAGERE"]                      # Davanagere
+  - ["Gangavathi APMC", "GANGAVATI"]                      # Koppal
+  - ["Gonikappal APMC", "GONIKOPPAL"]                     # Kodagu
+  - ["H.B. Halli APMC", "HAGARI BOMMANA HALLI"]           # Vijayanagara
+  - ["Hanagal APMC", "HANGAL"]                            # Haveri
+  - ["Hanuru APMC", "HANUR"]                              # Chamarajanagar
+  - ["HarappanaHalli APMC", "HARAPANAHALLI"]              # Davanagere (data.gov.in) / Vijayanagara (KMV)
+  - ["Holenarsipura APMC", "HOLENARASIPUR"]               # Hassan
+  - ["Hosanagara APMC", "HOSANAGAR"]                      # Shivamogga
+  - ["Hospet APMC", "HOSAPETE"]                           # Vijayanagara (old and new name)
+  - ["Kalaghatagi APMC", "KALGHATGI"]                     # Dharwad
+  - ["Karatagi APMC", "KARTAGI"]                          # Koppal
+  - ["APMC Kundagol", "KUNDGOL"]                          # Dharwad
+  - ["Kundapura APMC", "KUNDAPUR"]                        # Udupi
+  - ["Lingasugur APMC", "LINGASARGUR"]                    # Raichur
+  - ["Mundgod APMC", "MUNDAGOD"]                          # Uttara Kannada
+  - ["Nandagada APMC", "NANDAGAD"]                        # Belagavi
+  - ["Ranebennur APMC", "RANIBENNUR"]                     # Haveri
+  - ["Sakaleshpura APMC", "SAKLESHPUR"]                   # Hassan
+  - ["Shiggoan APMC", "SHIGGAON"]                         # Haveri
+  - ["Shikaripura APMC", "SHIKARIPUR"]                    # Shivamogga
+  - ["Shimoga APMC", "SHIVAMOGGA"]                        # Shivamogga (old and new name)
+  - ["Siddapur APMC", "SIDDAPURA"]                        # Uttara Kannada
+  - ["SIRGUPPA APMC", "SIRAGUPPA"]                        # Ballari
+  - ["Somvarpet APMC", "SOMWARPET"]                       # Kodagu
+  - ["Srirangapattana APMC", "SRIRANGAPATNA"]             # Mandya
+  - ["T. Narasipura APMC", "T.NARSIPUR"]                  # Mysuru
+  - ["Talikot APMC", "TALIKOTE"]                          # Vijayapura
+  - ["APMC THIRTHAHALLI", "TIRTHAHALLI"]                  # Shivamogga
+  - ["Turvekere APMC", "TURUVEKERE"]                      # Tumakuru
+  - ["Udupi APMC", "UDIPI"]                               # Udupi
+  - ["Yellapur APMC", "YELLAPURA"]                        # Uttara Kannada
