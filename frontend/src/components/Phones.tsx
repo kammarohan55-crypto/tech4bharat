@@ -30,10 +30,12 @@ export function useContacts(): Contacts | null {
 export function CallLink({ c, lang, t, compact = false }: { c: Contact; lang: Lang; t: T; compact?: boolean }) {
   return (
     <div className={compact ? "mt-2" : "mt-2 rounded-xl bg-leaf-50 p-2.5"}>
-      <a href={`tel:${c.phone}`} className="flex min-h-11 items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-leaf-900 ring-1 ring-leaf-700 active:scale-[0.98]">
+      <a href={`tel:${c.phone}`} className="flex min-h-11 items-center gap-3 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-leaf-900 ring-1 ring-leaf-700 active:scale-[0.98]">
         <PhoneIcon className="h-5 w-5 shrink-0" />
-        <span className="min-w-0 flex-1 truncate">{lang === "kn" ? c.kn : c.en}</span>
-        <span className="shrink-0 tabular-nums">{c.display}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block break-words leading-snug">{lang === "kn" ? c.kn : c.en}</span>
+          <span className="block text-base tabular-nums">{c.display}</span>
+        </span>
       </a>
       <p className="mt-1 text-[11px] text-stone-600">
         {t("phoneSource")}:{" "}
@@ -111,12 +113,12 @@ export function StorageHelp({ lang, t }: { lang: Lang; t: T }) {
             </select>
           </label>
           {pick?.offices.map((o) => (
-            <a key={o.kn + o.phone} href={`tel:${o.phone}`} className="mt-2 flex min-h-11 items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-leaf-900 ring-1 ring-leaf-700">
+            <a key={o.kn + o.phone} href={`tel:${o.phone}`} className="mt-2 flex min-h-11 items-center gap-3 rounded-xl bg-white px-3 py-2 text-sm font-semibold text-leaf-900 ring-1 ring-leaf-700">
               <PhoneIcon className="h-5 w-5 shrink-0" />
               <span className="min-w-0 flex-1">
-                <span className="block truncate">{lang === "kn" ? o.kn : `${o.en}, ${o.place_kn}`}</span>
+                <span className="block break-words leading-snug">{lang === "kn" ? o.kn : `${o.en}, ${o.place_kn}`}</span>
+                <span className="block text-base tabular-nums">{o.display}</span>
               </span>
-              <span className="shrink-0 tabular-nums">{o.display}</span>
             </a>
           ))}
           <p className="mt-2 text-[11px] text-stone-600">

@@ -41,7 +41,7 @@ export function MarketOutlook({crop, t}: {crop: string; t: T}) {
     return () => req.abort();
   }, [open, menu, selection, crop]);
   return <details className="mt-4 rounded-xl bg-leaf-50 p-3 text-sm" onToggle={e => setOpen(e.currentTarget.open)}>
-    <summary className="min-h-11 cursor-pointer font-semibold">{t("marketResearch")}</summary>
+    <summary className="flex min-h-11 cursor-pointer items-center py-2 font-semibold leading-snug">{t("marketResearch")}</summary>
     {menu && <label>{t("marketVariety")}
       <select className="mt-1 min-h-11 w-full rounded-lg bg-white px-2" value={selection}
         onChange={e => {setSelection(e.target.value); setQuote(null); setIndex(null);}}>

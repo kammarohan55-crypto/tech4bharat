@@ -8,7 +8,8 @@ import { CallLink, StorageHelp, useContacts } from "./Phones";
 // Store or sell (D88), two plain steps:
 //  1. "Will the price go up?"  GET /storage/plain: a headline and three points built by code from the weekly
 //     release (season, what is different now, so what we expect), the measured accuracy, and "guide only" when the
-//     forecast has not passed its pre-registered test. Chart, past accuracy, policy news and markets sit in Details.
+//     forecast has not passed its pre-registered test, with the price chart under the headline. The month table,
+//     past accuracy, policy news and markets sit in Details.
 //  2. "Is storing worth it for me?"  POST /storage/plan: four answers (how much, where, whose money, when cash is
 //     needed). Rent and interest come from sourced figures; a cost we cannot source is named, never guessed.
 // Every number on screen comes from the API.
@@ -83,7 +84,7 @@ const locale = (lang: Lang) => (lang === "kn" ? "kn-IN" : "en-IN");
 const monthOf = (startIso: string, lang: Lang) =>
   new Intl.DateTimeFormat(locale(lang), { month: "long", year: "numeric" }).format(new Date(new Date(startIso).getTime() + 14 * DAY));
 const dayOf = (iso: string, lang: Lang) => new Intl.DateTimeFormat(locale(lang), { day: "numeric", month: lang === "kn" ? "long" : "short" }).format(new Date(iso));
-const shortMonth = (ms: number, lang: Lang) => new Intl.DateTimeFormat(locale(lang), { month: "short", year: "2-digit" }).format(new Date(ms));
+const shortMonth = (ms: number, lang: Lang) => new Intl.DateTimeFormat(locale(lang), { month: "short", year: "numeric" }).format(new Date(ms));
 const cropName = (c: { key: string; kn: string }, lang: Lang) =>
   lang === "kn" ? c.kn : c.key.replaceAll("_", " ").replace(/^./, (s) => s.toUpperCase());
 const months = (h: number | string, t: T) => `+${h} ${Number(h) === 1 ? t("perMonthShort") : t("monthsShort")}`;
@@ -91,20 +92,29 @@ const readSaved = (): Saved | null => {
   try { return JSON.parse(localStorage.getItem(SAVE_KEY) ?? "null"); } catch { return null; }
 };
 const chip = (on: boolean) =>
-  `min-h-11 rounded-full px-4 text-sm font-medium ring-1 ${on ? "bg-leaf-900 text-white ring-leaf-900" : "bg-white text-stone-800 ring-stone-300"}`;
+  `min-h-11 rounded-full px-4 py-2 text-sm font-medium leading-snug ring-1 ${on ? "bg-leaf-900 text-white ring-leaf-900" : "bg-white text-stone-800 ring-stone-300"}`;
 const choice = (on: boolean) =>
   `flex min-h-12 w-full flex-col items-start justify-center rounded-2xl px-4 py-2 text-left ring-1 disabled:opacity-50 ${on ? "bg-leaf-50 ring-2 ring-leaf-700" : "bg-white ring-stone-300"}`;
 const field = "mt-1 block min-h-12 w-full rounded-xl border border-stone-300 bg-cream px-3 text-base";
 
+// Price history, today and the forecast range (Karnataka index, ₹/quintal). Axis labels sit in their own
+// margins and the support price is named in the legend, so no label ever lies on a line.
+function axis(lo: number, hi: number) {
+  const step = Math.max(100, Math.round((hi - lo) / 3 / 100) * 100);
+  const ticks: number[] = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
+  return ticks;
+}
+
 function FanChart({ o, t, lang }: { o: Outlook; t: T; lang: Lang }) {
-  const W = 340, H = 196, P = 30, TOP = 16;
+  const W = 340, H = 210, PL = 50, PR = 10, PB = 26, TOP = 22;
   const hist = o.history.slice(-104);
   const pts = [...hist.map((d) => ({ x: new Date(d.week).getTime(), lo: d.price, hi: d.price })),
     ...o.windows.map((w) => ({ x: new Date(w.window_start).getTime(), lo: w.p10, hi: w.p90 }))];
   const xs = pts.map((p) => p.x), ys = pts.flatMap((p) => [p.lo, p.hi]).concat(o.msp ? [o.msp.price] : []);
-  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys) * 0.95, Math.max(...ys) * 1.05];
-  const X = (x: number) => P + ((x - x0) / (x1 - x0 || 1)) * (W - P - 8);
-  const Y = (y: number) => H - P - ((y - y0) / (y1 - y0 || 1)) * (H - P - TOP);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys) * 0.95, Math.max(...ys) * 1.03];
+  const X = (x: number) => PL + ((x - x0) / (x1 - x0 || 1)) * (W - PL - PR);
+  const Y = (y: number) => H - PB - ((y - y0) / (y1 - y0 || 1)) * (H - PB - TOP);
   // Weeks with no Karnataka index are left as gaps: the line never bridges missing data.
   const line = hist.map((d, i) => {
     const x = new Date(d.week).getTime();
@@ -112,39 +122,39 @@ function FanChart({ o, t, lang }: { o: Outlook; t: T; lang: Lang }) {
     return `${gap ? "M" : "L"}${X(x)},${Y(d.price)}`;
   }).join(" ");
   const last = hist[hist.length - 1];
-  const lastX = last ? X(new Date(last.week).getTime()) : P;
+  const lastX = last ? X(new Date(last.week).getTime()) : PL;
   const band = (lo: keyof Window, hi: keyof Window) => {
     const top = o.windows.map((w) => `${X(new Date(w.window_start).getTime())},${Y(w[hi] as number)}`);
     const bot = [...o.windows].reverse().map((w) => `${X(new Date(w.window_start).getTime())},${Y(w[lo] as number)}`);
     const start = last ? `${lastX},${Y(last.price)}` : "";
     return `M${start} L${top.join(" L")} L${bot.join(" L")} Z`;
   };
+  const label = "fill-stone-600 text-[13px]";
   return (
-    <figure className="mt-2">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full [&_text]:[paint-order:stroke] [&_text]:stroke-white [&_text]:[stroke-width:3px] [&_text]:[stroke-linejoin:round]" role="img" aria-label={t("chartLabel")}>
+    <figure className="mt-3">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={t("chartLabel")}>
+        {axis(y0, y1).map((v) => (
+          <g key={v}>
+            <line x1={PL} x2={W - PR} y1={Y(v)} y2={Y(v)} className="stroke-stone-200" />
+            <text x={PL - 6} y={Y(v) + 4} textAnchor="end" className={label}>{inr(v)}</text>
+          </g>
+        ))}
         <path d={band("p10", "p90")} className="fill-leaf-100" />
         <path d={band("p25", "p75")} className="fill-leaf-200" />
-        <path d={line} className="fill-none stroke-stone-700" strokeWidth={1.5} />
+        {o.msp && <line x1={PL} x2={W - PR} y1={Y(o.msp.price)} y2={Y(o.msp.price)} className="stroke-amber-600" strokeWidth={1.5} strokeDasharray="2 3" />}
+        <path d={line} className="fill-none stroke-stone-700" strokeWidth={1.75} />
         <path d={`M${lastX},${last ? Y(last.price) : 0} ${o.windows.map((w) => `L${X(new Date(w.window_start).getTime())},${Y(w.p50)}`).join(" ")}`}
-          className="fill-none stroke-leaf-700" strokeWidth={2} strokeDasharray="4 3" />
-        {o.msp && (
-          <>
-            <line x1={P} x2={W - 8} y1={Y(o.msp.price)} y2={Y(o.msp.price)} className="stroke-amber-600" strokeDasharray="2 3" />
-            <text x={W - 8} y={Y(o.msp.price) - 4} textAnchor="end" className="fill-amber-800 text-[11px]">{t("chartMsp")} {inr(o.msp.price)}</text>
-          </>
-        )}
-        <line x1={lastX} x2={lastX} y1={TOP - 4} y2={H - P} className="stroke-stone-400" strokeDasharray="1 3" />
-        <text x={lastX} y={TOP - 6} textAnchor="middle" className="fill-stone-700 text-[11px]">{t("chartToday")}</text>
-        <text x={2} y={TOP + 8} className="fill-stone-600 text-[11px]">{inr(y1)}</text>
-        <text x={2} y={H - P} className="fill-stone-600 text-[11px]">{inr(y0)}</text>
-        <text x={P} y={H - 8} className="fill-stone-600 text-[11px]">{shortMonth(x0, lang)}</text>
-        <text x={W - 8} y={H - 8} textAnchor="end" className="fill-stone-600 text-[11px]">{shortMonth(x1, lang)}</text>
+          className="fill-none stroke-leaf-700" strokeWidth={2.25} strokeDasharray="5 3" />
+        <line x1={lastX} x2={lastX} y1={TOP - 2} y2={H - PB} className="stroke-stone-400" strokeDasharray="1 3" />
+        <text x={lastX} y={TOP - 7} textAnchor="middle" className="fill-stone-800 text-[13px] font-semibold">{t("chartToday")}</text>
+        <text x={PL} y={H - 6} className={label}>{shortMonth(x0, lang)}</text>
+        <text x={W - PR} y={H - 6} textAnchor="end" className={label}>{shortMonth(x1, lang)}</text>
       </svg>
-      <figcaption className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-stone-700">
-        <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-stone-700" />{t("chartHistory")}</span>
-        <span className="inline-flex items-center gap-1"><span className="inline-block w-4 border-t-2 border-dashed border-leaf-700" />{t("chartMiddle")}</span>
-        <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-4 rounded-sm bg-leaf-100 ring-1 ring-leaf-200" />{t("chartRange")}</span>
-        {o.msp && <span className="inline-flex items-center gap-1"><span className="inline-block w-4 border-t-2 border-dotted border-amber-600" />{t("chartMsp")}</span>}
+      <figcaption className="mt-1 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-stone-700">
+        <span className="inline-flex items-center gap-1.5"><span className="inline-block h-0.5 w-5 bg-stone-700" />{t("chartHistory")}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="inline-block w-5 border-t-2 border-dashed border-leaf-700" />{t("chartMiddle")}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-5 rounded-sm bg-leaf-100 ring-1 ring-leaf-200" />{t("chartRange")}</span>
+        {o.msp && <span className="inline-flex items-center gap-1.5"><span className="inline-block w-5 border-t-2 border-dotted border-amber-600" />{t("chartMsp")} {inr(o.msp.price)}</span>}
       </figcaption>
     </figure>
   );
@@ -152,41 +162,44 @@ function FanChart({ o, t, lang }: { o: Outlook; t: T; lang: Lang }) {
 
 // Past forecasts vs what happened (walk-forward, development period): same visual language as FanChart.
 function PastChart({ past, t, lang }: { past: { date: string; forecast: number; low: number; high: number; actual: number }[]; t: T; lang: Lang }) {
-  const W = 340, H = 170, P = 30, TOP = 12;
+  const W = 340, H = 180, PL = 50, PR = 10, PB = 26, TOP = 10;
   const xs = past.map((d) => new Date(d.date).getTime());
   const ys = past.flatMap((d) => [d.low, d.high, d.actual]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys) * 0.97, Math.max(...ys) * 1.03];
-  const X = (x: number) => P + ((x - x0) / (x1 - x0 || 1)) * (W - P - 8);
-  const Y = (y: number) => H - P - ((y - y0) / (y1 - y0 || 1)) * (H - P - TOP);
+  const X = (x: number) => PL + ((x - x0) / (x1 - x0 || 1)) * (W - PL - PR);
+  const Y = (y: number) => H - PB - ((y - y0) / (y1 - y0 || 1)) * (H - PB - TOP);
   const band = `M${past.map((d) => `${X(new Date(d.date).getTime())},${Y(d.high)}`).join(" L")} L${[...past].reverse().map((d) => `${X(new Date(d.date).getTime())},${Y(d.low)}`).join(" L")} Z`;
   const line = (k: "forecast" | "actual") => past.map((d, i) => `${i ? "L" : "M"}${X(new Date(d.date).getTime())},${Y(d[k])}`).join(" ");
+  const label = "fill-stone-600 text-[13px]";
   return (
     <figure className="mt-2">
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full [&_text]:[paint-order:stroke] [&_text]:stroke-white [&_text]:[stroke-width:3px]" role="img" aria-label={t("accChartLabel")}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={t("accChartLabel")}>
+        {axis(y0, y1).map((v) => (
+          <g key={v}>
+            <line x1={PL} x2={W - PR} y1={Y(v)} y2={Y(v)} className="stroke-stone-200" />
+            <text x={PL - 6} y={Y(v) + 4} textAnchor="end" className={label}>{inr(v)}</text>
+          </g>
+        ))}
         <path d={band} className="fill-leaf-100" />
-        <path d={line("forecast")} className="fill-none stroke-leaf-700" strokeWidth={2} strokeDasharray="4 3" />
+        <path d={line("forecast")} className="fill-none stroke-leaf-700" strokeWidth={2} strokeDasharray="5 3" />
         <path d={line("actual")} className="fill-none stroke-stone-800" strokeWidth={1.75} />
-        <text x={2} y={TOP + 8} className="fill-stone-600 text-[11px]">{inr(y1)}</text>
-        <text x={2} y={H - P} className="fill-stone-600 text-[11px]">{inr(y0)}</text>
-        <text x={P} y={H - 8} className="fill-stone-600 text-[11px]">{shortMonth(x0, lang)}</text>
-        <text x={W - 8} y={H - 8} textAnchor="end" className="fill-stone-600 text-[11px]">{shortMonth(x1, lang)}</text>
+        <text x={PL} y={H - 6} className={label}>{shortMonth(x0, lang)}</text>
+        <text x={W - PR} y={H - 6} textAnchor="end" className={label}>{shortMonth(x1, lang)}</text>
       </svg>
-      <figcaption className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-stone-700">
-        <span className="inline-flex items-center gap-1"><span className="inline-block h-0.5 w-4 bg-stone-800" />{t("accActual")}</span>
-        <span className="inline-flex items-center gap-1"><span className="inline-block w-4 border-t-2 border-dashed border-leaf-700" />{t("accForecast")}</span>
-        <span className="inline-flex items-center gap-1"><span className="inline-block h-2.5 w-4 rounded-sm bg-leaf-100 ring-1 ring-leaf-200" />{t("chartRange")}</span>
+      <figcaption className="mt-1 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-stone-700">
+        <span className="inline-flex items-center gap-1.5"><span className="inline-block h-0.5 w-5 bg-stone-800" />{t("accActual")}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="inline-block w-5 border-t-2 border-dashed border-leaf-700" />{t("accForecast")}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="inline-block h-3 w-5 rounded-sm bg-leaf-100 ring-1 ring-leaf-200" />{t("chartRange")}</span>
       </figcaption>
     </figure>
   );
 }
 
-// Behind "Details": the chart you liked, the month-by-month range, past accuracy, past years, other markets and
-// government news. Same numbers as before, out of the way of the plain answer.
+// Behind "Details": the month-by-month range, past accuracy, past years, other markets and government news.
 function StoreDetails({ o, crop, t, lang }: { o: Outlook; crop: string; t: T; lang: Lang }) {
   const rates = Object.entries(o.evidence?.base_rates ?? {}).filter(([, b]) => b.years > 0);
   return (
     <div className="mt-2 space-y-4">
-      <FanChart o={o} t={t} lang={lang} />
       <div>
         <div className="grid grid-cols-[1fr_auto] gap-x-3 border-b border-stone-100 pb-1 text-[11px] font-medium text-stone-600">
           <span>{t("storeWindowHead")}</span><span className="text-right">{t("storeRangeHead")}</span>
@@ -466,6 +479,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
         {plain && (
           <div className={`mt-4 ${loading ? "opacity-60" : ""}`} aria-live="polite">
             <p className="text-lg font-semibold leading-snug text-ink">{plain.headline}</p>
+            {o && o.crop === crop && <FanChart o={o} t={t} lang={lang} />}
             {plain.guard_notes.map((g) => <p key={g} className="mt-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{g}</p>)}
             <p className="mt-3 text-sm font-semibold text-leaf-900">{t("storeWhyTitle")}</p>
             <ol className="mt-1 space-y-2">
@@ -483,7 +497,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
             )}
             {o && (
               <details className="mt-3 rounded-xl ring-1 ring-stone-200">
-                <summary className="flex min-h-11 cursor-pointer items-center px-3 text-sm font-semibold text-leaf-900">{t("storeDetails")}</summary>
+                <summary className="flex min-h-11 cursor-pointer items-center px-3 py-2 leading-snug text-sm font-semibold text-leaf-900">{t("storeDetails")}</summary>
                 <div className="px-3 pb-3"><StoreDetails o={o} crop={crop} t={t} lang={lang} /></div>
               </details>
             )}
@@ -529,13 +543,13 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
               {ratesErr && <p role="alert" className="text-xs text-amber-900">{t("cwcUnavailable")}</p>}
               {rates && (
                 <>
-                  <p className="text-xs font-semibold text-stone-800">{t("cwcPickWarehouse")}</p>
+                  <p className="text-xs font-semibold text-stone-800">{t("cwcPickWarehouse")} ({t("cwcRentLine")})</p>
                   <div className="mt-1 space-y-1.5" role="group" aria-label={t("cwcPickWarehouse")}>
                     {rates.map((r) => (
                       <button key={r.warehouse} type="button" aria-pressed={a.warehouse === r.warehouse} onClick={() => set({ warehouse: r.warehouse })}
-                        className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 text-left ring-1 ${a.warehouse === r.warehouse ? "bg-white ring-2 ring-leaf-700" : "bg-white ring-stone-300"}`}>
-                        <span className="font-medium">{lang === "kn" ? CWC_KN[r.warehouse] ?? r.warehouse : r.warehouse}</span>
-                        <span className="text-xs text-stone-700">{inr2(r.inr_per_quintal_month)} {t("cwcRentLine")}</span>
+                        className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left ring-1 ${a.warehouse === r.warehouse ? "bg-white ring-2 ring-leaf-700" : "bg-white ring-stone-300"}`}>
+                        <span className="min-w-0 font-medium leading-snug">{lang === "kn" ? CWC_KN[r.warehouse] ?? r.warehouse : r.warehouse}</span>
+                        <span className="shrink-0 text-sm font-semibold text-stone-900">{inr2(r.inr_per_quintal_month)}</span>
                       </button>
                     ))}
                   </div>
@@ -602,7 +616,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
           </div>
 
           <details className="mt-4 rounded-xl ring-1 ring-stone-200">
-            <summary className="flex min-h-11 cursor-pointer items-center px-3 text-sm text-stone-800">{t("storeMoreOpt")}</summary>
+            <summary className="flex min-h-11 cursor-pointer items-center px-3 py-2 leading-snug text-sm text-stone-800">{t("storeMoreOpt")}</summary>
             <div className="space-y-2 px-3 pb-3">
               <label className="block text-sm text-stone-700">
                 {t("storeOwnPrice")}
@@ -688,7 +702,7 @@ export function StorageAdvisor({ t, lang }: { t: T; lang: Lang }) {
               </ul>
               {plan.months.length > 1 && plan.verdict !== "withheld" && (
                 <details className="rounded-xl ring-1 ring-stone-200">
-                  <summary className="flex min-h-11 cursor-pointer items-center px-3 text-sm text-stone-800">{t("ansOtherMonths")}</summary>
+                  <summary className="flex min-h-11 cursor-pointer items-center px-3 py-2 leading-snug text-sm text-stone-800">{t("ansOtherMonths")}</summary>
                   <div className="px-3 pb-3">
                     <div className="grid grid-cols-3 gap-x-3 border-b border-stone-100 pb-1 text-[11px] font-medium text-stone-600">
                       <span>{t("ansMonthHead")}</span><span className="text-right">{t("ansLikelyHead")}</span><span className="text-right">{t("ansBadHead")}</span>

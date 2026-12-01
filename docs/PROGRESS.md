@@ -299,3 +299,9 @@ The local F17 site rotates requests across three independently configured Gemini
 - **Browser tests:** `npm --prefix frontend run e2e` (Playwright) checks every tab in Kannada and English at 360 px with no console errors, no horizontal scroll and no control under 44 px, plus the sell, store and prices flows. It found and fixed a Leaflet map error when leaving the Prices tab mid-zoom, and the 35 px language button.
 - **Tests:** backend 311 passed, ruff clean; frontend 6 passed, build OK; e2e 6 passed (twice in a row).
 
+
+### 1 December (later) · Store chart back in view, no overlapping text anywhere
+
+- **Store tab:** the price chart (history, today, forecast range, support price) is back in step 1, right under the headline. Price labels have their own margin and the support price is named in the legend, so no label sits on a line; dates show the full year. The month table, past accuracy, markets and news stay under "Details".
+- **Overlaps and cut-off text fixed on every tab:** phone buttons (office name above the number, never cut off), long mandi names on the Prices tab, scheme website names, expandable headings and notice links (room inside their 44 px boxes), the warehouse list (name and rent side by side, rent unit in the heading).
+- **Browser tests:** `e2e/layout.ts` checks every tab in Kannada and English, with all "Details" panels open, for text drawn on text, cut-off text, text touching its button's edge, controls under 44 px and sideways scroll; a test proves it catches each kind. e2e 7 passed (twice); frontend 6 passed, build OK.

@@ -90,10 +90,10 @@ export function SchemesView({ t, lang }: { t: T; lang: Lang }) {
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 flex items-center justify-between rounded-xl bg-leaf-900 px-3.5 py-2.5 text-sm font-semibold text-white transition active:scale-[0.98]"
+                className="mt-3 flex min-h-11 items-center justify-between gap-3 rounded-xl bg-leaf-900 px-3.5 py-2.5 text-sm font-semibold text-white transition active:scale-[0.98]"
               >
-                <span>{t("openSite")}</span>
-                <span className="truncate pl-3 text-xs font-normal text-leaf-200">{host} ↗</span>
+                <span className="shrink-0">{t("openSite")}</span>
+                <span className="min-w-0 break-all text-right text-xs font-normal text-leaf-200">{host} ↗</span>
               </a>
             </li>
           );

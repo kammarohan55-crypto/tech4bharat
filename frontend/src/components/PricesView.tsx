@@ -39,7 +39,7 @@ function age(s: Side, t: T) {
 function SourceCol({ s, label, t }: { s: Side | null; label: string; t: T }) {
   return (
     <div className="min-w-0 rounded-xl bg-stone-50 p-2.5">
-      <p className="truncate text-[11px] font-semibold text-stone-700">{label}</p>
+      <p className="break-words text-[11px] font-semibold leading-snug text-stone-700">{label}</p>
       {s ? (
         <>
           <p className="text-base font-bold text-ink">{inr(s.modal_price)}<span className="text-[11px] font-normal text-stone-600">{t("perQuintal")}</span></p>
@@ -208,11 +208,11 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
                 {r.freshest_days > 2 && (i === 0 || sorted[i - 1].freshest_days <= 2) && <p className="-mt-1 mb-2 text-xs font-semibold text-amber-800">{t("oldPricesHead")}</p>}
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate font-semibold text-leaf-900">{lang === "kn" && r.mandi_kn ? r.mandi_kn : r.mandi}</p>
-                    <p className="truncate text-xs text-stone-600">{r.district} · {n.variety}</p>
+                    <p className="break-words font-semibold leading-snug text-leaf-900">{lang === "kn" && r.mandi_kn ? r.mandi_kn : r.mandi}</p>
+                    <p className="break-words text-xs text-stone-600">{r.district} · {n.variety}</p>
                   </div>
                   {same(r) && (
-                    <div className="text-right">
+                    <div className="shrink-0 text-right">
                       <p className="text-lg font-bold leading-tight text-ink">{inr(n.modal_price)}<span className="text-xs font-normal text-stone-600">{t("perQuintal")}</span></p>
                       <p className="text-xs text-stone-600">₹{n.modal_per_kg.toLocaleString("en-IN")}{t("perKg")}</p>
                     </div>

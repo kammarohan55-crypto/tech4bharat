@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { layoutIssues } from "./layout";
 
 // Smoke tests for the farmer app on a 360 px phone, against the real production build and live data.
 // They check what a farmer would see: every tab opens in Kannada and English without errors, nothing is wider
@@ -24,19 +25,12 @@ async function open(page: Page, lang: Lang): Promise<string[]> {
 
 const tab = (page: Page, name: string) => page.getByRole("navigation").getByRole("button", { name, exact: true }).click();
 
-// Wider than the screen, or a control a thumb cannot hit (golden rule: at least 44 px).
-const layoutProblems = (page: Page) =>
-  page.evaluate(() => {
-    const out: string[] = [];
-    if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`page is ${document.documentElement.scrollWidth}px wide`);
-    for (const el of document.querySelectorAll("button, select, summary, input:not([type=checkbox]):not([type=file])")) {
-      const r = (el as HTMLElement).getBoundingClientRect();
-      if (r.width > 0 && r.height > 0 && r.height < 43.5) {
-        out.push(`${el.tagName.toLowerCase()} "${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 40)}" is ${Math.round(r.height)} px`);
-      }
-    }
-    return out;
-  });
+// Every layout problem the farmer would see (e2e/layout.ts), with all "Details" panels opened.
+const layoutProblems = async (page: Page) => {
+  await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => ((d as HTMLDetailsElement).open = true)));
+  await page.waitForTimeout(1500);
+  return page.evaluate(layoutIssues);
+};
 
 for (const lang of ["kn", "en"] as const) {
   test(`every tab opens without errors at 360 px (${lang})`, async ({ page }) => {
@@ -63,6 +57,7 @@ test("where to sell: tomato from Srinivaspur gives mandis, totals and sources (e
     await expect(page.getByText("best today")).toBeVisible();
     await expect(page.getByText(/Same price in both sources|Price from /).first()).toBeVisible();
   }
+  expect(await layoutProblems(page)).toEqual([]);
   expect(errors).toEqual([]);
 });
 
@@ -93,5 +88,18 @@ test("prices: tomato shows both official sources, cited (en)", async ({ page }) 
   await expect(page.getByRole("link", { name: /data\.gov\.in/ })).toBeVisible();
   await expect(page.getByRole("link", { name: "Krishi Marata Vahini (Karnataka State Agricultural Marketing Board)" })).toBeVisible();
   await expect(page.getByText(/Same price in both sources|not reported this week|Krishi Marata Vahini could not be reached/).first()).toBeVisible();
+  expect(await layoutProblems(page)).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test("the layout check itself catches overlap, cut-off text and cramped buttons", async ({ page }) => {
+  await page.setContent(`<main style="width:300px;font:16px sans-serif">
+    <p style="position:absolute;top:10px;left:10px;margin:0">ಬೆಂಬಲ ಬೆಲೆ</p><p style="position:absolute;top:14px;left:20px;margin:0">₹2,441</p>
+    <p style="position:absolute;top:60px;width:80px;overflow:hidden;white-space:nowrap;margin:0">Binny Mill (F&amp;V), Bangalore</p>
+    <button style="position:absolute;top:100px;height:44px;width:90px;padding:0;border:1px solid #333;line-height:22px">ಬೆಂಗಳೂರು (ಯಶವಂತಪುರ) ₹27.04</button>
+  </main>`);
+  const issues = await page.evaluate(layoutIssues);
+  expect(issues.some((i) => i.startsWith("text on text"))).toBe(true);
+  expect(issues.some((i) => i.startsWith("cut off"))).toBe(true);
+  expect(issues.some((i) => i.startsWith("text touches the edge"))).toBe(true);
 });
