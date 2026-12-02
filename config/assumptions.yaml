@@ -237,7 +237,7 @@ pledge_loan:
     status: sourced
     source: https://www.nabard.org/content1.aspx?id=602&catid=23&mid=23
     year: "NABARD Interest Subvention Scheme page (claims listed for FY 2025-26), read 30 Nov 2026"
-    note: "NABARD: small and marginal farmers having KCC 'are eligible for concessional credit for a further period of up to six months post-harvest, against e-NWRs issued for produce stored in warehouses accredited by' WDRA; the concessional farmer rate is 7% p.a. (MISS). The page does not say whether the 3% prompt-repayment incentive (4% effective) applies to these warehouse-receipt loans, so the app says 7% and asks the farmer to check the 4% with the bank. Up to Rs 3 lakh (KCC limit; 5 lakh from 2025-26 per PIB)."
+    note: "NABARD: small and marginal farmers having KCC 'are eligible for concessional credit for a further period of up to six months post-harvest, against e-NWRs issued for produce stored in warehouses accredited by' WDRA; the concessional farmer rate is 7% p.a. (MISS). The page does not say whether the 3% prompt-repayment incentive (4% effective) applies to these warehouse-receipt loans, so the app says 7% and asks the farmer to check the 4% with the bank. Up to Rs 3 lakh: RBI circular RBI/2025-26/193 (13 Jan 2026, https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13270) kept the MISS limit at Rs 3 lakh for FY 2025-26; the Rs 5 lakh in the 2025-26 Budget was announced but not notified (checked 3 Dec 2026, research_notes/Karnataka farmer income interventions/credit_storage_ewr.md)."
 
 picking:
   tomato_flex_days:
