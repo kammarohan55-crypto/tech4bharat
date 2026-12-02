@@ -380,3 +380,18 @@ def test_live_sell_case_never_uses_the_stale_transport_bands():
     assert client.post("/cases", json={**base, "transport": bad}).status_code == 422
     case = client.post("/cases", json=base)
     assert case.status_code == 200 and case.json()["waiting_for"]["gate"] == "consent"
+
+
+def test_voice_knows_every_where_to_sell_crop_and_keeps_the_bag_weight():
+    """3 Dec 2026: "I have brinjal" was asked again (only 4 crops were allowed) and "50 kg each" was dropped."""
+    import json as _json
+
+    from maaru.llm.slots import SCHEMA, extract, readback
+
+    assert {"Brinjal", "Ragi(Finger Millet)", "Tomato"} <= set(SCHEMA["properties"]["crop"]["enum"])
+    said = {"crop": "Brinjal", "quantity": 10, "unit": "bags", "kg_per_bag": 50, "village": "Kolar", "confidence": "high"}
+    s = extract("fixture", call=lambda t: _json.dumps(said))
+    assert (s.crop, s.kg_per_bag) == ("Brinjal", 50.0)
+    assert "50 kg each" in readback(s, "en") and "ಬದನೆಕಾಯಿ" in readback(s, "kn")
+    cow = extract("fixture", call=lambda t: _json.dumps({**said, "crop": "Cow"}))
+    assert cow.crop is None and cow.confidence == "low"  # not produce: never accepted

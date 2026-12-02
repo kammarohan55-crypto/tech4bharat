@@ -46,7 +46,7 @@ export function SchemesView({ t, lang }: { t: T; lang: Lang }) {
       <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-leaf-100">
         <h2 className="text-xl font-bold text-leaf-900">{t("schemesTitle")}</h2>
         <p className="mt-1 text-sm text-stone-600">{t("schemesSub")}</p>
-        <p className="mt-3 rounded-2xl bg-tomato-100 px-3 py-2.5 text-sm font-medium text-tomato-600">{t("schemesSafety")}</p>
+        <p className="mt-3 rounded-2xl bg-tomato-100 px-3 py-2.5 text-sm font-medium text-tomato-800">{t("schemesSafety")}</p>
         {checked && (
           <p className="mt-2 text-xs text-stone-600">
             {t("linksChecked")}: {checked}

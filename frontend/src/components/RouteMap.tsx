@@ -94,7 +94,7 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
             </ul>
           )}
         </div>
-        <select value={mandi} onChange={(e) => setMandi(e.target.value)} className="min-h-12 rounded-xl border border-stone-200 bg-cream px-3 text-base">
+        <select value={mandi} onChange={(e) => setMandi(e.target.value)} aria-label={t("routeMandi")} className="min-h-12 rounded-xl border border-stone-200 bg-cream px-3 text-base">
           {mandis.map((m) => (
             <option key={m.market} value={m.market}>
               {m.market}

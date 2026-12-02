@@ -61,7 +61,7 @@ export function EvidenceView({ t }: { t: T }) {
         <p className="text-xs text-stone-600">
           {ev.headline.period?.join(" → ")} · {ev.lockbox === LOCKBOX_EN ? t("evLockbox") : ev.lockbox}
         </p>
-        <div className="mt-3 overflow-x-auto">
+        <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label={t("evidenceHeadline")}>
           <table className="w-full min-w-[320px] text-left text-xs">
             <thead className="text-stone-600">
               <tr>

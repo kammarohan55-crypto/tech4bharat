@@ -23,7 +23,7 @@ type Out = {
   compared?: { variety: string | null; grade: string | null; kmv_variety?: string | null };
   kmv?: { mapped: boolean; fetched_at: string | null; error: string | null };
 };
-export type Prefill = { crop?: string | null; quantity?: number | null; unit?: string | null; village?: string | null; run: boolean; nonce: number };
+export type Prefill = { crop?: string | null; quantity?: number | null; unit?: string | null; kg_per_bag?: number | null; village?: string | null; run: boolean; nonce: number };
 
 const CROPS: [string, StringKey][] = [["Tomato", "cropTomato"], ["Onion", "cropOnion"], ["Potato", "cropPotato"], ["Beans", "cropBeans"]];
 const UNIT_KEY: Record<string, StringKey> = { crates: "unitCrates", bags: "unitBags", quintal: "unitQuintal", kg: "unitKg" };
@@ -92,8 +92,8 @@ export function SellAdvisor({ t, lang, prefill, onVillage }: { t: T; lang: Lang;
   const qtyOk = (num(quantity) ?? 0) > 0;
   const missing: StringKey | null = !qtyOk ? "needQuantity" : unit === "bags" && !((num(kgBag) ?? 0) > 0) ? "needKgBag" : !village ? "needVillage" : null;
 
-  const run = async (v: Village | null = village, o: Partial<{ crop: string; quantity: string; unit: string }> = {}) => {
-    const c = o.crop ?? crop, qty = num(o.quantity ?? quantity), u = o.unit ?? unit;
+  const run = async (v: Village | null = village, o: Partial<{ crop: string; quantity: string; unit: string; kgBag: string }> = {}) => {
+    const c = o.crop ?? crop, qty = num(o.quantity ?? quantity), u = o.unit ?? unit, kg = num(o.kgBag ?? kgBag);
     if (!v || !qty) return;
     setBusy(true);
     setErr(null);
@@ -101,7 +101,7 @@ export function SellAdvisor({ t, lang, prefill, onVillage }: { t: T; lang: Lang;
     try {
       const r = await fetch("/api/sell/compare", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ crop: c, village_id: v.village_id, quantity: qty, unit: u, kg_per_bag: u === "bags" ? num(kgBag) : null, extra_cost: num(extra) }),
+        body: JSON.stringify({ crop: c, village_id: v.village_id, quantity: qty, unit: u, kg_per_bag: u === "bags" ? kg : null, extra_cost: num(extra) }),
       });
       if (r.status === 503) throw new Error("sellNoPrices");
       if (!r.ok) throw new Error("sellFailed");
@@ -117,13 +117,16 @@ export function SellAdvisor({ t, lang, prefill, onVillage }: { t: T; lang: Lang;
   // Voice filled the form: crop, quantity, unit, village. "Yes" also runs the comparison when nothing is missing.
   useEffect(() => {
     if (!prefill) return;
-    const c = CROPS.some(([k]) => k === prefill.crop) ? (prefill.crop as string) : crop;
+    // any crop in the list (main buttons or "More crops"), not only the four buttons
+    const known = list ? new Set([...list.main.map((x) => x.name), ...list.more.flatMap((g) => g.crops.map((x) => x.name))]) : new Set(CROPS.map(([k]) => k));
+    const c = prefill.crop && known.has(prefill.crop) ? prefill.crop : crop;
     const u0 = prefill.unit === "boxes" ? "crates" : prefill.unit === "quintals" ? "quintal" : prefill.unit ?? "";
     const u = unitsFor(c).includes(u0) ? u0 : "";
     setCrop(c);
     setUnit(u || (c === "Tomato" ? "crates" : "quintal"));
     const qty = u && prefill.quantity ? String(prefill.quantity) : "";
     setQuantity(qty);
+    if (u === "bags" && prefill.kg_per_bag) setKgBag(String(prefill.kg_per_bag));
     setOut(null);
     top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     (async () => {
@@ -135,7 +138,7 @@ export function SellAdvisor({ t, lang, prefill, onVillage }: { t: T; lang: Lang;
       if (one) {
         setVillage(one);
         setHits([]);
-        if (prefill.run && qty && u !== "bags") run(one, { crop: c, quantity: qty, unit: u });
+        if (prefill.run && qty && (u !== "bags" || prefill.kg_per_bag)) run(one, { crop: c, quantity: qty, unit: u, kgBag: prefill.kg_per_bag ? String(prefill.kg_per_bag) : undefined });
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -156,7 +159,7 @@ export function SellAdvisor({ t, lang, prefill, onVillage }: { t: T; lang: Lang;
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("sellCrop")}>
         {CROPS.map(([k, label]) => (
           <button key={k} type="button" onClick={() => pickCrop(k)} aria-pressed={crop === k}
-            className={`min-h-11 rounded-full px-4 text-sm font-medium ring-1 ${crop === k ? "bg-tomato-500 text-white ring-tomato-500" : "bg-white text-stone-800 ring-stone-300"}`}>
+            className={`min-h-11 rounded-full px-4 text-sm font-medium ring-1 ${crop === k ? "bg-tomato-600 text-white ring-tomato-600" : "bg-white text-stone-800 ring-stone-300"}`}>
             {t(label)}
           </button>
         ))}

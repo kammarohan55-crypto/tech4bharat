@@ -7,7 +7,7 @@ import { MicIcon } from "./Icons";
 // Voice intake (F8): record -> WAV -> POST /intake/audio (Sarvam STT -> Gemini slots -> template read-back)
 // -> play the read-back with Sarvam TTS. Typing works as a fallback (POST /intake/text).
 
-export type Slots = { crop: string | null; quantity: number | null; unit: string | null; village: string | null; owes_trader: boolean | null; need_cash_within_days: number | null; confidence: string };
+export type Slots = { crop: string | null; quantity: number | null; unit: string | null; kg_per_bag?: number | null; village: string | null; owes_trader: boolean | null; need_cash_within_days: number | null; confidence: string };
 type Out = { transcript?: string; text: string; slots: Slots; readback: string };
 
 async function toWav(blob: Blob): Promise<Blob> {
@@ -136,7 +136,7 @@ export function VoiceIntake({ t, lang, onUse }: { t: T; lang: Lang; onUse?: (s: 
           {t("send")}
         </button>
       </div>
-      {err && <p className="mt-3 rounded-xl bg-tomato-100 px-3 py-2 text-sm text-tomato-600">{err}</p>}
+      {err && <p className="mt-3 rounded-xl bg-tomato-100 px-3 py-2 text-sm text-tomato-800">{err}</p>}
       {out && (
         <div className="mt-4 space-y-2 rounded-2xl bg-leaf-50 p-3 text-left text-sm">
           {out.transcript && <p className="text-stone-600">“{out.transcript}”</p>}

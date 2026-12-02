@@ -39,17 +39,24 @@ export function layoutIssues(): string[] {
     if (shown(el) && r.height < 43.5) out.push(`small control "${name(el)}" ${Math.round(r.height)}px`);
   }
 
+  // Each piece of text as its line boxes (wrapped inline text is several boxes, not one big rectangle).
+  const lineBoxes = (el: Element) => {
+    if (el.tagName === "text") return [el.getBoundingClientRect()];
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+  };
   const texts = [...document.querySelectorAll("header *, main *")]
     .filter((el) => shown(el) && (ownText(el) || el.tagName === "text"))
-    .map((el) => [el, el.tagName === "text" ? el.getBoundingClientRect() : textBox(el)] as const)
-    .filter(([, r]) => r !== null);
+    .map((el) => [el, lineBoxes(el)] as const)
+    .filter(([, rs]) => rs.length > 0);
+  const hit = (ra: DOMRect, rb: DOMRect) =>
+    Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left) > 2 && Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top) > 2;
   for (let i = 0; i < texts.length; i++) {
     for (let j = i + 1; j < texts.length; j++) {
-      const [a, ra] = texts[i], [b, rb] = texts[j];
+      const [a, ras] = texts[i], [b, rbs] = texts[j];
       if (a.contains(b) || b.contains(a)) continue;
-      const w = Math.min(ra!.right, rb!.right) - Math.max(ra!.left, rb!.left);
-      const h = Math.min(ra!.bottom, rb!.bottom) - Math.max(ra!.top, rb!.top);
-      if (w > 2 && h > 2) out.push(`text on text "${name(a)}" × "${name(b)}"`);
+      if (ras.some((ra) => rbs.some((rb) => hit(ra, rb)))) out.push(`text on text "${name(a)}" × "${name(b)}"`);
     }
   }
 

@@ -69,7 +69,7 @@ function FarmerView({ t, lang, openStore }: { t: T; lang: Lang; openStore: () =>
   const onVillage = useCallback((v: { village_id: string } | null) => setVillageId(v?.village_id ?? null), []);
   return (
     <div className="space-y-4">
-      <VoiceIntake t={t} lang={lang} onUse={(s, run) => setPrefill({ crop: s.crop, quantity: s.quantity, unit: s.unit, village: s.village, run, nonce: Date.now() })} />
+      <VoiceIntake t={t} lang={lang} onUse={(s, run) => setPrefill({ crop: s.crop, quantity: s.quantity, unit: s.unit, kg_per_bag: s.kg_per_bag ?? null, village: s.village, run, nonce: Date.now() })} />
       <SellAdvisor t={t} lang={lang} prefill={prefill} onVillage={onVillage} />
       <button className="min-h-12 w-full rounded-2xl bg-leaf-900 px-4 text-white" onClick={openStore}>{t("openStorageCase")}</button>
       <PhotoCheck t={t} lang={lang} villageId={villageId} />

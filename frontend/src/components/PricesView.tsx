@@ -125,7 +125,7 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
         <div className="mt-4 flex flex-wrap gap-2">
           {crops.map((c) => (
             <button key={c.name} onClick={() => { setCrop(c.name); setDistrict(""); }} aria-pressed={crop === c.name}
-              className={`min-h-11 rounded-full px-4 text-sm font-medium ring-1 transition ${crop === c.name ? "bg-tomato-500 text-white ring-tomato-500" : "bg-white text-stone-700 ring-stone-200"}`}>
+              className={`min-h-11 rounded-full px-4 text-sm font-medium ring-1 transition ${crop === c.name ? "bg-tomato-600 text-white ring-tomato-600" : "bg-white text-stone-700 ring-stone-200"}`}>
               {cropLabel(c)}
             </button>
           ))}
@@ -154,7 +154,7 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
 
       {state === "loading" && <p className="px-2 text-sm text-stone-600">{t("loading")}</p>}
       {state === "ok" && board && !board.refresh_complete && (
-        <p className="rounded-2xl bg-tomato-100 px-4 py-3 text-sm text-tomato-600">{t("refreshIncomplete")}</p>
+        <p className="rounded-2xl bg-tomato-100 px-4 py-3 text-sm text-tomato-800">{t("refreshIncomplete")}</p>
       )}
       {state === "ok" && board?.kmv.mapped && board.kmv.error && (
         <p className="rounded-2xl bg-turmeric-100 px-4 py-3 text-sm text-stone-800">{t("kmvDown")}</p>

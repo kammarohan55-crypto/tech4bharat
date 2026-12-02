@@ -143,3 +143,45 @@ test("a broken saved plan on the phone does not break the Store tab (en)", async
   await expect(page.getByText(/NaN|undefined/)).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+for (const lang of ["kn", "en"] as const) {
+  test(`accessibility: no serious or critical axe issues on any tab (${lang})`, async ({ page }) => {
+    const { default: AxeBuilder } = await import("@axe-core/playwright");
+    await open(page, lang);
+    const found: string[] = [];
+    for (const [name] of TABS[lang]) {
+      await tab(page, name);
+      await page.waitForLoadState("networkidle");
+      await page.evaluate(() => document.querySelectorAll("main details").forEach((d) => ((d as HTMLDetailsElement).open = true)));
+      const r = await new AxeBuilder({ page }).exclude(".leaflet-container").analyze();
+      for (const v of r.violations.filter((v) => v.impact === "serious" || v.impact === "critical")) {
+        found.push(`${name}: ${v.id} (${v.impact}) ×${v.nodes.length}: ${v.nodes.slice(0, 2).map((n) => n.target.join(" ")).join(" | ")}`);
+      }
+    }
+    expect(found).toEqual([]);
+  });
+}
+
+for (const width of [768, 1440]) {
+  test(`every tab lays out cleanly at ${width} px (en)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const errors = await open(page, "en");
+    for (const [name] of TABS.en) {
+      await tab(page, name);
+      await page.waitForLoadState("networkidle");
+      expect(await layoutProblems(page), `${name} at ${width}`).toEqual([]);
+    }
+    expect(errors).toEqual([]);
+  });
+}
+
+test("prices: route from a village to a mandi shows distance and travel options (en)", async ({ page }) => {
+  const errors = await open(page, "en");
+  await tab(page, "Prices");
+  const search = page.getByPlaceholder("Search your village").last();
+  await search.fill("Srinivaspur");
+  await page.getByRole("button", { name: /^Srinivaspur/ }).first().click();
+  await expect(page.getByText(/km/).first()).toBeVisible({ timeout: 60_000 });
+  expect(await layoutProblems(page)).toEqual([]);
+  expect(errors).toEqual([]);
+});
