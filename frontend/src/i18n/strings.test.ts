@@ -22,7 +22,7 @@ describe("strings", () => {
   it("states no numeric facts (numbers must come from the API)", () => {
     for (const lang of ["kn", "en"] as const) {
       for (const [key, value] of Object.entries(strings[lang])) {
-        expect(/[\d೦-೯₹%]/.test(value) && !value.includes("python -m"), `${lang}.${key}: ${value}`).toBe(false);
+        expect(/[\d೦-೯₹%]/.test(value), `${lang}.${key}: ${value}`).toBe(false);
       }
     }
   });

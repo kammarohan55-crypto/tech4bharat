@@ -146,3 +146,28 @@ def test_concurrent_adds_from_two_processes_lose_nothing(tmp_path):
                 p.kill()
             p.wait()
     assert {e["path"] for e in m.files()} == {f"data/raw/s3b/f{i:02d}.json" for i in range(40)}
+
+
+def test_many_writers_at_once_never_fail_or_lose_entries(tmp_path):
+    """Windows raises PermissionError (not FileExistsError) while another writer deletes the lock file; that
+    must mean "wait", not a crash. Found by the 2 Dec 2026 load test (5 of 40 requests failed)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from maaru.data.manifest import Manifest
+
+    files = []
+    for i in range(80):
+        f = tmp_path / "raw" / f"page_{i}.txt"
+        f.parent.mkdir(exist_ok=True)
+        f.write_text(f"test page {i}")
+        files.append(f)
+    m = Manifest(tmp_path / "manifest.json", root=tmp_path)
+
+    def add(f):
+        Manifest(m.path, root=tmp_path).add(
+            f, source_id="TEST", url_or_page="https://example.org", downloaded_by="code"
+        )
+
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        list(pool.map(add, files))
+    assert len(m.files()) == 80

@@ -85,7 +85,7 @@ export function SellAdvisor({ t, lang, prefill, onVillage }: { t: T; lang: Lang;
       setHits([]);
       return [];
     }
-    const d = await fetch(`/api/map/villages?q=${encodeURIComponent(v)}`).then((r) => r.json()).catch(() => ({ villages: [] }));
+    const d = await fetch(`/api/map/villages?q=${encodeURIComponent(v)}`).then((r) => (r.ok ? r.json() : { villages: [] })).catch(() => ({ villages: [] }));
     setHits(d.villages ?? []);
     return d.villages ?? [];
   };

@@ -9,6 +9,7 @@ import { SellAdvisor } from "./components/SellAdvisor";
 import { StorageHelp } from "./components/Phones";
 import { VoiceIntake } from "./components/VoiceIntake";
 import { SchemesView } from "./components/SchemesView";
+import { ScreenGuard } from "./components/ScreenGuard";
 import { StorageAdvisor } from "./components/StorageAdvisor";
 import type { Lang } from "./i18n/strings";
 import { useLang, type T } from "./i18n/useLang";
@@ -130,12 +131,14 @@ export default function App() {
     <div className="mx-auto min-h-screen max-w-md bg-cream pb-28 shadow-xl shadow-stone-900/5">
       <Header t={t} toggle={toggle} />
       <main className="relative z-[1] -mt-10 space-y-4 px-4">
-        {tab === "farmer" && <FarmerView t={t} lang={lang} openStore={() => setTab("store")} />}
-        {tab === "prices" && <PricesView t={t} lang={lang} />}
-        {tab === "prices" && <RouteMap t={t} lang={lang} />}
-        {tab === "store" && <StorageAdvisor t={t} lang={lang} />}
-        {tab === "schemes" && <SchemesView t={t} lang={lang} />}
-        {tab === "evidence" && <EvidenceView t={t} />}
+        <ScreenGuard key={tab} message={t("screenFailed")} reload={t("screenReload")}>
+          {tab === "farmer" && <FarmerView t={t} lang={lang} openStore={() => setTab("store")} />}
+          {tab === "prices" && <PricesView t={t} lang={lang} />}
+          {tab === "prices" && <RouteMap t={t} lang={lang} />}
+          {tab === "store" && <StorageAdvisor t={t} lang={lang} />}
+          {tab === "schemes" && <SchemesView t={t} lang={lang} />}
+          {tab === "evidence" && <EvidenceView t={t} />}
+        </ScreenGuard>
         <p className="px-2 pt-2 text-center text-xs text-stone-600">{t("principle")}</p>
       </main>
       <BottomNav tab={tab} setTab={setTab} t={t} />

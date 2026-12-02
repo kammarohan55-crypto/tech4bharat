@@ -103,3 +103,43 @@ test("the layout check itself catches overlap, cut-off text and cramped buttons"
   expect(issues.some((i) => i.startsWith("cut off"))).toBe(true);
   expect(issues.some((i) => i.startsWith("text touches the edge"))).toBe(true);
 });
+
+test("server down mid-use: every tab says so, nothing crashes (en)", async ({ page }) => {
+  const errors = await open(page, "en");
+  await expect(page.getByRole("heading", { name: "Where to sell today" })).toBeVisible();
+  await page.route("**/api/**", (route) => route.fulfill({ status: 503, contentType: "application/json", body: '{"detail":"down"}' }));
+  for (const [name] of TABS.en) {
+    await tab(page, name);
+    await page.waitForTimeout(800);
+    await expect(page.getByRole("navigation")).toBeVisible();
+  }
+  for (const name of ["Prices", "Schemes", "Evidence"]) {
+    await tab(page, name);
+    await expect(page.getByText("Could not load this. Check your internet and try again in a little while.").first()).toBeVisible();
+  }
+  await expect(page.getByText(/python|maaru\.cli/)).toHaveCount(0); // never a developer message on a farmer's screen
+  await tab(page, "Store");
+  await expect(page.getByText("Could not get the outlook. Check your internet and try again.")).toBeVisible();
+  expect(errors.filter((e) => !e.includes("503") && !e.includes("Failed to load resource"))).toEqual([]);
+});
+
+test("AI busy: typing a request shows a clear message (en)", async ({ page }) => {
+  const errors = await open(page, "en");
+  await page.route("**/api/intake/text", (route) => route.fulfill({ status: 503, contentType: "application/json", body: '{"detail":"gemini temporarily unavailable"}' }));
+  await page.getByRole("checkbox").first().check();
+  await page.getByPlaceholder("Or type here").fill("I have 20 crates of tomato in Kolar");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.getByText(/temporarily unavailable/)).toBeVisible();
+  expect(errors.filter((e) => !e.includes("503") && !e.includes("Failed to load resource"))).toEqual([]);
+});
+
+test("a broken saved plan on the phone does not break the Store tab (en)", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("maaru.storePlan", '{"crop":"paddy","saved_at":"2026-12-01"}');
+  });
+  const errors = await open(page, "en");
+  await tab(page, "Store");
+  await expect(page.getByRole("heading", { name: "Will the price go up?" })).toBeVisible();
+  await expect(page.getByText(/NaN|undefined/)).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

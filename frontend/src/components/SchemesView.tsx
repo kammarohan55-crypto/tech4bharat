@@ -69,7 +69,7 @@ export function SchemesView({ t, lang }: { t: T; lang: Lang }) {
 
       {state === "loading" && <p className="px-2 text-sm text-stone-600">{t("loading")}</p>}
       {state === "offline" && (
-        <p className="rounded-2xl bg-turmeric-100 px-4 py-3 font-mono text-xs text-stone-700">{t("statusOfflineHint")}</p>
+        <p className="rounded-2xl bg-turmeric-100 px-4 py-3 text-sm text-stone-800">{t("statusOfflineHint")}</p>
       )}
 
       <ul className="space-y-2.5">

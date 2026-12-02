@@ -113,3 +113,28 @@ def test_health_reports_status_without_secret_values():
     assert body["mock_integrations"] and set(body["mock_integrations"]) <= set(
         MOCKS
     )  # every mock is declared
+
+
+@pytest.mark.parametrize("value", ["1e309", "-1e309", "NaN", "Infinity"])
+@pytest.mark.parametrize(
+    "path,body",
+    [
+        ("/sell/compare", '{"crop":"Tomato","village_id":"x","quantity":%s,"unit":"quintal"}'),
+        ("/storage/plan", '{"crop":"paddy","quantity":%s,"unit":"quintal","place":"home","money":"own",'
+         '"cash":"six"}'),
+        ("/storage/advice", '{"crop":"paddy","quantity":%s,"store_place":"home"}'),
+        ("/cases", '{"intent":"sell","crop":"Tomato","village_id":"x","crates":%s,"lang":"kn"}'),
+    ],
+)
+def test_non_finite_numbers_are_refused_with_422_not_500(path, body, value):
+    """JSON parsers accept 1e309, NaN and Infinity; they must never reach the money maths or crash the error
+    reply
+    (found by the robustness sweep, 2 Dec 2026)."""
+    from fastapi.testclient import TestClient
+
+    from maaru.api.main import app
+
+    r = TestClient(app, raise_server_exceptions=False).post(
+        path, content=(body % value).encode(), headers={"Content-Type": "application/json"}
+    )
+    assert r.status_code == 422, r.text

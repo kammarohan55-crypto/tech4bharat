@@ -1,0 +1,11 @@
+{
+  "source_predictions": "reports\\storage\\20261127T111722Z_lockbox\\predictions_V6.parquet",
+  "features": "data/processed/features_storage_v3.parquet",
+  "issues": [
+    "2026-01-05",
+    "2026-09-07"
+  ],
+  "rows": 748,
+  "git_commit": "f948a50",
+  "no_look_ahead_check": "cutoff == issue for every row; windows start Dec 2025+"
+}

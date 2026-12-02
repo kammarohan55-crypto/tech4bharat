@@ -89,13 +89,14 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
   const refresh = () => {
     setRefreshing(true);
     setNotice("");
+    // A failed refresh (data.gov.in down) keeps the last prices on screen, with their date, and says so.
     fetch("/api/prices/refresh", { method: "POST" })
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d) => {
         if (!d.refreshed) setNotice(t("refreshedRecently"));
         load();
       })
-      .catch(() => setState("offline"))
+      .catch(() => setNotice(t("refreshFailed")))
       .finally(() => setRefreshing(false));
   };
 
@@ -162,7 +163,7 @@ export function PricesView({ t, lang }: { t: T; lang: Lang }) {
         <p className="rounded-2xl bg-stone-100 px-4 py-3 text-xs text-stone-700">{t("kmvNotMapped")}</p>
       )}
       {state === "empty" && <p className="rounded-2xl bg-turmeric-100 px-4 py-3 text-sm text-stone-700">{t("noPrices")}</p>}
-      {state === "offline" && <p className="rounded-2xl bg-turmeric-100 px-4 py-3 font-mono text-xs text-stone-700">{t("statusOfflineHint")}</p>}
+      {state === "offline" && <p className="rounded-2xl bg-turmeric-100 px-4 py-3 text-sm text-stone-800">{t("statusOfflineHint")}</p>}
 
       {state === "ok" && sum && (
         <section className="rounded-3xl bg-gradient-to-br from-leaf-900 to-leaf-700 p-5 text-white shadow-sm">

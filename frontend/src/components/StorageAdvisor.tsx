@@ -88,8 +88,16 @@ const shortMonth = (ms: number, lang: Lang) => new Intl.DateTimeFormat(locale(la
 const cropName = (c: { key: string; kn: string }, lang: Lang) =>
   lang === "kn" ? c.kn : c.key.replaceAll("_", " ").replace(/^./, (s) => s.toUpperCase());
 const months = (h: number | string, t: T) => `+${h} ${Number(h) === 1 ? t("perMonthShort") : t("monthsShort")}`;
+// A plan saved on this phone, only if it has every field the card shows (an old or damaged entry is ignored).
 const readSaved = (): Saved | null => {
-  try { return JSON.parse(localStorage.getItem(SAVE_KEY) ?? "null"); } catch { return null; }
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY) ?? "null");
+    const ok = s && typeof s === "object" && typeof s.crop === "string" && typeof s.saved_at === "string"
+      && Number.isFinite(s.sell_now_total) && s.answers && typeof s.answers === "object";
+    return ok ? (s as Saved) : null;
+  } catch {
+    return null;
+  }
 };
 const chip = (on: boolean) =>
   `min-h-11 rounded-full px-4 py-2 text-sm font-medium leading-snug ring-1 ${on ? "bg-leaf-900 text-white ring-leaf-900" : "bg-white text-stone-800 ring-stone-300"}`;

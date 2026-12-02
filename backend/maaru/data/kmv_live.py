@@ -19,6 +19,7 @@ Rules (golden rules 1, 2, 9):
 from __future__ import annotations
 
 import gzip
+import logging
 import os
 import re
 import threading
@@ -36,6 +37,7 @@ SOURCE = {
     "kn": "ಕೃಷಿ ಮಾರಾಟ ವಾಹಿನಿ (ಕರ್ನಾಟಕ ರಾಜ್ಯ ಕೃಷಿ ಮಾರಾಟ ಮಂಡಳಿ)",
 }
 RETRY_AFTER_S = 15 * 60
+log = logging.getLogger(__name__)
 _LOCK = threading.Lock()  # one KMV conversation at a time (politeness), shared by every request thread
 _PAGES: dict[tuple[str, int, int], tuple[float, str, pd.DataFrame]] = {}  # (name, y, m) -> (t, fetched, rows)
 _FAILED: dict[str, tuple[float, str]] = {}  # KMV name -> (t, reason)
@@ -86,6 +88,20 @@ def _months(today: date) -> list[tuple[int, int]]:
     return out
 
 
+def _all_cached(names: list[str], months: list[tuple[int, int]], today: date) -> bool:
+    """True when every page is fresh in the cache, or its commodity is in its failure pause."""
+    ttl, now = 60 * float(_cfg()["live_cache_minutes"]), time.monotonic()
+    for n in names:
+        failed = _FAILED.get(n)
+        if failed and now - failed[0] < RETRY_AFTER_S:
+            continue
+        for y, m in months:
+            hit = _PAGES.get((n, y, m))
+            if hit is None or ((y, m) == (today.year, today.month) and now - hit[0] >= ttl):
+                return False
+    return True
+
+
 def _fetch(
     names: list[str], months: list[tuple[int, int]], today: date
 ) -> tuple[list[pd.DataFrame], str | None]:
@@ -96,43 +112,48 @@ def _fetch(
 
     ttl = 60 * float(_cfg()["live_cache_minutes"])
     now = time.monotonic()
-    frames, need, error = [], [], None
+    frames, need, stale, error = [], [], {}, None
     for n in names:
-        failed = _FAILED.get(n)
-        if failed and now - failed[0] < RETRY_AFTER_S:
-            error = failed[1]
-            continue
+        paused = _FAILED.get(n)
+        paused = paused if paused and now - paused[0] < RETRY_AFTER_S else None
+        if paused:
+            error = paused[1]
         for y, m in months:
             hit = _PAGES.get((n, y, m))
-            current = (y, m) == (today.year, today.month)
-            if hit and (not current or now - hit[0] < ttl):
+            fresh = hit and ((y, m) != (today.year, today.month) or now - hit[0] < ttl)
+            if fresh or (hit and paused):  # a paused commodity still shows what was read (rows carry dates)
                 frames.append(hit[2])
-            else:
+            elif not paused:
                 need.append((n, y, m))
+                if hit:
+                    stale[(n, y, m)] = hit[2]
     if not need:
         return frames, error
     session = None
+    done: set[tuple[str, int, int]] = set()
     try:
         session = Session(timeout=float(_cfg()["live_timeout_s"]))
         for n, y, m in need:
             body = session.month(n, y, m, waits=())
             df = parse(body, n.lower(), n)
-            slug = re.sub(r"[^a-z0-9]+", "_", n.lower())
-            save_raw(
-                "S21",
-                "kmv_live",
-                f"{slug}_{y}-{m:02d}.html.gz",
-                gzip.compress(body, mtime=0),
-                session.url,
-                rows=len(df),
-                notes=f"KMV date-wise report {n} {y}-{m:02d} AllMarkets (live, D89)",
-            )
             _PAGES[(n, y, m)] = (time.monotonic(), datetime.now(UTC).isoformat(timespec="seconds"), df)
             frames.append(df)
+            done.add((n, y, m))
+            slug = re.sub(r"[^a-z0-9]+", "_", n.lower())
+            try:  # the raw copy and its manifest entry; a failure here must not hide prices already read
+                save_raw("S21", "kmv_live", f"{slug}_{y}-{m:02d}.html.gz", gzip.compress(body, mtime=0),
+                         session.url, rows=len(df),
+                         notes=f"KMV date-wise report {n} {y}-{m:02d} AllMarkets (live, D89)")  # fmt: skip
+            except Exception as exc:  # noqa: BLE001
+                log.warning("KMV raw page not saved: %s", str(exc)[:160])
     except Exception as exc:  # KmvError, httpx timeouts, a changed form: KMV is optional, data.gov.in stays
         error = f"{type(exc).__name__}: {str(exc)[:160]}"
-        for n, _, _ in need:
-            _FAILED[n] = (time.monotonic(), error)
+        for key in need:
+            if key in done:
+                continue
+            _FAILED[key[0]] = (time.monotonic(), error)  # only the pages that were not read pause
+            if key in stale:
+                frames.append(stale[key])  # the last read of this page, with its own dates
     finally:
         if session is not None:
             session.close()
@@ -149,11 +170,13 @@ def rows(commodity: str, today: date | None = None) -> dict:
         return {"mapped": False, "kmv_names": [], "rows": [], "fetched_at": None, "error": None}
     if os.environ.get("MAARU_KMV_LIVE", "1") == "0":  # tests: no network
         return {"mapped": True, "kmv_names": names, "rows": [], "fetched_at": None, "error": "disabled"}
-    with _LOCK:
-        frames, error = _fetch(names, _months(today), today)
-        fetched = [
-            _PAGES[k][1] for k in _PAGES if k[0] in names and k[1:] in {(y, m) for y, m in _months(today)}
-        ]
+    months = _months(today)
+    if _all_cached(names, months, today):
+        frames, error = _fetch(names, months, today)  # cache only: no network, no waiting
+    else:
+        with _LOCK:  # one KMV conversation at a time; re-checks the cache inside
+            frames, error = _fetch(names, months, today)
+    fetched = [v[1] for k, v in list(_PAGES.items()) if k[0] in names and k[1:] in set(months)]
     df = pd.concat([f for f in frames if not f.empty], ignore_index=True) if frames else pd.DataFrame()
     out = []
     if not df.empty:

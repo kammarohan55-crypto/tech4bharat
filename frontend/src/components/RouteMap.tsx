@@ -37,12 +37,13 @@ export function RouteMap({ t, lang }: { t: T; lang: Lang }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    fetch("/api/map/mandis").then((r) => r.json()).then((d) => setMandis(d.mandis)).catch(() => undefined);
+    // An error reply has no list: never let it replace the data (the e2e "server down" test crashed here).
+    fetch("/api/map/mandis").then((r) => (r.ok ? r.json() : null)).then((d) => setMandis(d?.mandis ?? [])).catch(() => undefined);
   }, []);
   useEffect(() => {
     if (q.trim().length < 2 || village?.name === q) return setHits([]);
     const id = setTimeout(() => {
-      fetch(`/api/map/villages?q=${encodeURIComponent(q)}`).then((r) => r.json()).then((d) => setHits(d.villages)).catch(() => undefined);
+      fetch(`/api/map/villages?q=${encodeURIComponent(q)}`).then((r) => (r.ok ? r.json() : null)).then((d) => setHits(d?.villages ?? [])).catch(() => undefined);
     }, 300);
     return () => clearTimeout(id);
   }, [q, village]);

@@ -114,3 +114,53 @@ def test_kmv_spellings_of_pilot_mandis_match(name):
 
     pilots = {canonical(m) for m in alias_map().values()}
     assert canonical(name, alias_map()) in pilots
+
+
+def test_cached_and_uncached_paths_both_return_rows(monkeypatch):
+    """The cached path (no lock, no network) and the fetching path must give the same answer (a variable set
+    only on one path crashed 7 of 58 requests in the 2 Dec 2026 load test)."""
+    from maaru.data import kmv_live
+
+    monkeypatch.setenv("MAARU_KMV_LIVE", "1")
+    frame = _kmv_frame([{"market": "KOLAR", "district": "Kolar", "variety": "TOMATO", "grade": "AVERAGE",
+                         "date": "2026-12-01", "arrivals": 9.0, "unit": "Quintal", "min_price": 1.0,
+                         "max_price": 3.0, "modal_price": 2.0}])  # fmt: skip
+    monkeypatch.setattr(kmv_live, "_fetch", lambda names, months, today: ([frame], None))
+    for cached in (True, False):
+        monkeypatch.setattr(kmv_live, "_all_cached", lambda *a, c=cached: c)
+        out = kmv_live.rows("Tomato", date(2026, 12, 1))
+        assert [r["market"] for r in out["rows"]] == ["KOLAR"], cached
+
+
+def test_a_failed_page_keeps_pages_already_read_and_the_last_read(monkeypatch):
+    """Code review, 2 Dec 2026: one failed page must not hide pages read in the same batch, nor the expired
+    copy of itself (its rows carry their own dates)."""
+    from maaru.data import kmv, kmv_live
+
+    monkeypatch.setattr(kmv_live, "_PAGES", {})
+    monkeypatch.setattr(kmv_live, "_FAILED", {})
+    old = _kmv_frame([{"market": "KOLAR", "district": "Kolar", "variety": "TOMATO", "grade": "AVERAGE",
+                       "date": "2026-12-01", "arrivals": 1.0, "unit": "Quintal", "min_price": 1.0,
+                       "max_price": 2.0, "modal_price": 1.5}])  # fmt: skip
+    kmv_live._PAGES[("TUR", 2026, 12)] = (-1e9, "2026-12-01T00:00:00+00:00", old)  # expired copy
+
+    class FakeSession:
+        url = "https://example.org"
+
+        def __init__(self, timeout):
+            pass
+
+        def month(self, n, y, m, waits=()):
+            if n == "TUR" and m == 11:
+                return b"<table></table>"
+            raise RuntimeError("timeout (test)")
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(kmv, "Session", FakeSession)
+    monkeypatch.setattr("maaru.data.context.save_raw", lambda *a, **k: None)
+    frames, error = kmv_live._fetch(["TUR", "REDGRAM"], [(2026, 11), (2026, 12)], date(2026, 12, 1))
+    assert error and ("TUR", 2026, 11) in kmv_live._PAGES  # read before the failure: kept
+    assert any(f is old for f in frames)  # the failed page falls back to its last read
+    assert ("TUR", 2026, 11) in kmv_live._PAGES and "REDGRAM" in kmv_live._FAILED

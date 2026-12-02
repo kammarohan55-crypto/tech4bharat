@@ -63,6 +63,31 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="Maaru-Mitra API", version=__version__, lifespan=lifespan)
+
+
+def _json_safe(x):
+    """Validation errors echo the bad input; a non-finite float cannot be written as JSON, which turned a 422 into
+    a 500. Such values are returned as text instead."""
+    import math
+
+    if isinstance(x, float) and not math.isfinite(x):
+        return str(x)
+    if isinstance(x, dict):
+        return {k: _json_safe(v) for k, v in x.items()}
+    if isinstance(x, list | tuple):
+        return [_json_safe(v) for v in x]
+    return x
+
+
+from fastapi.exceptions import RequestValidationError  # noqa: E402
+from fastapi.responses import JSONResponse  # noqa: E402
+
+
+@app.exception_handler(RequestValidationError)
+async def _validation_error(_request, exc: RequestValidationError) -> JSONResponse:
+    from fastapi.encoders import jsonable_encoder
+
+    return JSONResponse(status_code=422, content={"detail": _json_safe(jsonable_encoder(exc.errors()))})
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -204,8 +229,15 @@ def schemes_directory() -> dict:
 
 from typing import Literal  # noqa: E402
 
-from pydantic import BaseModel, model_validator  # noqa: E402
+from pydantic import BaseModel, ConfigDict, model_validator  # noqa: E402
 from pydantic import Field as PField  # noqa: E402
+
+
+class ApiIn(BaseModel):
+    """Every request body: numbers must be finite. JSON parsers accept 1e309, NaN and Infinity; a non-finite
+    quantity or cost would otherwise flow into the money maths (found by the robustness sweep, 2 Dec 2026)."""
+
+    model_config = ConfigDict(allow_inf_nan=False)
 
 from maaru.integrations.mocks import MOCKS  # noqa: E402
 
@@ -215,7 +247,7 @@ MOCK_INTEGRATIONS.extend(m for m in MOCKS if m not in MOCK_INTEGRATIONS)
 UnitIn = Literal["quintal", "kg", "tonne", "bag"]
 
 
-class StorageCostsIn(BaseModel):
+class StorageCostsIn(ApiIn):
     """Store-or-sell inputs (F17), in the farmer's own units. Bounded: no negative costs, commission < 100%."""
 
     offer: float | None = PField(None, gt=0)  # today's offer; else the latest index price
@@ -239,7 +271,7 @@ class StorageCostsIn(BaseModel):
     move_unit: UnitIn = "quintal"
 
 
-class TransportIn(BaseModel):
+class TransportIn(ApiIn):
     """The farmer's own vehicle charge (D82). Not personal data. per_km needs crates per trip and whether the
     vehicle is paid one way or both ways (no default: we never assume a return trip)."""
 
@@ -255,7 +287,7 @@ class TransportIn(BaseModel):
         return self
 
 
-class SellCostsIn(BaseModel):
+class SellCostsIn(ApiIn):
     """The farmer's own selling costs (D83). Each is optional: not entered -> left out and named in the advice."""
 
     crate_hire: float | None = PField(None, ge=0, le=1000)  # Rs per crate; 0 = own crates
@@ -263,7 +295,7 @@ class SellCostsIn(BaseModel):
     transit_loss_pct: float | None = PField(None, ge=0, le=100)  # % of the sale lost on the way
 
 
-class CaseIn(BaseModel):
+class CaseIn(ApiIn):
     crop: str
     crates: int | None = None
     transport: TransportIn | None = None
@@ -288,11 +320,11 @@ def _graph_out(cfg) -> dict:
     }
 
 
-class CompareIn(BaseModel):
+class CompareIn(ApiIn):
     """Where to sell today (D86). Nothing is stored, so no consent gate: the answer is computed and returned."""
 
     crop: str = PField(min_length=2, max_length=80)  # checked against /sell/crops (config/sell_crops.yaml)
-    village_id: str
+    village_id: str = PField(min_length=1, max_length=80)
     quantity: float = PField(gt=0, le=100000)
     unit: Literal["crates", "bags", "quintal", "kg"]
     kg_per_bag: float | None = PField(None, gt=0, le=200)
@@ -517,9 +549,9 @@ from fastapi import File, Form, UploadFile  # noqa: E402
 from starlette.concurrency import run_in_threadpool  # noqa: E402
 
 
-class TextIn(BaseModel):
-    text: str
-    lang: str = "kn"
+class TextIn(ApiIn):
+    text: str = PField(max_length=2000)  # a spoken or typed request, or a readback line; caps the LLM/TTS cost
+    lang: Literal["kn", "en"] = "kn"
     consent: bool = False  # must be true: text goes to the LLM provider
 
 
@@ -817,7 +849,7 @@ def storage_plain(crop: str = Query(..., min_length=2, max_length=40), lang: Lit
     return {**plain_outlook(storage_outlook(crop), lang), "money": money_options()}
 
 
-class PlanIn(BaseModel):
+class PlanIn(ApiIn):
     """The four simple Store questions (D88). Rates are never typed: the money choice picks a sourced rate."""
 
     crop: str = PField(min_length=2, max_length=40)

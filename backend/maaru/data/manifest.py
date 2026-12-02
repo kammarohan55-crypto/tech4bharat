@@ -59,18 +59,29 @@ class _FileLock:
                 os.write(fd, str(os.getpid()).encode())
                 os.close(fd)
                 return self
-            except FileExistsError:
+            except (FileExistsError, PermissionError):  # Windows: PermissionError while a delete is pending
                 try:
                     if time.time() - self.path.stat().st_mtime > self.stale_s:
                         self.path.unlink(missing_ok=True)
                         continue
                 except FileNotFoundError:
-                    continue
+                    # no lock file, yet creating it is refused: a delete is pending (brief) or the folder is
+                    # not writable (permanent) -> give up after a few seconds instead of the full timeout
+                    if time.monotonic() - start > 5:
+                        raise ManifestError(f"cannot create {self.path} (folder not writable?)") from None
+                except PermissionError:
+                    pass
                 if time.monotonic() - start > self.timeout_s:
                     raise ManifestError(f"timed out waiting for {self.path}") from None
                 time.sleep(0.05)
 
     def __exit__(self, *exc) -> None:
+        for _ in range(100):  # Windows may refuse the delete for a moment while another writer probes it
+            try:
+                self.path.unlink(missing_ok=True)
+                return
+            except PermissionError:
+                time.sleep(0.02)
         self.path.unlink(missing_ok=True)
 
 
