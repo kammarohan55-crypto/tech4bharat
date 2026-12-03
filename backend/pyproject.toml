@@ -65,6 +65,8 @@ extend-immutable-calls = ["typer.Option", "typer.Argument", "fastapi.File", "fas
 "maaru/backtest/baselines.py" = ["E501"]
 "tests/test_backtest.py" = ["E501"]
 "maaru/forecast/quantile.py" = ["E501"]
+# standalone QA scripts set env vars before importing the app; long one-line report prints
+"scripts/qa/*" = ["E402", "E501"]
 "maaru/data/s1.py" = ["E501"]
 "tests/test_forecast_units.py" = ["E501"]
 "maaru/forecast/glut.py" = ["E501"]

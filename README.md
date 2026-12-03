@@ -1,5 +1,7 @@
 # Maaru-Mitra (ಮಾರು ಮಿತ್ರ) — "selling friend"
 
+> **Continuing this project?** Start with [`HANDOFF.md`](HANDOFF.md): status, setup, tests and next steps (branch `f17-completed-work`).
+
 A Kannada, voice-first agent that helps small Karnataka farmers decide **where and when to sell** (tomato, onion,
 potato, beans) from **real mandi data**, and then **acts** — with the farmer's approval at every step that involves
 money or personal data. Tech4Bharat 2026 · Theme 6 · **PS 6.1 "Farmers sell at the wrong time, place and price"** ·

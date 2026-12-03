@@ -1,5 +1,7 @@
 # Maaru-Mitra: complete handoff for the next AI or engineer
 
+> **Newer entry point: `HANDOFF.md` (3 Dec 2026)** has the current status, setup, tests and next steps. This file keeps the deep F17 logic.
+
 Written 27 Nov 2026 at commit `f17-hold-or-sell`. Read this file, then `CLAUDE.md` (the golden rules are binding),
 then `docs/DECISIONS.md` (D1–D81). Never contradict a decision silently; add a superseding row instead.
 
@@ -104,7 +106,7 @@ secrets file or the downloaded data.
    ```powershell
    git clone https://github.com/kammarohan55-crypto/tech4bharat.git
    cd tech4bharat
-   git checkout f17-hold-or-sell
+   git checkout f17-completed-work   # all work up to 3 Dec 2026; start with HANDOFF.md
    ```
 
    `main` is the 30 Nov submission. Merge after 30 Nov.
