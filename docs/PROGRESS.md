@@ -319,6 +319,28 @@ The local F17 site rotates requests across three independently configured Gemini
 - **Research:** `reports/Karnataka farmer income interventions.md` (notes in `research_notes/`). Theme 6 has four statements (6.1 selling, 6.2 livestock, 6.3 micro-processors, 6.4 FPO supply). Measured gains come from giving the farmer a second buyer or the cash to wait (UMP +3.5–5.1%, MSP gap for ragi ~₹1,750/q, harvest credit), not from price information alone. Ranked plan: agent reachable from farmer screens (rule), MSP-or-mandi check, bid-and-quote check with UMP checklist, credit panel (APMC pledge loan 0% for 90 days, KCC, PACS), pooled trips (simulation), arrival-surge warning.
 - **Config:** KCC/MISS limit note corrected to Rs 3 lakh (RBI circular 13 Jan 2026).
 
+### 3 December · Live API verification on Windows
+
+Tested the running production build at commit `89e8918`. All 29 application API routes passed with representative inputs, including Kannada speech, photo inspection and mandi comparison. Gemini initially returned HTTP 503 and recovered on retest. The optional CEDA historical-data API rejected the configured key as expired. The [work log](../work.md) records the data repair and test results.
+
 ### 4 December · Farm Brief and Offer Check
 
 The Farmer screen now opens a bilingual audio brief with completed-day mandi comparisons, a selected village's rain forecast and reviewed IMD advisories. Saved audio and text retain the original date. Expired notices drop out of the brief and its playback. The Offer Check reads out a draft from Kannada or English input, allows edits and calculates the take-home amounts once the farmer confirms the terms. Live checks exercised dated market data, local weather, official advisories and Kannada audio intake.
+
+### 4 December · Automatic IMD Farm Brief updates
+
+The Farm Brief checks IMD Bengaluru each day after 18:00 India time while the backend is running. Verified bulletin 96/2026 in both languages and archived both PDFs. The current advisory card shows the issue date, validity and last verification date. Archived editions stay available when a download fails or advice expires. See `python -m maaru.cli data fetch-imd --force` for an immediate check.
+
+### 4 December · Dedicated News page
+
+Today’s Farm Brief is available at `/news`, from the bottom navigation and the Farmer screen. Separate Kannada and English buttons read the same dated news without changing the website language. Each language can replay its saved recording. Local market and farm photographs carry Wikimedia Commons credits and are labelled as illustrations.
+
+### 4 December · Data slice and official data check
+
+All 59 supplied ZIP files already matched the workspace. Restored 134 missing historical files from local copies with the exact manifest SHA-256. Verified the current Agmarknet refresh and all published F17 input paths. Updated the IMD parser for the Kannada cover used in bulletin 97/2026 and downloaded both matched editions, valid through 10 December.
+
+### 4 December · KMV weekly release and mobile verification
+
+Verified one soybean grade correction and two Sira trade withdrawals against 54 dated KMV reports and an independent repeat download. The weekly merge now permits those exact source revisions while preserving the archived 23 November issue and stopping on other row losses. The [new Store release](../reports/storage/20261204T181257Z_release/release.json) was issued on 4 December at 23:42 IST with 112 windows across 22 crops. The refreshed snapshot includes trades through 3 December, and the forecast baseline uses the last complete week ending 29 November.
+
+The production site served the new outlook and both Kannada and English Store plans passed after publication. All 382 backend tests, six frontend tests and 21 Chrome end-to-end tests passed. Fixed three cramped Farmer and photo labels, then verified all six tabs at 320 and 360 CSS pixels in both languages. See the [work log](../work.md) for the full check list and the remaining field limits.

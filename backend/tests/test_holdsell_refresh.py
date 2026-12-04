@@ -48,6 +48,50 @@ def test_month_replacement_preserves_history_and_both_aliases_on_failure(tmp_pat
     pd.testing.assert_frame_equal(pd.read_parquet(base), original)
 
 
+@pytest.mark.parametrize(
+    "change",
+    ["replacement", "withdrawal", "wrong-price", "duplicate", "lost-neighbor", "unconfirmed", "wrong-parent"],
+)
+def test_review_only_allows_the_exact_verified_source_transition(tmp_path, change):
+    first, today = pd.Period("2026-12", "M"), date(2026, 12, 11)
+    base, dest = tmp_path / "source.parquet", tmp_path / "merged.parquet"
+    before = {
+        "grade": "AVERAGE", "district": "D",
+        "arrivals": 4, "min_price": 100, "max_price": 130, "modal_price": 110,
+    }
+    after = {**before, "grade": "FAQ", "modal_price": 120}
+    scope = {"market": "A", "variety": "X", "unit": "Q"}
+    row = {"crop": "soyabean", "kmv_commodity": "SOYABEEN", "date": pd.Timestamp("2026-12-04"), **scope}
+    neighbor = {**row, **before, "market": "B"}
+    review = {
+        "crop": row["crop"], "commodity": row["kmv_commodity"], "trade_date": "2026-12-04",
+        "confirmed_on": "2026-12-10", **scope, "before": before,
+        "after": None if change == "withdrawal" else after,
+    }
+    prior = {**row, **before}
+    if change == "wrong-parent":
+        prior["arrivals"] += 1
+    pd.DataFrame([prior, neighbor]).to_parquet(base, index=False)
+    rows = [] if change == "lost-neighbor" else [neighbor]
+    if review["after"]:
+        corrected = {**row, **after}
+        if change == "wrong-price":
+            corrected["modal_price"] += 1
+        rows.extend([corrected, corrected] if change == "duplicate" else [corrected])
+    if change == "unconfirmed":
+        review["confirmed_on"] = "2026-12-12"
+    parts = {(row["crop"], row["kmv_commodity"], first): pd.DataFrame(rows)}
+
+    if change in {"replacement", "withdrawal"}:
+        assert weekly.merge_months(base, dest, parts, first, today, [review]) == [review]
+        assert pd.read_parquet(dest).to_dict("records") == rows
+        assert weekly.merge_months(dest, tmp_path / "retry.parquet", parts, first, today, [review]) == []
+    else:
+        with pytest.raises(weekly.kmv.KmvError, match="would remove recorded market rows"):
+            weekly.merge_months(base, dest, parts, first, today, [review])
+        assert not dest.exists()
+
+
 @pytest.mark.parametrize("old_pointer", [True, False])
 def test_retry_promotes_completed_archive_or_preserves_newer_manual_release(
     tmp_path, monkeypatch, old_pointer

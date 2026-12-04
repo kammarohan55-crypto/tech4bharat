@@ -4,11 +4,18 @@ from datetime import date
 
 import httpx
 import pandas as pd
+import pytest
 
 from maaru import farm_brief
+from maaru.data import imd_refresh
 from maaru.http import PoliteClient
 
 TODAY = date(2026, 12, 4)
+
+
+@pytest.fixture(autouse=True)
+def no_live_imd_archive(monkeypatch):
+    monkeypatch.setattr(imd_refresh, "read_state", imd_refresh.SyncState)
 
 
 def _row(day, price, **overrides):
@@ -142,6 +149,8 @@ def test_notice_requires_exact_crop_district_and_active_date():
     current = advisory("tomato", "mandya", 7)
     assert current["status"] == "current" and current["date"] == "2026-12-01"
     assert current["valid_until"] == "2026-12-07"
+    assert current["checked_on"] == "2026-12-04"
+    assert advisory("Tomato", "Mandya", 3)["status"] == "reference"
     assert advisory("Onion", "Mandya", 4)["status"] == "reference"
     assert advisory("Tomato", "Kolar", 4)["status"] == "reference"
     assert advisory("Tomato", None, 4)["status"] == "reference"

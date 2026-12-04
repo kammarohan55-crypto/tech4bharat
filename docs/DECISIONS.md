@@ -1,6 +1,11 @@
 # Decisions log
 
 
+### D91 · Daily IMD bulletin check
+
+The Farm Brief fetches the official Karnataka agromet bulletin in English and Kannada after 18:00 India time. It checks on startup when an edition is due and retries failed checks after an hour. Each pair must agree on the bulletin number and publication date. The English cover provides the explicit forecast validity window and statewide warning fields. An unrecognized header yields the original bulletin links and a neutral introduction.
+Original editions are archived and registered with their content fingerprints. A failed download or a mismatched pair keeps the last verified issue. Expired guidance is omitted from the brief and audio. The full archived PDFs remain available by language.
+
 ### D90 · Farm Brief and trader-offer comparison
 
 - The Farmer screen has two optional tools. The Farm Brief uses a completed Agmarknet history report and its previous matching market, district, variety and grade. It names the report dates and flags prices beyond the existing freshness limit. A village selection adds a public Open-Meteo forecast. A reviewed IMD notice is shown only for the crop, district and validity dates in `config/farm_brief.yaml`.
@@ -215,4 +220,10 @@ Market ranges, exact-variety indices and paired foundation-model experiments use
 Historical government policy notices, national foodgrain stocks and the paddy and copra studies provide context. Their source and publication limits are recorded in the [public evidence audit](../reports/data/public_context/README.md). A direct notification suppresses advice for eight weeks from its announcement. A notice about processed white rice is shown as related information for paddy.
 
 The clean replay identified a historical missing-volatility fallback in V1 and V2. New multi-issue runs use only observations available through each forecast issue to fill that value. Use the recorded clean checkout to reproduce the original intervals. The [development audit](../reports/storage/reproduction_20261128/README.md) documents the difference.
+
+### 4 December · Verified KMV source revisions
+
+The weekly refresh keeps the recorded-row protection for each crop, commodity and month. A dated review in [the KMV revision register](../config/kmv_weekly_revisions.yaml) can reconcile one missing trade identity only when the prior and current market/date/variety/unit counts and observed values match the recorded change. Whole reports still have to pass the identity and completeness checks. The weekly snapshot records each review it applied and the hashes of the official reports. Where KMV gives no reason for a withdrawal, record the observed absence.
+
+A delayed weekly publication records its actual observation and issue dates. The forecast base remains the last complete week, and live scoring uses the actual publication date to exclude any sale window that already started. Previously archived releases and their inputs are kept as observed.
 

@@ -12,6 +12,7 @@ from functools import lru_cache
 
 import yaml
 from fastapi import FastAPI, HTTPException, Query
+from fastapi import Path as ApiPath
 from fastapi.middleware.cors import CORSMiddleware
 
 from maaru import __version__
@@ -59,6 +60,10 @@ async def lifespan(_app: FastAPI):
     stop = threading.Event()
     if os.environ.get("MAARU_AUTO_REFRESH", "1") != "0":
         threading.Thread(target=_auto_refresh, args=(stop,), daemon=True, name="live-refresh").start()
+        if os.environ.get("MAARU_IMD_REFRESH", "1") != "0":
+            from maaru.data.imd_refresh import run_daily
+
+            threading.Thread(target=run_daily, args=(stop,), daemon=True, name="imd-refresh").start()
     yield
     stop.set()
 
@@ -913,6 +918,24 @@ def farm_brief(
     return build_brief(
         frame, crop, market=market, district=district, village=village,
         fetched_at=ref.fetched_at if ref else None, refresh_complete=ref.complete if ref else None,
+    )
+
+
+@app.get("/farm-brief/imd/{lang}/{digest}")
+def imd_edition(lang: Literal["en", "kn"], digest: str = ApiPath(pattern=r"^[0-9a-f]{64}$")):
+    from fastapi.responses import FileResponse
+
+    from maaru.data.imd_refresh import edition_path
+
+    edition = edition_path(lang, digest)
+    if edition is None:
+        raise HTTPException(404, "This IMD edition is unavailable")
+    return FileResponse(
+        edition,
+        media_type="application/pdf",
+        filename=f"IMD-Karnataka-{lang}.pdf",
+        content_disposition_type="inline",
+        headers={"Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff"},
     )
 
 

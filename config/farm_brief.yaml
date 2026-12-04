@@ -14,6 +14,13 @@ sources:
     kn: ಐಎಂಡಿ ಬೆಂಗಳೂರು ಕೃಷಿ ಬುಲೆಟಿನ್‌ಗಳು
     url: https://mausam.imd.gov.in/bengaluru/
 
+imd_publication:
+  english_url: https://mausam.imd.gov.in/bengaluru/mcdata/agromete.pdf
+  kannada_url: https://mausam.imd.gov.in/bengaluru/mcdata/agrometk.pdf
+  check_after_hour_ist: 18
+  # The reviewed crop excerpts below can accompany this exact English issue.
+  reviewed_english_sha256: 80303817067584e650155731f73ee62876be03b9c1c2dc9bdb1c0cc60f42d02a
+
 notices:
   # Reviewed 2026-12-04. IMD Karnataka Agromet Advisory Service Bulletin No. 96/2026.
   # Onion on p. 8 and tomato on p. 12 of https://mausam.imd.gov.in/bengaluru/mcdata/agromete.pdf
@@ -23,6 +30,7 @@ notices:
   - bulletin: "96/2026"
     source: imd
     issued_on: 2026-12-01
+    reviewed_on: 2026-12-04
     valid_until: 2026-12-07
     commodity: Onion
     districts: [Bagalkot, Bagalkote, Gadag, Vijayapura, Bijapur]
@@ -32,6 +40,7 @@ notices:
   - bulletin: "96/2026"
     source: imd
     issued_on: 2026-12-01
+    reviewed_on: 2026-12-04
     valid_until: 2026-12-07
     commodity: Tomato
     districts: [Mysuru, Mysore, Mandya, Chamarajanagara, Chamarajanagar, Kodagu]

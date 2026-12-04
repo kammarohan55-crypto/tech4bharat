@@ -1,6 +1,10 @@
 # Data sources: what is real, where it comes from, how to get it
 
 
+### 4 December 2026 · Automatic IMD bulletin checks
+
+S28 uses the [official English bulletin](https://mausam.imd.gov.in/bengaluru/mcdata/agromete.pdf) and [official Kannada bulletin](https://mausam.imd.gov.in/bengaluru/mcdata/agrometk.pdf) linked by IMD Bengaluru. The PDF paths were verified on 4 December against bulletin 96/2026. The app verifies the issue number and date in both covers and reads the explicit validity range from the English PDF. Official Kannada pages are preserved as published, including their original font encoding. PDFs are stored under `data/raw/imd/editions/` and registered in the local manifest.
+
 ### 4 December 2026 · Farm Brief and Offer Check sources
 
 - [Agmarknet variety-wise daily prices](https://data.gov.in/resource/variety-wise-daily-market-prices-data-commodity) feed the dated comparison (S3b). Both tools reuse the saved, completed price-board refresh and omit ongoing trade-day reports from calculations.

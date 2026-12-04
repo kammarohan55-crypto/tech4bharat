@@ -33,6 +33,10 @@ from maaru.holdsell.advice import release as latest_release
 WORK = REPO_ROOT / "data/interim/f17_weekly"
 RAW = REPO_ROOT / "data/raw/kmv_weekly"
 ZONE = ZoneInfo("Asia/Kolkata")
+REVIEWS = REPO_ROOT / "config/kmv_weekly_revisions.yaml"
+IDENTITY = ["date", "market", "variety", "grade", "unit"]
+REVISION_SCOPE = ["date", "market", "variety", "unit"]
+REVISION_VALUES = ["grade", "district", "arrivals", "min_price", "max_price", "modal_price"]
 
 
 def monday(day: date) -> date:
@@ -93,16 +97,42 @@ def fetch_recent(first: pd.Period, today: date, log=print):
     return pages, frames
 
 
-def merge_months(base: Path, dest: Path, frames: dict, first: pd.Period, today: date) -> None:
+def _scoped_rows(frame: pd.DataFrame, scope: dict) -> Counter:
+    if frame.empty:
+        return Counter()
+    selected = frame
+    for field, value in scope.items():
+        selected = selected[selected[field] == value]
+    return Counter(selected[REVISION_VALUES].itertuples(index=False, name=None))
+
+
+def merge_months(
+    base: Path, dest: Path, frames: dict, first: pd.Period, today: date, reviews=()
+) -> list[dict]:
     """Stream the full handoff through unchanged outside the fetched crop/commodity/month partitions."""
     source = pq.ParquetFile(base)
     schema = source.schema_arrow
-    identities = ["date", "market", "variety", "grade", "unit"]
     available = {
-        key: Counter(frame[identities].fillna("").itertuples(index=False, name=None))
+        key: Counter(frame[IDENTITY].fillna("").itertuples(index=False, name=None))
         for key, frame in frames.items()
         if not frame.empty
     }
+    matches = []
+    for review in reviews:
+        day = pd.Timestamp(review["trade_date"])
+        key = review["crop"], review["commodity"], day.to_period("M")
+        if key not in frames or frames[key].empty or today < date.fromisoformat(review["confirmed_on"]):
+            continue
+        scope = {"date": day, **{field: review[field] for field in REVISION_SCOPE[1:]}}
+        after = review["after"]
+        expected = Counter([tuple(after[field] for field in REVISION_VALUES)]) if after else Counter()
+        if _scoped_rows(frames[key], scope) == expected:
+            matches.append((key, scope, review, Counter()))
+
+    fields = ["crop", "kmv_commodity", *IDENTITY]
+    if matches:
+        fields.extend(REVISION_VALUES[1:])
+    applied = []
     with NamedTemporaryFile(dir=dest.parent, delete=False) as f:
         temp = Path(f.name)
     try:
@@ -111,18 +141,32 @@ def merge_months(base: Path, dest: Path, frames: dict, first: pd.Period, today: 
                 table = pa.Table.from_batches([batch], schema=schema)
                 boundary = pa.scalar(first.start_time, type=schema.field("date").type)
                 historical = pc.less(table["date"], boundary)
-                fields = ["crop", "kmv_commodity", *identities]
                 recent = table.filter(pc.invert(historical)).select(fields).to_pandas()
                 if not recent.empty:
                     recent["period"] = recent["date"].dt.to_period("M")
                     for key, old in recent.groupby(["crop", "kmv_commodity", "period"]):
-                        counts = available.get(key, Counter())
-                        counts.subtract(old[identities].fillna("").itertuples(index=False, name=None))
-                        if any(count < 0 for count in counts.values()):
-                            raise kmv.KmvError(f"Refreshed report would remove recorded market rows: {key}")
+                        available.setdefault(key, Counter()).subtract(
+                            old[IDENTITY].fillna("").itertuples(index=False, name=None)
+                        )
+                        for revised_key, scope, _, old_rows in matches:
+                            if key == revised_key:
+                                old_rows.update(_scoped_rows(old, scope))
                 keep = table.filter(historical)
                 if len(keep):
                     writer.write_table(keep)
+            for key, scope, review, old_rows in matches:
+                # A whole report can be revised, but only one exact prior row may be
+                # removed under each review. Reconcile counts across all Arrow batches.
+                before = review["before"]
+                identity = tuple(before["grade"] if field == "grade" else scope[field] for field in IDENTITY)
+                expected = Counter([tuple(before[field] for field in REVISION_VALUES)])
+                counts = available.get(key, Counter())
+                if counts[identity] == -1 and old_rows == expected:
+                    counts[identity] = 0
+                    applied.append(review)
+            for key, counts in available.items():
+                if any(count < 0 for count in counts.values()):
+                    raise kmv.KmvError(f"Refreshed report would remove recorded market rows: {key}")
             nonempty = [frame for frame in frames.values() if not frame.empty]
             latest = max((frame["date"].max().date() for frame in nonempty), default=date.min)
             if latest < monday(today) - timedelta(weeks=1):
@@ -132,6 +176,7 @@ def merge_months(base: Path, dest: Path, frames: dict, first: pd.Period, today: 
         temp.replace(dest)
     finally:
         temp.unlink(missing_ok=True)
+    return applied
 
 
 def prepare(current: dict, today: date, log=print) -> Path:
@@ -147,7 +192,8 @@ def prepare(current: dict, today: date, log=print) -> Path:
     folder = WORK / today.isoformat()
     folder.mkdir(parents=True, exist_ok=True)
     daily = folder / KMV.name
-    merge_months(base, daily, frames, first, today)
+    reviews = yaml.safe_load(REVIEWS.read_text("utf-8"))
+    applied = merge_months(base, daily, frames, first, today, reviews)
     source = {
         "week": monday(today).isoformat(),
         "observed_on": today.isoformat(),
@@ -157,6 +203,7 @@ def prepare(current: dict, today: date, log=print) -> Path:
         "daily_sha256": sha256_file(daily),
         "parent_sha256": parent_sha,
         "pages": pages,
+        "reviewed_revisions": applied,
     }
     (folder / "source.json").write_text(json.dumps(source, indent=2), "utf-8")
     return folder

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { strings, type Lang } from "../i18n/strings";
 import { createSpeechAudio } from "../speechAudio";
 import { SproutIcon } from "./Icons";
+import { NewsPhoto } from "./NewsPhoto";
 
 const copy = {
   en: {
@@ -13,14 +14,14 @@ const copy = {
     saved: "Saved brief",
     dated: "Brief dated",
     retry: "Try again",
-    listen: "Listen",
+    listenEnglish: "Listen in English",
+    listenKannada: "Listen in Kannada",
     listening: "Preparing audio…",
-    replay: "Play again",
-    resume: "Continue",
-    stop: "Stop",
-    audioConsent: "Listen sends this public brief to Sarvam for audio.",
-    audioOffline: "Connect to the internet for audio.",
-    audioSaved: "Saved audio",
+    stopEnglish: "Stop English audio",
+    stopKannada: "Stop Kannada audio",
+    audioConsent: "Making a new recording sends this public brief to Sarvam for audio.",
+    audioOffline: "Only saved recordings can play offline.",
+    audioSaved: "Both recordings are available to play.",
     audioFailed: "Audio is unavailable. You can read the brief below.",
     audioReady: "Tap again to hear the brief.",
     filters: "Choose crop and district",
@@ -31,9 +32,14 @@ const copy = {
     update: "Update brief",
     sources: "Sources and dates",
     bulletin: "Bulletin",
+    issued: "Issued",
+    validThrough: "Valid through",
+    checked: "Last checked",
+    englishPdf: "English PDF",
+    kannadaPdf: "Kannada PDF",
     stale: "Older report",
     reference: "State bulletin",
-    expired: "The saved advisory has expired. Check the latest IMD bulletin.",
+    expired: "The farm advisory has expired.",
   },
   kn: {
     title: "ಇಂದಿನ ಕೃಷಿ ಸುದ್ದಿ",
@@ -44,14 +50,14 @@ const copy = {
     saved: "ಉಳಿಸಿದ ಕೃಷಿ ಸುದ್ದಿ",
     dated: "ಸುದ್ದಿಯ ದಿನಾಂಕ",
     retry: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
-    listen: "ಕೇಳಿ",
+    listenEnglish: "ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಕೇಳಿ",
+    listenKannada: "ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿ",
     listening: "ಧ್ವನಿ ತಯಾರಾಗುತ್ತಿದೆ…",
-    replay: "ಮತ್ತೆ ಕೇಳಿ",
-    resume: "ಮುಂದುವರಿಸಿ",
-    stop: "ನಿಲ್ಲಿಸಿ",
-    audioConsent: "ಕೇಳಿ ಒತ್ತಿದರೆ ಧ್ವನಿಗಾಗಿ ಈ ಸಾರ್ವಜನಿಕ ಸುದ್ದಿಯನ್ನು ಸರ್ವಂಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
-    audioOffline: "ಧ್ವನಿ ಕೇಳಲು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಬೇಕು.",
-    audioSaved: "ಉಳಿಸಿದ ಧ್ವನಿ",
+    stopEnglish: "ಇಂಗ್ಲಿಷ್ ಧ್ವನಿ ನಿಲ್ಲಿಸಿ",
+    stopKannada: "ಕನ್ನಡ ಧ್ವನಿ ನಿಲ್ಲಿಸಿ",
+    audioConsent: "ಹೊಸ ಧ್ವನಿ ತಯಾರಿಸಲು ಈ ಸಾರ್ವಜನಿಕ ಸುದ್ದಿಯನ್ನು ಸರ್ವಂಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
+    audioOffline: "ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದಾಗ ಉಳಿಸಿದ ಧ್ವನಿಯನ್ನು ಮಾತ್ರ ಕೇಳಬಹುದು.",
+    audioSaved: "ಎರಡೂ ಭಾಷೆಯ ಧ್ವನಿ ಕೇಳಲು ಲಭ್ಯವಿದೆ.",
     audioFailed: "ಧ್ವನಿ ಸಿಗಲಿಲ್ಲ. ಸುದ್ದಿಯನ್ನು ಕೆಳಗೆ ಓದಬಹುದು.",
     audioReady: "ಸುದ್ದಿ ಕೇಳಲು ಇನ್ನೊಮ್ಮೆ ಒತ್ತಿ.",
     filters: "ಬೆಳೆ ಮತ್ತು ಜಿಲ್ಲೆ ಆಯ್ಕೆ ಮಾಡಿ",
@@ -62,14 +68,20 @@ const copy = {
     update: "ಸುದ್ದಿ ಪಡೆಯಿರಿ",
     sources: "ಮೂಲಗಳು ಮತ್ತು ದಿನಾಂಕಗಳು",
     bulletin: "ಬುಲೆಟಿನ್",
+    issued: "ಬಿಡುಗಡೆ ದಿನಾಂಕ",
+    validThrough: "ಮಾನ್ಯವಾಗಿರುವ ಕೊನೆಯ ದಿನ",
+    checked: "ಕೊನೆಯ ಬಾರಿ ಪರಿಶೀಲಿಸಿದ ದಿನ",
+    englishPdf: "ಇಂಗ್ಲಿಷ್ PDF",
+    kannadaPdf: "ಕನ್ನಡ PDF",
     stale: "ಹಳೆಯ ವರದಿ",
     reference: "ರಾಜ್ಯ ಬುಲೆಟಿನ್",
-    expired: "ಉಳಿಸಿದ ಸಲಹೆಯ ಅವಧಿ ಮುಗಿದಿದೆ. ಐಎಂಡಿಯ ಹೊಸ ಬುಲೆಟಿನ್ ನೋಡಿ.",
+    expired: "ಕೃಷಿ ಸಲಹೆಯ ಅವಧಿ ಮುಗಿದಿದೆ.",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
 type Localized = Record<Lang, string>;
 type Source = Localized & { id: string; url: string };
+type BulletinDocument = { lang: Lang; url: string };
 type Item = {
   kind: "price" | "weather" | "advisory";
   status: "current" | "stale" | "missing" | "unavailable" | "reference";
@@ -78,7 +90,9 @@ type Item = {
   date: string | null;
   valid_until: string | null;
   bulletin: string | null;
+  checked_on: string | null;
   sources: Source[];
+  documents: BulletinDocument[];
 };
 type Brief = { as_of: string; districts: string[]; items: Item[] };
 type Filters = { crop: string; cropKn?: string; district: string };
@@ -86,13 +100,19 @@ type Crop = { name: string; kn: string };
 type CropList = { main: Crop[]; more: { crops: Crop[] }[] };
 type SpeechAudio = ReturnType<typeof createSpeechAudio>;
 type SavedAudio = { key: string; tracks: string[] };
+type AudioCache = Partial<Record<Lang, SavedAudio>>;
+type AudioState = { lang: Lang; phase: "loading" | "playing" | "ready" };
+type AudioSession = { lang: Lang; index: number; tracks: string[] };
 
 const selectionKey = "maaru.farmBrief.selection";
 const defaultCrop = "Tomato";
+const legacyBriefPrefix = "maaru.farmBrief.v2:";
 const audioKey = "maaru.farmBrief.audio.v2";
 const audioCacheLimit = 2_000_000;
 const speechLimit = 500;
 const controlClass = "min-h-11 rounded-xl px-3 py-2 text-sm font-semibold";
+const calendarDate = /^\d{4}-\d{2}-\d{2}$/;
+const bulletinPath = /^\/api\/farm-brief\/imd\/(en|kn)\/[0-9a-f]{64}$/;
 const indiaCalendar = new Intl.DateTimeFormat("en-IN", {
   timeZone: "Asia/Kolkata", calendar: "iso8601", numberingSystem: "latn", year: "numeric", month: "2-digit", day: "2-digit",
 });
@@ -105,12 +125,55 @@ function readSaved(key: string): unknown {
   }
 }
 
-function save(key: string, value: Brief | Filters | SavedAudio) {
+function save(key: string, value: Brief | Filters | AudioCache) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
     // Some browsers block storage or have reached their storage quota.
   }
+}
+
+function readAudioEntry(value: unknown): SavedAudio | undefined {
+  const entry = value as Partial<SavedAudio> | null;
+  if (typeof entry?.key !== "string" || !Array.isArray(entry.tracks) || !entry.tracks.length) return;
+  if (!entry.tracks.every((track) => typeof track === "string" && track.startsWith("data:audio/wav;base64,"))) return;
+  if (entry.tracks.reduce((size, track) => size + track.length, 0) > audioCacheLimit) return;
+  return { key: entry.key, tracks: entry.tracks };
+}
+
+function readAudioCache(): AudioCache {
+  const value = readSaved(audioKey);
+  const single = readAudioEntry(value);
+  if (single) {
+    // Older versions saved only one language. Its key includes the language.
+    const lang = single.key.startsWith(`${legacyBriefPrefix}kn:`) ? "kn" : "en";
+    return { [lang]: single };
+  }
+  const entries = value as Record<Lang, unknown> | null;
+  return { en: readAudioEntry(entries?.en), kn: readAudioEntry(entries?.kn) };
+}
+
+function readSavedBrief(key: string, query: string) {
+  const saved = parseBrief(readSaved(key));
+  if (saved) return saved;
+  // The same API response used to be stored separately for each app language.
+  const en = parseBrief(readSaved(`${legacyBriefPrefix}en:${query}`));
+  const kn = parseBrief(readSaved(`${legacyBriefPrefix}kn:${query}`));
+  if (!en || !kn) return en ?? kn;
+  return kn.as_of > en.as_of ? kn : en;
+}
+
+function parseBulletinDocuments(value: unknown): BulletinDocument[] {
+  if (!Array.isArray(value)) return [];
+  const documents = new Map<Lang, BulletinDocument>();
+  for (const entry of value) {
+    const lang = entry?.lang;
+    const url = entry?.url;
+    if ((lang !== "en" && lang !== "kn") || typeof url !== "string") continue;
+    const match = bulletinPath.exec(url);
+    if (match?.[0] === url && match[1] === lang) documents.set(lang, { lang, url });
+  }
+  return [...documents.values()];
 }
 
 function parseBrief(value: unknown): Brief | null {
@@ -124,17 +187,19 @@ function parseBrief(value: unknown): Brief | null {
   return {
     as_of: brief.as_of,
     districts: Array.isArray(brief.districts) ? brief.districts.filter((d) => typeof d === "string") : [],
-    items: items.map(({ kind, status, title, summary, date, valid_until, bulletin, sources }) => ({
+    items: items.map(({ kind, status, title, summary, date, valid_until, bulletin, checked_on, sources, documents }) => ({
       kind,
       status,
       title: { en: title.en, kn: title.kn },
       summary: { en: summary.en, kn: summary.kn },
       date: typeof date === "string" ? date : null,
-      valid_until: typeof valid_until === "string" && /^\d{4}-\d{2}-\d{2}$/.test(valid_until) ? valid_until : null,
+      valid_until: typeof valid_until === "string" && calendarDate.test(valid_until) ? valid_until : null,
       bulletin: typeof bulletin === "string" ? bulletin : null,
+      checked_on: typeof checked_on === "string" && calendarDate.test(checked_on) ? checked_on : null,
       sources: sources.filter((source) => source && localized(source) && typeof source.id === "string"
         && typeof source.url === "string" && source.url.startsWith("https://"))
         .map(({ en, kn, id, url }) => ({ en, kn, id, url })),
+      documents: kind === "advisory" ? parseBulletinDocuments(documents) : [],
     })),
   };
 }
@@ -149,6 +214,10 @@ function dateLabel(value: string, lang: Lang) {
 function indiaDate() {
   const parts = indiaCalendar.formatToParts(new Date());
   return ["year", "month", "day"].map((field) => parts.find(({ type }) => type === field)?.value).join("-");
+}
+
+function isExpiredAdvisory(item: Item, today: string) {
+  return item.kind === "advisory" && item.valid_until !== null && item.valid_until < today;
 }
 
 function spokenBrief(brief: Brief, lang: Lang): string[] {
@@ -177,21 +246,24 @@ function spokenBrief(brief: Brief, lang: Lang): string[] {
   return tracks;
 }
 
-function BriefAudio({ scripts, identity, lang, online, speechAudio, checkValidity }: {
-  scripts: string[]; identity: string; lang: Lang; online: boolean; speechAudio: SpeechAudio; checkValidity: () => boolean;
+function BriefAudio({ scripts, identities, lang, online, speechAudio, checkValidity }: {
+  scripts: Record<Lang, string[]>; identities: Record<Lang, string>; lang: Lang; online: boolean;
+  speechAudio: SpeechAudio; checkValidity: () => boolean;
 }) {
   const words = copy[lang];
   const descriptionId = useId();
   const audio = useRef<HTMLAudioElement>(null);
   const run = useRef(0);
-  const nextTrack = useRef(0);
-  const [tracks, setTracks] = useState<string[]>(() => {
-    const saved = readSaved(audioKey) as Partial<SavedAudio> | null;
-    if (saved?.key !== identity || !Array.isArray(saved.tracks) || saved.tracks.length !== scripts.length) return [];
-    if (!saved.tracks.every((track) => typeof track === "string" && track.startsWith("data:audio/wav;base64,"))) return [];
-    return saved.tracks.reduce((size, track) => size + track.length, 0) <= audioCacheLimit ? saved.tracks : [];
+  const session = useRef<AudioSession | null>(null);
+  const [tracks, setTracks] = useState<Record<Lang, string[]>>(() => {
+    const saved = readAudioCache();
+    const files = (edition: Lang) => {
+      const entry = saved[edition];
+      return entry?.key === identities[edition] && entry.tracks.length === scripts[edition].length ? entry.tracks : [];
+    };
+    return { en: files("en"), kn: files("kn") };
   });
-  const [state, setState] = useState<"idle" | "loading" | "playing" | "ready">("idle");
+  const [state, setState] = useState<AudioState | null>(null);
   const [message, setMessage] = useState<"audioReady" | "audioFailed" | null>(null);
 
   useEffect(() => {
@@ -202,76 +274,96 @@ function BriefAudio({ scripts, identity, lang, online, speechAudio, checkValidit
     };
   }, []);
 
-  const playTrack = async (files: string[], index: number, operation: number) => {
+  const playTrack = async (next: AudioSession, operation: number) => {
     const player = audio.current;
-    if (!player || !checkValidity()) return;
-    nextTrack.current = index;
-    player.src = files[index];
+    if (!player || operation !== run.current || !checkValidity()) return;
+    session.current = next;
+    player.src = next.tracks[next.index];
     await player.play();
-    if (operation === run.current) setState("playing");
+    if (operation === run.current) setState({ lang: next.lang, phase: "playing" });
   };
 
-  const showFailure = (error: unknown, operation: number) => {
+  const showFailure = (error: unknown, operation: number, edition: Lang) => {
     if (operation !== run.current) return;
     const ready = error instanceof DOMException && error.name === "NotAllowedError";
-    setState(ready ? "ready" : "idle");
+    if (!ready) session.current = null;
+    setState(ready ? { lang: edition, phase: "ready" } : null);
     setMessage(ready ? "audioReady" : "audioFailed");
   };
 
-  const play = async () => {
+  const play = async (edition: Lang) => {
     const player = audio.current;
-    if (!player) return;
-    if (state === "playing") {
+    if (!player || state?.phase === "loading") return;
+    if (state?.phase === "playing" && state.lang === edition) {
+      run.current++;
       player.pause();
-      nextTrack.current = 0;
-      setState("ready");
+      session.current = null;
+      setState(null);
       return;
     }
     if (!checkValidity()) return;
+    const index = state?.phase === "ready" && session.current?.lang === edition ? session.current.index : 0;
     const operation = ++run.current;
+    player.pause();
+    session.current = null;
     setMessage(null);
+    setState({ lang: edition, phase: "loading" });
     try {
-      let files = tracks;
+      let files = tracks[edition];
       if (!files.length) {
-        setState("loading");
-        files = await Promise.all(scripts.map((script) => speechAudio(script, lang, true)));
-        if (operation !== run.current) return;
-        setTracks(files);
+        files = await Promise.all(scripts[edition].map((script) => speechAudio(script, edition, true)));
+        if (operation !== run.current || !checkValidity()) return;
+        setTracks((previous) => ({ ...previous, [edition]: files }));
         if (files.reduce((size, source) => size + source.length, 0) <= audioCacheLimit) {
-          save(audioKey, { key: identity, tracks: files });
+          save(audioKey, { ...readAudioCache(), [edition]: { key: identities[edition], tracks: files } });
         }
       }
-      await playTrack(files, nextTrack.current, operation);
+      await playTrack({ lang: edition, index, tracks: files }, operation);
     } catch (error) {
-      showFailure(error, operation);
+      showFailure(error, operation, edition);
     }
   };
 
   const ended = () => {
-    const index = nextTrack.current + 1;
-    if (index < tracks.length && checkValidity()) {
+    const current = session.current;
+    if (!current || !audio.current?.ended) return;
+    const index = current.index + 1;
+    if (index < current.tracks.length && checkValidity()) {
       const operation = run.current;
-      void playTrack(tracks, index, operation).catch((error) => showFailure(error, operation));
+      void playTrack({ ...current, index }, operation).catch((error) => showFailure(error, operation, current.lang));
       return;
     }
-    nextTrack.current = 0;
-    setState("ready");
+    session.current = null;
+    setState(null);
   };
 
-  const canPlay = tracks.length > 0;
-  const label = { idle: words.listen, loading: words.listening, playing: words.stop, ready: nextTrack.current ? words.resume : words.replay }[state];
+  const editions: Lang[] = lang === "kn" ? ["kn", "en"] : ["en", "kn"];
+  const hasBoth = tracks.en.length > 0 && tracks.kn.length > 0;
   return (
     <div>
-      <button type="button" aria-describedby={descriptionId} disabled={state === "loading" || (!online && !canPlay)}
-        className={`${controlClass} inline-flex items-center gap-2 bg-leaf-900 text-white disabled:bg-stone-600`}
-        onClick={play}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-5 w-5">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M3 9h4l5-4v14l-5-4H3zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
-        </svg>
-        {label}
-      </button>
-      <p id={descriptionId} className="mt-1 text-xs text-stone-700">{canPlay ? words.audioSaved : online ? words.audioConsent : words.audioOffline}</p>
-      <p className="text-sm text-amber-900" role="status">{message ? words[message] : null}</p>
+      <div className="flex flex-wrap gap-2">
+        {editions.map((edition) => {
+          const playing = state?.phase === "playing" && state.lang === edition;
+          const label = playing
+            ? (edition === "kn" ? words.stopKannada : words.stopEnglish)
+            : (edition === "kn" ? words.listenKannada : words.listenEnglish);
+          const tone = playing || edition === lang ? "bg-leaf-900 text-white" : "bg-leaf-100 text-leaf-900";
+          return (
+            <button key={edition} type="button" aria-describedby={descriptionId}
+              disabled={state?.phase === "loading" || (!playing && !online && !tracks[edition].length)}
+              className={`${controlClass} ${tone} inline-flex items-center gap-2 disabled:bg-stone-100 disabled:text-stone-600`}
+              onClick={() => void play(edition)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-5 w-5 shrink-0">
+                {playing ? <rect x="6" y="6" width="12" height="12" rx="2" />
+                  : <path strokeLinecap="round" strokeLinejoin="round" d="M3 9h4l5-4v14l-5-4H3zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />}
+              </svg>
+              {label}
+            </button>
+          );
+        })}
+      </div>
+      <p id={descriptionId} className="mt-1.5 text-xs text-stone-700">{hasBoth ? words.audioSaved : online ? words.audioConsent : words.audioOffline}</p>
+      <p className="text-sm text-amber-900" role="status">{state?.phase === "loading" ? words.listening : message && words[message]}</p>
       <audio ref={audio} preload="none" onEnded={ended} />
     </div>
   );
@@ -336,6 +428,42 @@ function cropLabel(filters: Filters, lang: Lang) {
   return filters.cropKn ?? (filters.crop === defaultCrop ? strings.kn.cropTomato : filters.crop);
 }
 
+function BulletinLinks({ documents, lang }: { documents: BulletinDocument[]; lang: Lang }) {
+  const words = copy[lang];
+  const editions: Lang[] = lang === "kn" ? ["kn", "en"] : ["en", "kn"];
+  return (
+    <div className="mt-2 flex flex-wrap gap-2">
+      {editions.map((edition) => {
+        const document = documents.find((entry) => entry.lang === edition);
+        return document && (
+          <a key={edition} href={document.url} hrefLang={edition} target="_blank" rel="noopener noreferrer"
+            className={`${controlClass} inline-flex items-center ${edition === lang ? "bg-leaf-900 text-white" : "bg-leaf-100 text-leaf-900"}`}>
+            {edition === "kn" ? words.kannadaPdf : words.englishPdf}
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+function AdvisoryDates({ item, lang }: { item: Item; lang: Lang }) {
+  const words = copy[lang];
+  const dates = [
+    [words.issued, item.date],
+    [words.validThrough, item.valid_until],
+    [words.checked, item.checked_on],
+  ];
+  if (!item.bulletin && !dates.some(([, value]) => value)) return null;
+  return (
+    <p className="my-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-stone-700">
+      {item.bulletin && <span>{words.bulletin} {item.bulletin}</span>}
+      {dates.map(([label, value]) => value && (
+        <span key={label}>{label} <time dateTime={value}>{dateLabel(value, lang)}</time></span>
+      ))}
+    </p>
+  );
+}
+
 function BriefSources({ items, lang }: { items: Item[]; lang: Lang }) {
   const cited = items.filter(({ date, sources }) => date || sources.length);
   if (!cited.length) return null;
@@ -371,7 +499,7 @@ function BriefPanel({ lang, villageId, filters, speechAudio, onApply }: {
   if (filters.district) params.set("district", filters.district);
   if (villageId) params.set("village_id", villageId);
   const query = params.toString();
-  const cacheKey = `maaru.farmBrief.v2:${lang}:${query}`;
+  const cacheKey = `maaru.farmBrief.v3:${query}`;
   const [online, setOnline] = useState(() => navigator.onLine);
   const [today, setToday] = useState(indiaDate);
   const [retry, setRetry] = useState(0);
@@ -393,7 +521,7 @@ function BriefPanel({ lang, villageId, filters, speechAudio, onApply }: {
   }, []);
 
   useEffect(() => {
-    const backup = parseBrief(readSaved(cacheKey));
+    const backup = readSavedBrief(cacheKey, query);
     if (!online) {
       setResult((previous) => ({ key: cacheKey, status: "error", brief: previous?.key === cacheKey ? previous.brief : backup }));
       return;
@@ -420,18 +548,23 @@ function BriefPanel({ lang, villageId, filters, speechAudio, onApply }: {
   const loading = online && (!active || active.status === "loading");
   const failed = online && active?.status === "error";
   const date = brief && <time dateTime={brief.as_of}>{dateLabel(brief.as_of, lang)}</time>;
-  const items = brief?.items.filter((item) => !(item.kind === "advisory" && item.valid_until && item.valid_until < today)) ?? [];
-  const expired = brief && items.length < brief.items.length;
-  const scripts = brief && items.length ? spokenBrief({ ...brief, items }, lang) : null;
-  const audioIdentity = `${cacheKey}:${JSON.stringify(scripts)}`;
+  const activeItems = brief?.items.filter((item) => !isExpiredAdvisory(item, today)) ?? [];
+  const items = brief?.items.filter((item) => !isExpiredAdvisory(item, today) || item.documents.length > 0) ?? [];
+  const expired = brief && activeItems.length < brief.items.length;
+  const activeBrief = brief && activeItems.length ? { ...brief, items: activeItems } : null;
+  const scripts = activeBrief && { en: spokenBrief(activeBrief, "en"), kn: spokenBrief(activeBrief, "kn") };
+  const identities = scripts && {
+    en: `${legacyBriefPrefix}en:${query}:${JSON.stringify(scripts.en)}`,
+    kn: `${legacyBriefPrefix}kn:${query}:${JSON.stringify(scripts.kn)}`,
+  };
   const checkValidity = () => {
     const currentDay = indiaDate();
     if (currentDay !== today) setToday(currentDay);
-    return !items.some((item) => item.kind === "advisory" && item.valid_until && item.valid_until < currentDay);
+    return !activeItems.some((item) => isExpiredAdvisory(item, currentDay));
   };
 
   return (
-    <div className="space-y-3 px-4 pb-3 pt-1">
+    <div className="space-y-3 px-4 pb-4 pt-1">
       <p className="break-words text-sm font-medium text-leaf-900">{cropLabel(filters, lang)} · {filters.district || words.allDistricts}</p>
       <div role="status" className="text-sm text-stone-700 empty:hidden">
         {loading && <p>{words.loading}</p>}
@@ -441,36 +574,46 @@ function BriefPanel({ lang, villageId, filters, speechAudio, onApply }: {
         {brief && !brief.items.length && <p>{words.empty}</p>}
         {expired && <p className="font-medium text-amber-900">{words.expired}</p>}
       </div>
-      {scripts && <BriefAudio key={audioIdentity} scripts={scripts} identity={audioIdentity} lang={lang} online={online} speechAudio={speechAudio}
-        checkValidity={checkValidity} />}
+      {scripts && identities && <BriefAudio key={JSON.stringify(identities)} scripts={scripts} identities={identities} lang={lang} online={online}
+        speechAudio={speechAudio} checkValidity={checkValidity} />}
       {failed && <button type="button" className={`${controlClass} bg-leaf-100 text-leaf-900`} onClick={() => setRetry((n) => n + 1)}>{words.retry}</button>}
+      <BriefFilters value={filters} districts={brief?.districts ?? []} lang={lang} online={online} onApply={onApply} />
       {items.length > 0 && (
         <>
-          <ul className="divide-y divide-leaf-100">
-            {items.map((item) => (
-              <li className="py-2" key={item.kind}>
-                <h3 className="font-semibold text-leaf-900">{item.title[lang]}</h3>
-                {item.status === "stale" && (
-                  <p className="text-xs font-medium text-amber-900">
-                    {words.stale}{item.date && <> · <time dateTime={item.date}>{dateLabel(item.date, lang)}</time></>}
-                  </p>
-                )}
-                {item.status === "reference" && <p className="text-xs font-medium text-stone-700">{words.reference}</p>}
-                <p className="break-words text-sm text-ink">{item.summary[lang]}</p>
-              </li>
-            ))}
+          <ul className="space-y-3">
+            {items.map((item) => {
+              const itemExpired = isExpiredAdvisory(item, today);
+              const advisory = item.kind === "advisory";
+              const older = itemExpired || item.status === "stale";
+              const showPhoto = !itemExpired && (item.status === "current" || item.status === "reference");
+              return (
+                <li className="overflow-hidden rounded-2xl border border-leaf-100" key={item.kind}>
+                  {showPhoto && <NewsPhoto kind={item.kind} lang={lang} />}
+                  <div className="space-y-1 px-3 py-3">
+                    <h2 className="font-semibold text-leaf-900">{item.title[lang]}</h2>
+                    {older && (
+                      <p className="text-xs font-medium text-amber-900">
+                        {words.stale}{!advisory && item.date && <> · <time dateTime={item.date}>{dateLabel(item.date, lang)}</time></>}
+                      </p>
+                    )}
+                    {!older && item.status === "reference" && <p className="text-xs font-medium text-stone-700">{words.reference}</p>}
+                    {advisory && <AdvisoryDates item={item} lang={lang} />}
+                    {!itemExpired && <p className="break-words text-sm text-ink">{item.summary[lang]}</p>}
+                    {item.documents.length > 0 && <BulletinLinks documents={item.documents} lang={lang} />}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
           <BriefSources items={items} lang={lang} />
         </>
       )}
-      <BriefFilters value={filters} districts={brief?.districts ?? []} lang={lang} online={online} onApply={onApply} />
     </div>
   );
 }
 
 export function FarmBrief({ lang, villageId }: { lang: Lang; villageId?: string | null }) {
   const id = useId();
-  const [open, setOpen] = useState(false);
   const [speechAudio] = useState(createSpeechAudio);
   const [filters, setFilters] = useState<Filters>(() => {
     const stored = readSaved(selectionKey) as Partial<Filters> | null;
@@ -482,24 +625,15 @@ export function FarmBrief({ lang, villageId }: { lang: Lang; villageId?: string 
   });
 
   return (
-    <section className="rounded-3xl bg-white shadow-sm ring-1 ring-leaf-100">
-      <h2>
-        <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((value) => !value)}
-          className="flex min-h-14 w-full items-center gap-3 rounded-3xl px-4 py-3 text-left font-semibold text-leaf-900">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-leaf-100 text-leaf-700">
-            <SproutIcon className="h-5 w-5" />
-          </span>
-          <span className="min-w-0 flex-1">{copy[lang].title}</span>
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"
-            className={`h-5 w-5 shrink-0 ${open ? "rotate-180" : ""}`}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="m5 8 5 5 5-5" />
-          </svg>
-        </button>
-      </h2>
-      <div id={id} hidden={!open}>
-        {open && <BriefPanel lang={lang} villageId={villageId} filters={filters} speechAudio={speechAudio}
-          onApply={(value) => { setFilters(value); save(selectionKey, value); }} />}
+    <section aria-labelledby={id} className="rounded-3xl bg-white shadow-sm ring-1 ring-leaf-100">
+      <div className="flex items-center gap-3 px-4 pb-2 pt-4 text-leaf-900">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-leaf-100 text-leaf-700">
+          <SproutIcon className="h-6 w-6" />
+        </span>
+        <h1 id={id} className="text-2xl font-bold leading-tight">{copy[lang].title}</h1>
       </div>
+      <BriefPanel lang={lang} villageId={villageId} filters={filters} speechAudio={speechAudio}
+        onApply={(value) => { setFilters(value); save(selectionKey, value); }} />
     </section>
   );
 }

@@ -128,17 +128,45 @@ class PoliteClient:
                 self._sleep(gap)
         self._last_hit[host] = time.monotonic()
 
-    def get(self, url: str, params: dict[str, Any] | None = None, *, use_cache: bool = True) -> Fetched:
+    def _bounded_get(self, url: str, max_bytes: int) -> httpx.Response:
+        with self._client.stream("GET", url, headers={"Accept-Encoding": "identity"}) as response:
+            length = response.headers.get("Content-Length", "")
+            if length.isdecimal() and int(length) > max_bytes:
+                raise HttpError("Response exceeded the download limit")
+            if response.headers.get("Content-Encoding", "identity").lower() != "identity":
+                raise HttpError("Unexpected encoding for a bounded download")
+            content = bytearray()
+            for chunk in response.iter_bytes():
+                if len(content) + len(chunk) > max_bytes:
+                    raise HttpError("Response exceeded the download limit")
+                content.extend(chunk)
+            return httpx.Response(
+                response.status_code,
+                headers=response.headers,
+                content=bytes(content),
+                request=response.request,
+            )
+
+    def get(
+        self,
+        url: str,
+        params: dict[str, Any] | None = None,
+        *,
+        use_cache: bool = True,
+        max_bytes: int | None = None,
+    ) -> Fetched:
         full = str(httpx.URL(url, params=params or {}))
         safe = strip_secrets(full)
         secrets = secret_values(params)
         if use_cache and (hit := self._read_cache(safe)):
+            if max_bytes is not None and len(hit.body) > max_bytes:
+                raise HttpError("Cached response exceeded the download limit")
             return hit
         host = urlsplit(full).netloc
         for attempt in range(self.max_retries + 1):
             self._wait_turn(host)
             try:
-                resp = self._client.get(full)
+                resp = self._client.get(full) if max_bytes is None else self._bounded_get(full, max_bytes)
             except httpx.HTTPError as exc:
                 if attempt == self.max_retries:
                     raise HttpError(f"GET {safe} failed: {redact(str(exc), secrets)[:300]}") from None

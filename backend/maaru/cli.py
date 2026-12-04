@@ -243,6 +243,23 @@ def data_build() -> None:
     console.print_json(data={k: v[k] for k in ("raw_rows", "clean_rows", "date_min", "date_max", "counts")})
 
 
+@data_app.command("fetch-imd")
+def fetch_imd_cmd(
+    force: bool = typer.Option(False, help="Check the official publications now."),
+) -> None:
+    """Check and archive the matched Karnataka agromet PDFs in Kannada and English."""
+    from maaru.data.imd_refresh import refresh
+
+    state = refresh(force=force)
+    if state.check_failed or not state.bulletin:
+        console.print("IMD did not return a new verified pair. Any prior edition is still available.")
+        raise typer.Exit(code=1)
+    bulletin = state.bulletin
+    console.print(
+        f"IMD {bulletin.issue_number} · issued {bulletin.issue_date} · through {bulletin.coverage_end}"
+    )
+
+
 @data_app.command("fetch-live")
 def fetch_live_cmd(
     state: str = typer.Option("Karnataka"),

@@ -86,5 +86,6 @@ def spa(path: str):
         return JSONResponse({"detail": "frontend not built: run `npm --prefix frontend run build`"}, 503)
     f = (DIST / path).resolve()
     if path and f.is_file() and DIST.resolve() in f.parents:
-        return FileResponse(f)
+        # Windows does not always register the WebP MIME type.
+        return FileResponse(f, media_type="image/webp" if f.suffix.lower() == ".webp" else None)
     return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})

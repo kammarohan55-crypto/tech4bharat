@@ -1,6 +1,6 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Prefill } from "./components/SellAdvisor";
-import { BoxIcon, ChartIcon, HandIcon, MicIcon, PriceTagIcon, ScaleIcon, ShieldIcon, SproutIcon } from "./components/Icons";
+import { BoxIcon, ChartIcon, HandIcon, MicIcon, NewsIcon, PriceTagIcon, ScaleIcon, ShieldIcon, SproutIcon } from "./components/Icons";
 import { EvidenceView } from "./components/EvidenceView";
 import { FarmBrief } from "./components/FarmBrief";
 import { OfferCheck } from "./components/OfferCheck";
@@ -16,9 +16,25 @@ import { StorageAdvisor } from "./components/StorageAdvisor";
 import type { Lang } from "./i18n/strings";
 import { useLang, type T } from "./i18n/useLang";
 
-type Tab = "farmer" | "prices" | "store" | "schemes" | "evidence";
+type Tab = "farmer" | "prices" | "store" | "news" | "schemes" | "evidence";
 
-function Header({ t, toggle }: { t: T; toggle: () => void }) {
+function tabFromLocation(): Tab {
+  if (window.location.pathname === "/news" || window.location.pathname === "/news/") return "news";
+  const tab = window.history.state?.tab;
+  return tab === "prices" || tab === "store" || tab === "schemes" || tab === "evidence" ? tab : "farmer";
+}
+
+function Header({ t, toggle, compact }: { t: T; toggle: () => void; compact: boolean }) {
+  if (compact) {
+    return (
+      <header className="flex items-center justify-between gap-3 bg-leaf-950 px-5 pb-10 pt-4 text-white">
+        <p className="flex items-center gap-2 font-semibold"><SproutIcon className="h-5 w-5 text-leaf-200" />{t("appName")}</p>
+        <button onClick={toggle} className="min-h-11 rounded-full bg-white px-4 text-sm font-semibold text-leaf-900">
+          {t("switchLang")}
+        </button>
+      </header>
+    );
+  }
   return (
     <header className="relative overflow-hidden bg-gradient-to-br from-leaf-950 via-leaf-900 to-leaf-700 px-5 pb-16 pt-6 text-white">
       <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-tomato-500/25 blur-2xl" />
@@ -65,17 +81,26 @@ function Step({ icon, title, sub, n }: { icon: React.ReactNode; title: string; s
   );
 }
 
-function FarmerView({ t, lang, openStore }: { t: T; lang: Lang; openStore: () => void }) {
+function FarmerView({ t, lang, openStore, openNews, villageId, onVillage }: {
+  t: T; lang: Lang; openStore: () => void; openNews: () => void; villageId: string | null;
+  onVillage: (v: { village_id: string } | null) => void;
+}) {
   const [prefill, setPrefill] = useState<Prefill | null>(null);
-  const [villageId, setVillageId] = useState<string | null>(null);
-  const onVillage = useCallback((v: { village_id: string } | null) => setVillageId(v?.village_id ?? null), []);
   return (
     <div className="space-y-4">
       <VoiceIntake t={t} lang={lang} onUse={(s, run) => setPrefill({ crop: s.crop, quantity: s.quantity, unit: s.unit, kg_per_bag: s.kg_per_bag ?? null, village: s.village, run, nonce: Date.now() })} />
-      <FarmBrief lang={lang} villageId={villageId} />
+      <a href="/news" onClick={(event) => {
+        if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+          event.preventDefault();
+          openNews();
+        }
+      }} className="flex min-h-14 items-center gap-3 rounded-2xl border border-leaf-200 bg-white px-4 py-2 text-sm font-semibold text-leaf-950">
+        <NewsIcon className="h-6 w-6 shrink-0" />
+        {t("openFarmNews")}
+      </a>
       <OfferCheck t={t} lang={lang} />
       <SellAdvisor t={t} lang={lang} prefill={prefill} onVillage={onVillage} />
-      <button className="min-h-12 w-full rounded-2xl bg-leaf-900 px-4 text-white" onClick={openStore}>{t("openStorageCase")}</button>
+      <button className="min-h-12 w-full rounded-2xl bg-leaf-900 px-4 py-2 text-white" onClick={openStore}>{t("openStorageCase")}</button>
       <PhotoCheck t={t} lang={lang} villageId={villageId} />
       <StorageHelp t={t} lang={lang} />
 
@@ -100,12 +125,13 @@ function BottomNav({ tab, setTab, t }: { tab: Tab; setTab: (t: Tab) => void; t: 
     { id: "farmer", label: t("tabFarmer"), icon: <SproutIcon className="h-6 w-6" /> },
     { id: "prices", label: t("tabPrices"), icon: <PriceTagIcon className="h-6 w-6" /> },
     { id: "store", label: t("tabStore"), icon: <BoxIcon className="h-6 w-6" /> },
+    { id: "news", label: t("tabNews"), icon: <NewsIcon className="h-6 w-6" /> },
     { id: "schemes", label: t("tabSchemes"), icon: <ShieldIcon className="h-6 w-6" /> },
     { id: "evidence", label: t("tabEvidence"), icon: <ChartIcon className="h-6 w-6" /> },
   ];
   return (
     <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-      <div className="mx-auto grid max-w-md grid-cols-5">
+      <div className="mx-auto grid max-w-md grid-cols-6">
         {items.map((it) => {
           const active = it.id === tab;
           return (
@@ -118,7 +144,7 @@ function BottomNav({ tab, setTab, t }: { tab: Tab; setTab: (t: Tab) => void; t: 
               }`}
             >
               <span className={`rounded-full px-2.5 py-1 transition ${active ? "bg-leaf-100" : ""}`}>{it.icon}</span>
-              {it.label}
+              <span className="max-w-full px-0.5 [overflow-wrap:anywhere]">{it.label}</span>
             </button>
           );
         })}
@@ -129,23 +155,44 @@ function BottomNav({ tab, setTab, t }: { tab: Tab; setTab: (t: Tab) => void; t: 
 
 export default function App() {
   const { t, toggle, lang } = useLang();
-  const [tab, setTab] = useState<Tab>("farmer");
+  const [tab, setTab] = useState<Tab>(tabFromLocation);
+  const [villageId, setVillageId] = useState<string | null>(null);
+  const onVillage = useCallback((v: { village_id: string } | null) => setVillageId(v?.village_id ?? null), []);
+
+  useEffect(() => {
+    const syncTab = () => setTab(tabFromLocation());
+    window.addEventListener("popstate", syncTab);
+    return () => window.removeEventListener("popstate", syncTab);
+  }, []);
+
+  const selectTab = (next: Tab) => {
+    if (next === tab) return;
+    const fromNews = tab === "news";
+    if (fromNews || next === "news") {
+      window.history.pushState({ tab: next }, "", next === "news" ? "/news" : "/");
+    } else {
+      window.history.replaceState({ tab: next }, "");
+    }
+    setTab(next);
+    window.scrollTo(0, 0);
+  };
 
   return (
     <div className="mx-auto min-h-screen max-w-md bg-cream pb-28 shadow-xl shadow-stone-900/5">
-      <Header t={t} toggle={toggle} />
-      <main className="relative z-[1] -mt-10 space-y-4 px-4">
+      <Header t={t} toggle={toggle} compact={tab === "news"} />
+      <main className={`relative z-[1] space-y-4 px-4 ${tab === "news" ? "-mt-6" : "-mt-10"}`}>
         <ScreenGuard key={tab} message={t("screenFailed")} reload={t("screenReload")}>
-          {tab === "farmer" && <FarmerView t={t} lang={lang} openStore={() => setTab("store")} />}
+          {tab === "farmer" && <FarmerView t={t} lang={lang} villageId={villageId} onVillage={onVillage} openStore={() => selectTab("store")} openNews={() => selectTab("news")} />}
           {tab === "prices" && <PricesView t={t} lang={lang} />}
           {tab === "prices" && <RouteMap t={t} lang={lang} />}
           {tab === "store" && <StorageAdvisor t={t} lang={lang} />}
+          {tab === "news" && <FarmBrief lang={lang} villageId={villageId} />}
           {tab === "schemes" && <SchemesView t={t} lang={lang} />}
           {tab === "evidence" && <EvidenceView t={t} />}
         </ScreenGuard>
         <p className="px-2 pt-2 text-center text-xs text-stone-600">{t("principle")}</p>
       </main>
-      <BottomNav tab={tab} setTab={setTab} t={t} />
+      <BottomNav tab={tab} setTab={selectTab} t={t} />
     </div>
   );
 }

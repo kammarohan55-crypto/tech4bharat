@@ -1,0 +1,35 @@
+# Reviewed changes in KMV AllMarkets reports. Scope and numeric values must match.
+# Page fingerprints are of the dated .html.gz archives registered in data/manifest.json.
+- crop: tur
+  commodity: TUR
+  trade_date: "2026-11-23"
+  market: SIRA
+  variety: TUR
+  unit: Quintal
+  confirmed_on: "2026-12-04"
+  prior_page_sha256: 237b1bf67f58eff6484c23980e62f5a7839dfdfe63503e65442a0f93fd0ae2c9
+  confirmed_page_sha256: ceafd1b7afdd658a9afe2492c81a600458271ba908be6a611954727fed18dee3
+  before: {grade: AVERAGE, district: Tumakuru, arrivals: 250, min_price: 9500, max_price: 9500, modal_price: 9500}
+  after: null
+- crop: copra
+  commodity: COPRA
+  trade_date: "2026-11-23"
+  market: SIRA
+  variety: OTHER
+  unit: Quintal
+  confirmed_on: "2026-12-04"
+  prior_page_sha256: f9f712092498b94ce996d3d3bcf9b73c3c14bbbb314f4dd5855f7b10e391ce46
+  confirmed_page_sha256: d8a8070212f69495f4ca86cf46e113779264669b0983e30a504ed9edf8f5dd98
+  before: {grade: AVERAGE, district: Tumakuru, arrivals: 10, min_price: 11800, max_price: 11800, modal_price: 11800}
+  after: null
+- crop: soyabean
+  commodity: SOYABEEN
+  trade_date: "2026-11-26"
+  market: HAVERI
+  variety: SOYABEEN
+  unit: Quintal
+  confirmed_on: "2026-11-30"
+  prior_page_sha256: 3b349b34633f6e4ab10c429191465d7078d5032dcce2aef2c8c1b4f30e9fe31f
+  confirmed_page_sha256: 5a74fd6474f18e7ecc61bed99edc02b455ff43eb851fa375dbc85d7b507f40b3
+  before: {grade: AVERAGE, district: Haveri, arrivals: 280, min_price: 7000, max_price: 7000, modal_price: 7000}
+  after: {grade: FAQ, district: Haveri, arrivals: 530, min_price: 7000, max_price: 7600, modal_price: 7200}

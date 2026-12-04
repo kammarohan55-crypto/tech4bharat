@@ -1,0 +1,17 @@
+{
+ "excluded_late": 0,
+ "index_sha256": "4b4bc2031259f81e46e5a4c181cbe3882a89a87232c22892c29b99976e07dbbb",
+ "mature_insufficient_data": 0,
+ "matured": 0,
+ "new_scores": [],
+ "observed_on": "2026-12-04",
+ "pending": 224,
+ "pilot_b1_sha256": null,
+ "previous_score_sha256": "dd0ac3e79f4aa8427dc2689ee55131e6298be66430b359d70d298dd79785a2c6",
+ "release": "20261204T181257Z_release",
+ "release_sha256": "2c901c64fb33eeeff8456b46143fdf5562effc81aaa48745fc2d27d41b1143f5",
+ "seasonal_decisions": [],
+ "seasonal_summary": {},
+ "slices": {},
+ "v4": {}
+}

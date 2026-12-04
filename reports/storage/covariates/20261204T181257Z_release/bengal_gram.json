@@ -1,0 +1,185 @@
+{
+  "crop": "bengal_gram",
+  "release": "20261204T181257Z_release",
+  "week": "2026-11-30",
+  "windows": [
+    {
+      "h": 1,
+      "start": "2027-01-04",
+      "end": "2027-01-31",
+      "chronos_plain": [
+        7029,
+        7449,
+        7948,
+        8513,
+        9090
+      ],
+      "chronos_covariates": [
+        6802,
+        7239,
+        7775,
+        8409,
+        9116
+      ],
+      "timesfm_plain": [
+        6904,
+        7397,
+        7965,
+        8562,
+        9199
+      ],
+      "timesfm_covariates": [
+        6439,
+        6945,
+        7570,
+        8236,
+        8982
+      ]
+    },
+    {
+      "h": 2,
+      "start": "2027-02-01",
+      "end": "2027-02-28",
+      "chronos_plain": [
+        6827,
+        7341,
+        7960,
+        8626,
+        9415
+      ],
+      "chronos_covariates": [
+        6590,
+        7110,
+        7749,
+        8482,
+        9413
+      ],
+      "timesfm_plain": [
+        6616,
+        7152,
+        7831,
+        8609,
+        9385
+      ],
+      "timesfm_covariates": [
+        6086,
+        6669,
+        7404,
+        8250,
+        9160
+      ]
+    },
+    {
+      "h": 3,
+      "start": "2027-03-01",
+      "end": "2027-03-28",
+      "chronos_plain": [
+        6629,
+        7222,
+        7914,
+        8665,
+        9529
+      ],
+      "chronos_covariates": [
+        6401,
+        6979,
+        7681,
+        8503,
+        9543
+      ],
+      "timesfm_plain": [
+        6410,
+        7019,
+        7763,
+        8602,
+        9516
+      ],
+      "timesfm_covariates": [
+        5883,
+        6520,
+        7336,
+        8271,
+        9370
+      ]
+    },
+    {
+      "h": 4,
+      "start": "2027-04-05",
+      "end": "2027-05-02",
+      "chronos_plain": [
+        6441,
+        7102,
+        7851,
+        8795,
+        9798
+      ],
+      "chronos_covariates": [
+        6395,
+        7014,
+        7793,
+        8831,
+        10034
+      ],
+      "timesfm_plain": [
+        6241,
+        6865,
+        7677,
+        8645,
+        9721
+      ],
+      "timesfm_covariates": [
+        5779,
+        6464,
+        7393,
+        8500,
+        9904
+      ]
+    },
+    {
+      "h": 6,
+      "start": "2027-05-31",
+      "end": "2027-06-27",
+      "chronos_plain": [
+        6169,
+        6940,
+        7879,
+        9002,
+        10453
+      ],
+      "chronos_covariates": [
+        6274,
+        7039,
+        8028,
+        9369,
+        11166
+      ],
+      "timesfm_plain": [
+        5884,
+        6565,
+        7512,
+        8656,
+        9968
+      ],
+      "timesfm_covariates": [
+        5784,
+        6593,
+        7735,
+        9187,
+        11084
+      ]
+    }
+  ],
+  "release_sha256": "2c901c64fb33eeeff8456b46143fdf5562effc81aaa48745fc2d27d41b1143f5",
+  "snapshot_sha256": "77bd6dd46060b81b3fde27c78569b3f9686e1a9d363eba579ef3767f7c0825be",
+  "code_sha256": "8e9d47fb73ba6e6b356d1d2abb93230083a01aa914837436cebf1d226fd3cafd",
+  "context_weeks": 830,
+  "covariates": [
+    "sin",
+    "cos",
+    "arrivals",
+    "msp"
+  ],
+  "input_sha256": "d8e083c89a1c4e911b2c70d76bee02143ffeea0e747564086b2aa55a99af01e8",
+  "recorded_at": "2026-12-04T18:14:49.149761+00:00",
+  "prospective": false
+}

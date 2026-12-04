@@ -13,6 +13,7 @@ import pandas as pd
 import yaml
 
 from maaru.config import REPO_ROOT, get_assumption
+from maaru.data import imd_refresh
 from maaru.http import HttpError, PoliteClient
 
 INDIA = ZoneInfo("Asia/Kolkata")
@@ -257,33 +258,111 @@ def _weather_item(village, latitude, longitude, today) -> dict:
     )
 
 
+def _reviewed_notice(commodity: str | None, district: str | None, today: date) -> dict | None:
+    if not commodity or not district:
+        return None
+    for notice in sorted(_config()["notices"], key=lambda n: n["issued_on"], reverse=True):
+        if (
+            notice["commodity"].casefold() == commodity.casefold()
+            and district.casefold() in {value.casefold() for value in notice["districts"]}
+            and max(notice["issued_on"], notice["reviewed_on"]) <= today <= notice["valid_until"]
+        ):
+            return notice
+    return None
+
+
 def _advisory_item(commodity: str | None, district: str | None, today: date) -> dict:
     title = _copy("Official farm advisory", "ಅಧಿಕೃತ ಕೃಷಿ ಸಲಹೆ")
-    if commodity and district:
-        for notice in sorted(_config()["notices"], key=lambda n: n["issued_on"], reverse=True):
-            if (
-                notice["commodity"].casefold() == commodity.casefold()
-                and district.casefold() in {value.casefold() for value in notice["districts"]}
-                and notice["issued_on"] <= today <= notice["valid_until"]
-            ):
-                issued = notice["issued_on"].isoformat()
-                return _item(
-                    "advisory",
-                    "current",
-                    title,
-                    notice["summary"],
-                    notice["source"],
-                    date=issued,
-                    issued_on=issued,
-                    valid_until=notice["valid_until"].isoformat(),
-                    bulletin=notice["bulletin"],
-                )
+    notice = _reviewed_notice(commodity, district, today)
+    synced = imd_refresh.read_state().bulletin
+    if synced and max(synced.issue_date, synced.verified_at.astimezone(INDIA).date()) <= today:
+        return _synced_advisory(title, synced, notice, today)
+    if notice:
+        issued = notice["issued_on"].isoformat()
+        return _item(
+            "advisory",
+            "current",
+            title,
+            notice["summary"],
+            notice["source"],
+            date=issued,
+            issued_on=issued,
+            checked_on=notice["reviewed_on"].isoformat(),
+            valid_until=notice["valid_until"].isoformat(),
+            bulletin=notice["bulletin"],
+        )
     return _item(
         "advisory",
         "reference",
         title,
         _copy("Check the IMD bulletin for your district.", "ನಿಮ್ಮ ಜಿಲ್ಲೆಯ ಸಲಹೆಗಾಗಿ ಐಎಂಡಿ ಬುಲೆಟಿನ್ ನೋಡಿ."),
         "imd",
+    )
+
+
+_WARNING_NAMES = {
+    "thunderstorm": _copy("thunderstorms", "ಗುಡುಗು ಮಿಂಚು"),
+    "gusty_wind": _copy("gusty winds", "ಬಿರುಗಾಳಿ"),
+    "heavy_rainfall": _copy("heavy rain", "ಭಾರಿ ಮಳೆ"),
+    "temperature": _copy("extreme temperatures", "ತೀವ್ರ ತಾಪಮಾನ"),
+}
+
+
+def _synced_advisory(title: dict, bulletin: imd_refresh.Bulletin, notice: dict | None, today: date) -> dict:
+    scope = _copy(
+        "Read the official Karnataka bulletin for advice by district and crop.",
+        "ಜಿಲ್ಲೆ ಮತ್ತು ಬೆಳೆಗೆ ಸಂಬಂಧಿಸಿದ ಸಲಹೆಗಾಗಿ ಕರ್ನಾಟಕದ ಅಧಿಕೃತ ಬುಲೆಟಿನ್ ನೋಡಿ.",
+    )
+    active = bulletin.coverage_start <= today <= bulletin.coverage_end
+    summary = scope
+    if today > bulletin.coverage_end:
+        summary = _copy("The latest verified bulletin has expired.", "ಕೊನೆಯ ಪರಿಶೀಲಿಸಿದ ಬುಲೆಟಿನ್ ಅವಧಿ ಮುಗಿದಿದೆ.")
+    elif active:
+        categories = [_WARNING_NAMES[key] for key in bulletin.warning_categories if key in _WARNING_NAMES]
+        if categories:
+            en = ", ".join(category["en"] for category in categories)
+            kn = ", ".join(category["kn"] for category in categories)
+            summary = _copy(
+                f"The Karnataka bulletin warns of {en}. Open it for affected places and times.",
+                f"ಕರ್ನಾಟಕ ಬುಲೆಟಿನ್‌ನಲ್ಲಿ {kn} ಕುರಿತು ಎಚ್ಚರಿಕೆಗಳಿವೆ. ಸ್ಥಳ ಮತ್ತು ಸಮಯವನ್ನು ಬುಲೆಟಿನ್‌ನಲ್ಲಿ ನೋಡಿ.",
+            )
+        elif bulletin.warnings_clear:
+            summary = _copy(
+                f"IMD lists no statewide weather warning in this bulletin. {scope['en']}",
+                f"ಈ ಬುಲೆಟಿನ್‌ನಲ್ಲಿ ರಾಜ್ಯಮಟ್ಟದ ಹವಾಮಾನ ಎಚ್ಚರಿಕೆಯನ್ನು ಐಎಂಡಿ ಸೂಚಿಸಿಲ್ಲ. {scope['kn']}",
+            )
+        if (
+            notice
+            and notice["issued_on"] == bulletin.issue_date
+            and notice["bulletin"] == bulletin.issue_number
+            and _config()["imd_publication"]["reviewed_english_sha256"] == bulletin.english_sha256
+        ):
+            summary = {lang: f"{notice['summary'][lang]} {summary[lang]}" for lang in ("en", "kn")}
+
+    date_issued = bulletin.issue_date.isoformat()
+    return _item(
+        "advisory",
+        "current" if active else "stale" if today > bulletin.coverage_end else "reference",
+        title,
+        summary,
+        "imd",
+        date=date_issued,
+        issued_on=date_issued,
+        valid_until=bulletin.coverage_end.isoformat(),
+        bulletin=bulletin.issue_number,
+        checked_on=bulletin.verified_at.astimezone(INDIA).date().isoformat(),
+        documents=[
+            {
+                "lang": "kn",
+                "label": _copy("Official Kannada PDF", "ಅಧಿಕೃತ ಕನ್ನಡ ಪಿಡಿಎಫ್"),
+                "url": f"/api/farm-brief/imd/kn/{bulletin.kannada_sha256}",
+            },
+            {
+                "lang": "en",
+                "label": _copy("Official English PDF", "ಅಧಿಕೃತ ಇಂಗ್ಲಿಷ್ ಪಿಡಿಎಫ್"),
+                "url": f"/api/farm-brief/imd/en/{bulletin.english_sha256}",
+            },
+        ],
     )
 
 

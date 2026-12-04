@@ -81,8 +81,53 @@ Extract the ZIP into the clone's root, preserving the `data/` and `reports/` pat
 
 Prepared `f17-completed-work` from local F17 commit `dcee013`. The branch includes the forecast and website changes, submission materials, and the six blank AI credential slots in `.env.example`. Verified the SHA-256 fingerprints of all 64 additional price-data manifest entries against the local files. The data archive and filled `.env` are transferred privately.
 
+## 3 December · Run and verify the updated project
+
+- Built and served commit `89e8918` on local port 8080. All 331 backend tests, six frontend tests and 16 Chrome tests passed. The live API check exercised all 29 documented operations and checked their response contents.
+- Restored two OSRM road-distance files for 3 December from local cached responses matching their registered SHA-256 fingerprints. The Kolar tomato comparison then returned six mandi options and the Srinivaspur browser test passed.
+- Verified Gemini text and photo interpretation, Sarvam Kannada speech synthesis and transcription, KMV prices, OSRM routing and Open-Meteo forecasts. Gemini returned intermittent HTTP 503 responses during the initial run. The completed data.gov.in refresh contained 618 current observations and 4,213 from the previous seven days.
+- CEDA returned HTTP 401 and identified the historical-data key as expired. Rebuilding from CEDA requires a replacement credential in the private environment file.
+
 ## 4 December · Farm Brief and Offer Check
 
 - Added a Kannada and English Farm Brief with crop and district filters, a village forecast, sources and dates, and saved public audio for replay. Archived and fingerprinted IMD Karnataka Bulletin 96/2026. Reviewed notices expire according to the bulletin's date window.
 - Added a voice-first Offer Check with manual entry, a readback for confirmation, and a calculation of the difference in take-home amounts and the offer needed to match the mandi. A selected reported price carries its market, variety, grade, source and date. A farmer can also enter a confirmed mandi quote. An unknown trip cost or stale report leaves the net comparison unavailable.
 - Verified the production API with actual Agmarknet and Open-Meteo responses, the Karnataka IMD bulletin, and one Kannada speech round trip. Checked both tools at phone width, including expired and stale information and editable offer confirmation.
+
+## 4 December · Daily IMD refresh
+
+- Added a daily public IMD check with a matched Kannada and English issue, independently readable original PDFs, issue dates, and verified statewide warning categories. Download failures keep the last verified pair and retry after one hour.
+- Verified the live bulletin 96/2026 through 7 December, registered both archived files, and tested a mismatched edition, a provider outage, an expired advisory and Kannada/English PDF links on a phone-width screen.
+
+## 4 December · Standalone News page
+
+- Moved the Farm Brief to `/news` and added News navigation and a Farmer-screen shortcut. Both read-aloud buttons work on either interface language and retain separate saved recordings.
+- Added three locally served WebP illustrations with photographer credits and reuse terms. Verified all three image responses and both live Sarvam audio responses. Browser checks covered direct navigation, both language controls, and removal of expired guidance and audio.
+
+## 4 December · Data slice and download verification
+
+- Compared all 59 files in `maaru-mitra-data-slice.zip` against the checkout. All matched by SHA-256. Both published F17 input snapshots matched their recorded fingerprints, including the model weights and forecast Parquets.
+- Restored 134 files recorded in the previous GitHub manifest from exact copies in local data and archives. Of those 404 manifest additions, 257 older snapshots remain absent and 10 locally present 3 December KMV pages differ from the registered copies. Recovery of those historical versions requires the original bytes.
+- Confirmed the 22:00 IST Agmarknet refresh was complete and checked the raw page fingerprints. The live site returned KMV tomato observations, Offer Check references, storage crops and village lookup. Verified both official IMD editions of bulletin 97/2026, issued 4 December and valid through 10 December. The Kannada cover regression is covered by the bulletin tests.
+
+## 4 December · KMV weekly refresh repair
+
+- Downloaded 54 official November and December KMV AllMarkets pages and matched all 54 against the manifest. An independent repeat download confirmed that the 26 November Haveri soybean trade changed from AVERAGE to FAQ and that the 23 November Sira tur and copra trades were absent from the updated reports. KMV gave no reason for the Sira changes. [Official reports](https://krama.karnataka.gov.in/reports/DateWiseReport) · [Reviewed revisions](config/kmv_weekly_revisions.yaml)
+- Updated the weekly merge to accept only the exact registered prior and current values for each verified removal or replacement. Any other missing trade identity still stops publication. Regression tests cover a mismatched parent row, wrong replacement price, duplicate replacement, unrelated missing row, and use of a review before its confirmation date.
+- Independently verified the merged snapshot. It contains 2,439,283 daily rows through 3 December. All 2,427,643 pre-November rows match the previous snapshot across every column, and 11,640 November–December rows match the current captures by partition. The merge also incorporates newly reported rows and updated values on trade identities that remain present. The same refresh fix passed 11 focused tests in the local F17 checkout used by the scheduled job.
+- Published `20261204T181257Z_release` at 23:42:57 IST with the pinned V6 ensemble. The forecast uses the week ending 29 November as its price baseline. The 4 December capture includes trade records through 3 December for subsequent refreshes and scoring. The release provides 112 forecast windows across 22 crops. Bajra remains unavailable because its last usable weekly index is from 17 November 2025. Verified all 22 release-input fingerprints, the earlier release fingerprint and the scoring chain. Both issues together have 224 windows pending and none matured. [Published release](reports/storage/20261204T181257Z_release/release.json) · [Archive scores](reports/storage/live/2026-11-30.scores.json)
+- Confirmed the running API serves the new release. The paddy index baseline changed from ₹3,245 to ₹3,213 per quintal. The plain outlook in both languages, Store plan, advice, exact-market and exact-variety research routes resolve the new release. Both mobile paddy plans passed again after publication. Repeating `hold refresh` reused the weekly release and preserved its archive.
+- Ran the separate Chronos-2 and TimesFM paired research archive and scorer. Verified four ordered forecasts for each of 101 new pilot windows across 20 crops. Sesamum and turmeric lacked sufficient contiguous inputs for the paired experiment. Its 30 November issue week places it in the pilot, and the 202 pilot windows stay outside the prospective comparison. Verified all 46 score-input fingerprints. [Paired research scores](reports/storage/covariates/scores.json)
+
+## 4 December · End-to-end and mobile checks
+
+- Passed 382 backend tests, six Vitest tests, the production build, Ruff, configuration validation, and 21 Chrome end-to-end tests including the live typed-intake case. Tested Farmer, Prices, Store, News, Schemes and Evidence in Kannada and English at 360 CSS pixels, and in English at 768 and 1440 pixels. The bilingual 360-pixel accessibility scan had no serious or critical Axe findings.
+- Fixed three cramped labels. The Kannada Farmer shortcuts for Store and photo upload now wrap with clearance at 320 pixels. The English photo read-aloud and sharing controls wrap at 360 pixels. Both regression tests reproduced the problem before the rebuild and passed after it. Touch-emulated runs across all six tabs at 320 pixels passed in both languages with no horizontal overflow or clipped labels. Longer content is reachable by scrolling.
+- Verified mandi comparisons, routing and costs, manual and reported-price Offer Check, confirmation and correction, agent consent, photo inspection and recovery, public contacts and warehouse tariffs, schemes, Evidence and the offline News cache. The browser voice and outage cases used labelled test responses. Live checks separately exercised Gemini input extraction and photo inspection, Sarvam transcription, and both Kannada and English playback from the News page. Both official IMD PDFs and the images on the live brief were reachable.
+- Checked all 35 documented FastAPI operations with representative local and live-provider responses. Both archived IMD editions served valid PDFs, and all three local News image assets returned WebP files.
+- A live Kannada Offer Check transcribed and extracted the test offer of ten bags at ₹500 per bag. Open-Meteo returned a current forecast for Srinivaspur. The local-only tomato model identified a publicly licensed unripe tomato as green and returned a temperature-based range. It returned a retake result for the existing spoiled tomato example. [Unripe tomato photo by tooony, CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Closeup_of_an_unripe_tomato_fruit.jpg)
+- Mobile verification used Chrome touch emulation. Physical device and farmer field checks remain deferred. Booking, credit and listing integrations still run in the labelled mock mode.
+
+## 5 December · GitHub handoff
+
+The branch carries the code, forecast release, score archives, source manifest and test results. The dated inputs remain part of the separate data handoff. Extract `F17-weekly-data-2026-12-04.zip` at the project root on top of the existing F17 data handoff. It supplies the 4 December weekly snapshot, its KMV source reports and the last verified IMD editions. Keep the earlier processed data, pinned model weights and both V6 prediction Parquets listed in the [restore guide](docs/AI_HANDOFF.md#2c-restoring-the-frozen-v6-files-and-running-a-weekly-refresh). Check the release inputs against [their recorded fingerprints](reports/storage/20261204T181257Z_release/data_snapshot.json).

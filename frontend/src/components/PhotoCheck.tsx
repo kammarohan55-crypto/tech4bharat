@@ -114,7 +114,7 @@ export function PhotoCheck({ t, lang, villageId }: { t: T; lang: Lang; villageId
       <input ref={file} type="file" accept="image/*" capture="environment" className="hidden"
         onChange={(e) => { const f = e.target.files?.[0]; if (f) send(f); e.target.value = ""; }} />
       <button disabled={busy || !consent} onClick={() => file.current?.click()}
-        className="mt-3 min-h-12 w-full rounded-2xl bg-leaf-900 px-4 font-semibold text-white disabled:opacity-60">
+        className="mt-3 min-h-12 w-full rounded-2xl bg-leaf-900 px-4 py-2 font-semibold text-white disabled:opacity-60">
         {busy ? "…" : t("checkButton")}
       </button>
       <p className="mt-2 text-[11px] text-stone-600">{t("photoPrivacy")}</p>
@@ -166,9 +166,9 @@ export function PhotoCheck({ t, lang, villageId }: { t: T; lang: Lang; villageId
                 </>
               ) : null}
               {sentence && (
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <button onClick={listen} className="min-h-11 rounded-xl bg-white font-semibold text-leaf-900 ring-1 ring-leaf-200">{t("photoListen")}</button>
-                  <button onClick={share} className="min-h-11 rounded-xl bg-white font-semibold text-stone-800 ring-1 ring-stone-300">{t("photoShare")}</button>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button onClick={listen} className="min-h-11 grow rounded-xl bg-white px-3 py-2 font-semibold text-leaf-900 ring-1 ring-leaf-200">{t("photoListen")}</button>
+                  <button onClick={share} className="min-h-11 grow rounded-xl bg-white px-3 py-2 font-semibold text-stone-800 ring-1 ring-stone-300">{t("photoShare")}</button>
                 </div>
               )}
             </div>

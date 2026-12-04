@@ -9,8 +9,10 @@ import { layoutIssues } from "./layout";
 type Lang = "kn" | "en";
 const TABS: Record<Lang, [string, string][]> = {
   kn: [["ರೈತರು", "ಇಂದು ಎಲ್ಲಿ ಮಾರಬೇಕು"], ["ಬೆಲೆಗಳು", "ಮಂಡಿ ಬೆಲೆಗಳು"], ["ಸಂಗ್ರಹ", "ಬೆಲೆ ಏರುತ್ತದೆಯೇ?"],
+       ["ಸುದ್ದಿ", "ಇಂದಿನ ಕೃಷಿ ಸುದ್ದಿ"],
        ["ಯೋಜನೆಗಳು", "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು"], ["ಪುರಾವೆ", "ಹಿಂದಿನ ದತ್ತಾಂಶದ ಮೇಲೆ ಪರೀಕ್ಷೆ (ಟೊಮೆಟೊ)"]],
   en: [["Farmer", "Where to sell today"], ["Prices", "Mandi prices"], ["Store", "Will the price go up?"],
+       ["News", "Today's Farm Brief"],
        ["Schemes", "Government schemes"], ["Evidence", "Tested on past data (tomato)"]],
 };
 
@@ -117,6 +119,8 @@ test("server down mid-use: every tab says so, nothing crashes (en)", async ({ pa
     await tab(page, name);
     await expect(page.getByText("Could not load this. Check your internet and try again in a little while.").first()).toBeVisible();
   }
+  await tab(page, "News");
+  await expect(page.getByText("Could not get the farm brief.")).toBeVisible();
   await expect(page.getByText(/python|maaru\.cli/)).toHaveCount(0); // never a developer message on a farmer's screen
   await tab(page, "Store");
   await expect(page.getByText("Could not get the outlook. Check your internet and try again.")).toBeVisible();
