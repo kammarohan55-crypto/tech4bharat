@@ -32,6 +32,7 @@ LIMITS = {
     "/sell/compare": 30,
     "/prices/refresh": 2,
 }
+SHARED_LIMITS = {"/offers/intake/text": "/intake/text", "/offers/intake/audio": "/intake/audio"}
 _hits: dict[tuple[str, str], deque] = defaultdict(deque)
 
 CSP = (
@@ -48,9 +49,10 @@ app = FastAPI(title="Maaru-Mitra", docs_url=None, redoc_url=None, openapi_url=No
 @app.middleware("http")
 async def guard(request: Request, call_next):
     path = request.url.path.removeprefix("/api")
-    limit = LIMITS.get(path) if request.method == "POST" else None
+    limited_path = SHARED_LIMITS.get(path, path)
+    limit = LIMITS.get(limited_path) if request.method == "POST" else None
     if limit:
-        key = (request.client.host if request.client else "?", path)
+        key = (request.client.host if request.client else "?", limited_path)
         q, now = _hits[key], time.monotonic()
         while q and now - q[0] > 60:
             q.popleft()

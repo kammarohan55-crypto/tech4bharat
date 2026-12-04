@@ -1,0 +1,40 @@
+# Public source links and manually reviewed notices. A notice is shown only for the stated crop,
+# district, and date window. IMD's live PDFs rotate, so retain the bulletin number when reviewing them.
+sources:
+  S3b:
+    en: Agmarknet variety-wise prices
+    kn: ಅಗ್‌ಮಾರ್ಕ್‌ನೆಟ್ ತಳಿವಾರು ಬೆಲೆಗಳು
+    url: https://data.gov.in/resource/variety-wise-daily-market-prices-data-commodity
+  open_meteo:
+    en: Open-Meteo forecast
+    kn: Open-Meteo ಹವಾಮಾನ ಮುನ್ಸೂಚನೆ
+    url: https://open-meteo.com/en/docs
+  imd:
+    en: IMD Bengaluru agriculture bulletins
+    kn: ಐಎಂಡಿ ಬೆಂಗಳೂರು ಕೃಷಿ ಬುಲೆಟಿನ್‌ಗಳು
+    url: https://mausam.imd.gov.in/bengaluru/
+
+notices:
+  # Reviewed 2026-12-04. IMD Karnataka Agromet Advisory Service Bulletin No. 96/2026.
+  # Onion on p. 8 and tomato on p. 12 of https://mausam.imd.gov.in/bengaluru/mcdata/agromete.pdf
+  # Verified local archive: data/raw/imd/2026-12-01/agromet-96-2026.pdf (S28).
+  # SHA-256: 80303817067584e650155731f73ee62876be03b9c1c2dc9bdb1c0cc60f42d02a
+  # Use the bulletin's 1–7 December seven-day weather window for the display expiry.
+  - bulletin: "96/2026"
+    source: imd
+    issued_on: 2026-12-01
+    valid_until: 2026-12-07
+    commodity: Onion
+    districts: [Bagalkot, Bagalkote, Gadag, Vijayapura, Bijapur]
+    summary:
+      en: IMD advises drying harvested onion bulbs in a shaded, dry place with good airflow.
+      kn: ಕಟಾವು ಮಾಡಿದ ಈರುಳ್ಳಿಯನ್ನು ನೆರಳಿರುವ, ಒಣ ಮತ್ತು ಗಾಳಿಯಾಡುವ ಜಾಗದಲ್ಲಿ ಒಣಗಿಸಲು ಐಎಂಡಿ ಸಲಹೆ ನೀಡಿದೆ.
+  - bulletin: "96/2026"
+    source: imd
+    issued_on: 2026-12-01
+    valid_until: 2026-12-07
+    commodity: Tomato
+    districts: [Mysuru, Mysore, Mandya, Chamarajanagara, Chamarajanagar, Kodagu]
+    summary:
+      en: For tomatoes nearing harvest, IMD advises light, regular irrigation to keep soil moisture steady.
+      kn: ಕಟಾವಿಗೆ ಹತ್ತಿರವಿರುವ ಟೊಮೆಟೊ ಬೆಳೆಗೆ ಮಣ್ಣಿನ ತೇವಾಂಶ ಸ್ಥಿರವಾಗಿರಲು ನಿಯಮಿತವಾಗಿ ಹಗುರ ನೀರಾವರಿ ನೀಡುವಂತೆ ಐಎಂಡಿ ಸಲಹೆ ನೀಡಿದೆ.

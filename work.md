@@ -80,3 +80,9 @@ Extract the ZIP into the clone's root, preserving the `data/` and `reports/` pat
 ## 29 November · Separate GitHub handoff branch
 
 Prepared `f17-completed-work` from local F17 commit `dcee013`. The branch includes the forecast and website changes, submission materials, and the six blank AI credential slots in `.env.example`. Verified the SHA-256 fingerprints of all 64 additional price-data manifest entries against the local files. The data archive and filled `.env` are transferred privately.
+
+## 4 December · Farm Brief and Offer Check
+
+- Added a Kannada and English Farm Brief with crop and district filters, a village forecast, sources and dates, and saved public audio for replay. Archived and fingerprinted IMD Karnataka Bulletin 96/2026. Reviewed notices expire according to the bulletin's date window.
+- Added a voice-first Offer Check with manual entry, a readback for confirmation, and a calculation of the difference in take-home amounts and the offer needed to match the mandi. A selected reported price carries its market, variety, grade, source and date. A farmer can also enter a confirmed mandi quote. An unknown trip cost or stale report leaves the net comparison unavailable.
+- Verified the production API with actual Agmarknet and Open-Meteo responses, the Karnataka IMD bulletin, and one Kannada speech round trip. Checked both tools at phone width, including expired and stale information and editable offer confirmation.

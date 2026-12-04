@@ -2,6 +2,8 @@ import { useCallback, useState } from "react";
 import type { Prefill } from "./components/SellAdvisor";
 import { BoxIcon, ChartIcon, HandIcon, MicIcon, PriceTagIcon, ScaleIcon, ShieldIcon, SproutIcon } from "./components/Icons";
 import { EvidenceView } from "./components/EvidenceView";
+import { FarmBrief } from "./components/FarmBrief";
+import { OfferCheck } from "./components/OfferCheck";
 import { PhotoCheck } from "./components/PhotoCheck";
 import { PricesView } from "./components/PricesView";
 import { RouteMap } from "./components/RouteMap";
@@ -70,6 +72,8 @@ function FarmerView({ t, lang, openStore }: { t: T; lang: Lang; openStore: () =>
   return (
     <div className="space-y-4">
       <VoiceIntake t={t} lang={lang} onUse={(s, run) => setPrefill({ crop: s.crop, quantity: s.quantity, unit: s.unit, kg_per_bag: s.kg_per_bag ?? null, village: s.village, run, nonce: Date.now() })} />
+      <FarmBrief lang={lang} villageId={villageId} />
+      <OfferCheck t={t} lang={lang} />
       <SellAdvisor t={t} lang={lang} prefill={prefill} onVillage={onVillage} />
       <button className="min-h-12 w-full rounded-2xl bg-leaf-900 px-4 text-white" onClick={openStore}>{t("openStorageCase")}</button>
       <PhotoCheck t={t} lang={lang} villageId={villageId} />

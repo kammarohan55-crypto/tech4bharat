@@ -1,5 +1,11 @@
 # Data sources: what is real, where it comes from, how to get it
 
+
+### 4 December 2026 · Farm Brief and Offer Check sources
+
+- [Agmarknet variety-wise daily prices](https://data.gov.in/resource/variety-wise-daily-market-prices-data-commodity) feed the dated comparison (S3b). Both tools reuse the saved, completed price-board refresh and omit ongoing trade-day reports from calculations.
+- [IMD Bengaluru](https://mausam.imd.gov.in/bengaluru/) publishes Kannada and English agricultural bulletins (S28). Bulletin 96/2026 was checked against the original PDF and archived locally at `data/raw/imd/2026-12-01/agromet-96-2026.pdf`. The source, issue date, page references and fingerprint are in `config/farm_brief.yaml`. Check the bulletin text, district, crop and validity window when adding a notice.
+- [Open-Meteo forecast](https://open-meteo.com/en/docs) provides the village weather forecast from the endpoint already configured in `config/sources.yaml`. Rain probability and forecast precipitation are displayed with local dates.
 Researched 7 Nov 2026; S1, S3, S3b and S4 checked live on 7 Nov 2026. **Portals change.** Before writing a fetcher, open the page, confirm the URL, fields and access method, then update the "Verified on" column. If a source needs a login or blocks automated download, **stop and ask the human to download it manually** into `data/raw/manual/<source>/`. Never substitute synthetic data.
 
 ## 1. Sources

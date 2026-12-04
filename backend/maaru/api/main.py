@@ -19,6 +19,7 @@ from maaru.config import REPO_ROOT, AssumptionMissing, AssumptionsError, load_as
 from maaru.data import live
 from maaru.data.manifest import Manifest
 from maaru.data.ogd import OgdError
+from maaru.offers import OfferIn
 
 log = logging.getLogger("maaru.api")
 
@@ -877,3 +878,107 @@ def storage_plan(body: PlanIn) -> dict:
         return simple_plan(out, body.model_dump())
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from None
+
+
+# -- Farmer home: today's brief and offer comparison ----------------------------------------
+
+
+def _completed_price_board():
+    try:
+        ref = live.last_refresh()
+        # Load the exact refresh inspected here. The live pointer may move while the request is running.
+        return ref, live.load_refresh(ref)[0] if ref and ref.complete else None
+    except (OSError, ValueError) as exc:
+        log.warning("Price board unavailable for farmer tools (%s)", type(exc).__name__)
+        return None, None
+
+
+@app.get("/farm-brief")
+def farm_brief(
+    crop: str | None = Query(None, min_length=2, max_length=80),
+    district: str | None = Query(None, min_length=2, max_length=80),
+    village_id: str | None = Query(None, min_length=1, max_length=80),
+    market: str | None = Query(None, min_length=2, max_length=100),
+) -> dict:
+    from maaru.agent.compare import allowed_crops
+    from maaru.farm_brief import build_brief
+    from maaru.geo.route import village_by_id
+
+    if crop is not None and crop not in allowed_crops():
+        raise HTTPException(422, "Choose a crop from the crop list")
+    village = village_by_id(village_id) if village_id else None
+    if village_id and not village:
+        raise HTTPException(404, "Unknown village")
+    ref, frame = _completed_price_board()
+    return build_brief(
+        frame, crop, market=market, district=district, village=village,
+        fetched_at=ref.fetched_at if ref else None, refresh_complete=ref.complete if ref else None,
+    )
+
+
+@app.get("/offers/markets")
+def offer_markets(
+    crop: str = Query(..., min_length=2, max_length=80),
+    district: str | None = Query(None, min_length=2, max_length=80),
+) -> dict:
+    from maaru.offers import market_day, market_references
+
+    _, frame = _completed_price_board()
+    try:
+        return market_references(frame, crop, district, market_day())
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
+
+
+@app.post("/offers/check")
+def offer_check(body: OfferIn) -> dict:
+    from maaru.offers import compare_offer
+
+    report = None
+    if body.reference_id:
+        rows = offer_markets(body.crop, body.district)["rows"]
+        report = next((row for row in rows if row["id"] == body.reference_id), None)
+        if report is None:
+            raise HTTPException(409, "Refresh the mandi prices and select a report again")
+    try:
+        return compare_offer(body, report)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
+
+
+def _extract_offer(text: str) -> dict:
+    from maaru.llm.offer_slots import extract
+    from maaru.llm.slots import SlotError
+
+    if not text.strip():
+        raise HTTPException(422, "An offer is required")
+    try:
+        return {"slots": extract(text).model_dump()}
+    except SlotError as exc:
+        raise HTTPException(503, str(exc)) from None
+
+
+@app.post("/offers/intake/text")
+def offer_text(body: TextIn) -> dict:
+    _require_consent(body.consent, "offer_text")
+    return _extract_offer(body.text)
+
+
+@app.post("/offers/intake/audio")
+async def offer_audio(
+    file: UploadFile = File(...), lang: Literal["kn", "en"] = Form("kn"), consent: bool = Form(False)
+) -> dict:
+    from maaru.speech.sarvam import SpeechError, stt
+
+    _require_consent(consent, "offer_voice")
+    audio = await file.read(5_000_001)
+    if len(audio) > 5_000_000:
+        raise HTTPException(413, "Audio too large (keep it under 30 seconds)")
+    try:
+        heard = await run_in_threadpool(
+            stt, audio, file.filename or "offer.wav", file.content_type or "audio/wav",
+            "kn-IN" if lang == "kn" else "en-IN",
+        )
+    except SpeechError as exc:
+        raise HTTPException(503, str(exc)) from None
+    return {"transcript": heard["transcript"], **await run_in_threadpool(_extract_offer, heard["transcript"])}

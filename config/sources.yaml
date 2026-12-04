@@ -12,6 +12,8 @@ gemini:
   # D86: tried once when LLM_MODEL answers "overloaded" (HTTP 503) or is paused after one. Verified 2026-11-30:
   # listed by the models API, 3/3 correct on the Kannada slot test while gemini-3.1-flash-lite gave 4/6 503s.
   fallback_model: gemini-3.5-flash-lite
+offers:
+  price_source: https://data.gov.in/resource/variety-wise-daily-market-prices-data-commodity
 open_meteo:
   forecast_url: https://api.open-meteo.com/v1/forecast   # verified 2026-11-14; free, no key; daily temperature_2m_max/min
   archive_url: https://archive-api.open-meteo.com/v1/archive   # verified 2026-11-26; 1940->, no key, CC-BY 4.0, non-commercial free tier

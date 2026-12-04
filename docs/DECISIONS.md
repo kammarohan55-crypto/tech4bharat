@@ -1,5 +1,10 @@
 # Decisions log
 
+
+### D90 · Farm Brief and trader-offer comparison
+
+- The Farmer screen has two optional tools. The Farm Brief uses a completed Agmarknet history report and its previous matching market, district, variety and grade. It names the report dates and flags prices beyond the existing freshness limit. A village selection adds a public Open-Meteo forecast. A reviewed IMD notice is shown only for the crop, district and validity dates in `config/farm_brief.yaml`.
+- The Offer Check compares a confirmed farmer-entered offer to a selected, dated Agmarknet report or a farmer-entered mandi quote. A reported price must match the grade and variety the farmer selects. A stale or changed report cannot determine take-home proceeds. Trip costs and payment timing come from the farmer. Amounts and the price needed to match the mandi are computed in code. The voice and text providers extract draft fields for review.
 > One line per decision, newest at the bottom. The detail lives in the doc named in the "Where" column.
 > To change a decision, add a new row that supersedes the old one. Don't edit old rows.
 
