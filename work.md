@@ -131,3 +131,8 @@ Prepared `f17-completed-work` from local F17 commit `dcee013`. The branch includ
 ## 5 December · GitHub handoff
 
 The branch carries the code, forecast release, score archives, source manifest and test results. The dated inputs remain part of the separate data handoff. Extract `F17-weekly-data-2026-12-04.zip` at the project root on top of the existing F17 data handoff. It supplies the 4 December weekly snapshot, its KMV source reports and the last verified IMD editions. Keep the earlier processed data, pinned model weights and both V6 prediction Parquets listed in the [restore guide](docs/AI_HANDOFF.md#2c-restoring-the-frozen-v6-files-and-running-a-weekly-refresh). Check the release inputs against [their recorded fingerprints](reports/storage/20261204T181257Z_release/data_snapshot.json).
+
+
+### 7 December · Android pilot
+
+Built and installed the first Flutter APK on Android 15. Checked all six native screens, the Kannada and English interfaces, the live backend, narrow layout and dated offline news. The [Android guide](flutter.md) includes the installable APK, verification details, server setup and the features that open in the browser.

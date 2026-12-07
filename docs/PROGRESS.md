@@ -344,3 +344,8 @@ All 59 supplied ZIP files already matched the workspace. Restored 134 missing hi
 Verified one soybean grade correction and two Sira trade withdrawals against 54 dated KMV reports and an independent repeat download. The weekly merge now permits those exact source revisions while preserving the archived 23 November issue and stopping on other row losses. The [new Store release](../reports/storage/20261204T181257Z_release/release.json) was issued on 4 December at 23:42 IST with 112 windows across 22 crops. The refreshed snapshot includes trades through 3 December, and the forecast baseline uses the last complete week ending 29 November.
 
 The production site served the new outlook and both Kannada and English Store plans passed after publication. All 382 backend tests, six frontend tests and 21 Chrome end-to-end tests passed. Fixed three cramped Farmer and photo labels, then verified all six tabs at 320 and 360 CSS pixels in both languages. See the [work log](../work.md) for the full check list and the remaining field limits.
+
+
+### 7 December · Android Flutter pilot
+
+Built an Android APK with native Kannada and English screens for selling, prices, Store outlook, Farm Brief, schemes and research evidence. The six client tests passed against fixtures and the running API. The signed APK passed installation and navigation checks on a 360-dp Android 15 emulator, including recovery of a dated Farm Brief after the backend connection was removed. The [Android guide](../flutter.md) contains the APK, build commands and scope of the pilot.
