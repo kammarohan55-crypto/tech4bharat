@@ -61,7 +61,7 @@
 
 ```
 maaru-mitra/
-  AGENTS.md  START_HERE.md  .env.example  .gitignore
+  AGENTS.md  HANDOFF.md  .env.example  .gitignore
   .Codex/commands/        # /next-phase /audit-data /backtest-report /status
   .Codex/agents/          # data-auditor
   config/

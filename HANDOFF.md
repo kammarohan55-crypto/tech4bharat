@@ -27,9 +27,9 @@ a sourced line in `config/assumptions.yaml`, or a report our code produced.
 
 ## 2. Where things stand
 
-**Branch: `android-flutter-pilot`** has all the work. It stacks on `f17-weekly-refresh-mobile-qa`, which stacks on
-`f17-farm-brief-offer-check`, which stacks on `f17-completed-work`. `main` is the 30 Nov submission.
-Work on `android-flutter-pilot` or a branch made from it.
+**Branch: `main`** has all the work. On 16 Dec 2026 it was fast-forwarded to `android-flutter-pilot`, which stacks on
+`f17-weekly-refresh-mobile-qa`, `f17-farm-brief-offer-check` and `f17-completed-work`; all of those are inside
+`main`. Work on a branch made from `main`. The final submission files are in `reports/submission/`.
 
 | Screen (tab) | What it does | Status |
 |---|---|---|
@@ -70,7 +70,7 @@ Install: Git, Python **3.11** (not 3.14), Node.js 20+ (24 works), Google Chrome.
 ```powershell
 git clone https://github.com/kammarohan55-crypto/tech4bharat.git
 cd tech4bharat
-git checkout android-flutter-pilot
+git checkout main
 py -3.11 -m venv backend/.venv
 backend\.venv\Scripts\python -m pip install -e "backend[dev]"
 npm --prefix frontend install
@@ -186,7 +186,7 @@ After the finale: FPO board view (PS 6.4), crop-insurance claim helper (72-hour 
 ## 9. Rules for working in this repo
 
 - Never commit `.env`, keys, or anything from `data/` except `data/manifest.json`. Never print keys.
-- Commit on `android-flutter-pilot` (or a branch from it) with clear messages; push only when the owner agrees.
+- Commit on a branch made from `main` with clear messages; push only when the owner agrees.
 - Every new number needs a source (`config/assumptions.yaml` with URL + status) or a report file.
 - Record a design change as a new row in `docs/DECISIONS.md`; add a dated entry to `docs/PROGRESS.md`.
 - Run §5 before every commit. A change that is visible in the app is not done until it is checked in the browser

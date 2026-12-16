@@ -1,25 +1,31 @@
 # Maaru-Mitra (ಮಾರು ಮಿತ್ರ) — "selling friend"
 
-> **Continuing this project?** Start with [`HANDOFF.md`](HANDOFF.md): status, setup, tests and next steps (branch `f17-completed-work`).
+> **Judges, start here:** [presentation (PDF, 13 slides)](reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pdf) ·
+> [three-minute demo video](reports/submission/maaru-mitra-demo.mp4) ·
+> [Android pilot APK](mobile/distribution/maaru-mitra-pilot.apk) ([install notes](flutter.md)) ·
+> [submission answers with a source for every number](reports/submission/form-answers.md)
+>
+> **Continuing this project?** Start with [`HANDOFF.md`](HANDOFF.md): status, setup, tests and next steps. All work is on `main`.
 
-A Kannada, voice-first agent that helps small Karnataka farmers decide **where and when to sell** (tomato, onion,
-potato, beans) from **real mandi data**, and then **acts** — with the farmer's approval at every step that involves
-money or personal data. Tech4Bharat 2026 · Theme 6 · **PS 6.1 "Farmers sell at the wrong time, place and price"** ·
-Agentic AI.
+A Kannada, voice-first agent that helps small Karnataka farmers decide **where and when to sell** (52 crops in
+"where to sell", a 1–6 month outlook for 22 storable crops) from **real mandi data**, and then **acts**, with the
+farmer's approval at every step that involves money or personal data. Tech4Bharat 2026 · Theme 6 ·
+**PS 6.1 "Farmers sell at the wrong time, place and price"** · Agentic AI.
 
 > Everything shown is real data or clearly labelled. Bookings, loans and listings are **MOCK** (no partner
 > sandbox exists); every mock returns `mock: true` and is badged in the app.
 
 ## What we measured (real data, honest)
 
-On the F17 branch, the Store tab publishes weekly Karnataka price outlooks. The 28 November pilot includes
-22 crops and 112 research-only sale windows. The Farmer and Store tabs can open a consent-based storage case.
-The first window closes on 24 January 2027. See the [weekly score record](reports/storage/live/2026-11-23.scores.json)
+The Store tab publishes weekly Karnataka price outlooks. The 28 November pilot includes 22 crops and 112
+research-only sale windows. The Farmer and Store tabs can open a consent-based storage case. The first window
+closes on 24 January 2027. See the [weekly score record](reports/storage/live/2026-11-23.scores.json)
 and the [handoff and verification log](work.md).
 
 Open Store to inspect an exact mandi and variety, compare published warehouse rents, or find agriculture and warehouse contacts.
 The [three-minute demo](reports/submission/maaru-mitra-demo.mp4) follows a farmer and café operator through the app.
-The [judge deck](reports/submission/maaru-mitra-judges.pptx) summarises the prototype and the measured tomato results.
+The [submission deck](reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pdf) ([editable PowerPoint](reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pptx))
+summarises the problem, the live prototype, the measured results and the business model.
 
 Walk-forward backtest, tomato, 60 seeded villages around Kolar/Chikkaballapur, **2023-01-01 → 2025-07-01** (actual decision
 dates in the development period; the lockbox Dec 2025 – May 2026 is untouched). Source: `reports/backtest/<LATEST_MM>/summary.md`.
@@ -42,7 +48,7 @@ The forecaster was improved (v1→v3) while looking at development-period result
 untouched lockbox is the clean test. Glut warning: AUC 0.67; after calibration its Brier score (0.134) equals the
 base rate, so it is **not shown to farmers yet**.
 
-## Store or sell (F17, branch `f17-hold-or-sell`): research stage, measured honestly
+## Store or sell (F17): research stage, measured honestly
 
 For 18–22 storable Karnataka crops (paddy, ragi, maize, tur, copra, arecanut, onion…) the Store tab shows a weekly
 **price outlook 1–6 months ahead**: the middle estimate and the usual P10–P90 range of a Karnataka market index.
@@ -78,6 +84,11 @@ Walk-forward from 2015 with monthly retraining. The shuffle test collapses, so n
 
 **Typical error of the final model on the lockbox:** 8.4% at 1 month, 13.0% at 3 months, 16.2% at 6 months. Its
 range held the real price 74–80% of the time.
+
+**2026 check** ([assessment](reports/assessment/20261202_assessment.md), 22 crops, model frozen with data to
+30 Nov 2025): at 3 months the typical error was 12.1% against 14.1% for "price stays the same" (154 forecasts),
+the model was closer in 69% of them, it got the direction right on 78% of moves of 5% or more, and its range held
+the real price 7.5 times in 10. It missed sharp 2026 jumps, so the app calls the outlook a guide.
 
 **Decision gates** (each crop's own sourced storage limits and losses, e.g. onion 14.3%/month and stored only from
 the April–July harvest):
@@ -136,10 +147,15 @@ score. 15 photos is a spot check, not a validation.
 
 | Tab | What |
 |---|---|
-| ರೈತರು / Farmer | Speak in Kannada (consent first → Sarvam STT → Gemini fills a strict JSON form → read-back by Sarvam TTS) · **Where to sell today** (tomato, onion, potato, beans): quantity + village (voice can fill it) → today's real prices at nearby mandis × quantity, minus one optional total cost, with a mini-truck estimate and a call button per mandi · **One photo check for every crop** (Gemini names what it sees; tomato also gets the on-server ripeness stage and days to full red; keeping time only from sourced figures; measured accuracy shown) · **Call about storage**: official Horticulture Department offices by district |
-| ಬೆಲೆಗಳು / Prices | Live prices (auto-refreshed hourly from data.gov.in) at 150 Karnataka mandis for 118 crops (data.gov.in), same-day same-variety comparison; road route + transport-cost range + nearest bus stand on a map |
+| ರೈತರು / Farmer | Speak in Kannada (consent first → Sarvam STT → Gemini fills a strict JSON form → read-back by Sarvam TTS) · **Where to sell today** for 52 crops (tomato, onion, potato and beans plus a "More crops" list): quantity + village (voice can fill it) → today's real prices at nearby mandis from data.gov.in and Krishi Marata Vahini × quantity, minus one optional total cost, with a mini-truck estimate, the break-even trip cost and a call button per mandi · **Offer Check**: the trader's offer against the estimated mandi take-home, and the minimum price to ask · **One photo check for every crop** (Gemini names what it sees; tomato also gets the on-server ripeness stage and days to full red; keeping time only from sourced figures; measured accuracy shown) · **Call about storage**: official Horticulture Department offices by district |
+| ಬೆಲೆಗಳು / Prices | Live prices from two official sources: data.gov.in (auto-refreshed hourly; 150 Karnataka mandis, 118 crops) and Krishi Marata Vahini, with a same-day same-variety comparison; road route + transport-cost range + nearest bus stand on a map |
+| ಸಂಗ್ರಹ / Store | "Will the price go up?": a weekly 1–6 month outlook for 22 storable crops with the likely range, the MSP line, past accuracy and plain reasons · "Is storing worth it for me?" in four questions, with published warehouse rent and loan rates. Research only: no crop is enabled for a store call |
+| ಸುದ್ದಿ / News | Farm Brief: the daily IMD Karnataka agromet bulletin, village weather and crop news, with Kannada read-aloud |
 | ಯೋಜನೆಗಳು / Schemes | 17 verified official links (PM-KISAN, KCC, crop insurance, e-NAM, warehouse loans, scholarships, Karnataka services) |
 | ಪುರಾವೆ / Evidence | The numbers above, read only from `reports/` |
+
+The same six tabs run as a native Kannada-first Flutter app for Android: see [flutter.md](flutter.md) to install the
+[pilot APK](mobile/distribution/maaru-mitra-pilot.apk).
 
 ## Architecture
 

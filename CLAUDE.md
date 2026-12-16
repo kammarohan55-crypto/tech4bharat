@@ -62,7 +62,7 @@
 
 ```
 maaru-mitra/
-  CLAUDE.md  START_HERE.md  .env.example  .gitignore
+  CLAUDE.md  HANDOFF.md  .env.example  .gitignore
   .claude/commands/        # /next-phase /audit-data /backtest-report /status
   .claude/agents/          # data-auditor
   config/

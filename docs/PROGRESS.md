@@ -349,3 +349,22 @@ The production site served the new outlook and both Kannada and English Store pl
 ### 7 December · Android Flutter pilot
 
 Built an Android APK with native Kannada and English screens for selling, prices, Store outlook, Farm Brief, schemes and research evidence. The six client tests passed against fixtures and the running API. The signed APK passed installation and navigation checks on a 360-dp Android 15 emulator, including recovery of a dated Farm Brief after the backend connection was removed. The [Android guide](../flutter.md) contains the APK, build commands and scope of the pilot.
+
+### 16 December · Final submission files, and `main` brought up to date
+
+- IMD changed the English header of its Karnataka bulletin on 15 Dec ("Meteorological Centre, Bengaluru" without
+  "State Agro-"). The parser accepts both forms and still requires the IMD, Bengaluru, title, number, date and
+  validity checks; two regression tests cover it.
+- Added the [13-slide submission deck](../reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pdf) (PDF with
+  embedded Segoe UI and Nirmala UI fonts, plus the editable PowerPoint with speaker notes) and the
+  [form answers](../reports/submission/form-answers.md) with a source for every number. Live screens were captured
+  on 16 Dec at 360 px. Removed the superseded six-slide judge deck and the outdated `START_HERE.md`.
+- README now opens with links for judges (deck, demo, APK, answers), lists all six tabs with the 52-crop
+  "where to sell", Offer Check, Store and News, and adds the 2026 forecast check. HANDOFF, CLAUDE.md and AGENTS.md
+  now point to `main`, which was fast-forwarded to `android-flutter-pilot` (no other branch had unmerged work).
+- Checks before the push: no keys in the files or the git history (only a test fixture value), 62 relative doc
+  links resolve, 384 backend tests passed, ruff clean, six frontend tests and the production build passed,
+  and 18 of 21 Chrome end-to-end tests passed at 360 px in Kannada and English. The two Store tests failed only
+  because this PC lacks the 4 Dec weekly market data (`/api/storage/market` answers 404 "Market evidence is
+  unavailable"; the outlook itself loads), and the live-voice test is skipped by design because it calls the real
+  AI. Flutter is not installed on this PC, so the Android client was not rebuilt; its 7 Dec APK is unchanged.
