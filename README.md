@@ -56,10 +56,10 @@ The same screens run as a website (phone and desktop) and as a Kannada-first And
 
 <table>
 <tr>
-<td align="center" width="25%"><h3>25.6% → 2.6%</h3><sub>tomato decisions that lost over ₹50 a quintal against selling at home (price-board app → Maaru-Mitra)</sub></td>
-<td align="center" width="25%"><h3>8,365 → 681</h3><sub>wasted trips to a mandi that did not trade that day</sub></td>
-<td align="center" width="25%"><h3>+₹152 / quintal</h3><sub>average gain over selling at home (95% CI ₹118–192)</sub></td>
-<td align="center" width="25%"><h3>12.1% vs 14.1%</h3><sub>3-month price outlook error on unseen 2026 prices, against "price stays the same"</sub></td>
+<td align="center" width="25%"><h3>25.6%&nbsp;→&nbsp;2.6%</h3><sub>tomato decisions that lost over ₹50 a quintal against selling at home (price-board app → Maaru-Mitra)</sub></td>
+<td align="center" width="25%"><h3>8,365&nbsp;→&nbsp;681</h3><sub>wasted trips to a mandi that did not trade that day</sub></td>
+<td align="center" width="25%"><h3>+₹152</h3><sub>a quintal: average gain over selling at home (95% CI ₹118–192)</sub></td>
+<td align="center" width="25%"><h3>12.1%&nbsp;vs&nbsp;14.1%</h3><sub>3-month price outlook error on unseen 2026 prices, against "price stays the same"</sub></td>
 </tr>
 <tr>
 <td align="center"><h3>52 crops</h3><sub>in "where to sell", from two official price sources</sub></td>
@@ -97,7 +97,7 @@ Full detail: [docs/TECHNICAL.md](docs/TECHNICAL.md#known-limits).
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     F(["Farmer speaks Kannada<br/>'50 crates of tomato, Kolar'"]) --> S["Sarvam AI<br/>speech to text"]
     S --> G["Gemini fills a strict form<br/>crop · quantity · village<br/>(never does maths)"]
     G --> C{"Farmer confirms<br/>the read-back"}
