@@ -11,9 +11,11 @@ from pypdf import PdfReader
 from pypdf.errors import PdfReadError, PyPdfError
 
 _DIGITS = str.maketrans("೦೧೨೩೪೫೬೭೮೯", "0123456789")
+# From 15 Dec 2026 the English text layer reads only "Meteorological Centre, Bengaluru";
+# "State Agro-" survives only in the Hindi line. Title, number, date and window still bind the issue.
 _PUBLISHER = re.compile(
     r"\bIndia\s+Meteorological\s+Department\b.*?"
-    r"\bState\s+Agro[- ]Meteorological\s+Centre\b.*?\bBengaluru\b",
+    r"\b(?:State\s+Agro[- ])?Meteorological\s+Centre\b.*?\bBengaluru\b",
     re.IGNORECASE | re.DOTALL,
 )
 _EN_TITLE = re.compile(

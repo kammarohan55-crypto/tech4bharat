@@ -82,6 +82,22 @@ def test_issue_number_from_the_december_four_kannada_pdf_font(parse_synthetic_pa
     assert (facts.issue_date, facts.coverage_end) == (date(2026, 12, 4), date(2026, 12, 10))
 
 
+def test_december_fifteen_header_without_state_agro_in_english(parse_synthetic_pair):
+    """IMD's 15 Dec 2026 layout keeps "State Agro-" only in Hindi; the English line is shorter."""
+    short = _PUBLISHER.replace("State Agro-Meteorological Centre,", "Meteorological Centre,")
+    facts = parse_synthetic_pair(
+        english=_EN_HEADER.replace(_PUBLISHER, short) + _WARNINGS,
+        kannada=_KN_HEADER.replace(_PUBLISHER, short),
+    )
+    assert facts.issue_number == "96/2026"
+
+
+def test_publisher_still_requires_imd_and_bengaluru(parse_synthetic_pair):
+    english = _EN_HEADER.replace("Bengaluru- 560 001", "Chennai- 600 006") + _WARNINGS
+    with pytest.raises(imd_bulletin.BulletinParseError, match="publisher"):
+        parse_synthetic_pair(english=english)
+
+
 @pytest.mark.parametrize(
     "old,new",
     [

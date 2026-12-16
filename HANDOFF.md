@@ -1,4 +1,4 @@
-# HANDOFF: continue Maaru-Mitra from here (3 December 2026)
+# HANDOFF: continue Maaru-Mitra from here (updated 16 December 2026)
 
 This is the entry point for the next developer **and their AI coding agent** (Claude Code, Codex or similar).
 It says what the product is, what is done, how to set it up on a new PC, how to test and debug it, what is
@@ -7,7 +7,8 @@ known to be weak, and what to build next. Deep detail lives in the files it link
 > **AI agent: read in this order before changing anything.**
 > 1. `CLAUDE.md` (Claude Code) or `AGENTS.md` (Codex): the golden rules. They are not optional.
 > 2. This file, top to bottom.
-> 3. `docs/PROGRESS.md` (latest entries at the bottom) and `docs/DECISIONS.md` rows D82–D89.
+> 3. `work.md` (3–7 Dec work log), `docs/PROGRESS.md` (latest entries at the bottom) and `docs/DECISIONS.md`
+>    D82–D91 (D90 and D91 are at the top of that file). Android: `flutter.md`.
 > 4. `reports/assessment/20261202_assessment.md` (tests, bugs fixed, 2026 forecast check, problem fit).
 > 5. `reports/Karnataka farmer income interventions.md` (research on what helps farmers, ranked build plan).
 > 6. Only when working on the Store tab / forecasts: `docs/AI_HANDOFF.md` §5 and `docs/F17_PROTOCOL.md`.
@@ -26,8 +27,9 @@ a sourced line in `config/assumptions.yaml`, or a report our code produced.
 
 ## 2. Where things stand
 
-**Branch: `f17-completed-work`** has all the work (61 commits after `main`). `main` is the 30 Nov submission.
-Work on `f17-completed-work` or a branch made from it.
+**Branch: `android-flutter-pilot`** has all the work. It stacks on `f17-weekly-refresh-mobile-qa`, which stacks on
+`f17-farm-brief-offer-check`, which stacks on `f17-completed-work`. `main` is the 30 Nov submission.
+Work on `android-flutter-pilot` or a branch made from it.
 
 | Screen (tab) | What it does | Status |
 |---|---|---|
@@ -51,6 +53,16 @@ Work on `f17-completed-work` or a branch made from it.
   to 4 crops, bag weight lost, contrast/labels/keyboard). Playwright browser suite added.
 - Research across all of Theme 6 with a ranked plan (`reports/Karnataka farmer income interventions.md`).
 
+**Done 4–16 Dec** (details in `work.md`):
+- D90 Farm Brief (`/farm-brief`, home screen: weather, official advisory, nearby price, news at `/news`) and
+  Offer Check (a trader's offer, typed or spoken, compared with nearby mandi money in hand).
+- D91 daily IMD Karnataka agromet bulletin check (after 18:00 IST and at start-up; keeps the last verified issue;
+  `python -m maaru.cli data fetch-imd --force`). On 16 Dec IMD dropped "State Agro-" from the English header line;
+  the publisher check now accepts both layouts (tests in `backend/tests/test_imd_bulletin.py`).
+- KMV weekly refresh repaired (`config/kmv_weekly_revisions.yaml`); Store release `20261204T181257Z_release`.
+- Flutter Android pilot in `mobile/` (see `flutter.md`); pilot APK at `mobile/distribution/`.
+- CEDA key expired (HTTP 401): rebuilding F17 arrivals needs a new `CEDA_API_KEY`.
+
 ## 3. Set up on a new PC (Windows)
 
 Install: Git, Python **3.11** (not 3.14), Node.js 20+ (24 works), Google Chrome.
@@ -58,7 +70,7 @@ Install: Git, Python **3.11** (not 3.14), Node.js 20+ (24 works), Google Chrome.
 ```powershell
 git clone https://github.com/kammarohan55-crypto/tech4bharat.git
 cd tech4bharat
-git checkout f17-completed-work
+git checkout android-flutter-pilot
 py -3.11 -m venv backend/.venv
 backend\.venv\Scripts\python -m pip install -e "backend[dev]"
 npm --prefix frontend install
@@ -86,6 +98,7 @@ file against its sha256 in `data/manifest.json`).
 | `data/raw/commons_spotcheck/` | 3 MB | `backend/scripts/qa/live_ai_check.py` only | that script can't run |
 | `data/interim/distances.parquet` | tiny | cached road distances | rebuilt on use (slower first lookups) |
 | `data/processed/` | 71 MB | rebuilding F17 forecasts, `assess_2026.py` | rebuild with `hold build` (hours) |
+| `F17-weekly-data-2026-12-04.zip`, extracted at the project root | small | Store → market evidence panel for the 4 Dec release; last verified IMD editions | `/storage/market` returns 404 ("unavailable"); the two Store e2e tests fail on that console 404 |
 
 **Not needed to run the app:** `data/raw/laboro/` (3.1 GB photo set, only for re-measuring the tomato checker),
 `data/raw/models/chronos-2` and `timesfm-2.5` (1.3 GB, only for the weekly forecast refresh; the published forecast
@@ -109,13 +122,13 @@ background. Set `MAARU_AUTO_REFRESH=0` to stop that, `MAARU_KMV_LIVE=0` to switc
 
 ## 5. Test everything (run all of these before every commit)
 
-| Command | What | Expected (3 Dec 2026) |
+| Command | What | Expected (16 Dec 2026) |
 |---|---|---|
-| `backend\.venv\Scripts\python -m pytest -q backend/tests` | backend unit + API tests (no network) | 331 passed |
+| `backend\.venv\Scripts\python -m pytest -q backend/tests` | backend unit + API tests (no network) | 384 passed |
 | `backend\.venv\Scripts\python -m ruff check backend` | lint | All checks passed |
 | `npm --prefix frontend test` | frontend unit tests (incl. "no digits in strings") | 6 passed |
 | `npm --prefix frontend run build` | type-check + build | built |
-| `$env:PLAYWRIGHT_CHANNEL="chrome"; npm --prefix frontend run e2e` | browser suite: every tab in Kannada and English at 360 px, layout check (overlap, cut-off text, cramped buttons, 44 px targets), axe accessibility, 768/1440 px, where-to-sell, store, prices, route map, server down, AI busy, broken saved plan | 15 passed, 1 skipped (the live-AI test; run it with `$env:MAARU_E2E_LIVE="1"`) |
+| `$env:PLAYWRIGHT_CHANNEL="chrome"; npm --prefix frontend run e2e` | browser suite: every tab in Kannada and English at 360 px, layout check (overlap, cut-off text, cramped buttons, 44 px targets), axe accessibility, 768/1440 px, where-to-sell, store, prices, route map, server down, AI busy, broken saved plan, farm brief, offer check, mobile photo | 20 passed, 1 skipped (the live-AI test; run it with `$env:MAARU_E2E_LIVE="1"`); without the 4 Dec data zip, 18 passed and the 2 Store tests fail |
 | `backend/scripts/qa/*.py` | robustness sweep, non-finite inputs, providers down, load test, live AI check, 2026 forecast check | see `backend/scripts/qa/README.md` for each expected result |
 
 The e2e suite reads live data, so it needs internet, a `.env` and the data in §3. It starts the API itself if
@@ -173,7 +186,7 @@ After the finale: FPO board view (PS 6.4), crop-insurance claim helper (72-hour 
 ## 9. Rules for working in this repo
 
 - Never commit `.env`, keys, or anything from `data/` except `data/manifest.json`. Never print keys.
-- Commit on `f17-completed-work` (or a branch from it) with clear messages; push only when the owner agrees.
+- Commit on `android-flutter-pilot` (or a branch from it) with clear messages; push only when the owner agrees.
 - Every new number needs a source (`config/assumptions.yaml` with URL + status) or a report file.
 - Record a design change as a new row in `docs/DECISIONS.md`; add a dated entry to `docs/PROGRESS.md`.
 - Run §5 before every commit. A change that is visible in the app is not done until it is checked in the browser
