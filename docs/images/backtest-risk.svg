@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="760" height="286" role="img" aria-labelledby="t d">
+  <title id="t">Tomato backtest: price-board app versus Maaru-Mitra</title>
+  <desc id="d">Simulated decisions on real Agmarknet prices, 2023 to mid-2025, 60 villages near Kolar and Chikkaballapur, transport at 2015-16 rates. Decisions that lost more than 50 rupees per quintal against selling at home: price-board app 25.6 percent, Maaru-Mitra 2.6 percent. Trips to a mandi that did not trade that day: price-board app 8,365, Maaru-Mitra 681.</desc>
+  <style>
+    .surface { fill: #ffffff; }
+    .ink { fill: #191919; }
+    .ink2 { fill: #666666; }
+    .accent { fill: #257de0; }
+    .muted { fill: #c2c2c2; }
+    .axis { stroke: #c2c2c2; stroke-width: 1; }
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .h1 { font-size: 17px; font-weight: 600; }
+    .h2 { font-size: 14px; font-weight: 600; }
+    .small { font-size: 12.5px; }
+    .label { font-size: 13px; }
+    .value { font-size: 14px; font-weight: 600; }
+    @media (prefers-color-scheme: dark) {
+      .surface { fill: #191919; }
+      .ink { fill: #efefef; }
+      .ink2 { fill: #9c9c9c; }
+      .accent { fill: #338ced; }
+      .muted { fill: #5c5c5c; }
+      .axis { stroke: #474747; }
+    }
+  </style>
+  <rect class="surface" x="0" y="0" width="760" height="286" rx="8"/>
+
+  <text class="ink h1" x="24" y="34">Same farmers, same days, real prices: who ends up worse off?</text>
+  <text class="ink2 small" x="24" y="56">Tomato, 60 villages near Kolar and Chikkaballapur, decisions 2023 to mid-2025, transport at 2015-16 rates</text>
+
+  <!-- Panel A: bad outcomes -->
+  <text class="ink h2" x="24" y="96">Decisions that lost over ₹50 a quintal</text>
+  <text class="ink2 small" x="24" y="114">compared with selling at the home mandi</text>
+  <line class="axis" x1="24" y1="128" x2="24" y2="232"/>
+  <text class="ink2 label" x="32" y="144">Price-board app</text>
+  <path class="muted" d="M24,151 h246 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-246 z"/>
+  <text class="ink value" x="282" y="167">25.6%</text>
+  <text class="ink2 label" x="32" y="198">Maaru-Mitra</text>
+  <path class="accent" d="M24,205 h21.4 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-21.4 z"/>
+  <text class="ink value" x="57" y="221">2.6%</text>
+
+  <!-- Panel B: failed trips -->
+  <text class="ink h2" x="400" y="96">Trips to a mandi that did not trade</text>
+  <text class="ink2 small" x="400" y="114">round trip paid, tomatoes sold at home later</text>
+  <line class="axis" x1="400" y1="128" x2="400" y2="232"/>
+  <text class="ink2 label" x="408" y="144">Price-board app</text>
+  <path class="muted" d="M400,151 h246 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-246 z"/>
+  <text class="ink value" x="658" y="167">8,365</text>
+  <text class="ink2 label" x="408" y="198">Maaru-Mitra</text>
+  <path class="accent" d="M400,205 h16.4 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-16.4 z"/>
+  <text class="ink value" x="428" y="221">681</text>
+
+  <text class="ink2 small" x="24" y="266">Simulated decisions on real Agmarknet prices, not field results. Run 20261114T040531Z_tomato_mm, transport ×1.</text>
+</svg>

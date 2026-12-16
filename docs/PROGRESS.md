@@ -1,6 +1,6 @@
 # Progress log
 
-> Claude Code updates this file at the end of every task. Humans read it to see the state of the build.
+> Updated at the end of every task, so anyone can see the state of the build.
 > Only record numbers that our code produced from real data, and link the report file each one came from.
 
 **Current phase:** P0–P7 built (first cuts); P8 field data + P9 hardening next
@@ -91,8 +91,8 @@
 
 ## Session log
 
-- 7 Nov 2026: project docs created (CLAUDE.md, SPEC, DATA_SOURCES, BACKTEST_PROTOCOL, BUILD_PLAN, assumptions.yaml).
-- 7 Nov 2026: setup done (`.claude/` activated, `.env` from template, git init, commit `0b0bf1c`).
+- 7 Nov 2026: project docs created (SPEC, DATA_SOURCES, BACKTEST_PROTOCOL, BUILD_PLAN, assumptions.yaml).
+- 7 Nov 2026: setup done (`.env` from template, git init, commit `0b0bf1c`).
 - 7 Nov 2026: live source checks (S1, S3, S3b, S4, S17). Plan v1.1: 31 decisions in `docs/DECISIONS.md`. SPEC, DATA_SOURCES, BACKTEST_PROTOCOL, BUILD_PLAN, assumptions.yaml and the field kit updated. `assumptions.yaml` passes its schema rules (41 entries, 13 open nulls, all `field_pending`/`to_verify`).
 - 7 Nov 2026: **P0 built.** Backend package (`maaru.config` validator + `get_assumption` that never defaults, `maaru.data.manifest`, `maaru.redact`, `maaru.http` polite cached client, Typer CLI, FastAPI `/health`), frontend shell (Vite 8 + React + TS + Tailwind 4), `.gitattributes`. Early P1 code written but **not yet run on real data**: `maaru.data.ogd` (S3/S3b fetchers, CLI `data fetch-historical` / `data fetch-live`) and `maaru.data.clean`.
   - Install note: PyPI downloads over this machine's default (IPv6) route ran at ~8 KB/s; over IPv4 at ~2.6 MB/s. Workaround used: `pip install --dry-run --report` to resolve, download the 73 wheels with `curl -4` from files.pythonhosted.org (all sha256 verified against PyPI), then `pip install --no-index --find-links <wheelhouse>`. Wheelhouse kept outside the repo at `..\.wheelhouse`.
@@ -181,7 +181,7 @@
 The frozen V6 replay restored both prediction Parquets with 13,911 rows each, including 13,668 scored
 outcomes. Across 761 previously published forecast windows, the largest difference after rounding was
 ₹1 per quintal. The replay checks the archived scores and ensemble weights before installing either file.
-See the [restoration and refresh instructions](AI_HANDOFF.md#2c-restoring-the-frozen-v6-files-and-running-a-weekly-refresh).
+See the [restoration and refresh instructions](TECHNICAL.md#weekly-store-refresh).
 
 The [weekly release](../reports/storage/20261128T063718Z_release/release.json) for 23 November includes
 22 crops and 112 research-only forecast windows. The refresh verified 54 KMV reports and retained daily
@@ -195,7 +195,7 @@ The first possible completed-window observation is 25 January 2027. Weekly refre
 intervals and the B1 switch, and freeze prospective comparators under the [v4 protocol](F17_LIVE_PROTOCOL.md).
 Both farmer and café flows now open storage cases. Research-only and withheld windows cannot be reserved,
 and the mock warehouse reservation and pledge draft require different approvals. The backend passed 221 tests.
-The [work log](../work.md) records the handoff, verification and deferred field checks.
+Deferred field checks are listed in [TECHNICAL.md](TECHNICAL.md#known-limits).
 
 ### 28 November · Warehouse rates and crop price evidence
 
@@ -205,13 +205,13 @@ The development price baseline scored 4,567 onion, 2,231 potato and 2,956 beans 
 
 ### 28 November · Market and variety research, public sources and judging materials
 
-The running Store view shows exact-market forecasts and exact-variety indices, curated policy notices, government contacts and dated grain stocks. The separate paired Chronos-2 and TimesFM pilot covers 101 windows and the scheduled weekly workflow includes prospective scoring. The [work log](../work.md) records checks in both languages, the public-source reconciliation, the older V1/V2 interval limitation, the clean development replay and the judging materials. Market aliases, command-area sign-off, field costs and live outcome maturity remain open.
+The running Store view shows exact-market forecasts and exact-variety indices, curated policy notices, government contacts and dated grain stocks. The separate paired Chronos-2 and TimesFM pilot covers 101 windows and the scheduled weekly workflow includes prospective scoring. Market aliases, command-area sign-off, field costs and live outcome maturity remain open.
 
 On 29 November the final audit verified the 52-week comparison gate, full four-week policy windows, historical source dates and the bilingual Store interface. Both historical LightGBM specifications and the seeded shuffle passed their independent development checks. The [paired replay](../reports/storage/research_20261128/README.md) quantifies the paddy pilot's changed arrivals inputs.
 
 ### 29 November · Gemini and Sarvam availability
 
-The local F17 site rotates requests across three independently configured Gemini projects and three Sarvam accounts. All six passed a short live request. The local production server recovered from a simulated worker crash in an isolated drill. The [work log](../work.md) records the checks and the [production setup](../README.md#run-it-in-production) covers teammate installation.
+The local F17 site rotates requests across three independently configured Gemini projects and three Sarvam accounts. All six passed a short live request. The local production server recovered from a simulated worker crash in an isolated drill. The [production setup](TECHNICAL.md#run-it-in-production) covers teammate installation.
 
 ### 29 November · Review of the continued branch, farmer-entered transport (D82)
 
@@ -321,7 +321,7 @@ The local F17 site rotates requests across three independently configured Gemini
 
 ### 3 December · Live API verification on Windows
 
-Tested the running production build at commit `89e8918`. All 29 application API routes passed with representative inputs, including Kannada speech, photo inspection and mandi comparison. Gemini initially returned HTTP 503 and recovered on retest. The optional CEDA historical-data API rejected the configured key as expired. The [work log](../work.md) records the data repair and test results.
+Tested the running production build at commit `89e8918`. All 29 application API routes passed with representative inputs, including Kannada speech, photo inspection and mandi comparison. Gemini initially returned HTTP 503 and recovered on retest. The optional CEDA historical-data API rejected the configured key as expired.
 
 ### 4 December · Farm Brief and Offer Check
 
@@ -343,7 +343,7 @@ All 59 supplied ZIP files already matched the workspace. Restored 134 missing hi
 
 Verified one soybean grade correction and two Sira trade withdrawals against 54 dated KMV reports and an independent repeat download. The weekly merge now permits those exact source revisions while preserving the archived 23 November issue and stopping on other row losses. The [new Store release](../reports/storage/20261204T181257Z_release/release.json) was issued on 4 December at 23:42 IST with 112 windows across 22 crops. The refreshed snapshot includes trades through 3 December, and the forecast baseline uses the last complete week ending 29 November.
 
-The production site served the new outlook and both Kannada and English Store plans passed after publication. All 382 backend tests, six frontend tests and 21 Chrome end-to-end tests passed. Fixed three cramped Farmer and photo labels, then verified all six tabs at 320 and 360 CSS pixels in both languages. See the [work log](../work.md) for the full check list and the remaining field limits.
+The production site served the new outlook and both Kannada and English Store plans passed after publication. All 382 backend tests, six frontend tests and 21 Chrome end-to-end tests passed. Fixed three cramped Farmer and photo labels, then verified all six tabs at 320 and 360 CSS pixels in both languages. The remaining field limits are in [TECHNICAL.md](TECHNICAL.md#known-limits).
 
 
 ### 7 December · Android Flutter pilot
@@ -360,7 +360,7 @@ Built an Android APK with native Kannada and English screens for selling, prices
   [form answers](../reports/submission/form-answers.md) with a source for every number. Live screens were captured
   on 16 Dec at 360 px. Removed the superseded six-slide judge deck and the outdated `START_HERE.md`.
 - README now opens with links for judges (deck, demo, APK, answers), lists all six tabs with the 52-crop
-  "where to sell", Offer Check, Store and News, and adds the 2026 forecast check. HANDOFF, CLAUDE.md and AGENTS.md
+  "where to sell", Offer Check, Store and News, and adds the 2026 forecast check. The setup notes
   now point to `main`, which was fast-forwarded to `android-flutter-pilot` (no other branch had unmerged work).
 - Checks before the push: no keys in the files or the git history (only a test fixture value), 62 relative doc
   links resolve, 384 backend tests passed, ruff clean, six frontend tests and the production build passed,

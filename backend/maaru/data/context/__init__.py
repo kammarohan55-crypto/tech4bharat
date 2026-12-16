@@ -1,6 +1,6 @@
 """F17 context sources (reservoirs, rainfall, MSP, climate indices, production, events).
 
-Shared rules for every adapter here (CLAUDE.md golden rules 1, 4, 8, 9):
+Shared rules for every adapter here (project golden rules 1, 4, 8, 9):
 - endpoints come from config/sources.yaml, never from code;
 - every download goes through PoliteClient (generic User-Agent, rate limit, retries), is saved raw under
   data/raw/<source>/<date>/ and registered in data/manifest.json with its sha256;

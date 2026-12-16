@@ -161,8 +161,8 @@ proof · agentic architecture · six golden rules · stack and data · business 
 | 12.1% vs 14.1% at 3 months; 69% closer; 78% direction; ranges 7.5 in 10 | `reports/assessment/20261202_assessment.md` §1 |
 | 52 crops, 22-crop outlook, 112 windows | `docs/DECISIONS.md` D87; `reports/storage/20261204T181257Z_release/` |
 | Bangarpet ₹13,500 for 50 crates, ₹175 per crate Offer Check | Live app screens, 16 Dec 2026 (data.gov.in and Krishi Marata Vahini prices) |
-| 2.4 million KMV daily rows | `README.md`, `work.md` (2,439,283 rows through 3 Dec 2026) |
-| 384 backend tests, 21 browser tests | Test runs on 16 Dec 2026 and 4 Dec 2026 (`work.md`) |
+| 2.4 million KMV daily rows | [`docs/TECHNICAL.md`](../../docs/TECHNICAL.md#verification-record) (2,439,283 rows through 3 Dec 2026) |
+| 384 backend tests, 21 browser tests | Test runs on 16 Dec 2026 and 4 Dec 2026 ([`docs/TECHNICAL.md`](../../docs/TECHNICAL.md#verification-record)) |
 | 86.81 lakh holdings, 80% small or marginal | [NABARD State Focus Paper 2025-26, Karnataka](https://www.nabard.org/auth/writereaddata/tender/pub_2102250728421375.pdf); [Agriculture Census 2015-16](https://www.fao.org/fileadmin/templates/ess/ess_test_folder/World_Census_Agriculture/WCA_2020/WCA_2020_new_doc/IND_REP_ENG_2015_2016.pdf) |
 | 43.2% of Kolar farmers borrow from commission agents, >8% a month | [UAS Bangalore, Mysore J. Agric. Sci. 2019](https://www.uasbangalore.edu.in/images/2019-4th-Issue/13.pdf) |
 | SMS price information did not raise prices received | [Fafchamps & Minten, World Bank Economic Review 2012](https://web.stanford.edu/~fafchamp/rml.pdf) |

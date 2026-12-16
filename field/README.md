@@ -61,4 +61,4 @@ Field data replaces the stale and `field_pending` values in `config/assumptions.
 13. Would you pay a small fee only on the extra money earned? (`would_pay_success_fee_yn`)
 14. What do you pay for transport per crate (or per trip) at your distance? What commission and hamali are deducted?
 
-After each trip, tell Claude Code: *"New field data is in field/. Run P8."*
+After each trip, run phase P8 (validate the field files, update assumptions with sources, re-run the backtest).

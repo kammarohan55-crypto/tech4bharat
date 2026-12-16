@@ -35,7 +35,7 @@ On approval, this file is also saved as `maaru-mitra/docs/PLAN_F17_HOLD_OR_SELL.
 4. **Submission:** the 30 Nov online submission stays unchanged. All F17 work happens on branch `f17-hold-or-sell`, `main` stays at the submitted commit, and the branch is merged after 30 Nov and shown at the 27 Dec finale.
 5. **App placement:** a new 6th bottom-nav tab, ಸಂಗ್ರಹ / Store.
 
-**Non-negotiable project rules** (CLAUDE.md):
+**Non-negotiable project rules**:
 - Real data only (unknown = `null` + `field_pending`).
 - Stop and ask if data is blocked.
 - No look-ahead: point-in-time `available_at` on every input.

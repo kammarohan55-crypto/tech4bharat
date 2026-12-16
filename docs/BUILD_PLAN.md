@@ -68,7 +68,7 @@ Version 1.2 · 7 Nov 2026 (four crops and the live price board, D38–D41). Deci
 ## P0 · Scaffold, guardrails, doc fixes (8–9 Nov)
 
 **Tasks**
-- Create the repo layout from `CLAUDE.md`, `backend/pyproject.toml` on **Python 3.11** (deps: fastapi, uvicorn, pydantic, duckdb, pandas or polars, pyarrow, lightgbm, scikit-learn, httpx, pyyaml, langgraph, python-dotenv; dev: pytest, ruff). Venv: `py -3.11 -m venv backend/.venv`.
+- Create the repo layout, `backend/pyproject.toml` on **Python 3.11** (deps: fastapi, uvicorn, pydantic, duckdb, pandas or polars, pyarrow, lightgbm, scikit-learn, httpx, pyyaml, langgraph, python-dotenv; dev: pytest, ruff). Venv: `py -3.11 -m venv backend/.venv`.
 - `.gitattributes`: `* text=auto`, LF for `.py .md .yaml .yml .json .csv .ts .tsx` (D30).
 - `maaru.config`: load `.env` and `config/assumptions.yaml`. Validate with Pydantic:
   - every entry has a status and one of `value | values | bands | low/high`;
@@ -254,28 +254,3 @@ Version 1.2 · 7 Nov 2026 (four crops and the live price board, D38–D41). Deci
 - Onion ₹ headline, if it was cut on 19 Nov and costs have since arrived.
 - Demo mode on `data/snapshots/demo/` (GODL-licensed real subset + our model outputs): replay of a real glut day, scripted transport cancellation, recorded backup video.
 - Code freeze 21 Dec. Rehearse the 3-minute demo daily. Grand Finale 27 Dec.
-
----
-
-## Copy-paste prompts for Claude Code
-
-**Each phase:**
-```
-/next-phase
-```
-(or `/next-phase P3` to pick a specific phase)
-
-**When Claude says a download is blocked:** download the file yourself as instructed and put it where it says. Then:
-```
-I placed the files in data/raw/manual/<source>/. Register them in the manifest and continue P1.
-```
-
-**After field trips:**
-```
-New field data is in field/farmer_interviews.csv and field/transport_quotes.csv. Run P8: validate, update assumptions with sources, re-run the backtest with the field-calibrated central scenario, and update the evidence summary.
-```
-
-**Before every commit:**
-```
-/audit-data
-```
