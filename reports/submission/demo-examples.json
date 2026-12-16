@@ -1,0 +1,132 @@
+{
+  "recorded_on": "2026-12-16",
+  "scope": "Demo scenarios from app responses. Dated market reports, example inputs and research forecasts. No actual farmer sale or booking.",
+  "units": "INR. Market reports and storage prices are per quintal. The trader offer is per crate. Payouts and expenses are for the whole lot unless marked per_q.",
+  "market_comparison": {
+    "example_inputs": {
+      "crop": "Tomato",
+      "village": "Srinivaspur",
+      "quantity": 50,
+      "unit": "crates",
+      "extra_cost": 2500
+    },
+    "quantity_quintals": 7.5,
+    "fetched_at": "2026-12-16T13:21:14+00:00",
+    "kmv_fetched_at": "2026-12-16T14:19:01+00:00",
+    "nearest": "Srinivasapur",
+    "break_even_total": 5002,
+    "markets": [
+      {
+        "mandi": "Bangarpet",
+        "price_date": "2026-12-16",
+        "road_km": 43.76,
+        "modal_price": 1800,
+        "source": "S21",
+        "gross_total": 13500,
+        "in_hand_total": 11000
+      },
+      {
+        "mandi": "Kolar",
+        "price_date": "2026-12-15",
+        "road_km": 25.99,
+        "modal_price": 1330,
+        "source": "S21",
+        "gross_total": 9975,
+        "in_hand_total": 7475
+      },
+      {
+        "mandi": "Srinivasapur",
+        "price_date": "2026-12-16",
+        "road_km": 0,
+        "modal_price": 1133,
+        "source": "S21",
+        "gross_total": 8498,
+        "in_hand_total": 5998
+      },
+      {
+        "mandi": "Chintamani",
+        "price_date": "2026-12-16",
+        "road_km": 19.62,
+        "modal_price": 1133,
+        "source": "S21",
+        "gross_total": 8498,
+        "in_hand_total": 5998
+      },
+      {
+        "mandi": "Mulabagilu",
+        "price_date": "2026-12-15",
+        "road_km": 31.51,
+        "modal_price": 900,
+        "source": "S21",
+        "gross_total": 6750,
+        "in_hand_total": 4250
+      }
+    ]
+  },
+  "offer_check": {
+    "example_inputs": {
+      "crates": 50,
+      "kg_per_crate": 15,
+      "trader_price_per_crate": 120,
+      "trader_deductions": 0,
+      "mandi_cost": 2500
+    },
+    "reference": {
+      "market": "Bangarpet APMC",
+      "variety": "Tomato",
+      "grade": "Local",
+      "date": "2026-12-15",
+      "price_per_quintal": 1500,
+      "source": "S3b",
+      "source_url": "https://data.gov.in/resource/variety-wise-daily-market-prices-data-commodity"
+    },
+    "result": {
+      "mandi_gross": 11250,
+      "trader_net": 6000,
+      "mandi_net": 8750,
+      "difference": 2750,
+      "break_even_price": 175,
+      "break_even_unit": "crate"
+    }
+  },
+  "storage": {
+    "example_inputs": {
+      "crop": "paddy",
+      "quantity_q": 10,
+      "trip_per_q": 50
+    },
+    "price_per_q": 3213,
+    "price_source": "karnataka_index",
+    "base_week": "2026-11-23",
+    "issued_at": "2026-12-04T18:12:57+00:00",
+    "rates": {
+      "rent": {
+        "inr_per_quintal_month": 19.18,
+        "warehouse": "Tumkur",
+        "inr_per_bag_month": 9.59,
+        "source": "https://cewacor.nic.in/Docs/REVISEDstorageTARIFFFY2627.pdf",
+        "valid_through": "2027-03-31"
+      },
+      "interest": {
+        "pct_per_year": 4,
+        "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2131989",
+        "choice": "kcc_on_time"
+      }
+    },
+    "sell_now_total": 32130,
+    "march": {
+      "month_en": "March",
+      "window_start": "2027-03-01",
+      "h": 3,
+      "research": true,
+      "price_typical": 3209,
+      "stored_total_typical": 30693,
+      "interest_total": 321,
+      "gain_total_typical": -1437
+    },
+    "excluded": [
+      "loss",
+      "sale_costs"
+    ]
+  }
+}

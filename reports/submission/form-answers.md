@@ -31,32 +31,27 @@ Android app. A farmer simply says, "I have 50 crates of tomato in Srinivaspur", 
 - shows whether storing a crop such as paddy, ragi or tur is likely to pay, with an honest error range;
 - reads out the official IMD farm advisory and the village weather in Kannada.
 
-Every number comes from official government data, the AI never does the money maths, and nothing that involves
-money or personal data happens without the farmer's approval.
+The farmer confirms the details. Code calculates the payouts using dated sources and the farmer’s own costs.
 
 **Short version:** Maaru-Mitra (ಮಾರು ಮಿತ್ರ) is a Kannada voice agent for small Karnataka farmers. The farmer says
 what they want to sell and where they are. The agent compares today's official prices at nearby mandis, shows the
 money left in hand after transport, checks whether a trader's offer is fair, and says whether storing the crop is
-likely to pay. All numbers come from government data, the AI never does the money maths, and the farmer approves
-every step.
+likely to pay. Code calculates payouts from published data and farmer inputs. The farmer makes the final decision.
 
 ## Describe your proposed solution and what makes it innovative
 
 **The solution: one Kannada conversation, five tools.**
 1. **Where to sell today:** live prices from two official sources (Agmarknet via data.gov.in, and Karnataka's
    Krishi Marata Vahini) for 52 crops. For each nearby mandi it shows road distance, published mini-truck hire,
-   money in hand for the farmer's own quantity, the break-even trip cost and the mandi's official phone number.
+   money in hand for the farmer's own quantity, the break-even trip cost and the mandi's official phone number where available.
 2. **Offer Check:** the farmer speaks the trader's offer. The app compares take-home amounts and states the
-   minimum price to ask for. In a live example, a trader offered ₹120 a crate; using Bangarpet mandi's published
-   price the app answered "Ask for at least ₹175 per crate".
+   minimum price to ask for. In the [demo example](demo-evidence.md#what-to-ask-the-trader), a ₹120 offer falls short of the ₹175 per crate needed to match the estimated mandi payout.
 3. **Store or sell:** a weekly 1–6 month price outlook for 22 storable crops, with likely ranges and measured
    accuracy. It also works out sell-now vs store using official CWC warehouse rent and KCC and e-NWR loan rates.
 4. **Farm Brief:** the daily IMD Karnataka agromet bulletin, village weather and crop news, read aloud.
 5. **Photo check:** produce condition and keep-or-sell advice from one photo.
 
-A LangGraph agent links these into a plan (transport, warehouse, pledge loan, e-NAM listing) and pauses for the
-farmer's approval before any step that involves money or data. Partner bookings are clearly labelled MOCK until
-real partner APIs are available.
+A separate [LangGraph demonstration](../../backend/maaru/agent/graph.py) asks for approval before simulating a transport booking, a warehouse reservation or a pledge loan draft. The [e-NAM mock](../../backend/maaru/integrations/mocks.py) is separate from this flow. All partner actions are **MOCK**. The farmer screens do not execute transactions.
 
 **What makes it innovative:**
 - **Money in hand, not just the highest price.** We replayed real Kolar and Chikkaballapur tomato prices from
@@ -69,13 +64,12 @@ real partner APIs are available.
 - **Safe AI.** Gemini and Sarvam only understand speech and phrase answers. Every rupee figure is computed by code
   from cited data and can be reproduced.
 - **Built for low literacy:** Kannada voice in, Kannada read-back out, large touch targets, consent before voice or
-  photos, and an assisted mode for JanAI Café operators.
+  photos, and a proposed assisted service through JanAI Cafés.
 
 **Short version:** It optimises money in hand, not the highest price. On real 2023–25 tomato prices, chasing the
 best price lost money in 25.6% of decisions; Maaru-Mitra's rule cut that to 2.6% and averaged ₹152 per quintal
 more than selling at home. Forecasts were tested once on unseen 2026 prices (12.1% vs 14.1% error at 3 months),
-and the app shows that accuracy. AI handles only Kannada speech and wording; code computes every rupee; the agent
-acts only after the farmer approves.
+and the app shows that accuracy. AI interprets speech, text and photos. Code computes each payout. The farmer decides what to do.
 
 ## What tech stacks, tools and dataset did you use?
 
@@ -144,12 +138,13 @@ RSKs), FPO subscriptions, and referral fees paid by warehouses, banks (e-NWR and
 plus an optional success fee charged only on measured gain. It creates JanAI Café sell-advisor jobs. Karnataka has
 86.81 lakh farm holdings (80% small or marginal), and Agmarknet is national, so it extends to every state.
 
-## Upload your Project Presentation (PPT/PDF)
+## Demo video and presentation
 
-Upload **`Maaru-Mitra_Tech4Bharat2026_PS6-1.pdf`** (13 slides, 0.7 MB, all fonts embedded so the Kannada text
-shows correctly on any computer). The editable PowerPoint is `Maaru-Mitra_Tech4Bharat2026_PS6-1.pptx` (speaker notes
-on every slide). Slides: title · problem · solution · live screens · design for farmers · backtest proof · forecast
-proof · agentic architecture · six golden rules · stack and data · business model · roadmap and jobs · close.
+[Download the five-minute demo](https://raw.githubusercontent.com/kammarohan55-crypto/tech4bharat/refs/heads/main/reports/submission/maaru-mitra-demo.mp4) · [Chapters and calculations](demo-evidence.md)
+
+[View the 13-slide PDF](Maaru-Mitra_Tech4Bharat2026_PS6-1.pdf) · [Download the editable PowerPoint with speaker notes](https://raw.githubusercontent.com/kammarohan55-crypto/tech4bharat/refs/heads/main/reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pptx)
+
+The PDF includes embedded fonts for Kannada. The deck covers the farmer’s decision, product screens, the historical simulation, forecast evaluation, architecture, business model and pilot plan.
 
 ---
 
@@ -160,7 +155,7 @@ proof · agentic architecture · six golden rules · stack and data · business 
 | 25.6% → 2.6% losing decisions, 8,365 → 681 failed trips, +₹152/q (95% CI ₹118–192), 40,411 decisions, 2023-01-01 to 2025-07-01 | `reports/backtest/20261114T040531Z_tomato_mm/summary.md`, `reports/submission/demo-evidence.md` |
 | 12.1% vs 14.1% at 3 months; 69% closer; 78% direction; ranges 7.5 in 10 | `reports/assessment/20261202_assessment.md` §1 |
 | 52 crops, 22-crop outlook, 112 windows | `docs/DECISIONS.md` D87; `reports/storage/20261204T181257Z_release/` |
-| Bangarpet ₹13,500 for 50 crates, ₹175 per crate Offer Check | Live app screens, 16 Dec 2026 (data.gov.in and Krishi Marata Vahini prices) |
+| Bangarpet ₹13,500 for 50 crates, ₹175 per crate Offer Check | [Dated app responses](demo-examples.json) and [calculations](demo-evidence.md#the-three-decisions) for 15 and 16 December 2026 |
 | 2.4 million KMV daily rows | [`docs/TECHNICAL.md`](../../docs/TECHNICAL.md#verification-record) (2,439,283 rows through 3 Dec 2026) |
 | 384 backend tests, 21 browser tests | Test runs on 16 Dec 2026 and 4 Dec 2026 ([`docs/TECHNICAL.md`](../../docs/TECHNICAL.md#verification-record)) |
 | 86.81 lakh holdings, 80% small or marginal | [NABARD State Focus Paper 2025-26, Karnataka](https://www.nabard.org/auth/writereaddata/tender/pub_2102250728421375.pdf); [Agriculture Census 2015-16](https://www.fao.org/fileadmin/templates/ess/ess_test_folder/World_Census_Agriculture/WCA_2020/WCA_2020_new_doc/IND_REP_ENG_2015_2016.pdf) |

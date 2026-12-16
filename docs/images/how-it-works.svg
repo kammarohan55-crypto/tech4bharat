@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1088" viewBox="0 0 1120 1088" role="img" aria-labelledby="title desc">
+<title id="title">How Maaru-Mitra compares a sale, an offer and a storage plan</title>
+<desc id="desc">Farmers speak or type in Kannada or English and confirm the details, or fill in a form. Python compares market reports, trader offers or storage costs. In the demo, the 16 December Bangarpet payout is ₹11,000. Offer Check uses 15 December for its ₹175 per crate break-even. Storing paddy could leave ₹1,437 less. The farmer decides. Partner actions are a separate backend simulation.</desc>
+<defs>
+  <linearGradient id="forest" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#092e25"/><stop offset=".7" stop-color="#0d4637"/><stop offset="1" stop-color="#155540"/></linearGradient>
+  <clipPath id="frame"><rect width="1120" height="1088" rx="26"/></clipPath>
+</defs>
+<style>
+  text {font-family: "Segoe UI", Arial, sans-serif; fill: #18362e}
+  .h {font-weight:700; font-size:27px}
+  .tag {font-weight:700; font-size:17px; letter-spacing:1.6px}
+  .p {font-size:22px; fill:#334f49}
+  .fine {font-size:16px; letter-spacing:.75px; font-weight:700}
+  .amount {font-size:43px; font-weight:700; letter-spacing:-1.3px}
+</style>
+<g clip-path="url(#frame)">
+<rect x="0" y="0" width="1120" height="1088" rx="0" fill="#f2f6ee" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1120" height="224" rx="0" fill="url(#forest)" stroke="none" stroke-width="1.5"/>
+<path d="M610 -38 C930 -110 820 -60 1170 5" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -104 820 -49 1170 13" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -98 820 -38 1170 21" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -92 820 -27 1170 29" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -86 820 -16 1170 37" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -80 820 -5 1170 45" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -74 820 6 1170 53" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -68 820 17 1170 61" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -62 820 28 1170 69" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -56 820 39 1170 77" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -50 820 50 1170 85" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -44 820 61 1170 93" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -38 820 72 1170 101" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -32 820 83 1170 109" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -26 820 94 1170 117" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<path d="M610 -38 C930 -20 820 105 1170 125" fill="none" stroke="#c3e8a6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".1"/>
+<!-- Input and confirmation -->
+<path d="M237 51h280" fill="none" stroke="#77aa8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 -9L0 -2 7 -9" stroke="#ccef9b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(514 51) rotate(-90)" fill="none"/>
+<circle cx="194" cy="51" r="32" fill="#245746"/>
+<g transform="translate(175.5 32.5) scale(0.7708333333333334)" fill="none" stroke="#ccef9b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="4" width="16" height="27" rx="8"/><path d="M9 21v2a15 15 0 0 0 30 0v-2M24 38v6m-7 0h14"/></g>
+<text x="194" y="118" text-anchor="middle" class="h" style="fill:#fff9e9">Speak or type</text>
+<text x="194" y="154" text-anchor="middle" class="p" style="fill:#e0efe3">Kannada or English,</text>
+<text x="194" y="182" text-anchor="middle" class="p" style="fill:#e0efe3">with consent.</text>
+<path d="M603 51h280" fill="none" stroke="#77aa8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 -9L0 -2 7 -9" stroke="#ccef9b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(880 51) rotate(-90)" fill="none"/>
+<circle cx="560" cy="51" r="32" fill="#245746"/>
+<g transform="translate(541.5 32.5) scale(0.7708333333333334)" fill="none" stroke="#ccef9b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 20v8m7-16v24m7-31v38m7-28v18m7-23v28m7-20v12m7-9v6"/></g>
+<text x="560" y="118" text-anchor="middle" class="h" style="fill:#fff9e9">Extract the details</text>
+<text x="560" y="154" text-anchor="middle" class="p" style="fill:#e0efe3">Sarvam transcribes speech.</text>
+<text x="560" y="182" text-anchor="middle" class="p" style="fill:#e0efe3">Gemini fills the fields.</text>
+<circle cx="926" cy="51" r="32" fill="#245746"/>
+<g transform="translate(907.5 32.5) scale(0.7708333333333334)" fill="none" stroke="#ccef9b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path d="M35 7h5v36H8V7h5m3 18 6 6 11-12"/><rect x="16" y="3" width="16" height="9" rx="3"/></g>
+<text x="926" y="118" text-anchor="middle" class="h" style="fill:#fff9e9">Check the read-back</text>
+<text x="926" y="154" text-anchor="middle" class="p" style="fill:#e0efe3">Correct or confirm the details</text>
+<text x="926" y="182" text-anchor="middle" class="p" style="fill:#e0efe3">or use a form directly.</text>
+<path d="M560 224v29" fill="none" stroke="#4b8266" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 -9L0 -2 7 -9" stroke="#4b8266" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(560 255) rotate(0)" fill="none"/>
+<rect x="209" y="262" width="702" height="66" rx="33" fill="#e0eddb" stroke="#bad2bc" stroke-width="1.5"/>
+<g transform="translate(278 278) scale(0.7083333333333334)" fill="none" stroke="#1b5941" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="8" width="32" height="32" rx="5"/><path d="m16 9 0-6m8 6V3m8 6V3M16 39v6m8-6v6m8-6v6M8 16H2m6 8H2m6 8H2m38-16h6m-6 8h6m-6 8h6M20 18l-6 6 6 6m8-12 6 6-6 6"/></g>
+<text x="585" y="303" text-anchor="middle" class="p" style="fill:#194e3a" font-weight="650">FastAPI routes the request to the right calculation</text>
+<!-- Each lane is a separate tool with its own demo inputs. -->
+<path d="M560 328v15H212q-18 0-18 18v10" fill="none" stroke="#82a88a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 -9L0 -2 7 -9" stroke="#11654d" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(194 374) rotate(0)" fill="none"/>
+<g transform="translate(23 382)">
+<rect x="0" y="0" width="342" height="433" rx="19" fill="#fff" stroke="#c8dacf" stroke-width="1.5"/>
+<circle cx="45" cy="48" r="25" fill="#ddf2e5"/>
+<g transform="translate(29 32) scale(0.6666666666666666)" fill="none" stroke="#11654d" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 21v21h34V21M4 16l5-10h30l5 10v2a5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0 5 5 0 0 1-10 0zm10 0 2-10m8 0v10m10 0L32 6M14 41V28h9v13m6-12h6v5h-6z"/></g>
+<text x="84" y="54" text-anchor="start" class="tag" style="fill:#11654d">MANDI PRICES</text>
+<text x="23" y="112" text-anchor="start" class="h">Where to sell?</text>
+<text x="23" y="151" text-anchor="start" class="p">Compare recent reports</text>
+<text x="23" y="179" text-anchor="start" class="p">from Agmarknet and</text>
+<text x="23" y="207" text-anchor="start" class="p">Krishi Marata Vahini.</text>
+<text x="23" y="245" text-anchor="start" class="p">Check road distance and</text>
+<text x="23" y="273" text-anchor="start" class="p">subtract entered costs.</text>
+<path d="M23 294H318" fill="none" stroke="#d6e1d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="23" y="345" text-anchor="start" class="amount" style="fill:#11654d">₹11,000</text>
+<text x="23" y="379" text-anchor="start" class="p" style="fill:#203f34">after costs in Bangarpet</text>
+<text x="23" y="411" text-anchor="start" class="fine" style="fill:#11654d">TOMATO  /  16 DEC 2026</text>
+</g>
+<path d="M194 816v12q0 15 18 15h348" fill="none" stroke="#82a88a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 328v43" fill="none" stroke="#82a88a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 -9L0 -2 7 -9" stroke="#9c452a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(560 374) rotate(0)" fill="none"/>
+<g transform="translate(389 382)">
+<rect x="0" y="0" width="342" height="433" rx="19" fill="#fff" stroke="#c8dacf" stroke-width="1.5"/>
+<circle cx="45" cy="48" r="25" fill="#fae5d8"/>
+<g transform="translate(29 32) scale(0.6666666666666666)" fill="none" stroke="#9c452a" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path d="M24 6v36M14 42h20M7 13l17-3 17-3M10 13 3 29h14zm28-5-7 16h14zM3 29q6 11 14 0m14-5q7 11 14 0"/><circle cx="24" cy="10" r="3" fill="white"/></g>
+<text x="84" y="54" text-anchor="start" class="tag" style="fill:#9c452a">OFFER CHECK</text>
+<text x="23" y="112" text-anchor="start" class="h">What to ask?</text>
+<text x="23" y="151" text-anchor="start" class="p">Match the trader’s offer</text>
+<text x="23" y="179" text-anchor="start" class="p">to a completed day’s</text>
+<text x="23" y="207" text-anchor="start" class="p">price for the same grade.</text>
+<text x="23" y="245" text-anchor="start" class="p">Compare both payouts</text>
+<text x="23" y="273" text-anchor="start" class="p">after fees and deductions.</text>
+<path d="M23 294H318" fill="none" stroke="#d6e1d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="23" y="345" text-anchor="start" class="amount" style="fill:#9c452a">₹175</text>
+<text x="23" y="379" text-anchor="start" class="p" style="fill:#203f34">per crate to break even</text>
+<text x="23" y="411" text-anchor="start" class="fine" style="fill:#9c452a">TOMATO  /  15 DEC 2026</text>
+</g>
+<path d="M560 816v52" fill="none" stroke="#82a88a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M560 328v15h348q18 0 18 18v10" fill="none" stroke="#82a88a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 -9L0 -2 7 -9" stroke="#435599" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(926 374) rotate(0)" fill="none"/>
+<g transform="translate(755 382)">
+<rect x="0" y="0" width="342" height="433" rx="19" fill="#fff" stroke="#c8dacf" stroke-width="1.5"/>
+<circle cx="45" cy="48" r="25" fill="#e4eafb"/>
+<g transform="translate(29 32) scale(0.6666666666666666)" fill="none" stroke="#435599" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 42V17L24 5l20 12v25H4zm9-1V21h22v20m-22-13h22m-22 7h22M21 14h6"/></g>
+<text x="84" y="54" text-anchor="start" class="tag" style="fill:#435599">STORAGE PLAN</text>
+<text x="23" y="112" text-anchor="start" class="h">Is waiting worth it?</text>
+<text x="23" y="151" text-anchor="start" class="p">Use a monthly forecast</text>
+<text x="23" y="179" text-anchor="start" class="p">range and compare it</text>
+<text x="23" y="207" text-anchor="start" class="p">with the reference price.</text>
+<text x="23" y="245" text-anchor="start" class="p">Deduct rent, interest</text>
+<text x="23" y="273" text-anchor="start" class="p">and transport costs.</text>
+<path d="M23 294H318" fill="none" stroke="#d6e1d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="23" y="345" text-anchor="start" class="amount" style="fill:#435599">₹1,437</text>
+<text x="23" y="379" text-anchor="start" class="p" style="fill:#203f34">less if stored until March</text>
+<text x="23" y="411" text-anchor="start" class="fine" style="fill:#435599">PADDY  /  RESEARCH ESTIMATE</text>
+</g>
+<path d="M926 816v12q0 15-18 15H560" fill="none" stroke="#82a88a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7 -9L0 -2 7 -9" stroke="#4b8266" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(560 869) rotate(0)" fill="none"/>
+<!-- The client does not execute partner transactions. -->
+<rect x="23" y="875" width="1074" height="101" rx="20" fill="url(#forest)" stroke="none" stroke-width="1.5"/>
+<g transform="translate(68.5 898.5) scale(1.1041666666666667)" fill="none" stroke="#ccef9b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><circle cx="19" cy="14" r="9"/><path d="M3 42v-3a13 13 0 0 1 13-13h5q4 0 7 2m0 8 5 5 12-14"/></g>
+<text x="151" y="919" text-anchor="start" class="h" style="fill:#fff9e9">The farmer decides</text>
+<text x="151" y="951" text-anchor="start" class="p" style="fill:#e6f4e5">Check the source, call a market office or save a storage plan on the phone.</text>
+<rect x="23" y="994" width="1074" height="69" rx="17" fill="#fff4e1" stroke="#e7d3b3" stroke-width="1.5"/>
+<rect x="50" y="1010" width="99" height="37" rx="9" fill="#8b4a27" stroke="none" stroke-width="1.5"/>
+<text x="100" y="1035" text-anchor="middle" class="tag" style="fill:#fff9ee">MOCK</text>
+<text x="174" y="1036" text-anchor="start" class="p" style="fill:#674226">A separate LangGraph demo asks for approval and simulates the booking.</text>
+</g>
+<rect x="1" y="1" width="1118" height="1086" rx="26" fill="none" stroke="#244737" stroke-width="1"/>
+</svg>

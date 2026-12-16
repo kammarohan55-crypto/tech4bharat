@@ -1,5 +1,9 @@
 # Progress log
 
+### 16 December 2026 · Submission guide and product film
+
+The [README](../README.md) links to the [five-minute demonstration](../reports/submission/maaru-mitra-demo.mp4), [PDF](../reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pdf) and [editable PowerPoint](../reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pptx). The diagram follows three decisions from the film, with a separate phone layout and a labelled mock booking flow. The [demo guide](../reports/submission/demo-evidence.md) records the market dates, example costs and storage forecast limits. The [November demonstration](../reports/submission/demo-evidence-2026-11-28.md) remains available for its original evidence.
+
 > Updated at the end of every task, so anyone can see the state of the build.
 > Only record numbers that our code produced from real data, and link the report file each one came from.
 

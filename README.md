@@ -1,186 +1,140 @@
 <div align="center">
 
-# ಮಾರು ಮಿತ್ರ · Maaru-Mitra
+# Maaru-Mitra ಮಾರು&nbsp;ಮಿತ್ರ
 
-### A Kannada voice assistant that tells a small farmer **where and when to sell**, using real mandi prices
+**Where should I sell, what should I ask for, and can I afford to wait?**
 
-Tech4Bharat 2026 · Theme 6 Agriculture & Food Processing · **PS 6.1 "Farmers sell at the wrong time, place and price"** · Agentic AI
+A voice assistant for Karnataka’s farmers, in Kannada and English
 
-**[Demo video (3 min)](reports/submission/maaru-mitra-demo.mp4)** ·
-**[Presentation (PDF, 13 slides)](reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pdf)** ·
-**[Android app (APK)](mobile/distribution/maaru-mitra-pilot.apk)** ([install notes](flutter.md)) ·
-**[Submission answers](reports/submission/form-answers.md)**
+**[▶&nbsp;Demo video (5 min)](https://raw.githubusercontent.com/kammarohan55-crypto/tech4bharat/refs/heads/main/reports/submission/maaru-mitra-demo.mp4)** ·
+**[PDF](reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pdf)** ·
+**[PPTX](https://raw.githubusercontent.com/kammarohan55-crypto/tech4bharat/refs/heads/main/reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pptx)**
+
+<a href="https://raw.githubusercontent.com/kammarohan55-crypto/tech4bharat/refs/heads/main/reports/submission/maaru-mitra-demo.mp4"><img src="docs/images/demo-cover.jpg" width="880" alt="Download the five-minute Maaru-Mitra demo. Two phones show the Kannada voice screen and a comparison of nearby tomato markets."></a>
+
+**Tech4Bharat 2026** · Agriculture &amp; Food Processing · **PS 6.1** · Agentic AI
+
+[Film chapters and sources](reports/submission/demo-evidence.md) · [Android pilot](flutter.md) · [Submission answers](reports/submission/form-answers.md) · [Technical guide](docs/TECHNICAL.md)
 
 </div>
 
----
-
 ## The problem
 
-A small farmer in Kolar has 50 crates of tomatoes and one day to sell them. A trader at the farm gate makes an
-offer. Is it fair? Would a mandi farther away pay more after the truck? Will the price be better next month?
+In the demo, a grower in Srinivaspur has **50 crates of tomatoes**. A trader offers ₹120 a crate at the farm. A distant mandi lists a better price, but the grower has to hire a truck, pay market fees and decide when the family will need cash.
 
-Price apps show a list of prices, but research found that price information alone did not raise the prices
-farmers received ([Fafchamps & Minten, 2012](https://web.stanford.edu/~fafchamp/rml.pdf)). Our own replay of real
-tomato prices shows why: chasing yesterday's best price **did worse than simply selling at home in 1 of every 4
-decisions**.
-
-## What Maaru-Mitra does
-
-The farmer speaks in Kannada. The app answers with the **money left in hand**, not just the highest price:
-
-| | |
-|---|---|
-| **Where to sell today** | Today's official prices at nearby mandis for **52 crops** from two government sources (Agmarknet and Karnataka's Krishi Marata Vahini), road distance, the money for the farmer's own quantity (minus their own costs), truck hire, the break-even trip cost and the mandi's official phone number |
-| **Offer Check** | The farmer says the trader's offer; the app compares take-home amounts and says the minimum price to ask for |
-| **Store or sell** | A weekly 1–6 month price outlook for **22 storable crops**, with its measured accuracy, and a store-or-sell calculator using official warehouse rent and loan rates |
-| **Farm Brief** | The daily IMD Karnataka agromet bulletin, village weather and crop news, read aloud in Kannada |
-| **Photo check** | One photo of the produce → condition and keep-or-sell advice; tomatoes also get days until fully ripe |
-
-<table>
-<tr>
-<td align="center" width="33%"><img src="docs/images/app-home_kn.jpg" width="220" alt="Home screen in Kannada with a large microphone button and a consent checkbox"><br><sub><b>Speak in Kannada</b>, consent first</sub></td>
-<td align="center" width="33%"><img src="docs/images/app-sell_en.jpg" width="220" alt="Where to sell results: Bangarpet best today with 13,500 rupees for 50 crates, Kolar with the APMC office phone number"><br><sub><b>Where to sell</b>: money for 50 crates at each mandi</sub></td>
-<td align="center" width="33%"><img src="docs/images/app-offer_en.jpg" width="220" alt="Offer Check comparing a trader's offer with the mandi take-home"><br><sub><b>Offer Check</b>: is the trader's price fair?</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/images/app-store_en.jpg" width="220" alt="Store tab: paddy price outlook chart with likely range and MSP line"><br><sub><b>Store or sell</b>: outlook with its likely range</sub></td>
-<td align="center"><img src="docs/images/app-prices_en.jpg" width="220" alt="Prices tab comparing two official price sources by mandi"><br><sub><b>Prices</b> from two official sources</sub></td>
-<td align="center"><img src="docs/images/app-news_kn.jpg" width="220" alt="Farm Brief in Kannada with the IMD agromet bulletin and weather"><br><sub><b>Farm Brief</b>, read aloud in Kannada</sub></td>
-</tr>
-</table>
-
-The same screens run as a website (phone and desktop) and as a Kannada-first Android app.
-
-## Results, measured on real data
-
-<table>
-<tr>
-<td align="center" width="25%"><h3>25.6%&nbsp;→&nbsp;2.6%</h3><sub>tomato decisions that lost over ₹50 a quintal against selling at home (price-board app → Maaru-Mitra)</sub></td>
-<td align="center" width="25%"><h3>8,365&nbsp;→&nbsp;681</h3><sub>wasted trips to a mandi that did not trade that day</sub></td>
-<td align="center" width="25%"><h3>+₹152</h3><sub>a quintal: average gain over selling at home (95% CI ₹118–192)</sub></td>
-<td align="center" width="25%"><h3>12.1%&nbsp;vs&nbsp;14.1%</h3><sub>3-month price outlook error on unseen 2026 prices, against "price stays the same"</sub></td>
-</tr>
-<tr>
-<td align="center"><h3>52 crops</h3><sub>in "where to sell", from two official price sources</sub></td>
-<td align="center"><h3>2.4 million</h3><sub>daily Karnataka market rows (2002–2026) behind the store outlook</sub></td>
-<td align="center"><h3>89.8%</h3><sub>tomato ripeness accuracy on 1,996 hand-labelled tomatoes (on the 98% it answers)</sub></td>
-<td align="center"><h3>384 + 21</h3><sub>backend tests and browser tests (Kannada and English, 360 px phones)</sub></td>
-</tr>
-</table>
-
-<p align="center">
-<img src="docs/images/backtest-risk.svg" width="760" alt="Bar charts. Decisions that lost over 50 rupees a quintal: price-board app 25.6 percent, Maaru-Mitra 2.6 percent. Trips to a mandi that did not trade: price-board app 8,365, Maaru-Mitra 681.">
-</p>
-
-**How we measured it.** We replayed real Agmarknet tomato prices for 60 villages around Kolar and Chikkaballapur,
-day by day from January 2023 to July 2025 (40,411 decisions), using only data available the day before each
-decision. The price outlook was frozen with data to November 2025 and then checked once on 2026 prices it had
-never seen. Every number links to the run that produced it: [backtest](reports/backtest/20261114T040531Z_tomato_mm/summary.md) ·
-[2026 check](reports/assessment/20261202_assessment.md) · [all sources](reports/submission/form-answers.md#sources-for-every-number).
-
-<details>
-<summary><b>What these results do not show (honest limits)</b></summary>
-
-- The backtest uses simulated decisions on real prices. The price a farmer actually receives has not been measured
-  yet; a field pilot will do that.
-- On most days the home mandi *is* the best choice, so the median gain is ₹0. The value is in avoiding the bad days.
-- The price outlook is a guide, not a promise: it missed sharp 2026 jumps. No crop gets a "store it" call yet,
-  because the cautious rule never passed.
-- Bookings for transport, warehouse, loans and e-NAM are **MOCK** (labelled in the app) until partner APIs exist.
-  The approval-gated agent that will run them is built and tested in the backend; connecting it to the farmer
-  screens is the next step.
-
-Full detail: [docs/TECHNICAL.md](docs/TECHNICAL.md#known-limits).
-</details>
+Farmers we spoke with in Davanagere and Gangavathi described why a quick local sale can make sense. Checking several markets takes time, especially when the information is in English or requires typing on a phone. Those conversations shaped the Kannada voice input, the comparison after costs and the option to call a market office before leaving.
 
 ## How it works
 
-```mermaid
-flowchart TD
-    F(["Farmer speaks Kannada<br/>'50 crates of tomato, Kolar'"]) --> S["Sarvam AI<br/>speech to text"]
-    S --> G["Gemini fills a strict form<br/>crop · quantity · village<br/>(never does maths)"]
-    G --> C{"Farmer confirms<br/>the read-back"}
-    C -- yes --> M["Code computes the money<br/>price × quantity − farmer's own costs<br/>truck hire and break-even shown beside it"]
-    D[("Official data<br/>Agmarknet · Krishi Marata Vahini<br/>OpenStreetMap roads · IMD · CWC rates")] --> M
-    M --> A(["Answer on screen<br/>and read aloud in Kannada"])
-```
+The farmer can speak, type or fill in a form. Sarvam handles speech, Gemini extracts the details, and the farmer can correct them. **Python calculates the rupee amounts** from dated reports and the farmer’s inputs.
 
-**Six rules we do not break:** real data only (every number traces to an official dataset or a sourced line) ·
-no look-ahead in any test · the AI never computes money · the farmer decides every step · consent before voice,
-photos or personal data · anything mocked is labelled MOCK.
+<picture>
+  <source media="(max-width: 660px)" srcset="docs/images/how-it-works-mobile.svg">
+  <img src="docs/images/how-it-works.svg" width="100%" alt="After confirming the details, choose a market comparison, a trader offer check or a storage plan. The demo gives ₹11,000 after costs in Bangarpet, ₹175 per crate to match the previous day's mandi price, and an estimated ₹1,437 less from storing paddy. The farmer decides. Booking is a separate mock demonstration.">
+</picture>
+
+The two tomato examples use different dates. The market board uses the provisional **16 December** rate. Offer Check uses the last completed trading day, **15 December**. The paddy plan is a separate research estimate. [See the three calculations](reports/submission/demo-evidence.md#the-three-decisions) · [Open the full diagram](docs/images/how-it-works.svg)
+
+## Inside the app
+
+| In the film | What the farmer can do |
+| --- | --- |
+| **0:32.5** · Farmer | Speak in Kannada or English, check the read-back and compare nearby mandis for [52 crops](docs/DECISIONS.md). See the extra cost that would cancel out a better price. |
+| **1:15** · Prices | Refresh government reports, filter by district, compare sources and check the route, travel time and estimated truck hire. |
+| **1:40** · Offer Check | Enter the trader’s offer, match the grade, include deductions and see the price per crate that would match the mandi payout. |
+| **2:15** · Photo check | With consent, check visible crop condition. For tomatoes, see the estimated time to full red colour. |
+| **2:35** · Store | Explore up to six months of price ranges for [22 crops](reports/storage/20261204T181257Z_release/release.json), inspect past errors, compare rent and loan costs, then save and reopen a plan. |
+| **3:35** · News and schemes | Listen to the Farm Brief, check village weather and IMD advisories, find official scheme links or call a local horticulture office. |
+| **4:10** · Android pilot | Reopen previously saved prices and briefs offline. The [Android guide](flutter.md) explains which tools open in the web app. |
+| **4:25** · Evidence | Inspect past forecast errors, the cost assumptions and the results of simulated selling decisions. |
 
 <details>
-<summary><b>Tech stack</b></summary>
+<summary><b>View six screens in Kannada and English</b></summary>
 
-| Part | Tools |
-|---|---|
-| AI | Google Gemini (strict-JSON understanding, photo check), Sarvam AI (Kannada speech in and out), LangGraph agent with approval gates, MobileNetV2 (tomato ripeness) |
-| Forecasting | LightGBM, AutoETS, Chronos-2 and TimesFM 2.5 in an accuracy-weighted ensemble; walk-forward tests with leakage checks |
-| Backend | Python 3.11, FastAPI, DuckDB, Parquet |
-| Apps | React + TypeScript PWA (phone and desktop), Flutter Android app, Leaflet maps |
-| Quality | pytest, Vitest, Playwright browser tests in Kannada and English with accessibility checks |
-| Data | Agmarknet (data.gov.in), Krishi Marata Vahini, IMD, Open-Meteo, OpenStreetMap, CWC tariff, RBI KCC rates, MSP |
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/images/app-home_kn.jpg" width="220" alt="Kannada microphone and consent checkbox"><br><b>Voice input</b></td>
+<td align="center" width="33%"><img src="docs/images/app-sell_en.jpg" width="220" alt="Estimated proceeds before costs at nearby tomato markets"><br><b>Market comparison</b></td>
+<td align="center" width="33%"><img src="docs/images/app-offer_en.jpg" width="220" alt="Trader payout compared with the estimated mandi payout"><br><b>Offer Check</b></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/app-store_en.jpg" width="220" alt="Paddy price history, forecast range and minimum support price"><br><b>Storage outlook</b></td>
+<td align="center"><img src="docs/images/app-prices_en.jpg" width="220" alt="Dated prices from two official sources"><br><b>Prices</b></td>
+<td align="center"><img src="docs/images/app-news_kn.jpg" width="220" alt="Kannada Farm Brief with local weather and an IMD bulletin"><br><b>Farm Brief</b></td>
+</tr>
+</table>
 
-Architecture, every result table and setup steps: [docs/TECHNICAL.md](docs/TECHNICAL.md).
 </details>
 
-## Why it can grow
+## Results measured on real data
 
-- **Reach:** Karnataka alone has 86.81 lakh farm holdings, about 80% small or marginal. Agmarknet is national, so
-  another state needs only its price portal and a language pack.
-- **Free for farmers, paid by those who gain:** government licences (agriculture departments, Raitha Samparka
-  Kendras), FPO subscriptions, referral fees paid by warehouses, banks (e-NWR and KCC loans) and transport
-  partners, and an optional success fee charged only on a recorded gain.
-- **Jobs:** JanAI Café "sell advisors", local young people and women, run the app for farmers without smartphones,
-  pool trips and handle warehouse or loan paperwork, earning per assisted sale and referral.
-- **Low running cost:** public data APIs, open-source models, cached road distances and short AI calls.
-- **Next:** a three-month pilot with one FPO and a JanAI Café in Kolar to record the price farmers actually receive.
+**How often did the chosen market pay less than selling at home?** We replayed [40,411 tomato selling decisions](reports/backtest/20261114T040531Z_tomato_mm/summary.md) across 60 sample villages in Kolar and Chikkaballapur, from January 2023 to July 2025. The research rule used only information available before each decision day.
 
-Sources for these figures: [submission answers](reports/submission/form-answers.md#sources-for-every-number).
+<p align="center">
+  <img src="docs/images/backtest-risk.svg" width="760" alt="In the historical simulation, the share losing over ₹50 per quintal against selling at home was 25.6% for the price board and 2.6% for the research rule. Failed trips numbered 8,365 and 681 respectively.">
+</p>
 
-## For judges: where to find each criterion
+The simulated mean gain over selling at home was **₹152 per quintal** (95% confidence interval ₹118–192). The median was **₹0**. Against the price board, the mean difference was only ₹4 per quintal, with an interval spanning zero. The clearest result was fewer large losses. [Methods and cost assumptions](docs/TECHNICAL.md#results-in-detail)
 
-| Criterion | Where to look |
-|---|---|
-| Working prototype | [Demo video](reports/submission/maaru-mitra-demo.mp4) · [Android APK](mobile/distribution/maaru-mitra-pilot.apk) · screens above |
-| Architecture | [How it works](#how-it-works) · [technical guide](docs/TECHNICAL.md#architecture) |
-| Quality of AI | [Results](#results-measured-on-real-data) · [forecast and photo-check tables](docs/TECHNICAL.md#results-in-detail) |
-| Innovation | Money in hand instead of the highest price; risk-aware advice; accuracy shown to the farmer |
-| Problem relevance | [The problem](#the-problem) · [research on Karnataka farmers](reports/Karnataka%20farmer%20income%20interventions.md) |
-| Market, business model, scale, jobs | [Why it can grow](#why-it-can-grow) · [presentation](reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pdf) |
+**How accurate were the storage forecasts?** Across [154 three-month forecasts for 2026](reports/assessment/20261202_forecast_2026/summary_by_horizon.csv), typical error was **12.1%** for the model and **14.1%** for carrying the last price forward. The estimated range contained the actual price about three times in four. [Forecast evaluation](reports/assessment/20261202_assessment.md)
+
+### What the prototype can do today
+
+- **Market comparisons** rank fresh reports by gross proceeds, using distance to break ties. A cost entered by the farmer applies to every destination. The app shows route-specific truck estimates separately.
+- **Research results** describe historical simulations. The live comparison uses a [different rule](backend/maaru/agent/compare.py). A field pilot is still needed to measure what farmers actually receive.
+- **Storage forecasts** show uncertainty and past errors. No crop passed the project’s threshold for recommending storage.
+- **MOCK partner actions** run in a separate [LangGraph backend demonstration](backend/maaru/agent/graph.py). The farmer screens cannot book a truck, reserve a warehouse, issue a loan or list produce on e-NAM.
+
+## Technical design
+
+| Component | Implementation |
+| --- | --- |
+| Web and Android | React, TypeScript and Vite for the mobile web app, Flutter for the Android pilot, Leaflet for maps |
+| Speech and photos | Sarvam speech recognition and playback, Gemini for structured inputs and visible crop checks, MobileNetV2 for tomato ripeness |
+| Calculations | FastAPI and Python for [market comparisons](backend/maaru/agent/compare.py), [offers](backend/maaru/offers.py) and [storage](backend/maaru/holdsell/) |
+| Forecasts | LightGBM, AutoETS, Chronos-2 and TimesFM, with historical tests and uncertainty ranges |
+| Sources | Agmarknet, Krishi Marata Vahini, OpenStreetMap, IMD, Open-Meteo and published warehouse and credit rates. [Source register](docs/DATA_SOURCES.md) |
+
+[Architecture](docs/TECHNICAL.md#architecture) · [Verification record](docs/TECHNICAL.md#verification-record) · [Known limits](docs/TECHNICAL.md#known-limits)
+
+## Pilot and business model
+
+We plan to test the app with a farmer producer organisation and a JanAI Café in Kolar. The pilot would record the offer at the farm, actual transport costs, prices received and payment timing. A local adviser could help farmers without smartphones compare options or arrange a shared trip.
+
+The goal is to keep the service free for farmers. Potential revenue comes from government licences, subscriptions for farmer producer organisations and partner-paid referrals. [Market research](reports/Karnataka%20farmer%20income%20interventions.md) · [Scale and jobs in the presentation](reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pdf)
+
+## Run locally
+
+The [setup guide](docs/TECHNICAL.md#set-up-on-a-new-pc-windows) lists the keys and data files each feature needs. The public repository includes the published forecasts and reports. Village search, the tomato model and the detailed market-by-variety outlook need additional local files.
 
 <details>
-<summary><b>Run it yourself</b></summary>
-
-Windows, Python 3.11 and Node.js 20+:
+<summary><b>Windows quick start with Python 3.11 and Node.js</b></summary>
 
 ```powershell
 git clone https://github.com/kammarohan55-crypto/tech4bharat.git
 cd tech4bharat
 py -3.11 -m venv backend/.venv
-backend\.venv\Scripts\python -m pip install -e "backend[dev]"
-npm --prefix frontend install
+backend\.venv\Scripts\python.exe -m pip install -e "backend[dev]"
+npm --prefix frontend ci
 npm --prefix frontend run build
-copy .env.example .env    # add your own data.gov.in, Gemini and Sarvam keys
-backend\.venv\Scripts\python -m maaru.cli api serve --prod --port 8080
+Copy-Item .env.example .env
 ```
 
-Open http://localhost:8080. Data files, tests and the weekly refresh: [docs/TECHNICAL.md](docs/TECHNICAL.md#set-up-on-a-new-pc-windows).
+Add your own provider keys to the local `.env` file, then start the web app.
+
+```powershell
+backend\.venv\Scripts\python.exe -m maaru.cli api serve --prod --port 8080
+```
+
+Open [localhost:8080](http://localhost:8080). See [testing](docs/TECHNICAL.md#test-everything) and [weekly updates](docs/TECHNICAL.md#weekly-store-refresh).
+
 </details>
 
-<details>
-<summary><b>What is in this repository</b></summary>
+## Submission files
 
-| Folder | Contents |
-|---|---|
-| `frontend/` | The farmer web app (six tabs: Farmer, Prices, Store, News, Schemes, Evidence) |
-| `backend/maaru/` | API, data pipelines, cost model, forecasts, backtest, agent, speech and AI adapters |
-| `mobile/` | Flutter Android app and the pilot APK |
-| `reports/` | Every measured result, the weekly store outlooks and the submission files |
-| `config/` | Sourced assumptions, mandis, crops and official contacts |
-| `docs/` | [Technical guide](docs/TECHNICAL.md), [design decisions](docs/DECISIONS.md), [data sources](docs/DATA_SOURCES.md), [progress log](docs/PROGRESS.md) |
-| `field/` | Farmer interview and transport-quote templates for the field pilot |
-
-Raw data (about 7 GB) is not on GitHub; every file is listed with its SHA-256 in `data/manifest.json`.
-</details>
+| Material | Link |
+| --- | --- |
+| Five-minute walkthrough | [MP4 · 720p · 67 MB](reports/submission/maaru-mitra-demo.mp4) · [Chapters, calculations and credits](reports/submission/demo-evidence.md) |
+| 13-slide presentation | [View PDF](reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pdf) · [Editable PowerPoint with speaker notes](reports/submission/Maaru-Mitra_Tech4Bharat2026_PS6-1.pptx) |
+| Android pilot | [Download APK](https://raw.githubusercontent.com/kammarohan55-crypto/tech4bharat/refs/heads/main/mobile/distribution/maaru-mitra-pilot.apk) · [Connect to a backend](flutter.md) |
+| Supporting material | [Form answers and sources](reports/submission/form-answers.md) · [Project decisions](docs/DECISIONS.md) · [Progress log](docs/PROGRESS.md) |
